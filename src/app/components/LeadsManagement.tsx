@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Trash2, Mail, ChevronDown, ChevronUp, CheckCircle, XCircle, Activity, Send, RefreshCw } from 'lucide-react';
+import { Trash2, Mail, ChevronDown, ChevronUp, CheckCircle, XCircle, Activity, Send, RefreshCw, StickyNote, Save } from 'lucide-react';
 import { Button } from './ui/button';
 import {
   Select,
@@ -29,6 +29,8 @@ interface Lead {
   submittedAt: string;
   emailSent: boolean;
   status: 'new' | 'contacted' | 'win' | 'lost';
+  notes?: string;
+  notesUpdatedAt?: string;
 }
 
 // Helper function to parse configuration string
@@ -295,6 +297,39 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
     }
   };
 
+  const handleSaveNote = async (id: string, note: string) => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast.error('Please log in to save notes');
+        return false;
+      }
+
+      const existingLead = await kvGet(id);
+      if (!existingLead) {
+        toast.error('Lead not found');
+        return false;
+      }
+
+      const notesUpdatedAt = new Date().toISOString();
+      const updatedLead = { ...existingLead, notes: note, notesUpdatedAt };
+      const success = await kvSet(id, updatedLead);
+
+      if (success) {
+        setLeads(leads.map(l =>
+          l.id === id ? { ...l, notes: note, notesUpdatedAt } : l
+        ));
+        toast.success('Note saved');
+        return true;
+      }
+      toast.error('Failed to save note');
+      return false;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to save note');
+      return false;
+    }
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
@@ -516,7 +551,19 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                             )}
                           </button>
                         </td>
-                        <td className="px-6 py-4 text-white">{lead.name}</td>
+                        <td className="px-6 py-4 text-white">
+                          <div className="flex items-center gap-2">
+                            <span>{lead.name}</span>
+                            {lead.notes && lead.notes.trim() && (
+                              <span
+                                title="Has note"
+                                className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-yellow-600/20 text-yellow-400"
+                              >
+                                <StickyNote className="w-3 h-3" />
+                              </span>
+                            )}
+                          </div>
+                        </td>
                         <td className="px-6 py-4">
                           <div className="flex flex-col gap-1">
                             <a 
@@ -585,11 +632,20 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                       isExpanded && (
                         <tr key={`${lead.id}-expanded`} className="border-b border-gray-800 bg-gray-900/30">
                           <td colSpan={9} className="px-6 py-4">
-                            <div className="pl-10">
-                              <div className="mb-2 text-sm font-medium text-gray-400">Message:</div>
-                              <div className="text-white text-sm bg-[#1a1a1a] border border-gray-700 rounded-lg p-4 whitespace-pre-wrap">
-                                {lead.additionalInfo || 'No message provided'}
+                            <div className="pl-10 space-y-4">
+                              <div>
+                                <div className="mb-2 text-sm font-medium text-gray-400">Message:</div>
+                                <div className="text-white text-sm bg-[#1a1a1a] border border-gray-700 rounded-lg p-4 whitespace-pre-wrap">
+                                  {lead.additionalInfo || 'No message provided'}
+                                </div>
                               </div>
+                              <NoteEditor
+                                key={`note-${lead.id}-${lead.notesUpdatedAt || ''}`}
+                                initialNote={lead.notes || ''}
+                                lastUpdated={lead.notesUpdatedAt}
+                                onSave={(note) => handleSaveNote(lead.id, note)}
+                                formatDate={formatDate}
+                              />
                             </div>
                           </td>
                         </tr>
@@ -759,6 +815,68 @@ function DiagStep({ step, label, sublabel, ok, detail }: {
         </div>
         <div className="text-gray-600 text-xs mt-0.5 font-mono break-all">{sublabel}</div>
         <div className={`text-xs mt-1 ${ok ? 'text-green-400' : 'text-red-400'}`}>{detail}</div>
+      </div>
+    </div>
+  );
+}
+
+function NoteEditor({
+  initialNote,
+  lastUpdated,
+  onSave,
+  formatDate,
+}: {
+  initialNote: string;
+  lastUpdated?: string;
+  onSave: (note: string) => Promise<boolean>;
+  formatDate: (s: string) => string;
+}) {
+  const [note, setNote] = useState(initialNote);
+  const [saving, setSaving] = useState(false);
+  const dirty = note !== initialNote;
+
+  const handleSave = async () => {
+    setSaving(true);
+    await onSave(note);
+    setSaving(false);
+  };
+
+  return (
+    <div>
+      <div className="mb-2 flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2 text-sm font-medium text-gray-400">
+          <StickyNote className="w-4 h-4 text-yellow-400" />
+          Internal Note
+        </div>
+        {lastUpdated && (
+          <span className="text-xs text-gray-500">
+            Last updated: {formatDate(lastUpdated)}
+          </span>
+        )}
+      </div>
+      <textarea
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        rows={4}
+        placeholder="Why did you win or lose this lead? Add context, follow-up dates, objections, next steps…"
+        className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-yellow-600 transition-colors resize-y"
+      />
+      <div className="mt-2 flex items-center justify-end gap-2">
+        {dirty && (
+          <span className="text-xs text-yellow-400">Unsaved changes</span>
+        )}
+        <Button
+          onClick={handleSave}
+          disabled={!dirty || saving}
+          size="sm"
+          className="bg-yellow-600 hover:bg-yellow-700 text-white disabled:opacity-50"
+        >
+          {saving ? (
+            <><RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" /> Saving…</>
+          ) : (
+            <><Save className="w-3.5 h-3.5 mr-1.5" /> Save Note</>
+          )}
+        </Button>
       </div>
     </div>
   );
