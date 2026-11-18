@@ -13,10 +13,13 @@ import {
   Save,
   X,
   Pencil,
+  FolderOpen,
 } from "lucide-react";
 
 interface ModelsManagerProps {
-  // Called after a new model creates its CMS page, so the dashboard can refresh its Pages table.
+  // Open a model's page editor (where all its settings — card + gallery + prices — live).
+  onEditPage: (pageId: string) => void;
+  // Called after add/delete so the dashboard can refresh its Pages list.
   onModelsChanged?: () => void;
 }
 
@@ -28,23 +31,12 @@ function slugify(input: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-const emptyDraft = (): Partial<ModelEntry> => ({
-  nameEn: "",
-  nameRo: "",
-  size: "",
-  dimensions: "",
-  descriptionEn: "specifically build for your Garden Office/Air Bnb/Tiny Living",
-  descriptionRo: "construită special pentru Biroul de Grădină/Air Bnb/Tiny Living",
-  cardImageUrl: "",
-  enabled: true,
-});
-
-export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
+export function ModelsManager({ onEditPage, onModelsChanged }: ModelsManagerProps) {
   const { models, saveModels } = useModels();
+  const [open, setOpen] = useState(true); // folder open by default
   const [adding, setAdding] = useState(false);
-  const [draft, setDraft] = useState<Partial<ModelEntry>>(emptyDraft());
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState<Partial<ModelEntry>>({});
+  const [newNameEn, setNewNameEn] = useState("");
+  const [newNameRo, setNewNameRo] = useState("");
   const [busy, setBusy] = useState(false);
 
   const inputCls =
@@ -62,7 +54,7 @@ export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
   };
 
   const handleAdd = async () => {
-    const nameEn = (draft.nameEn || "").trim();
+    const nameEn = newNameEn.trim();
     if (!nameEn) {
       toast.error("Model name (EN) is required");
       return;
@@ -72,7 +64,6 @@ export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
       toast.error("Could not derive a slug from that name");
       return;
     }
-    // Guarantee unique slug/id against existing models.
     let slug = baseSlug;
     let n = 2;
     while (models.some((m) => m.slug === slug)) {
@@ -84,14 +75,14 @@ export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
       id,
       slug,
       nameEn,
-      nameRo: (draft.nameRo || "").trim() || nameEn,
-      enabled: draft.enabled ?? true,
+      nameRo: newNameRo.trim() || nameEn,
+      enabled: true,
       order: models.length,
-      size: (draft.size || "").trim(),
-      dimensions: (draft.dimensions || "").trim(),
-      descriptionEn: (draft.descriptionEn || "").trim(),
-      descriptionRo: (draft.descriptionRo || "").trim(),
-      cardImageUrl: (draft.cardImageUrl || "").trim(),
+      size: "",
+      dimensions: "",
+      descriptionEn: "specifically build for your Garden Office/Air Bnb/Tiny Living",
+      descriptionRo: "construită special pentru Biroul de Grădină/Air Bnb/Tiny Living",
+      cardImageUrl: "",
     };
 
     setBusy(true);
@@ -99,58 +90,18 @@ export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
       await ensureModelPage(id, slug, nameEn);
       const ok = await saveModels([...models, newModel]);
       if (ok) {
-        toast.success(`Model "${nameEn}" added — edit its detail page content in the Pages table.`, {
-          duration: 6000,
-        });
+        toast.success(`Model "${nameEn}" created. Opening its page to add photos, details & prices…`, { duration: 5000 });
         setAdding(false);
-        setDraft(emptyDraft());
+        setNewNameEn("");
+        setNewNameRo("");
         onModelsChanged?.();
+        // Jump straight into the model's page editor to fill in the rest.
+        onEditPage(id);
       } else {
         toast.error("Failed to save the model registry");
       }
     } catch {
       toast.error("Failed to add model");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const startEdit = (m: ModelEntry) => {
-    setEditingId(m.id);
-    setEditDraft({ ...m });
-  };
-
-  const saveEdit = async () => {
-    if (!editingId) return;
-    setBusy(true);
-    try {
-      const next = models.map((m) =>
-        m.id === editingId
-          ? {
-              ...m,
-              nameEn: (editDraft.nameEn || "").trim() || m.nameEn,
-              nameRo: (editDraft.nameRo || "").trim() || m.nameRo,
-              size: (editDraft.size ?? m.size).trim(),
-              dimensions: (editDraft.dimensions ?? m.dimensions).trim(),
-              descriptionEn: (editDraft.descriptionEn ?? m.descriptionEn).trim(),
-              descriptionRo: (editDraft.descriptionRo ?? m.descriptionRo).trim(),
-              cardImageUrl: (editDraft.cardImageUrl ?? m.cardImageUrl).trim(),
-            }
-          : m
-      );
-      const ok = await saveModels(next);
-      if (ok) {
-        // Keep the CMS page title in sync with the model name.
-        const edited = next.find((m) => m.id === editingId);
-        if (edited) await ensureModelPage(edited.id, edited.slug, edited.nameEn);
-        toast.success("Model updated");
-        setEditingId(null);
-        onModelsChanged?.();
-      } else {
-        toast.error("Failed to save changes");
-      }
-    } catch {
-      toast.error("Failed to save changes");
     } finally {
       setBusy(false);
     }
@@ -196,119 +147,64 @@ export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
   };
 
   return (
-    <div className="bg-[#1a1a1a] rounded-lg border border-gray-800 p-6 mb-8">
-      <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-        <div className="flex items-center gap-3">
-          <Boxes className="w-5 h-5 text-[#818cf8]" />
-          <h2 className="text-white">Models</h2>
+    <div className="bg-[#1a1a1a] rounded-lg border border-gray-800 overflow-hidden mb-8">
+      {/* Folder header */}
+      <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-gray-800 bg-[#141414]">
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="flex items-center gap-3 text-left group"
+          aria-expanded={open}
+        >
+          {open ? <FolderOpen className="w-5 h-5 text-[#818cf8]" /> : <Boxes className="w-5 h-5 text-[#818cf8]" />}
+          <span className="text-white font-medium">Models</span>
           <span className="text-xs text-[#888888]">({models.length})</span>
-        </div>
-        {!adding && (
-          <button
-            onClick={() => { setAdding(true); setDraft(emptyDraft()); }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#4f46e5] hover:bg-[#4338ca] rounded-lg text-white text-sm transition-colors"
-          >
-            <Plus className="w-4 h-4" /> Add Model
-          </button>
-        )}
+          <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+        <button
+          onClick={() => { setOpen(true); setAdding(true); }}
+          className="flex items-center gap-2 px-4 py-2 bg-[#4f46e5] hover:bg-[#4338ca] rounded-lg text-white text-sm transition-colors"
+        >
+          <Plus className="w-4 h-4" /> Add Model
+        </button>
       </div>
-      <p className="text-[#888888] text-sm mb-5">
-        Models appear in the header "Models" dropdown and on the landing page. When more than 2 are
-        visible, the landing cards become smaller and horizontally scrollable. Adding a model also
-        creates an editable detail page in the Pages table above.
-      </p>
 
-      {/* Add form */}
-      {adding && (
-        <div className="bg-black/30 border border-[#818cf8]/30 rounded-lg p-4 mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div>
-              <label className={labelCls}>Name (EN) *</label>
-              <input className={inputCls} value={draft.nameEn || ""} onChange={(e) => setDraft({ ...draft, nameEn: e.target.value })} placeholder="e.g. Nova" />
-            </div>
-            <div>
-              <label className={labelCls}>Name (RO)</label>
-              <input className={inputCls} value={draft.nameRo || ""} onChange={(e) => setDraft({ ...draft, nameRo: e.target.value })} placeholder="optional" />
-            </div>
-            <div>
-              <label className={labelCls}>Size</label>
-              <input className={inputCls} value={draft.size || ""} onChange={(e) => setDraft({ ...draft, size: e.target.value })} placeholder="e.g. 24 sqm" />
-            </div>
-            <div>
-              <label className={labelCls}>Dimensions</label>
-              <input className={inputCls} value={draft.dimensions || ""} onChange={(e) => setDraft({ ...draft, dimensions: e.target.value })} placeholder="e.g. 3.2m by 7m by 3.2m in height" />
-            </div>
-            <div className="md:col-span-2">
-              <label className={labelCls}>Card image URL (optional)</label>
-              <input className={inputCls} value={draft.cardImageUrl || ""} onChange={(e) => setDraft({ ...draft, cardImageUrl: e.target.value })} placeholder="https://... (landing card background)" />
-            </div>
-            <div>
-              <label className={labelCls}>Short description (EN)</label>
-              <input className={inputCls} value={draft.descriptionEn || ""} onChange={(e) => setDraft({ ...draft, descriptionEn: e.target.value })} />
-            </div>
-            <div>
-              <label className={labelCls}>Short description (RO)</label>
-              <input className={inputCls} value={draft.descriptionRo || ""} onChange={(e) => setDraft({ ...draft, descriptionRo: e.target.value })} />
-            </div>
-          </div>
-          <div className="flex items-center gap-3 mt-4">
-            <button onClick={handleAdd} disabled={busy} className="flex items-center gap-2 px-4 py-2 bg-[#22c55e] hover:bg-[#16a34a] disabled:opacity-50 rounded-lg text-white text-sm transition-colors">
-              <Save className="w-4 h-4" /> {busy ? "Saving..." : "Save Model"}
-            </button>
-            <button onClick={() => { setAdding(false); setDraft(emptyDraft()); }} className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors">
-              <X className="w-4 h-4" /> Cancel
-            </button>
-          </div>
-        </div>
-      )}
+      {open && (
+        <div className="p-4">
+          <p className="text-[#888888] text-sm mb-4 px-2">
+            Each model is its own page. Click <span className="text-white">Edit Page</span> to manage
+            everything in one place — the landing thumbnail image &amp; card details, the gallery,
+            prices and description. Models appear in the header "Models" dropdown; when more than 2
+            are visible, the landing cards become smaller and horizontally scrollable.
+          </p>
 
-      {/* Models list */}
-      <div className="space-y-3">
-        {models.map((m, index) => (
-          <div key={m.id} className="bg-black/30 border border-gray-800 rounded-lg p-4">
-            {editingId === m.id ? (
-              <div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div>
-                    <label className={labelCls}>Name (EN)</label>
-                    <input className={inputCls} value={editDraft.nameEn || ""} onChange={(e) => setEditDraft({ ...editDraft, nameEn: e.target.value })} />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Name (RO)</label>
-                    <input className={inputCls} value={editDraft.nameRo || ""} onChange={(e) => setEditDraft({ ...editDraft, nameRo: e.target.value })} />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Size</label>
-                    <input className={inputCls} value={editDraft.size || ""} onChange={(e) => setEditDraft({ ...editDraft, size: e.target.value })} />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Dimensions</label>
-                    <input className={inputCls} value={editDraft.dimensions || ""} onChange={(e) => setEditDraft({ ...editDraft, dimensions: e.target.value })} />
-                  </div>
-                  <div className="md:col-span-2">
-                    <label className={labelCls}>Card image URL</label>
-                    <input className={inputCls} value={editDraft.cardImageUrl || ""} onChange={(e) => setEditDraft({ ...editDraft, cardImageUrl: e.target.value })} />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Short description (EN)</label>
-                    <input className={inputCls} value={editDraft.descriptionEn || ""} onChange={(e) => setEditDraft({ ...editDraft, descriptionEn: e.target.value })} />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Short description (RO)</label>
-                    <input className={inputCls} value={editDraft.descriptionRo || ""} onChange={(e) => setEditDraft({ ...editDraft, descriptionRo: e.target.value })} />
-                  </div>
+          {/* Add form (minimal — the rest is filled on the model's page) */}
+          {adding && (
+            <div className="bg-black/30 border border-[#818cf8]/30 rounded-lg p-4 mb-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className={labelCls}>Name (EN) *</label>
+                  <input className={inputCls} value={newNameEn} onChange={(e) => setNewNameEn(e.target.value)} placeholder="e.g. Nova" autoFocus />
                 </div>
-                <div className="flex items-center gap-3 mt-4">
-                  <button onClick={saveEdit} disabled={busy} className="flex items-center gap-2 px-4 py-2 bg-[#22c55e] hover:bg-[#16a34a] disabled:opacity-50 rounded-lg text-white text-sm transition-colors">
-                    <Save className="w-4 h-4" /> {busy ? "Saving..." : "Save"}
-                  </button>
-                  <button onClick={() => setEditingId(null)} className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors">
-                    <X className="w-4 h-4" /> Cancel
-                  </button>
+                <div>
+                  <label className={labelCls}>Name (RO)</label>
+                  <input className={inputCls} value={newNameRo} onChange={(e) => setNewNameRo(e.target.value)} placeholder="optional" />
                 </div>
               </div>
-            ) : (
-              <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-3 mt-4">
+                <button onClick={handleAdd} disabled={busy} className="flex items-center gap-2 px-4 py-2 bg-[#22c55e] hover:bg-[#16a34a] disabled:opacity-50 rounded-lg text-white text-sm transition-colors">
+                  <Save className="w-4 h-4" /> {busy ? "Creating..." : "Create & Edit"}
+                </button>
+                <button onClick={() => { setAdding(false); setNewNameEn(""); setNewNameRo(""); }} className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors">
+                  <X className="w-4 h-4" /> Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Models list */}
+          <div className="space-y-2">
+            {models.map((m, index) => (
+              <div key={m.id} className="bg-black/30 border border-gray-800 rounded-lg p-3 flex items-center gap-4 flex-wrap">
                 {/* Reorder */}
                 <div className="flex flex-col">
                   <button onClick={() => move(index, -1)} disabled={index === 0 || busy} className="text-gray-500 hover:text-white disabled:opacity-20 transition-colors" aria-label="Move up">
@@ -332,21 +228,21 @@ export function ModelsManager({ onModelsChanged }: ModelsManagerProps) {
 
                 {/* Actions */}
                 <div className="flex items-center gap-2">
+                  <button onClick={() => onEditPage(m.id)} className="flex items-center gap-2 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors">
+                    <Pencil className="w-3.5 h-3.5" /> Edit Page
+                  </button>
                   <button onClick={() => toggleEnabled(m)} disabled={busy} title={m.enabled ? "Hide" : "Show"} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
                     {m.enabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                  </button>
-                  <button onClick={() => startEdit(m)} disabled={busy} title="Edit" className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
-                    <Pencil className="w-4 h-4" />
                   </button>
                   <button onClick={() => remove(m)} disabled={busy || m.builtin} title={m.builtin ? "Built-in models can't be deleted" : "Delete"} className="p-2 text-red-400/70 hover:text-red-400 hover:bg-red-500/10 disabled:opacity-20 rounded-lg transition-colors">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-            )}
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

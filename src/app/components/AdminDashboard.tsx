@@ -8,6 +8,7 @@ import { kvGetByPrefix, kvSet, isEdgeFunctionDown } from "../utils/supabase-dire
 import { AdminNavigation } from "./AdminNavigation";
 import { CacheTestPanel } from "./CacheTestPanel";
 import { ModelsManager } from "./ModelsManager";
+import { useModels } from "../contexts/ModelsContext";
 import { toast } from "sonner@2.0.3";
 import { forceClearCache, getAppVersion } from "../utils/cache-version";
 import { forceClearCMSCache } from "../utils/cms-data";
@@ -23,6 +24,7 @@ interface AdminDashboardProps {
 }
 
 export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLeads, onViewSettings }: AdminDashboardProps) {
+  const { models } = useModels();
   const [pages, setPages] = useState<Page[]>([]);
   const [loading, setLoading] = useState(true);
   const [newLeadsCount, setNewLeadsCount] = useState(0);
@@ -286,13 +288,16 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
           </h1>
           <p className="text-[#888888]">
             Manage your website pages and content
-            {pages.length === 8 && (
-              <span className="ml-2 text-green-500">✅ All 8 pages loaded</span>
+            {pages.length > 0 && (
+              <span className="ml-2 text-green-500">✅ {pages.length} pages loaded</span>
             )}
           </p>
         </div>
 
-        {/* Pages Table */}
+        {/* Models Manager — folder grouping all model pages (open by default) */}
+        <ModelsManager onEditPage={onEditPage} onModelsChanged={loadPages} />
+
+        {/* Pages Table (model detail pages are shown inside the Models folder above) */}
         <div className="bg-[#1a1a1a] rounded-lg border border-gray-800 overflow-hidden mb-8">
           {pages.length === 0 && !loading ? (
             <div className="p-12 text-center">
@@ -323,7 +328,7 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
                 </tr>
               </thead>
               <tbody>
-                {pages.map((page) => (
+                {pages.filter((page) => !models.some((m) => m.id === page.id)).map((page) => (
                   <tr key={page.id} className="border-b border-gray-800 last:border-0 hover:bg-gray-900/50 transition-colors">
                     <td className="px-6 py-4 text-white">{page.title}</td>
                     <td className="px-6 py-4 text-[#888888] text-sm">/{page.slug}</td>
@@ -338,9 +343,6 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
             </table>
           )}
         </div>
-
-        {/* Models Manager — add/edit/reorder/hide models end-to-end */}
-        <ModelsManager onModelsChanged={loadPages} />
 
         {/* Cache Test Panel */}
         <CacheTestPanel />

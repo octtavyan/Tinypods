@@ -13,6 +13,7 @@ import { PrivacyEditor } from "./editors/PrivacyEditor";
 import { AboutEditor } from "./editors/AboutEditor";
 import { ContactEditor } from "./editors/ContactEditor";
 import { forceClearCMSCache } from "../utils/cms-data";
+import { useModels, type ModelEntry } from "../contexts/ModelsContext";
 
 interface Section {
   id: string;
@@ -39,9 +40,35 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
   const [pageTitle, setPageTitle] = useState('Edit Page Content');
   const [activeLanguage, setActiveLanguage] = useState<'en' | 'ro'>('en');
 
+  // Landing-card settings for model pages live in the models registry.
+  // We fold them into this editor so a model page holds ALL its settings.
+  const { models, saveModels } = useModels();
+  const modelEntry = models.find((m) => m.id === pageId) || null;
+  const [cardDraft, setCardDraft] = useState<ModelEntry | null>(null);
+  const [cardImageMedia, setCardImageMedia] = useState<any[]>([]);
+
   useEffect(() => {
     loadSections();
   }, [pageId]);
+
+  // Seed the landing-card draft when the model for this page becomes available.
+  useEffect(() => {
+    if (modelEntry) {
+      setCardDraft({ ...modelEntry });
+      setCardImageMedia(
+        modelEntry.cardImageUrl
+          ? [{ id: "card-image", url: modelEntry.cardImageUrl, filename: "card-image", type: "image" }]
+          : []
+      );
+    } else {
+      setCardDraft(null);
+      setCardImageMedia([]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modelEntry?.id]);
+
+  const updateCard = (patch: Partial<ModelEntry>) =>
+    setCardDraft((prev) => (prev ? { ...prev, ...patch } : prev));
 
   // Auto-resize all textareas after content loads
   useEffect(() => {
@@ -70,7 +97,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
         'terms-page': 'Terms & Conditions',
         'privacy-page': 'Privacy Policy'
       };
-      setPageTitle(pageTitles[pageId] || 'Edit Page');
+      setPageTitle(pageTitles[pageId] || modelEntry?.nameEn || 'Edit Page');
       
       let loadedSections: Section[] = [];
       let loadedFromEdge = false;
@@ -315,6 +342,21 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
         if (saved) {
           savedCount++;
         } else {
+          failedCount++;
+        }
+      }
+
+      // Persist landing-card settings (model pages only) to the registry.
+      if (cardDraft) {
+        try {
+          const updated: ModelEntry = {
+            ...cardDraft,
+            cardImageUrl: cardImageMedia[0]?.url || "",
+          };
+          const ok = await saveModels(models.map((m) => (m.id === updated.id ? updated : m)));
+          if (ok) savedCount++;
+          else failedCount++;
+        } catch {
           failedCount++;
         }
       }
@@ -898,6 +940,103 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
 
       {/* Content Sections */}
       <div className="max-w-[1400px] mx-auto px-6 pb-12 space-y-6">
+        {/* Landing Card — model pages only. Controls the menu label + landing thumbnail. */}
+        {cardDraft && (
+          <div className="bg-[#0f1419] border border-[#4f46e5]/40 rounded-lg p-6">
+            <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
+              <h2 className="text-lg font-semibold text-white">Landing Card &amp; Menu</h2>
+              <label className="flex items-center gap-2 text-sm text-white/70 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={cardDraft.enabled}
+                  onChange={(e) => updateCard({ enabled: e.target.checked })}
+                  className="w-4 h-4 accent-[#4f46e5]"
+                />
+                Visible in menu &amp; landing page
+              </label>
+            </div>
+            <p className="text-xs text-white/50 mb-5">
+              These control how this model appears in the header "Models" dropdown and its thumbnail
+              card on the landing page. URL slug: <code className="text-[#818cf8]">/model/{cardDraft.slug}</code>
+              {cardDraft.builtin && <span className="ml-2 text-[10px] uppercase tracking-wide bg-white/10 px-1.5 py-0.5 rounded">built-in</span>}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className="text-xs text-white/60 uppercase tracking-wider">Name (EN)</label>
+                <input
+                  type="text"
+                  value={cardDraft.nameEn}
+                  onChange={(e) => updateCard({ nameEn: e.target.value })}
+                  className="mt-2 w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/60 uppercase tracking-wider">Name (RO)</label>
+                <input
+                  type="text"
+                  value={cardDraft.nameRo}
+                  onChange={(e) => updateCard({ nameRo: e.target.value })}
+                  className="mt-2 w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/60 uppercase tracking-wider">Size</label>
+                <input
+                  type="text"
+                  value={cardDraft.size}
+                  onChange={(e) => updateCard({ size: e.target.value })}
+                  placeholder="e.g. 32 sqm"
+                  className="mt-2 w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/60 uppercase tracking-wider">Dimensions</label>
+                <input
+                  type="text"
+                  value={cardDraft.dimensions}
+                  onChange={(e) => updateCard({ dimensions: e.target.value })}
+                  placeholder="e.g. 3.2m by 10m by 3.2m in height"
+                  className="mt-2 w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/60 uppercase tracking-wider">Short description (EN)</label>
+                <input
+                  type="text"
+                  value={cardDraft.descriptionEn}
+                  onChange={(e) => updateCard({ descriptionEn: e.target.value })}
+                  className="mt-2 w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/60 uppercase tracking-wider">Short description (RO)</label>
+                <input
+                  type="text"
+                  value={cardDraft.descriptionRo}
+                  onChange={(e) => updateCard({ descriptionRo: e.target.value })}
+                  className="mt-2 w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                />
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Landing Card Thumbnail Image</label>
+              <div className="mt-2">
+                <SimpleGallery
+                  label=""
+                  value={cardImageMedia}
+                  onChange={(imgs) => setCardImageMedia(imgs.slice(-1))}
+                />
+              </div>
+              <p className="text-xs text-white/40 mt-2">
+                Upload one image for this model's thumbnail card on the landing page. Built-in models
+                fall back to their original artwork if left empty.
+              </p>
+            </div>
+          </div>
+        )}
+
         {sections.map((section, index) => (
           <div key={`${section.sectionName}-${index}`} className="bg-[#0f1419] border border-[#1a1f2e] rounded-lg p-6">
             <h2 className="text-lg font-semibold text-white mb-4">{section.sectionName}</h2>
