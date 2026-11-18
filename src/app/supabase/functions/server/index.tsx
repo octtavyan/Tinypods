@@ -1703,8 +1703,9 @@ app.patch("/leads/:leadId/status", async (c) => {
     const body = await c.req.json();
     const { status } = body;
 
-    if (!status || !['new', 'contacted', 'win', 'lost'].includes(status)) {
-      return c.json({ error: 'Invalid status. Must be: new, contacted, win, or lost' }, 400);
+    const ALLOWED_STATUSES = ['new', 'attempted', 'contacted', 'qualified', 'won', 'lost'];
+    if (!status || !ALLOWED_STATUSES.includes(status)) {
+      return c.json({ error: `Invalid status. Must be one of: ${ALLOWED_STATUSES.join(', ')}` }, 400);
     }
     
     const existingLead = await kv.get(leadId);

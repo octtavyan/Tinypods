@@ -18,6 +18,42 @@ import { toast } from "sonner@2.0.3";
 import { runEmailDiagnostics, getEmailDiagnosticLogs } from '../utils/send-email';
 import { BroadcastMessageModal } from './BroadcastMessageModal';
 
+// ── Lead status ──────────────────────────────────────────────────
+type LeadStatus = 'new' | 'attempted' | 'contacted' | 'qualified' | 'won' | 'lost';
+
+// Display order + labels for the status dropdown.
+const STATUS_OPTIONS: { value: LeadStatus; label: string }[] = [
+  { value: 'new', label: 'New' },
+  { value: 'attempted', label: 'Attempted Contact' },
+  { value: 'contacted', label: 'Contacted' },
+  { value: 'qualified', label: 'Qualified / In Progress' },
+  { value: 'won', label: 'Won' },
+  { value: 'lost', label: 'Lost' },
+];
+
+// Maps legacy stored values to the current status keys (read-time migration).
+function normalizeStatus(status: string | undefined): LeadStatus {
+  switch (status) {
+    case 'maybe':
+      return 'qualified'; // old "Maybe" → "Qualified / In Progress"
+    case 'win':
+      return 'won';
+    case 'new':
+    case 'attempted':
+    case 'contacted':
+    case 'qualified':
+    case 'won':
+    case 'lost':
+      return status;
+    default:
+      return 'new';
+  }
+}
+
+function normalizeLead(lead: Lead): Lead {
+  return { ...lead, status: normalizeStatus(lead.status) };
+}
+
 interface Lead {
   id: string;
   name: string;
@@ -29,7 +65,7 @@ interface Lead {
   configuration: string; // Format: "ConfigName - Price (VAT included)"
   submittedAt: string;
   emailSent: boolean;
-  status: 'new' | 'contacted' | 'maybe' | 'win' | 'lost';
+  status: LeadStatus;
   notes?: string;
   notesUpdatedAt?: string;
   optedOut?: boolean;
@@ -123,7 +159,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
 
         if (response.ok) {
           const data = await response.json();
-          setLeads(data.leads || []);
+          setLeads((data.leads || []).map(normalizeLead));
           return;
         }
       } catch (edgeErr) {
@@ -133,7 +169,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
       // Fallback: Direct DB query
       const rows = await kvGetByPrefix('lead:');
       const leadsData = rows
-        .map(r => r.value as Lead)
+        .map(r => normalizeLead(r.value as Lead))
         .sort((a, b) => {
           const dateA = new Date(a.submittedAt).getTime();
           const dateB = new Date(b.submittedAt).getTime();
@@ -408,11 +444,13 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
     switch (status) {
       case 'new':
         return 'bg-blue-600 text-white border-none';
+      case 'attempted':
+        return 'bg-orange-500 text-white border-none';
       case 'contacted':
         return 'bg-yellow-600 text-white border-none';
-      case 'maybe':
-        return 'bg-orange-500 text-white border-none';
-      case 'win':
+      case 'qualified':
+        return 'bg-purple-600 text-white border-none';
+      case 'won':
         return 'bg-green-600 text-white border-none';
       case 'lost':
         return 'bg-red-600 text-white border-none';
@@ -718,15 +756,13 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                             value={lead.status}
                             onValueChange={(value) => handleStatusChange(lead.id, value)}
                           >
-                            <SelectTrigger className={`w-[110px] text-xs ${getStatusColor(lead.status)}`}>
+                            <SelectTrigger className={`w-[150px] text-xs ${getStatusColor(lead.status)}`}>
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="new">New</SelectItem>
-                              <SelectItem value="contacted">Contacted</SelectItem>
-                              <SelectItem value="maybe">Maybe</SelectItem>
-                              <SelectItem value="win">Win</SelectItem>
-                              <SelectItem value="lost">Lost</SelectItem>
+                              {STATUS_OPTIONS.map((opt) => (
+                                <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                              ))}
                             </SelectContent>
                           </Select>
                         </td>
