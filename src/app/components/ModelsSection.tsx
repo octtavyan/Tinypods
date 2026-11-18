@@ -216,19 +216,6 @@ export function ModelsSection() {
           <div 
             className="flex flex-col gap-4 md:gap-6 items-center w-full max-w-[408px] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]"
           >
-            {/* Pricing - from model detail pages via context (single source of truth) */}
-            {(() => {
-              const isBlackStar = model.name.toLowerCase().includes('black') || model.name.toLowerCase().includes('star');
-              const priceVat = isBlackStar ? modelPrices.blackStarBasePriceVat : modelPrices.bunkyBasePriceVat;
-              return priceVat ? (
-                <div className="text-center text-white">
-                  <p className="font-['Poppins:Regular',sans-serif] text-[12px] md:text-[14px] text-white/70">
-                    {priceVat} (VAT included)
-                  </p>
-                </div>
-              ) : null;
-            })()}
-            
             {/* Size and Dimensions */}
             <div className="font-['Inter:Bold',sans-serif] text-center text-white">
               <p className="mb-2">

@@ -670,11 +670,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
                 </div>
               </div>
             </div>
-            {/* Price */}
-            <div className="space-y-2">
-              <label className="text-xs text-white/60 uppercase tracking-wider">Base Structure Price (VAT incl.)</label>
-              <input type="text" value={modelEN.baseStructurePriceVat || ""} onChange={(e) => { updateNestedEN(modelKey, "baseStructurePriceVat", e.target.value); updateNestedRO(modelKey, "baseStructurePriceVat", e.target.value); }} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" placeholder="e.g., €20,000" />
-            </div>
+            {/* Price - removed from landing page tiles, managed only on detail pages */}
             {/* Size */}
             <div className="space-y-2">
               <label className="text-xs text-white/60 uppercase tracking-wider">Size</label>
