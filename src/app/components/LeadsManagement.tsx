@@ -558,8 +558,10 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
       const body = await response.json().catch(() => ({}));
       if (response.ok && body?.sent) {
         toast.success('WhatsApp notification sent');
+      } else if (!response.ok) {
+        toast.error(`WhatsApp endpoint error (HTTP ${response.status}). Server may still be redeploying — try again in a minute.`);
       } else {
-        toast.error(`WhatsApp not sent: ${body?.error || 'check CALLMEBOT_API_KEY'}`);
+        toast.error(`WhatsApp not sent: ${body?.error || 'unknown error'}`);
       }
     } catch (err) {
       toast.error('Failed to send WhatsApp notification');
