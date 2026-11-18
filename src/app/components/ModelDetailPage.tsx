@@ -42,6 +42,8 @@ interface ModelDetailContent {
   turnkeyTitle: string;
   turnkeyItems: string[];
   askForInfoButton: string;
+  /** Set in the admin once the detailed specification, prices and inclusions are approved for publication. */
+  specApproved?: boolean;
   timelineStep1Title: string;
   timelineStep1Description: string;
   timelineStep2Title: string;
@@ -53,6 +55,12 @@ interface ModelDetailContent {
 
 interface ModelDetailPageProps {
   modelId: string;
+}
+
+/** Removes paragraph blocks that make unsupported claims (material comparisons, fire/pest/moisture, warranty periods). */
+export function scrubClaims(text: string): string {
+  const bad = /30\s?%?\s?(to|-|–)\s?50\s?%|lighter than|fire[ -]?(resist|proof)|highly resistant|pest|moisture[ -]?proof|warrant|garan[tț]|\b\d+[- ]?year|ani\b.*garan/i;
+  return (text || '').split(/\n\s*\n/).filter((b) => !bad.test(b)).join('\n\n');
 }
 
 /** Fixed day/week promises are not approved for publication; fall back to neutral timeline wording. */
@@ -113,6 +121,14 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   // Initialize with defaults so the page renders INSTANTLY — CMS data upgrades in background
   const [content, setContent] = useState<ModelDetailContent>(getDefaultContent(modelId, language));
   const [galleryImages, setGalleryImages] = useState<MediaItem[]>([]);
+  // Detailed specs/prices/inclusions from the CMS are only published once approved (specApproved) and never include unsupported claims.
+  const approved = !!content.specApproved;
+  const safeDefaults: any = language === 'ro'
+    ? buildDefaultModelDetailsContentRo({ nameEn: '', size: registryModel?.size || '', dimensions: registryModel?.dimensions || '' } as any)
+    : buildDefaultModelDetailsContent({ nameEn: '', size: registryModel?.size || '', dimensions: registryModel?.dimensions || '' } as any);
+  const specsText = approved ? scrubClaims(content.specs) : safeDefaults.specs;
+  const detailsText = approved ? scrubClaims(content.details) : safeDefaults.details;
+  const showPrices = approved;
   const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const seoName = registryModel?.nameEn || content.name;
   const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
@@ -304,7 +320,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
               <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
             </div>
             <div className="sm:text-right">
-              {content.baseStructurePriceVat ? (
+              {showPrices && content.baseStructurePriceVat ? (
                 <>
                   <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#202321] leading-tight">{content.baseStructurePriceVat}</p>
                   <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
@@ -344,16 +360,16 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
               <div>
                 <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Dimensions & structure' : 'Dimensiuni & structură'}</h2>
-                <SpecList text={content.specs} hideInsulationThickness={slugForModel === "bunky"} />
+                <SpecList text={specsText} hideInsulationThickness={slugForModel === "bunky"} />
               </div>
               <div>
                 <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Features & equipment' : 'Caracteristici & echipamente'}</h2>
-                <SpecList text={content.details} />
+                <SpecList text={detailsText} />
               </div>
               <div>
                 <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Available configurations' : 'Configurații disponibile'}</h2>
                 <div className="space-y-4">
-                  {[[content.baseStructureTitle, content.baseStructurePriceVat, content.baseStructureItems], [content.turnkeyTitle, content.turnkeyPriceVat, content.turnkeyItems]].map(([title, price, items]: any) => (
+                  {[[content.baseStructureTitle, showPrices ? content.baseStructurePriceVat : "", approved ? content.baseStructureItems : []], [content.turnkeyTitle, showPrices ? content.turnkeyPriceVat : "", approved ? content.turnkeyItems : []]].map(([title, price, items]: any) => (
                     <div key={title} className="bg-white border border-[#202321]/10 rounded-2xl p-6">
                       <div className="flex items-baseline justify-between gap-3">
                         <p className="font-['Manrope','Poppins',sans-serif] text-[19px] font-semibold text-[#202321]">{title}</p>

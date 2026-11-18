@@ -1027,6 +1027,25 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
     // Generic field renderer - check EN content for field types
     return (
       <div className="space-y-6">
+        {/* Publication approval for detailed spec, prices and inclusions */}
+        {(contentEN.baseStructurePriceVat !== undefined || contentEN.specs !== undefined) && (
+          <label className="flex items-start gap-3 bg-[#3b2f12]/30 border border-[#f59e0b]/40 rounded-lg p-4 cursor-pointer">
+            <input
+              type="checkbox"
+              className="mt-1 w-4 h-4"
+              checked={!!contentEN.specApproved}
+              onChange={(e) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], specApproved: e.target.checked } }))}
+            />
+            <span>
+              <span className="block text-sm text-white">Publish detailed specification, prices and inclusions</span>
+              <span className="block text-xs text-white/50 mt-1">
+                Leave unticked until the technical specification, prices, VAT treatment and inclusions below are approved. While unticked the public page shows
+                only the verified dimensions and "Request a quote". Statements about warranty periods, wood comparisons and fire/pest/moisture resistance are never published.
+              </span>
+            </span>
+          </label>
+        )}
+
         {/* Price Fields Section - Highlighted */}
         {(contentEN.baseStructurePriceVat !== undefined || contentEN.turnkeyPriceVat !== undefined) && (
           <div className="bg-[#1e3a5f]/20 border border-[#2563eb]/40 rounded-lg p-4">
@@ -1056,6 +1075,8 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
             if (key === 'baseStructurePrice' || key === 'turnkeyPrice') {
               return null;
             }
+
+            if (key === 'specApproved') return null;
 
             // Skip mainImage (deprecated - gallery images are used instead)
             if (key === 'mainImage') {
