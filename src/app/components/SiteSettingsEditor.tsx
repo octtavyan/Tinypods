@@ -1,0 +1,381 @@
+import { useState, useEffect } from "react";
+import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2 } from "lucide-react";
+import { toast } from "sonner@2.0.3";
+import { AdminNavigation } from "./AdminNavigation";
+import { useSiteSettings, DEFAULT_SETTINGS, type SiteSettings } from "../contexts/SiteSettingsContext";
+import { supabase } from "../utils/supabase/client";
+import { forceClearCMSCache } from "../utils/cms-data";
+import { kvSet, isEdgeFunctionDown } from "../utils/supabase-direct";
+import { API_URL } from "../utils/api-url";
+
+interface SiteSettingsEditorProps {
+  onBack: () => void;
+  onViewWebsite: () => void;
+  onLogout: () => void;
+  onViewDashboard: () => void;
+  onViewLeads: () => void;
+  newLeadsCount?: number;
+}
+
+export default function SiteSettingsEditor({
+  onBack,
+  onViewWebsite,
+  onLogout,
+  onViewDashboard,
+  onViewLeads,
+  newLeadsCount = 0,
+}: SiteSettingsEditorProps) {
+  const { settings, saveSettings, refreshSettings } = useSiteSettings();
+  const [draft, setDraft] = useState<SiteSettings>(settings);
+  const [saving, setSaving] = useState(false);
+  const [activeSection, setActiveSection] = useState("company");
+
+  // Sync draft when settings load
+  useEffect(() => {
+    setDraft(settings);
+  }, [settings]);
+
+  const updateField = (field: keyof SiteSettings, value: string) => {
+    setDraft(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const success = await saveSettings(draft);
+      if (success) {
+        // Bump content version so all clients refresh
+        await kvSet("content:version", Date.now().toString());
+
+        // Try Edge Function cache bump (best effort)
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session && !isEdgeFunctionDown()) {
+          try {
+            await fetch(`${API_URL}/cache/version`, {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${session.access_token}`,
+              },
+              body: JSON.stringify({ version: Date.now().toString() }),
+            });
+          } catch { /* best effort */ }
+        }
+
+        forceClearCMSCache();
+        toast.success("Site settings saved! Changes will appear across the site.", { duration: 4000 });
+      } else {
+        toast.error("Failed to save settings. Please try again.");
+      }
+    } catch {
+      toast.error("Failed to save settings.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleReset = () => {
+    setDraft(DEFAULT_SETTINGS);
+    toast.info("Reset to defaults (not saved yet).");
+  };
+
+  const sections = [
+    { id: "company", label: "Company", icon: Building2 },
+    { id: "contact", label: "Contact", icon: Phone },
+    { id: "location", label: "Location & Maps", icon: MapPin },
+    { id: "social", label: "Social Media", icon: Share2 },
+    { id: "whatsapp", label: "WhatsApp", icon: MessageCircle },
+    { id: "analytics", label: "Analytics", icon: BarChart3 },
+    { id: "seo", label: "SEO", icon: Search },
+  ];
+
+  const renderField = (
+    label: string,
+    field: keyof SiteSettings,
+    opts?: { placeholder?: string; type?: "text" | "textarea" | "url"; help?: string }
+  ) => {
+    const { placeholder, type = "text", help } = opts || {};
+    return (
+      <div className="space-y-1.5">
+        <label className="text-xs text-white/60 uppercase tracking-wider">{label}</label>
+        {help && <p className="text-xs text-white/30">{help}</p>}
+        {type === "textarea" ? (
+          <textarea
+            value={draft[field]}
+            onChange={(e) => updateField(field, e.target.value)}
+            rows={3}
+            className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors resize-none"
+            placeholder={placeholder}
+          />
+        ) : (
+          <input
+            type={type === "url" ? "url" : "text"}
+            value={draft[field]}
+            onChange={(e) => updateField(field, e.target.value)}
+            className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+            placeholder={placeholder}
+          />
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#060606] p-4 sm:p-8">
+      <div className="max-w-[1400px] mx-auto">
+        <AdminNavigation
+          onViewWebsite={onViewWebsite}
+          onViewDashboard={onViewDashboard}
+          onViewLeads={onViewLeads}
+          onRefresh={refreshSettings}
+          onLogout={onLogout}
+          newLeadsCount={newLeadsCount}
+          activeView="settings"
+        />
+
+        {/* Header */}
+        <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={onBack}
+              className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Dashboard
+            </button>
+            <div>
+              <h1 className="text-white">Site Settings</h1>
+              <p className="text-[#888888] text-sm">
+                Manage global configuration used across the entire website
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <button
+              onClick={handleReset}
+              className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-white/60 text-sm transition-colors"
+            >
+              Reset to Defaults
+            </button>
+            <button
+              onClick={handleSave}
+              disabled={saving}
+              className="flex items-center gap-2 px-6 py-2 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm transition-colors"
+            >
+              <Save className="w-4 h-4" />
+              {saving ? "Saving..." : "Save Settings"}
+            </button>
+          </div>
+        </div>
+
+        {/* Layout: Sidebar + Content */}
+        <div className="flex gap-6 flex-col lg:flex-row">
+          {/* Sidebar Nav */}
+          <div className="lg:w-[220px] flex-shrink-0">
+            <div className="bg-[#1a1a1a] rounded-lg border border-gray-800 overflow-hidden lg:sticky lg:top-8">
+              {sections.map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => setActiveSection(s.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-colors text-left ${
+                    activeSection === s.id
+                      ? "bg-[#4f46e5]/20 text-[#818cf8] border-l-2 border-[#4f46e5]"
+                      : "text-white/60 hover:bg-white/5 hover:text-white border-l-2 border-transparent"
+                  }`}
+                >
+                  <s.icon className="w-4 h-4 flex-shrink-0" />
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 min-w-0">
+            <div className="bg-[#1a1a1a] rounded-lg border border-gray-800 p-6">
+
+              {/* ── Company ─────────────────────────── */}
+              {activeSection === "company" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Building2 className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Company Information</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Legal entity details shown in the footer, terms, and privacy pages.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {renderField("Company Name", "companyName", { placeholder: "TINYPODS" })}
+                    {renderField("Legal Name", "legalName", { placeholder: "TINYPODS S.R.L." })}
+                    {renderField("VAT Number", "vatNumber", { placeholder: "50508421" })}
+                    {renderField("EUID", "euid", { placeholder: "ROONRC.J2024019956002" })}
+                    {renderField("Copyright Year", "copyrightYear", { placeholder: "2025" })}
+                  </div>
+                </div>
+              )}
+
+              {/* ── Contact ─────────────────────────── */}
+              {activeSection === "contact" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Phone className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Contact Details</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Phone, email, and address used in the footer, contact page, WhatsApp button, and structured data.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {renderField("Phone Number", "phone", { placeholder: "+40 752 109 002" })}
+                    {renderField("Email Address", "email", { placeholder: "hello@tinypods.ro" })}
+                  </div>
+                  {renderField("Full Address", "address", { placeholder: "Str. Bisericii nr. 5, Movilita, Romania" })}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {renderField("City / Locality", "addressLocality", { placeholder: "Movilita" })}
+                    {renderField("Country Code (ISO)", "addressCountry", { placeholder: "RO" })}
+                  </div>
+                </div>
+              )}
+
+              {/* ── Location ────────────────────────── */}
+              {activeSection === "location" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <MapPin className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Location & Maps</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Map embed coordinates and navigation links for the Contact and About pages.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {renderField("Map Latitude", "mapLatitude", { placeholder: "44.6316" })}
+                    {renderField("Map Longitude", "mapLongitude", { placeholder: "26.4769" })}
+                  </div>
+                  {renderField("Google Maps URL", "googleMapsUrl", {
+                    type: "url",
+                    placeholder: "https://maps.google.com/...",
+                    help: "Full URL to your Google Maps listing or a shared pin link.",
+                  })}
+                  {renderField("Waze URL", "wazeUrl", {
+                    type: "url",
+                    placeholder: "https://waze.com/ul/...",
+                    help: "Waze deep-link URL for navigation to your location.",
+                  })}
+                </div>
+              )}
+
+              {/* ── Social Media ─────────────────────── */}
+              {activeSection === "social" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Share2 className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Social Media</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Social links shown on the About page and used in structured data (schema.org).
+                  </p>
+                  {renderField("Facebook Page URL", "facebookUrl", {
+                    type: "url",
+                    placeholder: "https://www.facebook.com/...",
+                  })}
+                  {renderField("Instagram Profile URL", "instagramUrl", {
+                    type: "url",
+                    placeholder: "https://www.instagram.com/...",
+                  })}
+                  {renderField("TikTok Profile URL", "tiktokUrl", {
+                    type: "url",
+                    placeholder: "https://www.tiktok.com/@...",
+                  })}
+                  {renderField("YouTube Channel URL", "youtubeUrl", {
+                    type: "url",
+                    placeholder: "https://www.youtube.com/...",
+                  })}
+                  {renderField("LinkedIn Page URL", "linkedinUrl", {
+                    type: "url",
+                    placeholder: "https://www.linkedin.com/company/...",
+                  })}
+                </div>
+              )}
+
+              {/* ── WhatsApp ─────────────────────────── */}
+              {activeSection === "whatsapp" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <MessageCircle className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">WhatsApp Button</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Configure the floating WhatsApp chat button visible on every public page.
+                  </p>
+                  {renderField("WhatsApp Number", "whatsappNumber", {
+                    placeholder: "40752109002",
+                    help: "Country code + number, no '+' or spaces (e.g. 40752109002).",
+                  })}
+                  {renderField("Default Message (English)", "whatsappMessageEn", {
+                    type: "textarea",
+                    placeholder: "Hello, I am interested in one of your tinyhomes!",
+                  })}
+                  {renderField("Default Message (Romanian)", "whatsappMessageRo", {
+                    type: "textarea",
+                    placeholder: "Bună ziua, sunt interessat de una dintre casele dumneavoastră modulare!",
+                  })}
+                </div>
+              )}
+
+              {/* ── Analytics ────────────────────────── */}
+              {activeSection === "analytics" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <BarChart3 className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Analytics & Tracking</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Tracking pixel and analytics IDs. Changes take effect on next page load.
+                  </p>
+                  {renderField("Meta (Facebook) Pixel ID", "metaPixelId", {
+                    placeholder: "1080502560385030",
+                    help: "Found in your Meta Events Manager. Leave blank to disable.",
+                  })}
+                  {renderField("Hotjar Site ID", "hotjarId", {
+                    placeholder: "6627620",
+                    help: "Found in your Hotjar dashboard under Site Settings. Leave blank to disable.",
+                  })}
+                </div>
+              )}
+
+              {/* ── SEO ──────────────────────────────── */}
+              {activeSection === "seo" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Search className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">SEO & Meta Tags</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Default metadata used across the site for search engines and social sharing.
+                  </p>
+                  {renderField("Site URL (canonical)", "siteUrl", {
+                    type: "url",
+                    placeholder: "https://www.tinypods.ro",
+                    help: "The primary domain with https:// and www if used. No trailing slash.",
+                  })}
+                  {renderField("Default Meta Description (English)", "defaultMetaDescriptionEn", {
+                    type: "textarea",
+                    placeholder: "TINYPODS builds premium modular tiny homes...",
+                  })}
+                  {renderField("Default Meta Description (Romanian)", "defaultMetaDescriptionRo", {
+                    type: "textarea",
+                    placeholder: "TINYPODS construiește case modulare premium...",
+                  })}
+                  {renderField("Default Keywords", "defaultKeywords", {
+                    type: "textarea",
+                    placeholder: "tiny homes Romania, modular homes, passive house...",
+                    help: "Comma-separated keywords. Used in the meta keywords tag.",
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
