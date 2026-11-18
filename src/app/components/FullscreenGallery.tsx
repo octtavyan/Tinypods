@@ -356,7 +356,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
           className="max-w-full max-h-full object-contain"
           style={{
             transform: `translateX(${swipeOffset}px) scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px)`,
-            transition: swipeOffset === 0 && !isDragging ? "transform 0.15s ease-out" : "none",
+            transition: "none",
             pointerEvents: "none",
           }}
           draggable={false}

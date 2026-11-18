@@ -348,7 +348,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                   onDoubleClick={() => setShowFullscreenGallery(true)}
                   style={{
                     transform: swipeOffset !== 0 ? `translateX(${swipeOffset}px)` : undefined,
-                    transition: swipeOffset === 0 ? 'transform 0.15s ease-out' : 'none',
+                    transition: 'none',
                   }}
                 />
               ) : (
