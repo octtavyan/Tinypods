@@ -16,6 +16,7 @@ import { AdminNavigation } from './AdminNavigation';
 import { forceClearCMSCache } from '../utils/cms-data';
 import { toast } from "sonner@2.0.3";
 import { runEmailDiagnostics, getEmailDiagnosticLogs } from '../utils/send-email';
+import { BroadcastMessageModal } from './BroadcastMessageModal';
 
 interface Lead {
   id: string;
@@ -65,6 +66,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
   const [diagRunning, setDiagRunning] = useState(false);
   const [diagResults, setDiagResults] = useState<any>(null);
   const [retryingEmail, setRetryingEmail] = useState<string | null>(null);
+  const [broadcastOpen, setBroadcastOpen] = useState(false);
 
   // Calculate new leads count
   const newLeadsCount = leads.filter(lead => lead.status === 'new').length;
@@ -482,14 +484,30 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
         />
 
         {/* Title and Description */}
-        <div className="mb-6">
-          <h1 className="text-white mb-2">
-            Leads Management
-          </h1>
-          <p className="text-[#888888]">
-            {leads.length} {leads.length === 1 ? 'lead' : 'leads'} from contact form submissions
-          </p>
+        <div className="mb-6 flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h1 className="text-white mb-2">
+              Leads Management
+            </h1>
+            <p className="text-[#888888]">
+              {leads.length} {leads.length === 1 ? 'lead' : 'leads'} from contact form submissions
+            </p>
+          </div>
+          <Button
+            onClick={() => setBroadcastOpen(true)}
+            disabled={leads.length === 0}
+            className="bg-[#FE4747] hover:bg-[#e63e3e] text-white disabled:opacity-50"
+          >
+            <Send className="w-4 h-4 mr-1.5" />
+            Send Message to All
+          </Button>
         </div>
+
+        <BroadcastMessageModal
+          isOpen={broadcastOpen}
+          onClose={() => setBroadcastOpen(false)}
+          recipients={leads.map((l) => l.email)}
+        />
 
         {/* Content */}
         {isLoading ? (
