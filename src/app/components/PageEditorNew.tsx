@@ -87,7 +87,8 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
     setCardDraft((prev) => (prev ? { ...prev, ...patch } : prev));
 
   // ── AI: automated translation + content generation ──
-  const [aiBusy, setAiBusy] = useState<null | "translate" | "generate">(null);
+  // aiBusy holds the id of whatever action is running: a section id, "card", or "generate".
+  const [aiBusy, setAiBusy] = useState<string | null>(null);
   const [aiAvailable, setAiAvailable] = useState(false);
   useEffect(() => {
     aiStatus().then(setAiAvailable);
@@ -109,33 +110,38 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
     return out;
   };
 
-  const handleTranslateAll = async () => {
-    setAiBusy("translate");
+  // Translate ONLY one section's EN content into RO. Never touches other sections.
+  const handleTranslateSection = async (section: Section) => {
+    setAiBusy(section.id);
     try {
-      // Translate every section's EN content into RO in one call.
-      const enBundle: Record<string, any> = {};
-      sections.forEach((s) => { enBundle[s.id] = editedContent[s.id] || {}; });
-      const roBundle = await aiTranslate(enBundle, "ro");
-      setEditedContentRo((prev) => {
-        const next = { ...prev };
-        for (const id of Object.keys(enBundle)) {
-          next[id] = mergePreserveMedia(enBundle[id], roBundle?.[id] ?? {});
-        }
-        return next;
-      });
+      const en = editedContent[section.id] || {};
+      const ro = await aiTranslate(en, "ro");
+      setEditedContentRo((prev) => ({
+        ...prev,
+        [section.id]: mergePreserveMedia(en, ro),
+      }));
+      toast.success(`Translated "${section.sectionName}" EN → RO. Review & Save.`, { duration: 4000 });
+    } catch (e: any) {
+      toast.error(`Translation failed: ${e?.message || e}`);
+    } finally {
+      setAiBusy(null);
+    }
+  };
 
-      // Translate the landing-card RO fields too.
-      if (cardDraft) {
-        const cardRo = await aiTranslate(
-          { name: cardDraft.nameEn, description: cardDraft.descriptionEn },
-          "ro"
-        );
-        updateCard({
-          nameRo: cardRo?.name || cardDraft.nameRo,
-          descriptionRo: cardRo?.description || cardDraft.descriptionRo,
-        });
-      }
-      toast.success("Translated EN → RO. Review the RO fields, then Save.", { duration: 5000 });
+  // Translate ONLY the landing-card fields (name + short description) into RO.
+  const handleTranslateCard = async () => {
+    if (!cardDraft) return;
+    setAiBusy("card");
+    try {
+      const cardRo = await aiTranslate(
+        { name: cardDraft.nameEn, description: cardDraft.descriptionEn },
+        "ro"
+      );
+      updateCard({
+        nameRo: cardRo?.name || cardDraft.nameRo,
+        descriptionRo: cardRo?.description || cardDraft.descriptionRo,
+      });
+      toast.success("Translated card EN → RO. Review & Save.", { duration: 4000 });
     } catch (e: any) {
       toast.error(`Translation failed: ${e?.message || e}`);
     } finally {
@@ -1046,25 +1052,14 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
             </button>
             <h1 className="text-xl font-semibold text-white">{pageTitle}</h1>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleTranslateAll}
-              disabled={!aiAvailable || aiBusy !== null || saving}
-              title={aiAvailable ? "Auto-translate all English content into Romanian" : "AI key not configured (ANTHROPIC_API_KEY)"}
-              className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
-            >
-              <Languages className="w-4 h-4" />
-              {aiBusy === "translate" ? "Translating…" : "Translate EN → RO"}
-            </button>
-            <button
-              onClick={handleSave}
-              disabled={saving || aiBusy !== null}
-              className="flex items-center gap-2 px-6 py-2 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm font-medium transition-colors"
-            >
-              <Save className="w-4 h-4" />
-              {saving ? 'Saving...' : 'Save All Changes'}
-            </button>
-          </div>
+          <button
+            onClick={handleSave}
+            disabled={saving || aiBusy !== null}
+            className="flex items-center gap-2 px-6 py-2 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm font-medium transition-colors"
+          >
+            <Save className="w-4 h-4" />
+            {saving ? 'Saving...' : 'Save All Changes'}
+          </button>
         </div>
       </div>
 
@@ -1106,21 +1101,33 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               {cardDraft.builtin && <span className="ml-2 text-[10px] uppercase tracking-wide bg-white/10 px-1.5 py-0.5 rounded">built-in</span>}
             </p>
 
-            {/* AI content generation from existing models */}
+            {/* AI actions for THIS model (card + Model Details only — never other sections) */}
             <div className="mb-5 flex items-center gap-3 flex-wrap">
               <button
                 onClick={handleGenerateFromModels}
-                disabled={!aiAvailable || aiBusy !== null || saving}
-                title={aiAvailable ? "Draft specs, details, inclusions & prices based on your other models" : "AI key not configured (ANTHROPIC_API_KEY)"}
+                disabled={aiBusy !== null || saving}
+                title={aiAvailable ? "Draft this model's specs, details, inclusions & prices based on your other models" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
                 className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] hover:from-[#6d28d9] hover:to-[#4338ca] disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
               >
                 <Sparkles className="w-4 h-4" />
-                {aiBusy === "generate" ? "Generating…" : "AI: Generate content from other models"}
+                {aiBusy === "generate" ? "Generating…" : "AI: Generate from other models"}
               </button>
-              <span className="text-xs text-white/40">
-                Fills specs, details, inclusions &amp; suggested prices (EN + RO). Review before saving.
-              </span>
+              <button
+                onClick={handleTranslateCard}
+                disabled={aiBusy !== null || saving}
+                title={aiAvailable ? "Translate the card name & description into Romanian" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
+                className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
+              >
+                <Languages className="w-4 h-4" />
+                {aiBusy === "card" ? "Translating…" : "Translate card EN → RO"}
+              </button>
             </div>
+            {!aiAvailable && (
+              <div className="mb-5 -mt-2 text-xs text-amber-400/80 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+                AI features need the <code className="text-amber-300">ANTHROPIC_API_KEY</code> secret. After adding it,
+                redeploy the Supabase edge function from the Make settings page, then reopen this page.
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
@@ -1200,7 +1207,18 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
 
         {sections.map((section, index) => (
           <div key={`${section.sectionName}-${index}`} className="bg-[#0f1419] border border-[#1a1f2e] rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-white mb-4">{section.sectionName}</h2>
+            <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
+              <h2 className="text-lg font-semibold text-white">{section.sectionName}</h2>
+              <button
+                onClick={() => handleTranslateSection(section)}
+                disabled={aiBusy !== null || saving}
+                title={aiAvailable ? "Translate this section's English into Romanian" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
+                className="flex items-center gap-2 px-3 py-1.5 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white/90 text-xs transition-colors"
+              >
+                <Languages className="w-3.5 h-3.5" />
+                {aiBusy === section.id ? "Translating…" : "Translate EN → RO"}
+              </button>
+            </div>
             {renderSection(section)}
           </div>
         ))}
