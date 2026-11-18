@@ -32,6 +32,8 @@ interface Lead {
   status: 'new' | 'contacted' | 'win' | 'lost';
   notes?: string;
   notesUpdatedAt?: string;
+  optedOut?: boolean;
+  optedOutAt?: string;
 }
 
 // Helper function to parse configuration string
@@ -299,6 +301,29 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
     }
   };
 
+  const handleToggleOptOut = async (id: string, next: boolean) => {
+    try {
+      const existingLead = await kvGet(id);
+      if (!existingLead) {
+        toast.error('Lead not found');
+        return;
+      }
+      const optedOutAt = next ? new Date().toISOString() : undefined;
+      const updatedLead = { ...existingLead, optedOut: next, optedOutAt };
+      const success = await kvSet(id, updatedLead);
+      if (success) {
+        setLeads(leads.map(l =>
+          l.id === id ? { ...l, optedOut: next, optedOutAt } : l
+        ));
+        toast.success(next ? 'Lead opted out of broadcasts' : 'Lead opted back in');
+      } else {
+        toast.error('Failed to update opt-out status');
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to update');
+    }
+  };
+
   const handleSaveNote = async (id: string, note: string) => {
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -506,7 +531,8 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
         <BroadcastMessageModal
           isOpen={broadcastOpen}
           onClose={() => setBroadcastOpen(false)}
-          recipients={leads.map((l) => l.email)}
+          recipients={leads.filter((l) => !l.optedOut).map((l) => l.email)}
+          excludedCount={leads.filter((l) => l.optedOut).length}
         />
 
         {/* Content */}
@@ -537,6 +563,12 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                 <thead>
                   <tr className="border-b border-gray-800">
                     <th className="w-[40px]"></th>
+                    <th
+                      className="w-[60px] text-center px-2 py-4 text-sm font-medium text-gray-400"
+                      title="Opt out of broadcast emails"
+                    >
+                      Opt-out
+                    </th>
                     <th className="text-left px-6 py-4 text-sm font-medium text-gray-400">Name</th>
                     <th className="text-left px-6 py-4 text-sm font-medium text-gray-400">Email/Phone</th>
                     <th className="text-left px-6 py-4 text-sm font-medium text-gray-400">Model/Config</th>
@@ -568,6 +600,17 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                               <ChevronDown className="w-4 h-4" />
                             )}
                           </button>
+                        </td>
+                        <td className="px-2 py-4 text-center">
+                          <input
+                            type="checkbox"
+                            checked={!!lead.optedOut}
+                            onChange={(e) => handleToggleOptOut(lead.id, e.target.checked)}
+                            title={lead.optedOut
+                              ? `Opted out${lead.optedOutAt ? ` on ${formatDate(lead.optedOutAt)}` : ''} — excluded from broadcasts`
+                              : 'Check to exclude from broadcast emails'}
+                            className="w-4 h-4 accent-red-500 cursor-pointer"
+                          />
                         </td>
                         <td className="px-6 py-4 text-white">
                           <div className="flex items-center gap-2">
@@ -649,7 +692,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                       </tr>,
                       isExpanded && (
                         <tr key={`${lead.id}-expanded`} className="border-b border-gray-800 bg-gray-900/30">
-                          <td colSpan={9} className="px-6 py-4">
+                          <td colSpan={10} className="px-6 py-4">
                             <div className="pl-10 space-y-4">
                               <div>
                                 <div className="mb-2 text-sm font-medium text-gray-400">Message:</div>

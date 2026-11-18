@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { X, Send, RefreshCw, CheckCircle, XCircle } from "lucide-react";
+import { X, Send, RefreshCw, CheckCircle, XCircle, Eye } from "lucide-react";
 import { Button } from "./ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { toast } from "sonner@2.0.3";
@@ -10,35 +10,127 @@ import { useSiteSettings } from "../contexts/SiteSettingsContext";
 interface BroadcastMessageModalProps {
   isOpen: boolean;
   onClose: () => void;
-  recipients: string[]; // email addresses
+  recipients: string[]; // already pre-filtered opted-in emails
+  excludedCount?: number;
 }
 
 type Template = "blank" | "promo";
 type Lang = "en" | "ro";
 
-function wrapHtml(subject: string, body: string) {
-  const safeBody = body.replace(/\n/g, "<br/>");
+const SITE_URL = "https://www.tinypods.ro";
+const UNSUB_LABEL = { en: "Unsubscribe", ro: "Dezabonare" } as const;
+const UNSUB_NOTE = {
+  en: "You received this email because you contacted TINYPODS. If you no longer wish to receive updates, click below.",
+  ro: "Ai primit acest e-mail pentru că ai contactat TINYPODS. Dacă nu mai dorești să primești noutăți, apasă mai jos.",
+} as const;
+
+function escapeHtml(s: string) {
+  return s.replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] || c)
+  );
+}
+
+function unsubscribeFooter(email: string, lang: Lang) {
+  const url = `${SITE_URL}/unsubscribe?email=${encodeURIComponent(email)}`;
   return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-      <div style="background: #060606; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
-        <h2 style="margin: 0; color: #FE4747;">${subject}</h2>
+    <div style="margin-top:32px;padding-top:20px;border-top:1px solid #e5e7eb;text-align:center;font-family:Arial,sans-serif;">
+      <p style="font-size:12px;color:#9ca3af;line-height:1.5;margin:0 0 8px 0;">
+        ${UNSUB_NOTE[lang]}
+      </p>
+      <p style="margin:0;">
+        <a href="${url}" style="font-size:12px;color:#6b7280;text-decoration:underline;">
+          ${UNSUB_LABEL[lang]}
+        </a>
+      </p>
+    </div>
+  `;
+}
+
+function buildBlankHtml(subject: string, body: string, email: string, lang: Lang) {
+  const safeBody = escapeHtml(body).replace(/\n/g, "<br/>");
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#ffffff;">
+      <div style="background:#060606;color:#ffffff;padding:20px;border-radius:8px 8px 0 0;">
+        <h2 style="margin:0;color:#FE4747;font-size:20px;">${escapeHtml(subject)}</h2>
       </div>
-      <div style="background: #f9f9f9; padding: 24px; border: 1px solid #e0e0e0; border-radius: 0 0 8px 8px; color: #333; line-height: 1.6;">
+      <div style="background:#f9f9f9;padding:24px;border:1px solid #e0e0e0;border-radius:0 0 8px 8px;color:#333;line-height:1.6;font-size:15px;">
         ${safeBody}
-        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 24px 0;">
-        <p style="font-size: 12px; color: #999; margin: 0;">TINYPODS — tinypods.ro</p>
+        ${unsubscribeFooter(email, lang)}
       </div>
     </div>
   `;
 }
 
-export function BroadcastMessageModal({ isOpen, onClose, recipients }: BroadcastMessageModalProps) {
+function buildPromoHtml(opts: {
+  headline: string;
+  sub: string;
+  tagline: string;
+  body: string;
+  footer: string;
+  primaryCta: string;
+  email: string;
+  lang: Lang;
+}) {
+  const { headline, sub, tagline, body, footer, primaryCta, email, lang } = opts;
+  const safeBody = escapeHtml(body).replace(/\n/g, "<br/>");
+  return `
+    <div style="background:#f3f4f6;padding:32px 16px;font-family:'Helvetica Neue',Arial,sans-serif;">
+      <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:20px;box-shadow:0 20px 60px -15px rgba(0,0,0,0.15);overflow:hidden;">
+        <div style="padding:40px 36px 8px 36px;text-align:center;">
+          <div style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:50%;background:#e8f5f0;color:#2f8f6f;font-size:24px;">☀</div>
+        </div>
+        <div style="padding:8px 36px 12px 36px;text-align:center;">
+          <h1 style="margin:0;color:#0a0a0a;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-0.5px;">
+            ${escapeHtml(headline)}
+          </h1>
+          <p style="margin:10px 0 0 0;color:#1f2937;font-size:17px;font-weight:500;line-height:1.35;">
+            ${escapeHtml(sub)}
+          </p>
+          ${tagline ? `
+            <p style="margin:18px 0 0 0;color:#2f8f6f;font-size:18px;font-style:italic;line-height:1.35;">
+              “${escapeHtml(tagline)}”
+            </p>
+          ` : ""}
+        </div>
+        <div style="padding:18px 36px 4px 36px;color:#374151;font-size:15px;line-height:1.6;text-align:center;">
+          ${safeBody}
+        </div>
+        <div style="padding:28px 36px 8px 36px;text-align:center;">
+          <a href="${SITE_URL}" style="display:inline-block;background:#2f8f6f;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:16px 28px;border-radius:12px;">
+            ${escapeHtml(primaryCta)}
+          </a>
+        </div>
+        ${footer ? `
+          <div style="padding:8px 36px 24px 36px;text-align:center;">
+            <p style="margin:0;color:#9ca3af;font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;">
+              ${escapeHtml(footer)}
+            </p>
+          </div>
+        ` : ""}
+        <div style="padding:0 36px 32px 36px;">
+          ${unsubscribeFooter(email, lang)}
+        </div>
+      </div>
+      <p style="text-align:center;margin:16px 0 0 0;font-size:11px;color:#9ca3af;font-family:Arial,sans-serif;">
+        TINYPODS • <a href="${SITE_URL}" style="color:#9ca3af;text-decoration:underline;">tinypods.ro</a>
+      </p>
+    </div>
+  `;
+}
+
+export function BroadcastMessageModal({
+  isOpen,
+  onClose,
+  recipients,
+  excludedCount = 0,
+}: BroadcastMessageModalProps) {
   const { settings } = useSiteSettings();
   const [template, setTemplate] = useState<Template>("blank");
   const [lang, setLang] = useState<Lang>("en");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const [progress, setProgress] = useState({ sent: 0, failed: 0, total: 0 });
 
   const uniqueRecipients = useMemo(() => {
@@ -54,13 +146,9 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
     const ro = nextLang === "ro";
     const headline = ro ? settings.promoHeadlineRo : settings.promoHeadlineEn;
     const sub = ro ? settings.promoSubRo : settings.promoSubEn;
-    const tagline = ro ? settings.promoTaglineRo : settings.promoTaglineEn;
     const body = ro ? settings.promoBodyRo : settings.promoBodyEn;
-    const footer = ro ? settings.promoFooterRo : settings.promoFooterEn;
     setSubject(`${headline} — ${sub}`);
-    setMessage(
-      `${headline}\n${sub}\n\n"${tagline}"\n\n${body}\n\n${footer}\n\nReply to this email or visit www.tinypods.ro to claim the offer.`
-    );
+    setMessage(body);
   };
 
   const onTemplateChange = (v: string) => {
@@ -79,6 +167,29 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
     if (template === "promo") applyPromoTemplate(l);
   };
 
+  const buildHtmlFor = (email: string) => {
+    if (template === "promo") {
+      const ro = lang === "ro";
+      return buildPromoHtml({
+        headline: ro ? settings.promoHeadlineRo : settings.promoHeadlineEn,
+        sub: ro ? settings.promoSubRo : settings.promoSubEn,
+        tagline: ro ? settings.promoTaglineRo : settings.promoTaglineEn,
+        body: message.trim() || (ro ? settings.promoBodyRo : settings.promoBodyEn),
+        footer: ro ? settings.promoFooterRo : settings.promoFooterEn,
+        primaryCta: ro ? settings.promoPrimaryRo : settings.promoPrimaryEn,
+        email,
+        lang,
+      });
+    }
+    return buildBlankHtml(subject.trim(), message.trim(), email, lang);
+  };
+
+  const previewHtml = useMemo(
+    () => buildHtmlFor(uniqueRecipients[0] || "preview@example.com"),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [template, lang, subject, message, settings, uniqueRecipients]
+  );
+
   const canSend = !sending && subject.trim() && message.trim() && uniqueRecipients.length > 0;
 
   const handleSend = async () => {
@@ -93,13 +204,12 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
     setSending(true);
     setProgress({ sent: 0, failed: 0, total: uniqueRecipients.length });
 
-    const html = wrapHtml(subject.trim(), message.trim());
     let sent = 0;
     let failed = 0;
 
-    // Send sequentially with a tiny delay to be gentle on the Edge Function
     for (const to of uniqueRecipients) {
       try {
+        const html = buildHtmlFor(to);
         const res = await fetch(`${API_URL}/send-email`, {
           method: "POST",
           headers: {
@@ -140,9 +250,9 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[640px] bg-[#111] border border-gray-800 rounded-xl text-white max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-[720px] bg-[#111] border border-gray-800 rounded-xl text-white max-h-[92vh] overflow-y-auto"
       >
-        <div className="sticky top-0 bg-[#111] border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+        <div className="sticky top-0 bg-[#111] border-b border-gray-800 px-6 py-4 flex items-center justify-between z-10">
           <h2 className="text-white">Send Message to All Leads</h2>
           <button
             onClick={onClose}
@@ -155,10 +265,17 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
         </div>
 
         <div className="px-6 py-5 space-y-5">
-          <div className="bg-[#1a1a1a] border border-gray-800 rounded-lg px-4 py-3 text-sm">
-            <span className="text-gray-400">Recipients: </span>
-            <span className="text-white">{uniqueRecipients.length}</span>
-            <span className="text-gray-500"> unique valid email{uniqueRecipients.length === 1 ? "" : "s"}</span>
+          <div className="bg-[#1a1a1a] border border-gray-800 rounded-lg px-4 py-3 text-sm flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <span className="text-gray-400">Recipients: </span>
+              <span className="text-white">{uniqueRecipients.length}</span>
+              <span className="text-gray-500"> unique valid email{uniqueRecipients.length === 1 ? "" : "s"}</span>
+            </div>
+            {excludedCount > 0 && (
+              <span className="text-xs text-yellow-400">
+                {excludedCount} opted-out lead{excludedCount === 1 ? "" : "s"} excluded
+              </span>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -170,7 +287,7 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="blank">New Message (blank)</SelectItem>
-                  <SelectItem value="promo">Promo (from Site Settings)</SelectItem>
+                  <SelectItem value="promo">Promo Deal (from Site Settings)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -190,6 +307,12 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
             )}
           </div>
 
+          {template === "promo" && (
+            <div className="bg-[#0f1a14] border border-[#2f8f6f]/30 rounded-lg px-4 py-3 text-xs text-[#9ee0c2]">
+              Promo uses the headline, sub-headline, tagline, CTA and footer from <strong>Site Settings → Promo Modal</strong>. The body below is the editable description that appears in the email.
+            </div>
+          )}
+
           <div className="space-y-1.5">
             <label className="text-xs text-gray-400 uppercase tracking-wider">Subject</label>
             <input
@@ -203,16 +326,41 @@ export function BroadcastMessageModal({ isOpen, onClose, recipients }: Broadcast
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs text-gray-400 uppercase tracking-wider">Message</label>
+            <label className="text-xs text-gray-400 uppercase tracking-wider">
+              {template === "promo" ? "Body Description" : "Message"}
+            </label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               disabled={sending}
-              rows={10}
+              rows={template === "promo" ? 6 : 10}
               placeholder="Write your message…"
               className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FE4747] resize-y"
             />
-            <p className="text-xs text-gray-500">Line breaks are preserved. Plain text only — no HTML required.</p>
+            <p className="text-xs text-gray-500">
+              Line breaks are preserved. An unsubscribe link is automatically appended to every email.
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowPreview((p) => !p)}
+              className="text-xs text-gray-400 hover:text-white inline-flex items-center gap-1.5"
+              disabled={sending}
+            >
+              <Eye className="w-3.5 h-3.5" />
+              {showPreview ? "Hide preview" : "Show email preview"}
+            </button>
+            {showPreview && (
+              <div className="mt-2 border border-gray-700 rounded-lg overflow-hidden bg-white">
+                <iframe
+                  title="Email preview"
+                  srcDoc={previewHtml}
+                  className="w-full h-[480px] bg-white"
+                />
+              </div>
+            )}
           </div>
 
           {sending && (

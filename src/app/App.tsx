@@ -24,8 +24,9 @@ import SiteSettingsEditor from "./components/SiteSettingsEditor";
 import { SiteSettingsProvider, useSiteSettings } from "./contexts/SiteSettingsContext";
 import { PromoModal } from "./components/PromoModal";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
+import { UnsubscribePage } from "./components/UnsubscribePage";
 
-type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings";
+type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe";
 
 export default function App() {
   const [view, setView] = useState<View>("public");
@@ -282,6 +283,12 @@ export default function App() {
         }
       }
       
+      // Check for unsubscribe page
+      if (path === "/unsubscribe") {
+        changeView("unsubscribe");
+        return;
+      }
+
       // Check for connection test
       if (path === "/test-connection") {
         changeView("connectionTest");
@@ -510,6 +517,7 @@ export default function App() {
             />
           )}
           {view === "contact" && <ContactPage />}
+          {view === "unsubscribe" && <UnsubscribePage />}
           {view === "connectionTest" && (
             <SupabaseConnectionTest />
           )}
