@@ -1,3 +1,4 @@
+import { Button } from "./ui/button";
 import { LogOut, RefreshCw, Mail, Home, Flame, Settings } from "lucide-react";
 import { getAppVersion } from "../utils/cache-version";
 import svgPaths from "../imports/svg-8jsx2fn4su";
