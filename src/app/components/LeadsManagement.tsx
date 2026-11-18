@@ -954,7 +954,9 @@ function InfoPopover({
   meta?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const hasContent = !!(content && content.trim());
+  const normalized = (content || '').trim().toLowerCase();
+  const EMPTY_PLACEHOLDERS = ['', 'n/a', 'na', '-', '--', 'none', 'null', 'undefined', 'not specified', 'no message', 'no message provided'];
+  const hasContent = !EMPTY_PLACEHOLDERS.includes(normalized);
   const Icon = icon === 'message' ? MessageSquare : StickyNote;
   const inactive = 'bg-transparent text-gray-700 hover:text-gray-500 opacity-60';
   const tone = !hasContent
