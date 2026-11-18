@@ -3,6 +3,7 @@ import { Button } from './ui/button';
 import { CheckCircle, XCircle, Loader2, RefreshCw } from 'lucide-react';
 import { API_URL } from '../utils/api-url';
 import { publicAnonKey } from '../utils/supabase/info';
+import { forceClearCMSCache } from '../utils/cms-data';
 
 interface TestResult {
   status: 'idle' | 'loading' | 'success' | 'error';
@@ -165,20 +166,16 @@ export function CacheTestPanel() {
 
   const clearCache = () => {
     try {
-      // Clear only CMS cache, preserve auth
-      const authToken = localStorage.getItem('auth_token');
-      const supabaseAuth = localStorage.getItem('supabase.auth.token');
+      // Clear all CMS cache (in-memory + localStorage), preserve auth
+      forceClearCMSCache();
       
-      // Clear CMS cache
-      localStorage.removeItem('cms-cache');
-      localStorage.removeItem('cms-cache-version');
-      localStorage.removeItem('cms-content-version');
+      // Also clear additional app-level caches
       localStorage.removeItem('tinypods_app_version');
       
       setCacheTest({
         status: 'success',
         message: 'Cache cleared successfully! Refresh the main website to reload content.',
-        details: 'Authentication data preserved'
+        details: 'Authentication data preserved. In-memory + localStorage cache cleared.'
       });
     } catch (error) {
       setCacheTest({
@@ -205,6 +202,9 @@ export function CacheTestPanel() {
       }
       
       const data = await response.json();
+      
+      // Also clear local cache immediately so admin sees fresh content
+      forceClearCMSCache();
       
       setCacheTest({
         status: 'success',

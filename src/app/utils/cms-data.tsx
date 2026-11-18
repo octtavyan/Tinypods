@@ -161,6 +161,8 @@ function clearCache(): void {
   cache.clear();
   localStorage.removeItem('cms-cache');
   localStorage.removeItem('cms-content-version');
+  // Also clear hero image cache so fresh CMS images are fetched
+  localStorage.removeItem('tinypods_hero_images');
   serverContentVersion = null;
   saveCache();
 }
@@ -636,10 +638,11 @@ export async function updateSection(
     );
     
     if (response.ok) {
-      // Clear cache for this section
+      // Clear cache for this section and reset version so next read fetches fresh
       const cacheKey = `section-${pageId}-${sectionName}`;
       cache.delete(cacheKey);
       cache.delete(`sections-${pageId}`);
+      serverContentVersion = null; // Force version re-check on next read
       saveCache();
       return true;
     }
@@ -656,6 +659,7 @@ export async function updateSection(
       const cacheKey = `section-${pageId}-${sectionName}`;
       cache.delete(cacheKey);
       cache.delete(`sections-${pageId}`);
+      serverContentVersion = null; // Force version re-check on next read
       saveCache();
     }
     return success;
@@ -670,6 +674,7 @@ export async function updateSection(
         await kvSet("content:version", Date.now().toString());
         cache.delete(`section-${pageId}-${sectionName}`);
         cache.delete(`sections-${pageId}`);
+        serverContentVersion = null; // Force version re-check on next read
         saveCache();
       }
       return success;
