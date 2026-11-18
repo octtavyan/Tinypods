@@ -219,7 +219,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               onClick={() => openQuote()}
               className="font-['Inter',sans-serif] font-medium text-[15px] bg-white text-[#202321] hover:bg-[#F5F4EF] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
             >
-              {language === "en" ? "Request a quote" : "Cere o ofertă"}
+              {language === "en" ? "Configure yours" : "Configurează"}
             </button>
           </nav>
 
@@ -229,7 +229,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               onClick={() => openQuote()}
               className="font-['Inter',sans-serif] font-medium text-[13px] bg-white text-[#202321] rounded-[8px] px-3 py-2 min-h-[40px]"
             >
-              {language === "en" ? "Quote" : "Ofertă"}
+              {language === "en" ? "Configure" : "Configurează"}
             </button>
             <LanguageSwitch />
             <button

@@ -55,7 +55,7 @@ export const SHARED_TECHNICAL = SHARED_TECH;
 const COMMON_FINAL = {
   finalHeadline: "Make room for what comes next.",
   finalBody: "Tell us where you want to place your Tinypod and how you plan to use it. We will help you compare the models and prepare a proposal around your project.",
-  quoteLabel: "Request a quote",
+  quoteLabel: "Configure yours",
 };
 
 /** Exact approved copy per model (see Tinypods third audit). Model facts ({name}, {area}, {dims}) are filled from the Models registry. */
@@ -203,7 +203,7 @@ export const HOME = {
     headline: "Modular tiny homes, designed and built in Romania.",
     text: "Explore compact modular buildings for garden offices, guest accommodation and everyday living. Choose from Black Star, Bunkie and Nova, then define the finishes, equipment and delivery requirements around your project.",
     primary: "Explore the models",
-    secondary: "Request a quote",
+    secondary: "Configure yours",
   },
   cards: { areaNote: "Areas are calculated from the buildings’ external dimensions. They are not net usable interior floor areas.", explore: "Explore" },
   intro: {
@@ -251,7 +251,7 @@ export const HOME = {
   final: {
     headline: "Make room for what comes next.",
     body: "Tell us where you want to place your Tinypod and how you plan to use it. We will help you compare the models and prepare a proposal around your project.",
-    primary: "Request a quote",
+    primary: "Configure yours",
     secondary: "Ask us a question",
   },
 };
@@ -392,7 +392,7 @@ export const FAQ_MASTER: FaqGroup[] = [
 export const NAV = {
   home: "Home", models: "Models", allModels: "All models", system: "The system",
   construction: "Construction & materials", how: "How it works", about: "About", faq: "FAQ", contact: "Contact",
-  cta: "Request a quote",
+  cta: "Configure yours",
 };
 
 export const META: Record<string, { title: string; description: string }> = {
@@ -415,7 +415,7 @@ export function fill(text: string, vars: { name: string; area?: string; dims?: s
 
 /** Interface strings used by the redesigned pages (translated automatically for RO). */
 export const UI = {
-  relatedModels: "Other models", viewModel: "View", floorPlanTitle: "Floor plan", floorPlanSoon: "The approved floor plan for this model will be shown here.", floorPlanIllustrative: "Illustrative layout", photoSoon: "Photography coming soon", deliveryTitle: "Delivery and site planning", deliveryNote: "Site access, ground support, lifting and positioning requirements, and utility connection points need to be assessed for your project. The agreed requirements will be documented before delivery.", turnkeyPriceIncl: "Turnkey price (VAT included)", turnkeyPriceExcl: "Turnkey price (VAT excluded)", turnkeyTitle: "Turnkey", requestQuoteBlock: "Request a quote", quoteBlockText: "Pricing depends on the selected completion level, approved equipment, transport and site requirements. Request a quotation for the current price and itemised scope.", vatIncluded: "VAT included", vatExcluded: "VAT excluded", keySpecs: "Key technical specifications", configInclusions: "Configuration and inclusions",
+  relatedModels: "Other models", viewModel: "View", floorPlanTitle: "Floor plan", floorPlanSoon: "The approved floor plan for this model will be shown here.", floorPlanIllustrative: "Illustrative layout", photoSoon: "Photography coming soon", deliveryTitle: "Delivery and site planning", deliveryNote: "Site access, ground support, lifting and positioning requirements, and utility connection points need to be assessed for your project. The agreed requirements will be documented before delivery.", turnkeyPriceIncl: "Turnkey price (VAT included)", turnkeyPriceExcl: "Turnkey price (VAT excluded)", turnkeyTitle: "Turnkey", requestQuoteBlock: "Request a quote", configureYours: "Configure yours", quoteBlockText: "Pricing depends on the selected completion level, approved equipment, transport and site requirements. Request a quotation for the current price and itemised scope.", vatIncluded: "VAT included", vatExcluded: "VAT excluded", keySpecs: "Key technical specifications", configInclusions: "Configuration and inclusions",
   floorArea: "External footprint", layout: "Layout",
   footprintNote: "Area is calculated from the building's external dimensions. It is not the net usable interior floor area.",
   help: "Help me choose", mobileScroll: "Scroll the table sideways to compare",
@@ -426,6 +426,6 @@ export const UI = {
   about: "Learn about", compareAll: "Compare all models", explore: "Explore", quote: "Quote", models: "Models",
   compareRange: "Compare the range", bestFor: "Best for", confirmedInQuote: "Confirmed in quotation",
   gallery: "Gallery", photos: "photos", viewAll: "View all photos", noPhotos: "Photos coming soon",
-  howItWorks: "How it works", requestQuote: "Request a quote", exploreModels: "Explore the models",
+  howItWorks: "How it works", requestQuote: "Configure yours", exploreModels: "Explore the models",
   sectionsNav: "Sections", feature: "Feature", floorPlan: "Floor plan", photoOf: "Photo",
 };

@@ -357,37 +357,29 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         {/* 1-3. Name, positioning, external footprint / dimensions / layout */}
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] pt-10 sm:pt-14">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Models', href: '/models' }, { label: displayName }]} />
-          <h1 className="font-['Manrope','Inter',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+            <h1 className="font-['Manrope','Inter',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
+            <button
+              onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); setShowContactModal(true); }}
+              className="shrink-0 min-h-[52px] bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-8 rounded-xl text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] sm:mb-2"
+            >
+              {ui.configureYours}
+            </button>
+          </div>
           <p className="font-['Inter',sans-serif] mt-4 max-w-2xl text-[17px] sm:text-[19px] leading-[1.6] text-[#4a4d48]">{shortDescription}</p>
 
+          {/* External footprint / dimensions / layout / price on one level */}
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <QuickFact icon={FACT_ICONS.Ruler} label={ui.floorArea} value={formatArea(registryModel?.size)} />
             <QuickFact icon={FACT_ICONS.Move} label={ui.dimensions} value={registryModel?.dimensions} />
             <QuickFact icon={FACT_ICONS.Home} label={ui.layout} value={modelProfile.layout} />
-            <QuickFact icon={FACT_ICONS.Users} label={ui.capacity} value={modelProfile.capacity} />
+            {offers.turnkey ? (
+              <QuickFact icon={FACT_ICONS.Tag} label={offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl} value={offers.turnkey.price} />
+            ) : (
+              <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={ui.requestQuoteBlock} />
+            )}
           </div>
           <p className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.footprintNote}</p>
-
-          {/* 4-5. Price / request-a-quote block and primary CTA */}
-          <section aria-label={ui.requestQuoteBlock} className="mt-8 rounded-2xl bg-white border border-[#202321]/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            {offers.turnkey ? (
-              <div>
-                <p className="font-['Inter',sans-serif] text-[12px] uppercase tracking-[0.14em] text-[#73766F]">{offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl}</p>
-                <p className="font-['Manrope','Inter',sans-serif] text-[34px] font-semibold text-[#202321] leading-tight">{offers.turnkey.price}</p>
-              </div>
-            ) : (
-              <div>
-                <p className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321]">{ui.requestQuoteBlock}</p>
-                <p className="font-['Inter',sans-serif] mt-1 max-w-xl text-[15px] leading-[1.6] text-[#4a4d48]">{ui.quoteBlockText}</p>
-              </div>
-            )}
-            <button
-              onClick={() => setShowContactModal(true)}
-              className="shrink-0 min-h-[52px] bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-8 rounded-xl text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
-            >
-              {ui.requestQuoteBlock}
-            </button>
-          </section>
 
           {/* 6. Gallery and approved floor plan */}
           <div className="mt-8">
@@ -469,7 +461,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                   </li>
                 ))}
               </ul>
-              <button onClick={() => setShowContactModal(true)} className="mt-6 min-h-[48px] rounded-xl bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-7 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{ui.requestQuoteBlock}</button>
+              <button onClick={() => setShowContactModal(true)} className="mt-6 min-h-[48px] rounded-xl bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-7 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{ui.configureYours}</button>
             </div>
           </div>
         </section>

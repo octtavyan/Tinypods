@@ -601,4 +601,5 @@ export const RO_DICT: Record<string, string> = {
   "Turnkey price (VAT included)": "Preț la cheie (TVA inclus)",
   "Turnkey price (VAT excluded)": "Preț la cheie (TVA exclus)",
   "Thank you. Your enquiry has been received and saved. The Tinypods team will review your project details and get back to you.": "Mulțumim. Solicitarea dumneavoastră a fost primită și salvată. Echipa Tinypods va analiza detaliile proiectului și vă va răspunde.",
+  "Configure yours": "Configurează",
 };

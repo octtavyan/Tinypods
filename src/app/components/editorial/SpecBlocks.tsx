@@ -1,4 +1,4 @@
-import { Ruler, Move, Users, Home, Layers, Thermometer, Snowflake, AppWindow, Zap, Droplets, Sofa, Flame, Check, Factory, Truck, KeyRound, type LucideIcon } from "lucide-react";
+import { Ruler, Move, Users, Home, Layers, Tag, Thermometer, Snowflake, AppWindow, Zap, Droplets, Sofa, Flame, Check, Factory, Truck, KeyRound, type LucideIcon } from "lucide-react";
 import { display, body } from "./ui";
 
 const RULES: [RegExp, LucideIcon][] = [
@@ -56,5 +56,5 @@ export function QuickFact({ icon: Icon, label, value }: { icon: LucideIcon; labe
     </div>
   );
 }
-export const FACT_ICONS = { Ruler, Move, Users, Home };
+export const FACT_ICONS = { Ruler, Move, Users, Home, Tag };
 export const STEP_ICONS = [Factory, Truck, KeyRound];
