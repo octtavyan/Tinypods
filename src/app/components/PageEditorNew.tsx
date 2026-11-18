@@ -1,3 +1,16 @@
+import { useState, useEffect } from "react";
+import { supabase } from "../utils/supabase/client";
+import { publicAnonKey } from "../utils/supabase/info";
+import { API_URL } from "../utils/api-url";
+import { getSectionsDirect, kvSet, isEdgeFunctionDown, setEdgeFunctionStatus } from "../utils/supabase-direct";
+import { uploadFiles } from "../utils/storage-upload";
+import { toast } from "sonner@2.0.3";
+import { ArrowLeft, Save, Info, RefreshCw } from "lucide-react";
+import { SimpleGallery } from "./SimpleGallery";
+import { FAQEditor } from "./editors/FAQEditor";
+import { TermsEditor } from "./editors/TermsEditor";
+import { PrivacyEditor } from "./editors/PrivacyEditor";
+import { AboutEditor } from "./editors/AboutEditor";
 import { ContactEditor } from "./editors/ContactEditor";
 import { forceClearCMSCache } from "../utils/cms-data";
 
