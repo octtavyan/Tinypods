@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone, Cloud, CheckCircle2, XCircle, Loader2, RefreshCw, ScanSearch, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone, Cloud, CheckCircle2, XCircle, Loader2, RefreshCw, ScanSearch, AlertTriangle, Wrench } from "lucide-react";
+import { MaintenancePanel } from "./MaintenancePanel";
 import { toast } from "sonner@2.0.3";
 import { AdminNavigation } from "./AdminNavigation";
 import { useSiteSettings, DEFAULT_SETTINGS, makeEmptyPromo, getAllPromos, type SiteSettings, type PromoItem } from "../contexts/SiteSettingsContext";
@@ -134,6 +135,7 @@ export default function SiteSettingsEditor({
     { id: "forms", label: "Forms", icon: FileText },
     { id: "promo", label: "Promo Modal", icon: Megaphone },
     { id: "mediacdn", label: "Media CDN", icon: Cloud },
+    { id: "maintenance", label: "Maintenance", icon: Wrench },
   ];
 
   const renderField = (
@@ -580,6 +582,21 @@ export default function SiteSettingsEditor({
               {/* ── Media CDN (Cloudinary) ───────────── */}
               {activeSection === "mediacdn" && (
                 <CloudinaryCDNSection draft={draft} setDraft={setDraft} />
+              )}
+
+              {/* ── Maintenance (Backup / Hero / Cache) ── */}
+              {activeSection === "maintenance" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Wrench className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Maintenance &amp; Tools</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Backups, the hero-image fallback helper, and cache diagnostics — everything for keeping
+                    the site running, kept out of the content dashboard.
+                  </p>
+                  <MaintenancePanel />
+                </div>
               )}
 
               {/* ── Forms ─────────────────────────────── */}

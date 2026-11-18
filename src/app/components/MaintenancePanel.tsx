@@ -1,0 +1,200 @@
+import { useState } from "react";
+import { Download, Upload, Image as ImageIcon, Copy, CheckCircle2 } from "lucide-react";
+import { toast } from "sonner@2.0.3";
+import { kvSet } from "../utils/supabase-direct";
+import { forceClearCMSCache } from "../utils/cms-data";
+import {
+  exportFullBackup,
+  downloadBackup,
+  importBackup,
+  validateBackup,
+  getCurrentHeroImageUrl,
+} from "../utils/backup";
+import { CacheTestPanel } from "./CacheTestPanel";
+
+/**
+ * Maintenance / developer tools: full backup & restore, the hero-image fallback
+ * URL helper, and the cache diagnostics panel. Lives inside Site Settings so the
+ * dashboard stays focused on content (pages, models, leads).
+ */
+export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void }) {
+  const [exporting, setExporting] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [heroImageUrl, setHeroImageUrl] = useState<string | null>(null);
+  const [heroUrlCopied, setHeroUrlCopied] = useState(false);
+  const [loadingHeroUrl, setLoadingHeroUrl] = useState(false);
+
+  const handleExportBackup = async () => {
+    setExporting(true);
+    try {
+      const backup = await exportFullBackup();
+      if (backup) {
+        downloadBackup(backup);
+        toast.success(`Backup exported: ${backup.totalKeys} keys saved`, { duration: 5000 });
+      } else {
+        toast.error("Failed to export backup — check console for errors");
+      }
+    } catch {
+      toast.error("Failed to export backup");
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleImportBackup = async (file: File) => {
+    setImporting(true);
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+
+      if (!validateBackup(data)) {
+        toast.error("Invalid backup file format");
+        setImporting(false);
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `This will overwrite ${data.totalKeys} keys from a backup taken on ${new Date(data.exportedAt).toLocaleString()}.\n\nThis action cannot be undone. Continue?`
+      );
+      if (!confirmed) {
+        setImporting(false);
+        return;
+      }
+
+      const { success, failed } = await importBackup(data);
+      if (failed === 0) {
+        toast.success(`Backup restored: ${success} keys imported successfully`, { duration: 5000 });
+      } else {
+        toast.warning(`Import partial: ${success} succeeded, ${failed} failed`);
+      }
+
+      forceClearCMSCache();
+      await kvSet("content:version", Date.now().toString());
+      onDataChanged?.();
+    } catch {
+      toast.error("Failed to parse backup file — is it valid JSON?");
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const handleGetHeroImageUrl = async () => {
+    setLoadingHeroUrl(true);
+    setHeroUrlCopied(false);
+    try {
+      const url = await getCurrentHeroImageUrl();
+      if (url) setHeroImageUrl(url);
+      else toast.error("No hero image found in CMS — upload one in Landing Page → Hero Section");
+    } catch {
+      toast.error("Failed to retrieve hero image URL");
+    } finally {
+      setLoadingHeroUrl(false);
+    }
+  };
+
+  const handleCopyHeroUrl = () => {
+    if (!heroImageUrl) return;
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = heroImageUrl;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setHeroUrlCopied(true);
+      toast.success("Copied! Paste into HARDCODED_HERO_IMAGE in LandingPage.tsx & ResourceHints.tsx", { duration: 6000 });
+      setTimeout(() => setHeroUrlCopied(false), 3000);
+    } catch {
+      toast.error("Copy failed — please select and copy the URL manually");
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <div className="flex items-center gap-3 mb-2">
+          <Download className="w-5 h-5 text-[#818cf8]" />
+          <h2 className="text-white">Backup &amp; Restore</h2>
+        </div>
+        <p className="text-white/40 text-sm mb-5">
+          Export a full snapshot of all CMS content, settings, leads, and configuration. Restore from a
+          previous backup to roll back changes.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <button
+            onClick={handleExportBackup}
+            disabled={exporting}
+            className="flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            {exporting ? "Exporting..." : "Download Full Backup"}
+          </button>
+          <label className="flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors cursor-pointer">
+            <Upload className="w-4 h-4" />
+            {importing ? "Importing..." : "Import Backup"}
+            <input
+              type="file"
+              accept=".json"
+              className="hidden"
+              disabled={importing}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) handleImportBackup(file);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+      </div>
+
+      <div className="border-t border-[#2a3142] pt-6">
+        <div className="flex items-center gap-3 mb-2">
+          <ImageIcon className="w-5 h-5 text-[#818cf8]" />
+          <h2 className="text-white">Hero Image Fallback URL</h2>
+        </div>
+        <p className="text-white/40 text-sm mb-5">
+          The hero image can be hardcoded in the source so first-time visitors see it instantly. Retrieve
+          the current URL from the database, then paste it into <code className="text-[#818cf8] bg-white/5 px-1 rounded">HARDCODED_HERO_IMAGE</code> in
+          <code className="text-[#818cf8] bg-white/5 px-1 rounded">LandingPage.tsx</code> and <code className="text-[#818cf8] bg-white/5 px-1 rounded">ResourceHints.tsx</code>.
+        </p>
+        <button
+          onClick={handleGetHeroImageUrl}
+          disabled={loadingHeroUrl}
+          className="flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 disabled:bg-white/5 rounded-lg text-white text-sm transition-colors"
+        >
+          <ImageIcon className="w-4 h-4" />
+          {loadingHeroUrl ? "Looking up..." : "Get Current Hero URL"}
+        </button>
+        {heroImageUrl && (
+          <div className="mt-4 bg-black/50 border border-[#2a3142] rounded-lg p-4">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <span className="text-xs text-white/50 uppercase tracking-wider">Current Hero Image URL</span>
+              <button
+                onClick={handleCopyHeroUrl}
+                className="flex items-center gap-1.5 px-3 py-1 bg-[#4f46e5] hover:bg-[#4338ca] rounded text-white text-xs transition-colors"
+              >
+                {heroUrlCopied ? <CheckCircle2 className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                {heroUrlCopied ? "Copied!" : "Copy URL"}
+              </button>
+            </div>
+            <code className="text-[#22c55e] text-xs break-all block">{heroImageUrl}</code>
+            <div className="mt-3">
+              <img
+                src={heroImageUrl}
+                alt="Current hero preview"
+                className="w-full max-w-[400px] h-auto rounded border border-[#2a3142] object-cover"
+                style={{ maxHeight: "200px" }}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="border-t border-[#2a3142] pt-6">
+        <CacheTestPanel />
+      </div>
+    </div>
+  );
+}

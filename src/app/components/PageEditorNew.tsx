@@ -110,6 +110,22 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
     return out;
   };
 
+  // A section is "text-heavy" (worth AI help) when its EN content has real prose:
+  // a long text value, or a well-known prose field (specs, details, description…).
+  const PROSE_KEYS = new Set([
+    "specs", "details", "description", "body", "content", "text", "paragraph", "intro", "subtitle",
+  ]);
+  const isTextHeavySection = (section: Section): boolean => {
+    const en = editedContent[section.id] || {};
+    for (const [k, v] of Object.entries(en)) {
+      if (typeof v === "string") {
+        if (PROSE_KEYS.has(k) && v.trim().length > 0) return true;
+        if (v.trim().length > 60) return true;
+      }
+    }
+    return false;
+  };
+
   // Translate ONLY one section's EN content into RO. Never touches other sections.
   const handleTranslateSection = async (section: Section) => {
     setAiBusy(section.id);
@@ -121,27 +137,6 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
         [section.id]: mergePreserveMedia(en, ro),
       }));
       toast.success(`Translated "${section.sectionName}" EN → RO. Review & Save.`, { duration: 4000 });
-    } catch (e: any) {
-      toast.error(`Translation failed: ${e?.message || e}`);
-    } finally {
-      setAiBusy(null);
-    }
-  };
-
-  // Translate ONLY the landing-card fields (name + short description) into RO.
-  const handleTranslateCard = async () => {
-    if (!cardDraft) return;
-    setAiBusy("card");
-    try {
-      const cardRo = await aiTranslate(
-        { name: cardDraft.nameEn, description: cardDraft.descriptionEn },
-        "ro"
-      );
-      updateCard({
-        nameRo: cardRo?.name || cardDraft.nameRo,
-        descriptionRo: cardRo?.description || cardDraft.descriptionRo,
-      });
-      toast.success("Translated card EN → RO. Review & Save.", { duration: 4000 });
     } catch (e: any) {
       toast.error(`Translation failed: ${e?.message || e}`);
     } finally {
@@ -1101,34 +1096,6 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               {cardDraft.builtin && <span className="ml-2 text-[10px] uppercase tracking-wide bg-white/10 px-1.5 py-0.5 rounded">built-in</span>}
             </p>
 
-            {/* AI actions for THIS model (card + Model Details only — never other sections) */}
-            <div className="mb-5 flex items-center gap-3 flex-wrap">
-              <button
-                onClick={handleGenerateFromModels}
-                disabled={aiBusy !== null || saving}
-                title={aiAvailable ? "Draft this model's specs, details, inclusions & prices based on your other models" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
-                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] hover:from-[#6d28d9] hover:to-[#4338ca] disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
-              >
-                <Sparkles className="w-4 h-4" />
-                {aiBusy === "generate" ? "Generating…" : "AI: Generate from other models"}
-              </button>
-              <button
-                onClick={handleTranslateCard}
-                disabled={aiBusy !== null || saving}
-                title={aiAvailable ? "Translate the card name & description into Romanian" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
-                className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
-              >
-                <Languages className="w-4 h-4" />
-                {aiBusy === "card" ? "Translating…" : "Translate card EN → RO"}
-              </button>
-            </div>
-            {!aiAvailable && (
-              <div className="mb-5 -mt-2 text-xs text-amber-400/80 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
-                AI features need the <code className="text-amber-300">ANTHROPIC_API_KEY</code> secret. After adding it,
-                redeploy the Supabase edge function from the Make settings page, then reopen this page.
-              </div>
-            )}
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label className="text-xs text-white/60 uppercase tracking-wider">Name (EN)</label>
@@ -1209,16 +1176,39 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
           <div key={`${section.sectionName}-${index}`} className="bg-[#0f1419] border border-[#1a1f2e] rounded-lg p-6">
             <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
               <h2 className="text-lg font-semibold text-white">{section.sectionName}</h2>
-              <button
-                onClick={() => handleTranslateSection(section)}
-                disabled={aiBusy !== null || saving}
-                title={aiAvailable ? "Translate this section's English into Romanian" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
-                className="flex items-center gap-2 px-3 py-1.5 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white/90 text-xs transition-colors"
-              >
-                <Languages className="w-3.5 h-3.5" />
-                {aiBusy === section.id ? "Translating…" : "Translate EN → RO"}
-              </button>
+              {/* AI lives only on text-heavy sections (specs, details, long prose). */}
+              {isTextHeavySection(section) && (
+                <div className="flex items-center gap-2 flex-wrap">
+                  {/* Generate only makes sense for a model's own detail content. */}
+                  {modelEntry && section.sectionName === "Model Details" && (
+                    <button
+                      onClick={handleGenerateFromModels}
+                      disabled={aiBusy !== null || saving}
+                      title={aiAvailable ? "Draft specs, details, inclusions & prices based on your other models" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
+                      className="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] hover:from-[#6d28d9] hover:to-[#4338ca] disabled:opacity-40 rounded-lg text-white text-xs transition-colors"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      {aiBusy === "generate" ? "Generating…" : "AI: Generate content"}
+                    </button>
+                  )}
+                  <button
+                    onClick={() => handleTranslateSection(section)}
+                    disabled={aiBusy !== null || saving}
+                    title={aiAvailable ? "Fill the Romanian (RO) side from the English (EN) content" : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function"}
+                    className="flex items-center gap-2 px-3 py-1.5 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white/90 text-xs transition-colors"
+                  >
+                    <Languages className="w-3.5 h-3.5" />
+                    {aiBusy === section.id ? "Translating…" : "AI: Fill RO from EN"}
+                  </button>
+                </div>
+              )}
             </div>
+            {isTextHeavySection(section) && !aiAvailable && (
+              <div className="mb-4 text-xs text-amber-400/80 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+                AI needs the <code className="text-amber-300">ANTHROPIC_API_KEY</code> secret. Add it, then redeploy the
+                Supabase edge function from the Make settings page.
+              </div>
+            )}
             {renderSection(section)}
           </div>
         ))}
