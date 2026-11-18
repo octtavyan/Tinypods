@@ -11,6 +11,23 @@ interface HeaderProps {
   onNavigate?: (page: string) => void;
 }
 
+/** When the page is scrolled the header turns white; these overrides flip the white-on-dark utility classes inside it. */
+const LIGHT_CSS = `
+header[data-light="true"] .text-white{color:#202321}
+header[data-light="true"] .text-white\\/90{color:rgba(32,35,33,.9)}
+header[data-light="true"] .text-white\\/75,header[data-light="true"] .text-white\\/70{color:rgba(32,35,33,.65)}
+header[data-light="true"] .text-white\\/60{color:rgba(32,35,33,.6)}
+header[data-light="true"] .text-white\\/40{color:rgba(32,35,33,.45)}
+header[data-light="true"] .hover\\:text-white:hover{color:#202321}
+header[data-light="true"] .bg-white\\/10,header[data-light="true"] .bg-white\\/5{background-color:rgba(32,35,33,.06)}
+header[data-light="true"] .hover\\:bg-white\\/5:hover,header[data-light="true"] .hover\\:bg-white\\/10:hover{background-color:rgba(32,35,33,.07)}
+header[data-light="true"] .border-white\\/10,header[data-light="true"] .border-white\\/20{border-color:rgba(32,35,33,.15)}
+header[data-light="true"] .hover\\:bg-white\\/20:hover{background-color:rgba(32,35,33,.1)}
+header[data-light="true"] [role="menu"]{background-color:rgba(255,255,255,.98);box-shadow:0 20px 40px rgba(32,35,33,.15)}
+header[data-light="true"] .bg-white.text-\\[\\#202321\\]{background-color:#202321;color:#fff}
+header[data-light="true"] .bg-white.text-\\[\\#202321\\]:hover{background-color:#383c39}
+`;
+
 export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   const { language } = useLanguage();
   const { enabledModels } = useModels();
@@ -95,7 +112,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || mobileMenuOpen ? "bg-[#202321]/95 backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.08)]" : "bg-transparent backdrop-blur-sm"}`}>
+    <header data-light={scrolled ? "true" : "false"} className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${scrolled ? "bg-white/90 backdrop-blur-xl shadow-[0_1px_0_rgba(32,35,33,0.08)]" : mobileMenuOpen ? "bg-[#202321]" : "bg-transparent backdrop-blur-sm"}`}>
+      <style>{LIGHT_CSS}</style>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
         <div className="flex justify-between items-center py-3">
           {/* Logo */}
@@ -104,7 +122,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             className="hover:opacity-80 transition-opacity"
             aria-label="Go to home"
           >
-            <Logo width={140} height={55} />
+            <Logo width={140} height={55} dark={scrolled} />
           </button>
 
           {/* Desktop Navigation */}
