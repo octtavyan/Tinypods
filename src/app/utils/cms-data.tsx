@@ -1,0 +1,706 @@
+import {
+  getPagesDirect,
+  getPageDirect,
+  getSectionsDirect,
+  getSectionDirect,
+  getVersionDirect,
+  kvSet,
+  kvGet,
+  isEdgeFunctionDown,
+  isEdgeFunctionUp,
+  setEdgeFunctionStatus,
+  resetEdgeFunctionStatus,
+} from "./supabase-direct";
+import { projectId, publicAnonKey } from "./supabase/info";
+import { API_URL } from "./api-url";
+
+// Reduced timeout - Edge Functions should respond quickly
+const FETCH_TIMEOUT = 15000; // 15 seconds (reduced from 30)
+const VERSION_CHECK_TIMEOUT = 8000; // 8 seconds for version check
+
+// ── Single-probe pattern for Edge Function availability ──
+// Only ONE request probes the Edge Function; all others wait for the result.
+let _edgeProbePromise: Promise<boolean> | null = null;
+
+async function probeEdgeFunction(): Promise<boolean> {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const response = await fetch(`${API_URL}/version`, {
+      headers: { Authorization: `Bearer ${publicAnonKey}` },
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    if (response.ok) {
+      setEdgeFunctionStatus(true);
+      return true;
+    }
+    // 404 or other non-ok status
+    setEdgeFunctionStatus(false);
+    return false;
+  } catch {
+    setEdgeFunctionStatus(false);
+    return false;
+  }
+}
+
+/** Ensures the edge function is probed at most once per session / TTL window. */
+async function ensureEdgeProbed(): Promise<boolean> {
+  // Already know the answer (from localStorage within TTL)
+  if (isEdgeFunctionDown()) return false;
+  // Edge function already confirmed up
+  if (isEdgeFunctionUp()) return true;
+
+  // Unknown — run a single probe (shared by all callers)
+  if (!_edgeProbePromise) {
+    _edgeProbePromise = probeEdgeFunction();
+  }
+  return _edgeProbePromise;
+}
+
+// Try Edge Function first, fall back to direct DB
+async function tryEdgeFunction(endpoint: string, timeout?: number): Promise<Response | null> {
+  // Wait for the single probe to resolve — if edge is down, skip immediately
+  const edgeAvailable = await ensureEdgeProbed();
+  if (!edgeAvailable) {
+    return null;
+  }
+  
+  try {
+    const response = await fetchWithTimeout(
+      `${API_URL}${endpoint}`,
+      {
+        headers: {
+          Authorization: `Bearer ${publicAnonKey}`,
+        },
+      },
+      timeout || FETCH_TIMEOUT,
+      1 // Only 1 retry before falling back
+    );
+    
+    if (response.ok) {
+      return response;
+    }
+    
+    // 404 or other error from the function
+    if (response.status === 404) {
+      console.warn('⚠️ Edge Function returned 404 for', endpoint);
+      setEdgeFunctionStatus(false);
+      return null;
+    }
+    
+    return response;
+  } catch (error) {
+    console.warn('⚠️ Edge Function unreachable, switching to direct DB access');
+    setEdgeFunctionStatus(false);
+    return null;
+  }
+}
+
+// Cache version for force clearing old data
+const CMS_CACHE_VERSION = "13.0.0"; // Bumped - DB persistence fix, UNIQUE constraint, onConflict fix
+
+// Content version from server
+let serverContentVersion: string | null = null;
+
+// Use localStorage for persistent cache across page loads
+const cache = new Map<string, { data: any; timestamp: number }>();
+
+// Initialize cache from localStorage on load
+try {
+  const savedCacheVersion = localStorage.getItem('cms-cache-version');
+  
+  // Clear old cache if version changed
+  if (savedCacheVersion !== CMS_CACHE_VERSION) {
+    console.log('🔄 Cache version changed - clearing cache');
+    localStorage.removeItem('cms-cache');
+    localStorage.removeItem('cms-content-version');
+    localStorage.setItem('cms-cache-version', CMS_CACHE_VERSION);
+  } else {
+    const savedCache = localStorage.getItem('cms-cache');
+    if (savedCache) {
+      const parsed = JSON.parse(savedCache);
+      Object.entries(parsed).forEach(([key, value]: [string, any]) => {
+        cache.set(key, value);
+      });
+      console.log('✅ Cache loaded from storage:', cache.size, 'items');
+    }
+    
+    // Load saved content version
+    serverContentVersion = localStorage.getItem('cms-content-version');
+  }
+} catch (e) {
+  console.warn('⚠️ Cache loading error:', e);
+}
+
+function getCached(key: string): any | null {
+  const cached = cache.get(key);
+  if (!cached) return null;
+  return cached.data;
+}
+
+function setCache(key: string, data: any): void {
+  cache.set(key, { data, timestamp: Date.now() });
+  saveCache();
+}
+
+function saveCache(): void {
+  try {
+    const cacheObj: any = {};
+    cache.forEach((value, key) => {
+      cacheObj[key] = value;
+    });
+    localStorage.setItem('cms-cache', JSON.stringify(cacheObj));
+  } catch (e) {
+    console.warn('⚠️ Cache save error:', e);
+  }
+}
+
+function clearCache(): void {
+  console.log('🧹 Clearing all cache');
+  cache.clear();
+  localStorage.removeItem('cms-cache');
+  localStorage.removeItem('cms-content-version');
+  serverContentVersion = null;
+  saveCache();
+}
+
+async function fetchWithTimeout(url: string, options: RequestInit, timeout: number = FETCH_TIMEOUT, retries = 2): Promise<Response> {
+  let lastError: Error | null = null;
+  
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    
+    try {
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      return response;
+    } catch (error) {
+      clearTimeout(timeoutId);
+      lastError = error as Error;
+      
+      if (error instanceof Error && error.name === 'AbortError') {
+        if (attempt < retries) {
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          continue;
+        }
+      }
+      
+      if (attempt >= retries) {
+        throw new Error(`Request failed: ${lastError?.message || 'Unknown error'}`);
+      }
+    }
+  }
+  
+  throw lastError || new Error('Request timeout');
+}
+
+// Check if content has changed on server (fast version check)
+async function checkContentVersion(): Promise<boolean> {
+  try {
+    // Try Edge Function first
+    const response = await tryEdgeFunction('/version', VERSION_CHECK_TIMEOUT);
+    
+    if (response && response.ok) {
+      const data = await response.json();
+      const newVersion = data.version;
+      
+      if (!serverContentVersion || serverContentVersion !== newVersion) {
+        if (serverContentVersion && serverContentVersion !== 'legacy') {
+          console.log('🔄 Content version changed:', serverContentVersion, '→', newVersion);
+          clearCache();
+        } else {
+          console.log('✅ Content version initialized:', newVersion);
+        }
+        serverContentVersion = newVersion;
+        localStorage.setItem('cms-content-version', newVersion);
+        return true;
+      }
+      
+      console.log('✅ Content version unchanged - using cache');
+      return false;
+    }
+    
+    // Fallback: check version directly from DB
+    console.log('📦 Checking version via direct DB...');
+    const version = await getVersionDirect();
+    if (version) {
+      const newVersion = typeof version === 'string' ? version : String(version);
+      if (!serverContentVersion || serverContentVersion !== newVersion) {
+        if (serverContentVersion && serverContentVersion !== 'legacy') {
+          console.log('🔄 Content version changed (direct DB):', serverContentVersion, '→', newVersion);
+          clearCache();
+        } else {
+          console.log('✅ Content version initialized (direct DB):', newVersion);
+        }
+        serverContentVersion = newVersion;
+        localStorage.setItem('cms-content-version', newVersion);
+        return true;
+      }
+      return false;
+    }
+    
+    // No version exists yet - set one
+    console.log('📝 No content version found, creating one...');
+    const timestamp = Date.now().toString();
+    await kvSet("content:version", timestamp);
+    serverContentVersion = timestamp;
+    localStorage.setItem('cms-content-version', timestamp);
+    return true;
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    console.warn('⚠️ Version check error:', errorMsg);
+    return false; // Use cache on error
+  }
+}
+
+// Page structure
+export interface Page {
+  id: string;
+  slug: string;
+  title: string;
+  createdAt: string;
+}
+
+// Section structure
+export interface Section {
+  id: string;
+  pageId: string;
+  sectionName: string;
+  content: any;
+  content_en?: any;
+  content_ro?: any;
+}
+
+// Helper to get localized content based on language
+export function getLocalizedContent(section: Section | null, language: 'en' | 'ro'): any {
+  if (!section) return null;
+  
+  const primaryContent = section.content_en || section.content || {};
+  
+  const sharedMedia = {
+    media: primaryContent.media || [],
+    galleryImages: primaryContent.galleryImages || [],
+    mainImage: primaryContent.mainImage || [],
+    timelineImage: primaryContent.timelineImage || [],
+    image: primaryContent.image || [],
+    images: primaryContent.images || [],
+    heroImageLeft: primaryContent.heroImageLeft || [],
+    heroImageRight: primaryContent.heroImageRight || [],
+    missionImage: primaryContent.missionImage || [],
+    storyImage: primaryContent.storyImage || [],
+    backgroundImage: primaryContent.backgroundImage || [],
+    model1: {
+      ...(primaryContent.model1 || {}),
+      image: primaryContent.model1?.image || [],
+      images: primaryContent.model1?.images || []
+    },
+    model2: {
+      ...(primaryContent.model2 || {}),
+      image: primaryContent.model2?.image || [],
+      images: primaryContent.model2?.images || []
+    }
+  };
+  
+  const sharedPrices = {
+    baseStructurePrice: primaryContent.baseStructurePrice,
+    baseStructurePriceVat: primaryContent.baseStructurePriceVat,
+    turnkeyPrice: primaryContent.turnkeyPrice,
+    turnkeyPriceVat: primaryContent.turnkeyPriceVat,
+    showroomPhone: primaryContent.showroomPhone,
+    factoryLocation: primaryContent.factoryLocation,
+    mapLatitude: primaryContent.mapLatitude,
+    mapLongitude: primaryContent.mapLongitude,
+    // Contact page shared fields
+    address: primaryContent.address,
+    phone: primaryContent.phone,
+    email: primaryContent.email,
+  };
+  
+  if (language === 'ro' && section.content_ro) {
+    return {
+      ...primaryContent,
+      ...section.content_ro,
+      ...sharedMedia,
+      ...sharedPrices,
+      model1: {
+        ...section.content_ro.model1,
+        image: sharedMedia.model1.image,
+        images: sharedMedia.model1.images
+      },
+      model2: {
+        ...section.content_ro.model2,
+        image: sharedMedia.model2.image,
+        images: sharedMedia.model2.images
+      }
+    };
+  }
+  
+  return {
+    ...primaryContent,
+    ...sharedMedia
+  };
+}
+
+// Get all pages with version check + direct DB fallback
+export async function getPages(): Promise<Page[]> {
+  const cached = getCached('pages');
+  
+  // Check version first
+  const needsFetch = await checkContentVersion();
+  
+  // If content unchanged and we have cache, return it instantly
+  if (!needsFetch && cached) {
+    console.log('⚡ Pages loaded from cache (instant)');
+    return cached;
+  }
+  
+  try {
+    // Try Edge Function first
+    const response = await tryEdgeFunction('/pages');
+    
+    if (response && response.ok) {
+      const data = await response.json();
+      console.log('✅ Pages loaded from Edge Function:', data.pages?.length || 0);
+      setCache('pages', data.pages);
+      return data.pages;
+    }
+    
+    // Fallback: Direct DB query
+    console.log('📦 Fetching pages via direct DB...');
+    const pages = await getPagesDirect();
+    console.log('✅ Pages loaded from direct DB:', pages.length);
+    
+    if (pages.length > 0) {
+      setCache('pages', pages);
+      return pages;
+    }
+    
+    // Return cached data if available
+    return cached || [];
+  } catch (error) {
+    console.error('❌ Error fetching pages:', error);
+    return cached || [];
+  }
+}
+
+// Warm up the Edge Function (non-blocking)
+let warmupCalled = false;
+export async function warmupEdgeFunction(): Promise<void> {
+  if (warmupCalled) return;
+  warmupCalled = true;
+  
+  try {
+    console.log('🔥 Warming up Edge Function...');
+    const response = await tryEdgeFunction('/version', 8000);
+    
+    if (response && response.ok) {
+      console.log('✅ Edge Function warmed up');
+    } else {
+      console.log('📦 Edge Function unavailable - using direct DB access');
+    }
+  } catch (error) {
+    console.warn('⚠️ Edge Function warmup failed - using direct DB access');
+  }
+}
+
+// Get page slug by page ID or title
+export async function getPageSlug(pageIdOrTitle: string): Promise<string | null> {
+  try {
+    const pages = await getPages();
+    const page = pages.find(p => 
+      p.id === pageIdOrTitle || 
+      p.title.toLowerCase() === pageIdOrTitle.toLowerCase() ||
+      p.slug === pageIdOrTitle
+    );
+    return page?.slug || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Get model detail page slugs
+export async function getModelPageSlugs(): Promise<{ blackStar: string; bunky: string }> {
+  const cached = getCached('modelPageSlugs');
+  if (cached) return cached;
+  
+  try {
+    const pages = await getPages();
+    
+    const blackStarPage = pages.find(p => 
+      p.id.includes('black-star') || 
+      p.title.toLowerCase().includes('black star') ||
+      p.title.toLowerCase().includes('blackstar')
+    );
+    
+    const bunkyPage = pages.find(p => 
+      p.id.includes('bunky') || 
+      p.id.includes('bunkie') ||
+      p.title.toLowerCase().includes('bunky') ||
+      p.title.toLowerCase().includes('bunkie')
+    );
+    
+    const slugs = {
+      blackStar: blackStarPage?.slug || 'black-star-detail',
+      bunky: bunkyPage?.slug || 'bunky-detail'
+    };
+    
+    setCache('modelPageSlugs', slugs);
+    return slugs;
+  } catch (error) {
+    return {
+      blackStar: 'black-star-detail',
+      bunky: 'bunky-detail'
+    };
+  }
+}
+
+// Get a single page
+export async function getPage(pageId: string): Promise<Page | null> {
+  const cached = getCached(`page-${pageId}`);
+  if (cached) return cached;
+  
+  try {
+    // Try Edge Function
+    const response = await tryEdgeFunction(`/pages/${pageId}`);
+    if (response && response.ok) {
+      const data = await response.json();
+      const page = data.page;
+      setCache(`page-${pageId}`, page);
+      return page;
+    }
+    
+    // Fallback: Direct DB
+    const page = await getPageDirect(pageId);
+    if (page) {
+      setCache(`page-${pageId}`, page);
+    }
+    return page;
+  } catch (error) {
+    return cached || null;
+  }
+}
+
+// Get sections for a page
+export async function getSections(pageId: string): Promise<Section[]> {
+  const cached = getCached(`sections-${pageId}`);
+  if (cached) return cached;
+  
+  try {
+    // Try Edge Function
+    const response = await tryEdgeFunction(`/pages/${pageId}/sections`);
+    if (response && response.ok) {
+      const data = await response.json();
+      const sections = data.sections || [];
+      setCache(`sections-${pageId}`, sections);
+      return sections;
+    }
+    
+    // Fallback: Direct DB
+    console.log('📦 Fetching sections via direct DB for', pageId);
+    const sections = await getSectionsDirect(pageId);
+    if (sections.length > 0) {
+      setCache(`sections-${pageId}`, sections);
+    }
+    return sections;
+  } catch (error) {
+    return cached || [];
+  }
+}
+
+// Get a single section with smart caching + direct DB fallback
+export async function getSection(pageId: string, sectionName: string): Promise<Section | null> {
+  const cacheKey = `section-${pageId}-${sectionName}`;
+  const cached = getCached(cacheKey);
+  
+  // If we have cache and version hasn't changed, return instantly
+  if (cached && serverContentVersion) {
+    return cached;
+  }
+  
+  try {
+    // Try Edge Function
+    const response = await tryEdgeFunction(`/pages/${pageId}/sections/${encodeURIComponent(sectionName)}`);
+    if (response && response.ok) {
+      const data = await response.json();
+      if (data?.section) {
+        setCache(cacheKey, data.section);
+        return data.section;
+      }
+    }
+    
+    // Fallback: Direct DB
+    console.log('📦 Fetching section via direct DB:', sectionName);
+    const section = await getSectionDirect(pageId, sectionName);
+    if (section) {
+      setCache(cacheKey, section);
+      return section;
+    }
+    
+    return cached || null;
+  } catch (error) {
+    return cached || null;
+  }
+}
+
+// Batch load multiple sections for a page
+export async function getPageSections(pageId: string, sectionNames: string[]): Promise<Map<string, Section>> {
+  const results = new Map<string, Section>();
+  
+  // Check cache first
+  const uncachedSections: string[] = [];
+  for (const sectionName of sectionNames) {
+    const cached = getCached(`section-${pageId}-${sectionName}`);
+    if (cached) {
+      results.set(sectionName, cached);
+    } else {
+      uncachedSections.push(sectionName);
+    }
+  }
+  
+  // If everything is cached, return immediately
+  if (uncachedSections.length === 0) {
+    console.log('⚡ All sections loaded from cache (instant)');
+    return results;
+  }
+  
+  console.log('📡 Fetching', uncachedSections.length, 'sections...');
+  
+  // If Edge Function is known to be down, go straight to direct DB
+  if (isEdgeFunctionDown()) {
+    console.log('📦 Using direct DB for batch section fetch');
+    const allSections = await getSectionsDirect(pageId);
+    
+    for (const section of allSections) {
+      const matchingName = uncachedSections.find(name => {
+        const nameKey = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const sectionKey = (section.sectionName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return nameKey === sectionKey || (section._key && section._key.endsWith(nameKey));
+      });
+      
+      if (matchingName) {
+        setCache(`section-${pageId}-${matchingName}`, section);
+        results.set(matchingName, section);
+      }
+    }
+    
+    return results;
+  }
+  
+  // Fetch all uncached sections in parallel (Edge Function with DB fallback per-section)
+  const fetchPromises = uncachedSections.map(async (sectionName) => {
+    try {
+      const section = await getSection(pageId, sectionName);
+      return { sectionName, section };
+    } catch (error) {
+      return { sectionName, section: null };
+    }
+  });
+  
+  const fetchedSections = await Promise.all(fetchPromises);
+  
+  for (const { sectionName, section } of fetchedSections) {
+    if (section) {
+      results.set(sectionName, section);
+    }
+  }
+  
+  return results;
+}
+
+// Update section content (requires auth) - tries Edge Function, falls back to direct DB
+export async function updateSection(
+  pageId: string, 
+  sectionName: string, 
+  content: any,
+  accessToken: string
+): Promise<boolean> {
+  try {
+    // Always try Edge Function for writes (it has service role key)
+    const response = await fetchWithTimeout(
+      `${API_URL}/pages/${pageId}/sections/${encodeURIComponent(sectionName)}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ content }),
+      },
+      FETCH_TIMEOUT,
+      2
+    );
+    
+    if (response.ok) {
+      // Clear cache for this section
+      const cacheKey = `section-${pageId}-${sectionName}`;
+      cache.delete(cacheKey);
+      cache.delete(`sections-${pageId}`);
+      saveCache();
+      return true;
+    }
+    
+    console.warn('⚠️ Edge Function write failed:', response.status);
+    
+    // Fallback: write directly via Supabase client
+    console.log('📦 Attempting direct DB write...');
+    const sectionKey = `section:${pageId}:${sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+    const success = await kvSet(sectionKey, content);
+    if (success) {
+      // Update content version
+      await kvSet("content:version", Date.now().toString());
+      const cacheKey = `section-${pageId}-${sectionName}`;
+      cache.delete(cacheKey);
+      cache.delete(`sections-${pageId}`);
+      saveCache();
+    }
+    return success;
+  } catch (error) {
+    console.error('❌ Update section error:', error);
+    
+    // Last resort: direct DB
+    try {
+      const sectionKey = `section:${pageId}:${sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+      const success = await kvSet(sectionKey, content);
+      if (success) {
+        await kvSet("content:version", Date.now().toString());
+        cache.delete(`section-${pageId}-${sectionName}`);
+        cache.delete(`sections-${pageId}`);
+        saveCache();
+      }
+      return success;
+    } catch (dbError) {
+      console.error('❌ Direct DB write also failed:', dbError);
+      return false;
+    }
+  }
+}
+
+// Initialize default content
+export async function initializeDefaultContent(accessToken: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${API_URL}/initialize`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+    
+    return response.ok;
+  } catch (error) {
+    return false;
+  }
+}
+
+// Force clear cache (for admin panel)
+export function forceClearCMSCache(): void {
+  clearCache();
+  // Also reset edge function status and probe promise so it tries again
+  resetEdgeFunctionStatus();
+  _edgeProbePromise = null;
+  console.log('✅ CMS cache cleared + edge function status reset');
+}

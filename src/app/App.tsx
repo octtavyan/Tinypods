@@ -1,0 +1,495 @@
+import { useState, useEffect, lazy, Suspense } from "react";
+import { LandingPage } from "./components/LandingPage";
+import { ModelDetailPage } from "./components/ModelDetailPage";
+import { ContactPage } from "./components/ContactPage";
+import { FAQPage } from "./components/FAQPage";
+import { AboutPage } from "./components/AboutPage";
+import { TermsPage } from "./components/TermsPage";
+import { PrivacyPage } from "./components/PrivacyPage";
+import { WhatsAppButton } from "./components/WhatsAppButton";
+import { Toaster } from "./components/ui/sonner";
+import { LoadingSpinner } from "./components/LoadingSpinner";
+import { ResourceHints } from "./components/ResourceHints";
+import { supabase } from "./utils/supabase/client";
+import { projectId, publicAnonKey } from "./utils/supabase/info";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import { ModelPricesProvider } from "./contexts/ModelPricesContext";
+import { checkAndClearCache, getAppVersion } from "./utils/cache-version";
+import { warmupEdgeFunction } from "./utils/cms-data";
+import LeadsManagement from "./components/LeadsManagement"; // DIRECT IMPORT - NOT LAZY
+
+// Meta Pixel type declarations
+declare global {
+  interface Window {
+    fbq: any;
+    _fbq: any;
+    hj: any;
+    _hjSettings: any;
+  }
+}
+
+// Lazy load admin components
+const LoginPage = lazy(() => import("./components/LoginPage").then(m => ({ default: m.LoginPage })));
+const SignupPage = lazy(() => import("./components/SignupPage").then(m => ({ default: m.SignupPage })));
+const AdminDashboard = lazy(() => import("./components/AdminDashboard").then(m => ({ default: m.AdminDashboard })));
+const PageEditor = lazy(() => import("./components/PageEditorNew").then(m => ({ default: m.PageEditorNew })));
+const SupabaseConnectionTest = lazy(() => import("./components/SupabaseConnectionTest").then(m => ({ default: m.SupabaseConnectionTest })));
+
+type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest";
+
+export default function App() {
+  const [view, setView] = useState<View>("public");
+  const [modelIdFromUrl, setModelIdFromUrl] = useState<string | null>(null);
+  const [editingPageId, setEditingPageId] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // 🚀 AUTOMATIC CACHE CLEARING ON VERSION CHANGE
+  useEffect(() => {
+    const cacheCleared = checkAndClearCache();
+    if (cacheCleared) {
+      console.log(`✅ All users now on version ${getAppVersion()}`);
+    }
+    
+    // Warm up Edge Function to reduce cold start delays
+    warmupEdgeFunction();
+  }, []);
+
+  // Set page title
+  useEffect(() => {
+    document.title = "TINYPODS - Modern Modular Homes in Romania | Quality Passive Housing Solutions";
+    
+    // Add/update meta description
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.setAttribute('content', 'Discover TINYPODS premium modular homes in Romania. Modern, eco-friendly passive house designs with quick installation. Black Star & Bunkie models - Your quality housing solution.');
+    
+    // Add Open Graph meta tags for social sharing
+    const ogTags = [
+      { property: 'og:title', content: 'TINYPODS - Modern Modular Homes in Romania' },
+      { property: 'og:description', content: 'Premium quality modular homes built in Romania. Eco-friendly passive house designs with modern aesthetics. Ready in 8 weeks.' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: 'https://tinypods.ro' },
+      { property: 'og:site_name', content: 'TINYPODS' },
+      { property: 'og:image', content: 'https://tinypods.ro/og-image.jpg' }, // You can update this with actual image URL
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:locale', content: 'en_US' },
+      { property: 'og:locale:alternate', content: 'ro_RO' }
+    ];
+    
+    ogTags.forEach(({ property, content }) => {
+      let tag = document.querySelector(`meta[property="${property}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('property', property);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    });
+    
+    // Add Twitter Card meta tags
+    const twitterTags = [
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'TINYPODS - Modern Modular Homes in Romania' },
+      { name: 'twitter:description', content: 'Premium quality modular homes built in Romania. Eco-friendly passive house designs.' },
+      { name: 'twitter:image', content: 'https://tinypods.ro/og-image.jpg' }
+    ];
+    
+    twitterTags.forEach(({ name, content }) => {
+      let tag = document.querySelector(`meta[name="${name}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('name', name);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    });
+    
+    // Add favicon
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/svg+xml';
+    favicon.href = '/favicon.svg'; // Removed /public/ prefix - files in /public are served from root
+    document.head.appendChild(favicon);
+    
+    // Add Facebook domain verification meta tag
+    const metaTag = document.createElement('meta');
+    metaTag.name = 'facebook-domain-verification';
+    metaTag.content = 'ssay43jd7k6nxqsg2cpvkgw4cnetx4';
+    document.head.appendChild(metaTag);
+    
+    // Suppress Meta Pixel console warnings
+    const originalConsoleWarn = console.warn;
+    const originalConsoleError = console.error;
+    
+    console.warn = (...args) => {
+      const message = args[0]?.toString() || '';
+      // Ignore Meta Pixel traffic permission warnings
+      if (message.includes('Meta pixel') || message.includes('facebook') || message.includes('fbevents')) {
+        return;
+      }
+      originalConsoleWarn.apply(console, args);
+    };
+    
+    console.error = (...args) => {
+      const message = args[0]?.toString() || '';
+      // Ignore Meta Pixel traffic permission errors
+      if (message.includes('Meta pixel') || message.includes('facebook') || message.includes('fbevents')) {
+        return;
+      }
+      originalConsoleError.apply(console, args);
+    };
+    
+    return () => {
+      console.warn = originalConsoleWarn;
+      console.error = originalConsoleError;
+    };
+  }, []);
+
+  // Initialize Meta Pixel
+  useEffect(() => {
+    // Check if fbq is already loaded
+    if (typeof window.fbq !== 'undefined') {
+      return;
+    }
+
+    // Load Meta Pixel script
+    (function(f: any, b: Document, e: string, v: string, n?: any, t?: HTMLScriptElement, s?: Element) {
+      if (f.fbq) return;
+      n = f.fbq = function() {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e) as HTMLScriptElement;
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s?.parentNode?.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+    // Initialize pixel and track page view with error handling
+    try {
+      window.fbq('init', '1080502560385030');
+      window.fbq('track', 'PageView');
+    } catch (error) {
+      // Meta Pixel initialization failed - silent fail
+    }
+
+    // Add noscript fallback image
+    const noscript = document.createElement('noscript');
+    const img = document.createElement('img');
+    img.height = 1;
+    img.width = 1;
+    img.style.display = 'none';
+    img.src = 'https://www.facebook.com/tr?id=1080502560385030&ev=PageView&noscript=1';
+    noscript.appendChild(img);
+    document.body.appendChild(noscript);
+  }, []);
+
+  // Initialize Hotjar
+  useEffect(() => {
+    // Check if Hotjar is already loaded
+    if (typeof window.hj !== 'undefined') {
+      return;
+    }
+
+    // Load Hotjar tracking code
+    (function(h: any, o: Document, t: string, j: string, a?: HTMLElement, r?: HTMLScriptElement) {
+      h.hj = h.hj || function() { (h.hj.q = h.hj.q || []).push(arguments); };
+      h._hjSettings = { hjid: 6627620, hjsv: 6 };
+      a = o.getElementsByTagName('head')[0];
+      r = o.createElement('script') as HTMLScriptElement;
+      r.async = true;
+      r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+      a.appendChild(r);
+    })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+  }, []);
+
+  // Track initial page load
+  useEffect(() => {
+    const path = window.location.pathname;
+    
+    // Track initial page load with Meta Pixel (only on public pages)
+    if (!path.startsWith('/admin') && !path.startsWith('/test-connection')) {
+      if (typeof window.fbq !== 'undefined') {
+        try {
+          window.fbq('track', 'PageView');
+        } catch (error) {
+          // Silently ignore Meta Pixel errors
+        }
+      }
+    }
+  }, []);
+
+  // Handle URL routing
+  useEffect(() => {
+    const handleRoute = () => {
+      const path = window.location.pathname;
+      
+      // Track page view with Meta Pixel on route change
+      if (typeof window.fbq !== 'undefined') {
+        try {
+          window.fbq('track', 'PageView');
+        } catch (error) {
+          // Silently ignore Meta Pixel errors
+        }
+      }
+      
+      // Check for connection test
+      if (path === "/test-connection") {
+        setView("connectionTest");
+        return;
+      }
+      
+      // Check for model detail pages (both /model/X and direct /X formats)
+      if (path.startsWith("/model/")) {
+        setView("modelDetail");
+        // Extract modelId from /model/something
+        setModelIdFromUrl(path.split("/model/")[1]);
+        return;
+      }
+      
+      // Check for direct model pages (bunkie, bunky, black-star-detail, etc.)
+      // This handles URLs like /bunkie or /black-star-detail directly
+      const directModelPaths = ['bunkie', 'bunky', 'bunky-detail', 'black-star', 'black-star-detail', 'blackstar'];
+      const pathSegment = path.replace(/^\//, ''); // Remove leading slash
+      if (directModelPaths.some(modelPath => pathSegment.includes(modelPath))) {
+        setView("modelDetail");
+        setModelIdFromUrl(pathSegment);
+        return;
+      }
+      
+      // Check for contact page
+      if (path === "/contact") {
+        setView("contact");
+        return;
+      }
+      
+      // Check for FAQ page
+      if (path === "/faq") {
+        setView("faq");
+        return;
+      }
+      
+      // Check for About page
+      if (path === "/about") {
+        setView("about");
+        return;
+      }
+      
+      // Check for Terms page
+      if (path === "/terms") {
+        setView("terms");
+        return;
+      }
+      
+      // Check for Privacy page
+      if (path === "/privacy") {
+        setView("privacy");
+        return;
+      }
+      
+      if (path === "/admin") {
+        setView("dashboard");
+        return;
+      }
+      
+      // Default to public view
+      if (path === "/") {
+        setView("public");
+      }
+    };
+
+    handleRoute();
+    
+    // Listen for popstate (browser back/forward)
+    window.addEventListener("popstate", handleRoute);
+    return () => window.removeEventListener("popstate", handleRoute);
+  }, []);
+
+  useEffect(() => {
+    // Check if user is already logged in - non-blocking
+    const checkAuth = async () => {
+      try {
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Auth check timeout')), 2000) // Reduced from 5s to 2s
+        );
+        
+        const authPromise = supabase.auth.getSession();
+        
+        const { data: { session }, error } = await Promise.race([authPromise, timeoutPromise]) as any;
+        
+        // If there's an error with the session (like invalid refresh token), clear it
+        if (error) {
+          await supabase.auth.signOut();
+          setIsAuthenticated(false);
+        } else {
+          setIsAuthenticated(!!session);
+          // Only go to dashboard if explicitly on /admin route
+          const path = window.location.pathname;
+          if (session && path === "/admin") {
+            setView("dashboard");
+          }
+        }
+      } catch (error) {
+        // Silently continue without auth on timeout/error
+      }
+      // Removed setCheckingAuth(false) - no longer blocking page load
+    };
+
+    checkAuth();
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Handle token refresh errors
+      if (event === 'TOKEN_REFRESHED' && !session) {
+        await supabase.auth.signOut();
+        setIsAuthenticated(false);
+        if (view !== "public") {
+          setView("login");
+        }
+      } else if (event === 'SIGNED_OUT') {
+        setIsAuthenticated(false);
+        if (view !== "public") {
+          setView("login");
+        }
+      } else {
+        setIsAuthenticated(!!session);
+        if (!session && view !== "public") {
+          setView("login");
+        }
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleLoginSuccess = () => {
+    setIsAuthenticated(true);
+    setView("dashboard");
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setView("public");
+    window.history.pushState({}, "", "/");
+  };
+
+  const handleEditPage = (pageId: string) => {
+    setEditingPageId(pageId);
+    setView("editor");
+  };
+
+  const handleBackToDashboard = () => {
+    setEditingPageId(null);
+    setView("dashboard");
+  };
+
+  const handleViewWebsite = () => {
+    setView("public");
+  };
+
+  // Removed checkingAuth blocking - page loads immediately
+
+  return (
+    <LanguageProvider>
+      <ModelPricesProvider>
+        <Toaster />
+        
+        {/* WhatsApp Button - Show on public pages only */}
+        {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
+
+        {view === "public" && <LandingPage onAdminClick={() => setView("login")} />}
+        {view === "faq" && <FAQPage />}
+        {view === "about" && <AboutPage />}
+        {view === "terms" && <TermsPage />}
+        {view === "privacy" && <PrivacyPage />}
+        {view === "login" && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => setView("signup")}
+            />
+          </Suspense>
+        )}
+        {view === "signup" && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <SignupPage 
+              onSignupSuccess={() => setView("login")}
+              onBackToLogin={() => setView("login")}
+            />
+          </Suspense>
+        )}
+        {/* Protected Routes - Only render if authenticated */}
+        {view === "dashboard" && isAuthenticated && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <AdminDashboard 
+              onLogout={handleLogout} 
+              onEditPage={handleEditPage}
+              onViewWebsite={handleViewWebsite}
+              onViewLeads={() => setView("leads")}
+            />
+          </Suspense>
+        )}
+        {view === "dashboard" && !isAuthenticated && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => setView("signup")}
+            />
+          </Suspense>
+        )}
+        {view === "editor" && editingPageId && isAuthenticated && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <PageEditor 
+              pageId={editingPageId} 
+              onBack={handleBackToDashboard}
+              onViewWebsite={handleViewWebsite}
+            />
+          </Suspense>
+        )}
+        {view === "editor" && !isAuthenticated && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => setView("signup")}
+            />
+          </Suspense>
+        )}
+        {view === "modelDetail" && modelIdFromUrl && (
+          <ModelDetailPage modelId={modelIdFromUrl} />
+        )}
+        {view === "leads" && isAuthenticated && (
+          <LeadsManagement 
+            onBack={handleBackToDashboard}
+            onViewWebsite={handleViewWebsite}
+            onLogout={handleLogout}
+          />
+        )}
+        {view === "leads" && !isAuthenticated && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => setView("signup")}
+            />
+          </Suspense>
+        )}
+        {view === "contact" && <ContactPage />}
+        {view === "connectionTest" && (
+          <Suspense fallback={<LoadingSpinner />}>
+            <SupabaseConnectionTest />
+          </Suspense>
+        )}
+        <ResourceHints />
+      </ModelPricesProvider>
+    </LanguageProvider>
+  );
+}

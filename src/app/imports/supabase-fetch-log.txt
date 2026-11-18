@@ -1,0 +1,105 @@
+🖼️ Hero images array: []
+📡 Fetching pages from: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Models%20Section
+📡 Fetching pages from: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Move%20In%208%20Weeks%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Radical%20Efficiency%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Clean%20Modern%20Perfect%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Metal%20Structure%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Air%20Quality%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Secure%20%26%20Intelligent%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Sound%20Insulation%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Architecture%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Discover%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Footer%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Hero%20Section
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/black-star-detail/sections/Model%20Details
+📡 Fetching section: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/bunky-detail/sections/Model%20Details
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/black-star-detail/sections/Model%20Details
+📡 Section response for black-star-detail/Model Details: 200
+✅ Section loaded: black-star-detail/Model Details 23 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Models%20Section
+📡 Section response for landing-page/Models Section: 200
+✅ Section loaded: landing-page/Models Section 2 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Architecture%20Section
+📡 Section response for landing-page/Architecture Section: 200
+✅ Section loaded: landing-page/Architecture Section 7 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/bunky-detail/sections/Model%20Details
+📡 Section response for bunky-detail/Model Details: 200
+✅ Section loaded: bunky-detail/Model Details 21 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Metal%20Structure%20Section
+📡 Section response for landing-page/Metal Structure Section: 200
+✅ Section loaded: landing-page/Metal Structure Section 6 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Clean%20Modern%20Perfect%20Section
+📡 Section response for landing-page/Clean Modern Perfect Section: 200
+✅ Section loaded: landing-page/Clean Modern Perfect Section 3 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Discover%20Section
+📡 Section response for landing-page/Discover Section: 200
+✅ Section loaded: landing-page/Discover Section 5 fields
+📡 Response 200 from https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Radical%20Efficiency%20Section
+📡 Section response for landing-page/Radical Efficiency Section: 200
+✅ Section loaded: landing-page/Radical Efficiency Section 6 fields
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Move%20In%208%20Weeks%20Section",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Air%20Quality%20Section",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Secure%20%26%20Intelligent%20Section",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Sound%20Insulation%20Section",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Footer%20Section",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+❌ ❌ Fetch error on attempt 1/2: {
+  "url": "https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Hero%20Section",
+  "error": "signal is aborted without reason",
+  "name": "AbortError"
+}
+⚠️ ⏱️ Timeout on attempt 1/2
+⏳ Waiting 2000ms before retry...
+2
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Move%20In%208%20Weeks%20Section
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Air%20Quality%20Section
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Secure%20%26%20Intelligent%20Section
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Sound%20Insulation%20Section
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Footer%20Section
+🔄 Retry 2/2: https://dxmhvjyiuidbtwamsuqv.supabase.co/functions/v1/make-server-c6f59878/pages/landing-page/sections/Hero%20Section

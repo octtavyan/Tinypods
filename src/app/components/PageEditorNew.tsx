@@ -1,0 +1,920 @@
+import { useState, useEffect } from "react";
+import { supabase } from "../utils/supabase/client";
+import { publicAnonKey } from "../utils/supabase/info";
+import { API_URL } from "../utils/api-url";
+import { getSectionsDirect, kvSet, isEdgeFunctionDown, setEdgeFunctionStatus } from "../utils/supabase-direct";
+import { uploadFiles } from "../utils/storage-upload";
+import { toast } from "sonner@2.0.3";
+import { ArrowLeft, Save, Info, RefreshCw } from "lucide-react";
+import { SimpleGallery } from "./SimpleGallery";
+import { FAQEditor } from "./editors/FAQEditor";
+import { TermsEditor } from "./editors/TermsEditor";
+import { PrivacyEditor } from "./editors/PrivacyEditor";
+import { AboutEditor } from "./editors/AboutEditor";
+import { ContactEditor } from "./editors/ContactEditor";
+
+interface Section {
+  id: string;
+  pageId: string;
+  sectionName: string;
+  content: any;
+  content_en?: any;
+  content_ro?: any;
+}
+
+interface PageEditorProps {
+  pageId: string;
+  onBack: () => void;
+  onViewWebsite: () => void;
+}
+
+export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps) {
+  const [sections, setSections] = useState<Section[]>([]);
+  const [editedContent, setEditedContent] = useState<Record<string, any>>({});
+  const [editedContentRo, setEditedContentRo] = useState<Record<string, any>>({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [uploadingMedia, setUploadingMedia] = useState<Record<string, boolean>>({});
+  const [pageTitle, setPageTitle] = useState('Edit Page Content');
+  const [activeLanguage, setActiveLanguage] = useState<'en' | 'ro'>('en');
+
+  useEffect(() => {
+    loadSections();
+  }, [pageId]);
+
+  // Auto-resize all textareas after content loads
+  useEffect(() => {
+    const resizeAllTextareas = () => {
+      const textareas = document.querySelectorAll('textarea');
+      textareas.forEach((textarea) => {
+        textarea.style.height = 'auto';
+        textarea.style.height = textarea.scrollHeight + 'px';
+      });
+    };
+
+    // Resize after a short delay to ensure content is rendered
+    const timeoutId = setTimeout(resizeAllTextareas, 100);
+    return () => clearTimeout(timeoutId);
+  }, [editedContent, editedContentRo]);
+
+  const loadSections = async () => {
+    try {
+      const pageTitles: Record<string, string> = {
+        'landing-page': 'Landing Page',
+        'black-star-detail': 'Black Star Detail',
+        'bunky-detail': 'Bunky Detail',
+        'faq-page': 'FAQ Page',
+        'about-page': 'About Page',
+        'contact-page': 'Contact Page',
+        'terms-page': 'Terms & Conditions',
+        'privacy-page': 'Privacy Policy'
+      };
+      setPageTitle(pageTitles[pageId] || 'Edit Page');
+      
+      let loadedSections: Section[] = [];
+      let loadedFromEdge = false;
+      
+      // Try Edge Function first (skip if known to be down)
+      if (!isEdgeFunctionDown()) {
+        try {
+          const response = await fetch(
+            `${API_URL}/pages/${pageId}/sections`,
+            {
+              headers: {
+                Authorization: `Bearer ${publicAnonKey}`,
+              },
+            }
+          );
+
+          if (response.ok) {
+            const data = await response.json();
+            loadedSections = data.sections || [];
+            loadedFromEdge = true;
+            setEdgeFunctionStatus(true);
+            console.log('✅ Sections loaded from Edge Function:', loadedSections.length);
+          } else {
+            console.log('📦 Edge Function returned', response.status, '- using direct DB');
+            setEdgeFunctionStatus(false);
+          }
+        } catch (fetchErr) {
+          console.log('📦 Edge Function unreachable - using direct DB');
+          setEdgeFunctionStatus(false);
+        }
+      }
+      
+      // Fallback: Direct DB query
+      if (!loadedFromEdge) {
+        console.log('📦 Loading sections via direct DB for page:', pageId);
+        const dbSections = await getSectionsDirect(pageId);
+        loadedSections = dbSections.map((s: any) => ({
+          id: s.id || s._key || `${pageId}:${s.sectionName?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
+          pageId: s.pageId || pageId,
+          sectionName: s.sectionName || 'Unknown',
+          content: s.content || {},
+          content_en: s.content_en,
+          content_ro: s.content_ro,
+        }));
+        console.log('✅ Sections loaded from direct DB:', loadedSections.length);
+      }
+      
+      // Deduplicate sections by sectionName (keep last occurrence which is most recent)
+      const seen = new Map<string, number>();
+      loadedSections.forEach((s, i) => seen.set(s.sectionName, i));
+      loadedSections = loadedSections.filter((_, i) => [...seen.values()].includes(i));
+      
+      setSections(loadedSections);
+
+      // Sort landing page sections to match frontend rendering order
+      if (pageId === 'landing-page') {
+        const landingPageOrder: Record<string, number> = {
+          'Hero Section': 1,
+          'Models Section': 2,
+          'Move In 8 Weeks Section': 3,
+          'Radical Efficiency Section': 4,
+          'Clean Modern Perfect Section': 5,
+          'Metal Structure Section': 6,
+          'Air Quality Section': 7,
+          'Secure & Intelligent Section': 8,
+          'Sound Insulation Section': 9,
+          'Architecture Section': 10,
+          'Discover Section': 11,
+          'Footer Section': 12,
+        };
+        loadedSections.sort((a, b) => {
+          const orderA = landingPageOrder[a.sectionName] ?? 99;
+          const orderB = landingPageOrder[b.sectionName] ?? 99;
+          return orderA - orderB;
+        });
+        setSections([...loadedSections]);
+      }
+
+      const initialContent: Record<string, any> = {};
+      const initialContentRo: Record<string, any> = {};
+      loadedSections.forEach(section => {
+        initialContent[section.id] = section.content_en || section.content || {};
+        initialContentRo[section.id] = section.content_ro || {};
+      });
+      setEditedContent(initialContent);
+      setEditedContentRo(initialContentRo);
+    } catch (err) {
+      console.error('❌ Failed to load sections:', err);
+      toast.error("Failed to load sections");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateSectionContent = (sectionId: string, field: string, value: any) => {
+    if (activeLanguage === 'en') {
+      setEditedContent(prev => ({
+        ...prev,
+        [sectionId]: {
+          ...prev[sectionId],
+          [field]: value
+        }
+      }));
+    } else {
+      setEditedContentRo(prev => ({
+        ...prev,
+        [sectionId]: {
+          ...prev[sectionId],
+          [field]: value
+        }
+      }));
+    }
+  };
+
+  const handleMediaUpload = async (sectionId: string, field: string, files: File[]) => {
+    if (!files || files.length === 0) return;
+
+    setUploadingMedia(prev => ({ ...prev, [`${sectionId}:${field}`]: true }));
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast.error("Not authenticated");
+        return;
+      }
+
+      const uploadedFiles = await uploadFiles(files);
+      
+      const currentContent = activeLanguage === 'en' ? editedContent : editedContentRo;
+      const currentMedia = currentContent[sectionId]?.[field] || [];
+      updateSectionContent(sectionId, field, [...currentMedia, ...uploadedFiles]);
+      toast.success(`Uploaded ${uploadedFiles.length} file(s)`);
+    } catch (error) {
+      toast.error('Failed to upload files');
+    } finally {
+      setUploadingMedia(prev => ({ ...prev, [`${sectionId}:${field}`]: false }));
+    }
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast.error("Not authenticated");
+        return;
+      }
+
+      let savedCount = 0;
+      let failedCount = 0;
+
+      for (const section of sections) {
+        const contentEnToSave = editedContent[section.id];
+        const contentRoToSave = editedContentRo[section.id];
+        
+        let saved = false;
+        
+        // Try Edge Function first (skip if known to be down)
+        if (!isEdgeFunctionDown()) {
+          try {
+            const response = await fetch(
+              `${API_URL}/pages/${pageId}/sections/${section.sectionName}`,
+              {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${session.access_token}`,
+                },
+                body: JSON.stringify({
+                  content: contentEnToSave,
+                  content_ro: contentRoToSave
+                }),
+              }
+            );
+
+            if (response.ok) {
+              saved = true;
+              setEdgeFunctionStatus(true);
+            } else {
+              setEdgeFunctionStatus(false);
+            }
+          } catch (fetchErr) {
+            setEdgeFunctionStatus(false);
+          }
+        }
+        
+        // Fallback: Direct DB write
+        if (!saved) {
+          try {
+            const sectionKey = `section:${pageId}:${section.sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+            const sectionData = {
+              id: section.id,
+              pageId: pageId,
+              sectionName: section.sectionName,
+              content: contentEnToSave,
+              content_en: contentEnToSave,
+              content_ro: contentRoToSave,
+            };
+            const success = await kvSet(sectionKey, sectionData);
+            if (success) {
+              saved = true;
+              console.log('✅ Saved via direct DB:', section.sectionName);
+            }
+          } catch (dbErr) {
+            console.error('❌ Direct DB save failed for', section.sectionName, dbErr);
+          }
+        }
+        
+        if (saved) {
+          savedCount++;
+          console.log(`✅ [${savedCount}] Saved: ${section.sectionName} (keys: ${Object.keys(contentEnToSave || {}).join(', ')})`);
+        } else {
+          failedCount++;
+          console.error(`❌ FAILED to save: ${section.sectionName}`);
+        }
+      }
+
+      // Update global cache version to force all users to refresh
+      const versionSaved = await kvSet("content:version", Date.now().toString());
+      if (!versionSaved) {
+        console.error('❌ Failed to update content version');
+      }
+      await forceCacheClear(session.access_token);
+
+      if (failedCount === 0) {
+        toast.success(`✅ All ${savedCount} sections saved! Cache cleared.`, {
+          duration: 4000,
+        });
+      } else if (savedCount > 0) {
+        toast.warning(`Saved ${savedCount} sections, ${failedCount} failed. Check console for details.`);
+      } else {
+        toast.error("Failed to save changes. Check browser console (F12) for errors.");
+      }
+    } catch (err) {
+      console.error('❌ Save error:', err);
+      toast.error("Failed to save changes");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const forceCacheClear = async (accessToken?: string) => {
+    const newCacheVersion = Date.now().toString();
+    
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = accessToken || session?.access_token;
+      
+      if (!token) {
+        toast.error("Not authenticated");
+        return;
+      }
+
+      // Store in database for cross-user cache invalidation
+      await fetch(
+        `${API_URL}/cache/version`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            version: newCacheVersion
+          }),
+        }
+      );
+      
+      console.log('🔄 Global cache version updated:', newCacheVersion);
+      toast.success("🔄 Cache cleared for all users! Prices will update on next page load.", {
+        duration: 5000,
+      });
+    } catch (cacheErr) {
+      console.warn('Failed to update global cache version:', cacheErr);
+      toast.error("Failed to clear cache - please try again");
+    }
+  };
+
+  const renderField = (section: Section, fieldKey: string, fieldLabel: string, type: 'text' | 'textarea' | 'media' | 'price' = 'text') => {
+    const contentEN = editedContent[section.id] || {};
+    const contentRO = editedContentRo[section.id] || {};
+    const valueEN = contentEN?.[fieldKey] || '';
+    const valueRO = contentRO?.[fieldKey] || '';
+
+    // Create friendly labels for specific fields
+    const getFriendlyLabel = (key: string): string => {
+      const labelMap: Record<string, string> = {
+        'name': 'Model Name',
+        'baseStructurePriceVat': 'Base Structure Price (VAT included)',
+        'turnkeyPriceVat': 'Turnkey Price (VAT included)',
+        'baseStructurePrice': 'Base Structure Price (No VAT)',
+        'turnkeyPrice': 'Turnkey Price (No VAT)',
+        'specs': 'Specifications',
+        'mainImage': 'Main Image',
+        'galleryImages': 'Gallery Images',
+        'media': 'Media Gallery',
+        'tileImage': 'Landing Page Tile Image',
+      };
+      return labelMap[key] || key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1');
+    };
+
+    const displayLabel = getFriendlyLabel(fieldKey);
+
+    // Price fields - single input for both languages
+    if (type === 'price') {
+      return (
+        <div className="space-y-3">
+          <label className="text-xs text-white/60 uppercase tracking-wider">{displayLabel}</label>
+          <input
+            type="text"
+            value={valueEN}
+            onChange={(e) => {
+              const newValue = e.target.value;
+              // Update both EN and RO with the same price value
+              setEditedContent(prev => ({
+                ...prev,
+                [section.id]: { ...prev[section.id], [fieldKey]: newValue }
+              }));
+              setEditedContentRo(prev => ({
+                ...prev,
+                [section.id]: { ...prev[section.id], [fieldKey]: newValue }
+              }));
+            }}
+            className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+            placeholder="e.g., €20,000"
+          />
+        </div>
+      );
+    }
+
+    if (type === 'media') {
+      return (
+        <div className="space-y-3">
+          <label className="text-xs text-white/60 uppercase tracking-wider">{displayLabel}</label>
+          <div className="grid grid-cols-1 gap-4">
+            {/* Media is shared across languages - only show once */}
+            <SimpleGallery
+              label=""
+              value={Array.isArray(valueEN) ? valueEN : []}
+              onChange={(newImages) => {
+                // Save to EN (primary) - getLocalizedContent pulls shared media from EN
+                setEditedContent(prev => ({
+                  ...prev,
+                  [section.id]: { ...prev[section.id], [fieldKey]: newImages }
+                }));
+                // Also save to RO for consistency
+                setEditedContentRo(prev => ({
+                  ...prev,
+                  [section.id]: { ...prev[section.id], [fieldKey]: newImages }
+                }));
+              }}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    if (type === 'textarea') {
+      return (
+        <div className="space-y-3">
+          <label className="text-xs text-white/60 uppercase tracking-wider">{displayLabel}</label>
+          <div className="grid grid-cols-2 gap-4">
+            {/* EN Field */}
+            <div className="space-y-2">
+              <div className="text-xs text-blue-400">EN</div>
+              <textarea
+                value={valueEN}
+                onChange={(e) => {
+                  setEditedContent(prev => ({
+                    ...prev,
+                    [section.id]: { ...prev[section.id], [fieldKey]: e.target.value }
+                  }));
+                  // Auto-resize
+                  e.target.style.height = 'auto';
+                  e.target.style.height = e.target.scrollHeight + 'px';
+                }}
+                onInput={(e) => {
+                  // Auto-resize on input
+                  const target = e.target as HTMLTextAreaElement;
+                  target.style.height = 'auto';
+                  target.style.height = target.scrollHeight + 'px';
+                }}
+                className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors resize-none overflow-hidden"
+                rows={8}
+                placeholder={`Enter ${displayLabel.toLowerCase()}...`}
+                style={{ minHeight: '200px' }}
+              />
+            </div>
+            {/* RO Field */}
+            <div className="space-y-2">
+              <div className="text-xs text-green-400">RO</div>
+              <textarea
+                value={valueRO}
+                onChange={(e) => {
+                  setEditedContentRo(prev => ({
+                    ...prev,
+                    [section.id]: { ...prev[section.id], [fieldKey]: e.target.value }
+                  }));
+                  // Auto-resize
+                  e.target.style.height = 'auto';
+                  e.target.style.height = e.target.scrollHeight + 'px';
+                }}
+                onInput={(e) => {
+                  // Auto-resize on input
+                  const target = e.target as HTMLTextAreaElement;
+                  target.style.height = 'auto';
+                  target.style.height = target.scrollHeight + 'px';
+                }}
+                className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors resize-none overflow-hidden"
+                rows={8}
+                placeholder={`Introduceți ${displayLabel.toLowerCase()}...`}
+                style={{ minHeight: '200px' }}
+              />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-3">
+        <label className="text-xs text-white/60 uppercase tracking-wider">{displayLabel}</label>
+        <div className="grid grid-cols-2 gap-4">
+          {/* EN Field */}
+          <div className="space-y-2">
+            <div className="text-xs text-blue-400">EN</div>
+            <input
+              type="text"
+              value={valueEN}
+              onChange={(e) => setEditedContent(prev => ({
+                ...prev,
+                [section.id]: { ...prev[section.id], [fieldKey]: e.target.value }
+              }))}
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+              placeholder={`Enter ${displayLabel.toLowerCase()}...`}
+            />
+          </div>
+          {/* RO Field */}
+          <div className="space-y-2">
+            <div className="text-xs text-green-400">RO</div>
+            <input
+              type="text"
+              value={valueRO}
+              onChange={(e) => setEditedContentRo(prev => ({
+                ...prev,
+                [section.id]: { ...prev[section.id], [fieldKey]: e.target.value }
+              }))}
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+              placeholder={`Introduceți ${displayLabel.toLowerCase()}...`}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderSection = (section: Section) => {
+    const contentEN = editedContent[section.id] || {};
+    const contentRO = editedContentRo[section.id] || {};
+
+    // Special editors for FAQ, Terms, Privacy, About
+    if (section.sectionName === "FAQ Section" || pageId === "faq-page") {
+      return (
+        <FAQEditor
+          content={contentEN}
+          contentRo={contentRO}
+          onContentChange={(field, value) => {
+            setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [field]: value } }));
+          }}
+          onContentRoChange={(field, value) => {
+            setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [field]: value } }));
+          }}
+        />
+      );
+    }
+
+    if (section.sectionName === "Terms Section" || pageId === "terms-page") {
+      return <TermsEditor content={contentEN} contentRo={contentRO} onContentChange={(f, v) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))} onContentRoChange={(f, v) => setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))} />;
+    }
+
+    if (section.sectionName === "Privacy Section" || pageId === "privacy-page") {
+      return <PrivacyEditor content={contentEN} contentRo={contentRO} onContentChange={(f, v) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))} onContentRoChange={(f, v) => setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))} />;
+    }
+
+    if (section.sectionName === "About Section" || pageId === "about-page") {
+      return <AboutEditor 
+        content={contentEN} 
+        contentRo={contentRO} 
+        onContentChange={(f, v) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))} 
+        onContentRoChange={(f, v) => setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))}
+        onMediaUpload={(field, files) => handleMediaUpload(section.id, field, files)}
+        uploadingMedia={Object.fromEntries(
+          Object.entries(uploadingMedia)
+            .filter(([key]) => key.startsWith(`${section.id}:`))
+            .map(([key, value]) => [key.replace(`${section.id}:`, ''), value])
+        )}
+      />;
+    }
+
+    if (section.sectionName === "Contact Section" || pageId === "contact-page") {
+      return <ContactEditor 
+        content={contentEN} 
+        contentRo={contentRO} 
+        onContentChange={(f, v) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))} 
+        onContentRoChange={(f, v) => setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }))}
+      />;
+    }
+
+    // ── Hero Section ─────────────────────────────────────────
+    if (section.sectionName === "Hero Section") {
+      const updateEN = (f: string, v: any) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }));
+      const updateRO = (f: string, v: any) => setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }));
+      return (
+        <div className="space-y-6">
+          {/* Heading - Bilingual */}
+          <div className="space-y-3">
+            <label className="text-xs text-white/60 uppercase tracking-wider">Heading</label>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <div className="text-xs text-blue-400">EN</div>
+                <input type="text" value={contentEN.heading || ""} onChange={(e) => updateEN("heading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-green-400">RO</div>
+                <input type="text" value={contentRO.heading || ""} onChange={(e) => updateRO("heading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
+              </div>
+            </div>
+          </div>
+          {/* Subheading - Bilingual */}
+          <div className="space-y-3">
+            <label className="text-xs text-white/60 uppercase tracking-wider">Subheading</label>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <div className="text-xs text-blue-400">EN</div>
+                <input type="text" value={contentEN.subheading || ""} onChange={(e) => updateEN("subheading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs text-green-400">RO</div>
+                <input type="text" value={contentRO.subheading || ""} onChange={(e) => updateRO("subheading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
+              </div>
+            </div>
+          </div>
+          {/* Hero Background Gallery */}
+          <div className="space-y-3">
+            <label className="text-xs text-white/60 uppercase tracking-wider">Hero Background Images</label>
+            <p className="text-xs text-white/40">These images rotate as the hero background slideshow. Upload high-quality wide images (1920px+ recommended).</p>
+            <SimpleGallery
+              label=""
+              value={Array.isArray(contentEN.media) ? contentEN.media : []}
+              onChange={(newMedia) => {
+                // Media is shared across languages
+                updateEN("media", newMedia);
+                updateRO("media", newMedia);
+              }}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    // ── Models Section ───────────────────────────────────────
+    if (section.sectionName === "Models Section") {
+      const updateEN = (f: string, v: any) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }));
+      const updateRO = (f: string, v: any) => setEditedContentRo(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }));
+      const updateNestedEN = (parent: string, field: string, val: any) => {
+        setEditedContent(prev => ({
+          ...prev,
+          [section.id]: {
+            ...prev[section.id],
+            [parent]: { ...prev[section.id]?.[parent], [field]: val }
+          }
+        }));
+      };
+      const updateNestedRO = (parent: string, field: string, val: any) => {
+        setEditedContentRo(prev => ({
+          ...prev,
+          [section.id]: {
+            ...prev[section.id],
+            [parent]: { ...prev[section.id]?.[parent], [field]: val }
+          }
+        }));
+      };
+
+      const renderModelEditor = (modelKey: string, label: string) => {
+        const modelEN = contentEN[modelKey] || {};
+        const modelRO = contentRO[modelKey] || {};
+        return (
+          <div className="bg-[#111827] border border-[#1e293b] rounded-lg p-5 space-y-5">
+            <h3 className="text-sm text-white/80 uppercase tracking-wider flex items-center gap-2">
+              <div className="w-1 h-5 bg-blue-500 rounded-full" />
+              {label}
+            </h3>
+            {/* Tile Image */}
+            <div className="space-y-2">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Tile Image (Landing Page)</label>
+              <p className="text-xs text-white/40">This image appears on the landing page model card.</p>
+              <SimpleGallery
+                label=""
+                value={Array.isArray(modelEN.image) ? modelEN.image : (Array.isArray(modelEN.images) ? modelEN.images : [])}
+                onChange={(imgs) => {
+                  updateNestedEN(modelKey, "image", imgs);
+                  updateNestedRO(modelKey, "image", imgs);
+                }}
+                maxItems={1}
+              />
+            </div>
+            {/* Name */}
+            <div className="space-y-2">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Name</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <div className="text-xs text-blue-400">EN</div>
+                  <input type="text" value={modelEN.name || ""} onChange={(e) => updateNestedEN(modelKey, "name", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs text-green-400">RO</div>
+                  <input type="text" value={modelRO.name || ""} onChange={(e) => updateNestedRO(modelKey, "name", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                </div>
+              </div>
+            </div>
+            {/* Price */}
+            <div className="space-y-2">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Base Structure Price (VAT incl.)</label>
+              <input type="text" value={modelEN.baseStructurePriceVat || ""} onChange={(e) => { updateNestedEN(modelKey, "baseStructurePriceVat", e.target.value); updateNestedRO(modelKey, "baseStructurePriceVat", e.target.value); }} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" placeholder="e.g., €20,000" />
+            </div>
+            {/* Size */}
+            <div className="space-y-2">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Size</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <div className="text-xs text-blue-400">EN</div>
+                  <input type="text" value={modelEN.size || ""} onChange={(e) => updateNestedEN(modelKey, "size", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs text-green-400">RO</div>
+                  <input type="text" value={modelRO.size || ""} onChange={(e) => updateNestedRO(modelKey, "size", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                </div>
+              </div>
+            </div>
+            {/* Dimensions */}
+            <div className="space-y-2">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Dimensions</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <div className="text-xs text-blue-400">EN</div>
+                  <input type="text" value={modelEN.dimensions || ""} onChange={(e) => updateNestedEN(modelKey, "dimensions", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs text-green-400">RO</div>
+                  <input type="text" value={modelRO.dimensions || ""} onChange={(e) => updateNestedRO(modelKey, "dimensions", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                </div>
+              </div>
+            </div>
+            {/* Description */}
+            <div className="space-y-2">
+              <label className="text-xs text-white/60 uppercase tracking-wider">Description</label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <div className="text-xs text-blue-400">EN</div>
+                  <textarea value={modelEN.description || ""} onChange={(e) => updateNestedEN(modelKey, "description", e.target.value)} rows={3} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] resize-none" />
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs text-green-400">RO</div>
+                  <textarea value={modelRO.description || ""} onChange={(e) => updateNestedRO(modelKey, "description", e.target.value)} rows={3} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] resize-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      return (
+        <div className="space-y-6">
+          {renderModelEditor("model1", "Model 1 — Black Star")}
+          {renderModelEditor("model2", "Model 2 — Bunkie")}
+        </div>
+      );
+    }
+
+    // Define priority order for fields (prices first, then name, then media, then rest)
+    const fieldPriority: Record<string, number> = {
+      'baseStructurePriceVat': 1,
+      'turnkeyPriceVat': 2,
+      'name': 3,
+      'tileImage': 4,
+      'galleryImages': 5,
+      'specs': 6,
+    };
+
+    // Sort keys by priority
+    const sortedKeys = Object.keys(contentEN || {}).sort((a, b) => {
+      const priorityA = fieldPriority[a] || 100;
+      const priorityB = fieldPriority[b] || 100;
+      return priorityA - priorityB;
+    });
+
+    // Generic field renderer - check EN content for field types
+    return (
+      <div className="space-y-6">
+        {/* Price Fields Section - Highlighted */}
+        {(contentEN.baseStructurePriceVat || contentEN.turnkeyPriceVat) && (
+          <div className="bg-[#1e3a5f]/20 border border-[#2563eb]/40 rounded-lg p-4">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-1 h-6 bg-[#4f46e5] rounded-full"></div>
+              <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Pricing Configuration</h3>
+            </div>
+            <div className="space-y-4">
+              {contentEN.baseStructurePriceVat !== undefined && renderField(section, 'baseStructurePriceVat', 'baseStructurePriceVat', 'price')}
+              {contentEN.turnkeyPriceVat !== undefined && renderField(section, 'turnkeyPriceVat', 'turnkeyPriceVat', 'price')}
+            </div>
+            <p className="text-xs text-white/40 mt-3 italic">
+              ⚠️ These prices are used throughout the system: detail pages, contact modal, and lead forms.
+            </p>
+          </div>
+        )}
+
+        {/* Other Fields */}
+        <div className="space-y-4">
+          {sortedKeys.map(key => {
+            // Skip price fields (already rendered above)
+            if (key === 'baseStructurePriceVat' || key === 'turnkeyPriceVat') {
+              return null;
+            }
+
+            // Skip deprecated price fields without VAT
+            if (key === 'baseStructurePrice' || key === 'turnkeyPrice') {
+              return null;
+            }
+
+            // Skip mainImage (deprecated - gallery images are used instead)
+            if (key === 'mainImage') {
+              return null;
+            }
+
+            // Skip tileImage on detail pages (managed in Landing Page → Models Section)
+            if (key === 'tileImage') {
+              return null;
+            }
+
+            // Skip other deprecated/old price-related fields
+            if (
+              key === 'priceVat' || 
+              key === 'price_vat' || 
+              key === 'turnkeyItems' ||
+              key === 'turnkey_items' ||
+              key === 'baseStructureItems' ||
+              key === 'base_structure_items' ||
+              key === 'price' ||  // Hide "price" field (no VAT)
+              key === 'Price' ||  // Hide "Price" field (capitalized)
+              key.toLowerCase() === 'price' ||  // Hide any case variation of "price"
+              key.toLowerCase().includes('pricevat') ||
+              key.toLowerCase().includes('price_vat') ||
+              key.toLowerCase().includes('novat') ||
+              key.toLowerCase().includes('no_vat')
+            ) {
+              return null;
+            }
+
+            const value = contentEN[key];
+            
+            // Check if it's an array (media gallery)
+            if (Array.isArray(value)) {
+              return <div key={key}>{renderField(section, key, key, 'media')}</div>;
+            }
+            
+            // Check if it's a media field by name
+            if (key === 'media' || key === 'image' || key.includes('Image') || key.includes('image')) {
+              return <div key={key}>{renderField(section, key, key, 'media')}</div>;
+            }
+            
+            // Long text = textarea
+            if (typeof value === 'string' && value.length > 100) {
+              return <div key={key}>{renderField(section, key, key, 'textarea')}</div>;
+            }
+            
+            // Short text = input
+            if (typeof value === 'string') {
+              return <div key={key}>{renderField(section, key, key, 'text')}</div>;
+            }
+            
+            return null;
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0a0e1a] flex items-center justify-center">
+        <div className="text-white">Loading...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#0a0e1a]">
+      {/* Header */}
+      <div className="border-b border-[#1a1f2e] bg-[#0f1419]">
+        <div className="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={onBack}
+              className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Dashboard
+            </button>
+            <h1 className="text-xl font-semibold text-white">{pageTitle}</h1>
+          </div>
+          <button
+            onClick={handleSave}
+            disabled={saving}
+            className="flex items-center gap-2 px-6 py-2 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm font-medium transition-colors"
+          >
+            <Save className="w-4 h-4" />
+            {saving ? 'Saving...' : 'Save All Changes'}
+          </button>
+        </div>
+      </div>
+
+      {/* Side-by-side Bilingual Editor Notice */}
+      <div className="max-w-[1400px] mx-auto px-6 py-4">
+        <div className="bg-[#1e3a5f]/30 border border-[#2563eb]/30 rounded-lg p-4 flex items-start gap-3">
+          <Info className="w-5 h-5 text-[#60a5fa] flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm text-white/90 leading-relaxed">
+              <strong>Side-by-side Bilingual Editor (SSBEE)</strong>
+            </p>
+            <p className="text-xs text-white/60 mt-1">
+              Edit content in both English (EN) and Romanian (RO) at the same time. Fields are displayed side-by-side for easy translation. Both language versions are saved together when you click "Save All Changes".
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Content Sections */}
+      <div className="max-w-[1400px] mx-auto px-6 pb-12 space-y-6">
+        {sections.map((section, index) => (
+          <div key={`${section.sectionName}-${index}`} className="bg-[#0f1419] border border-[#1a1f2e] rounded-lg p-6">
+            <h2 className="text-lg font-semibold text-white mb-4">{section.sectionName}</h2>
+            {renderSection(section)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

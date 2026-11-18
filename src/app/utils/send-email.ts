@@ -1,0 +1,418 @@
+/**
+ * Email sending utility with reliable fallback
+ * 
+ * Strategy:
+ * 1. Save lead to Supabase kv_store as `lead:*` key (guaranteed to work via direct DB)
+ *    — This ensures LeadsManagement can always find the lead.
+ * 2. Attempt to send email via Edge Function → Resend (best-effort)
+ * 3. Return success if at least the DB save worked
+ * 
+ * This ensures no form submissions are ever lost, even when the Edge Function
+ * is unavailable (404s). The saved leads appear instantly in LeadsManagement.
+ */
+import { supabase } from "./supabase/client";
+import { API_URL } from "./api-url";
+import { publicAnonKey } from "./supabase/info";
+import { isEdgeFunctionDown, resetEdgeFunctionStatus, setEdgeFunctionStatus } from "./supabase-direct";
+
+const TABLE = "kv_store_c6f59878";
+const ADMIN_EMAIL = "octavian.dumitrescu@gmail.com";
+
+// ── Diagnostic logging stored in memory for admin panel ──
+const MAX_LOGS = 50;
+const _diagnosticLogs: Array<{ timestamp: string; level: string; message: string; details?: any }> = [];
+
+function diagLog(level: "info" | "warn" | "error", message: string, details?: any) {
+  const entry = { timestamp: new Date().toISOString(), level, message, details };
+  _diagnosticLogs.unshift(entry);
+  if (_diagnosticLogs.length > MAX_LOGS) _diagnosticLogs.length = MAX_LOGS;
+  if (level === "error") console.error(`[send-email] ${message}`, details || "");
+  else if (level === "warn") console.warn(`[send-email] ${message}`, details || "");
+  else console.log(`[send-email] ${message}`, details || "");
+}
+
+/** Returns recent diagnostic logs for the admin panel */
+export function getEmailDiagnosticLogs() {
+  return [..._diagnosticLogs];
+}
+
+/** 
+ * Test the Edge Function connectivity and email config.
+ * Returns a detailed diagnostic report.
+ */
+export async function runEmailDiagnostics(): Promise<{
+  edgeFunctionUrl: string;
+  healthCheck: { ok: boolean; status?: number; body?: string; error?: string };
+  emailConfigCheck: { ok: boolean; status?: number; body?: any; error?: string };
+  sendTestEmail: { ok: boolean; status?: number; body?: any; error?: string };
+}> {
+  // Reset cached Edge Function status so we always do a fresh probe
+  resetEdgeFunctionStatus();
+  
+  const baseUrl = API_URL;
+  const results: any = {
+    edgeFunctionUrl: baseUrl,
+    healthCheck: { ok: false },
+    emailConfigCheck: { ok: false },
+    sendTestEmail: { ok: false },
+  };
+
+  // 1. Health check
+  try {
+    diagLog("info", "Running health check...", { url: `${baseUrl}/health` });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(`${baseUrl}/health`, {
+      headers: { Authorization: `Bearer ${publicAnonKey}` },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    const body = await res.text().catch(() => "");
+    results.healthCheck = { ok: res.ok, status: res.status, body };
+    diagLog(res.ok ? "info" : "error", `Health check: ${res.status}`, body);
+  } catch (err: any) {
+    results.healthCheck = { ok: false, error: err.message };
+    diagLog("error", "Health check failed", err.message);
+  }
+
+  // 2. Email config check
+  try {
+    diagLog("info", "Checking email config...", { url: `${baseUrl}/test-email-config` });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(`${baseUrl}/test-email-config`, {
+      headers: { Authorization: `Bearer ${publicAnonKey}` },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    const body = await res.json().catch(() => ({}));
+    results.emailConfigCheck = { ok: res.ok, status: res.status, body };
+    diagLog(res.ok ? "info" : "error", `Email config check: ${res.status}`, body);
+  } catch (err: any) {
+    results.emailConfigCheck = { ok: false, error: err.message };
+    diagLog("error", "Email config check failed", err.message);
+  }
+
+  // 3. Send a real test email
+  try {
+    diagLog("info", "Sending test email...", { url: `${baseUrl}/send-email`, to: ADMIN_EMAIL });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    const res = await fetch(`${baseUrl}/send-email`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${publicAnonKey}`,
+      },
+      body: JSON.stringify({
+        to: ADMIN_EMAIL,
+        subject: `🔧 TINYPODS Diagnostic Test — ${new Date().toLocaleString("en-GB", { timeZone: "Europe/Bucharest" })}`,
+        html: `<div style="font-family:Arial,sans-serif;padding:20px;"><h2 style="color:#FE4747;">Email Diagnostics Test</h2><p>If you see this email, the Edge Function → Resend pipeline is working correctly.</p><p>Sent at: ${new Date().toISOString()}</p></div>`,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    const body = await res.json().catch(() => ({}));
+    results.sendTestEmail = { ok: res.ok, status: res.status, body };
+    
+    if (res.ok) {
+      setEdgeFunctionStatus(true);
+      diagLog("info", "✅ Test email sent successfully!", body);
+    } else {
+      diagLog("error", `Test email failed: ${res.status}`, body);
+      if (res.status === 404) {
+        setEdgeFunctionStatus(false);
+        diagLog("error", "404 = Edge Function NOT DEPLOYED. Deploy it from Supabase Dashboard → Edge Functions.");
+      }
+    }
+  } catch (err: any) {
+    results.sendTestEmail = { ok: false, error: err.message };
+    diagLog("error", "Test email call failed", err.message);
+    setEdgeFunctionStatus(false);
+  }
+
+  return results;
+}
+
+interface ContactSubmission {
+  name: string;
+  email: string;
+  phone?: string;
+  location?: string;
+  type?: string;
+  message?: string;
+  modelName?: string;
+  configuration?: string;
+}
+
+interface SendEmailResult {
+  success: boolean;
+  emailSent: boolean;
+  dataSaved: boolean;
+  error?: string;
+}
+
+/**
+ * Generates a unique lead ID for storing in the KV store
+ * Uses `lead:` prefix so LeadsManagement can find it via kvGetByPrefix('lead:')
+ */
+function generateLeadId(): string {
+  const timestamp = Date.now();
+  const random = Math.random().toString(36).substring(2, 8);
+  return `lead:${timestamp}-${random}`;
+}
+
+/**
+ * Build a Lead object matching the LeadsManagement interface
+ */
+function buildLead(
+  source: "configure" | "contact",
+  data: ContactSubmission
+): { id: string; lead: Record<string, any> } {
+  const id = generateLeadId();
+  const lead = {
+    id,
+    name: data.name,
+    email: data.email,
+    phone: data.phone || "",
+    location: data.location || "",
+    additionalInfo: data.message || "",
+    modelName: data.modelName || (source === "contact" ? "General Inquiry" : "Not specified"),
+    configuration: data.configuration || "N/A",
+    submittedAt: new Date().toISOString(),
+    emailSent: false,
+    status: "new" as const,
+    source,
+  };
+  return { id, lead };
+}
+
+/**
+ * Save lead to the kv_store table (direct Supabase insert)
+ * Stored under `lead:*` key so LeadsManagement picks it up.
+ */
+async function saveLead(
+  id: string,
+  lead: Record<string, any>
+): Promise<boolean> {
+  try {
+    const { error } = await supabase
+      .from(TABLE)
+      .upsert({ key: id, value: lead }, { onConflict: "key" });
+
+    if (error) {
+      console.error("[send-email] DB save failed:", error.message);
+      return false;
+    }
+
+    console.log(`[send-email] ✅ Lead saved: ${id}`);
+    return true;
+  } catch (err) {
+    console.error("[send-email] DB save exception:", err);
+    return false;
+  }
+}
+
+/**
+ * Mark a lead as email-sent in the DB
+ */
+async function markEmailSent(id: string, lead: Record<string, any>): Promise<void> {
+  try {
+    await supabase
+      .from(TABLE)
+      .upsert({ key: id, value: { ...lead, emailSent: true } }, { onConflict: "key" });
+  } catch {
+    // Non-critical, just log
+    console.warn("[send-email] Could not mark email as sent for", id);
+  }
+}
+
+/**
+ * Build HTML email body for a lead notification
+ */
+function buildEmailHtml(data: ContactSubmission, source: "configure" | "contact"): string {
+  const title = source === "configure"
+    ? "New Configuration Request from Tinypods Website"
+    : "New Contact Message from Tinypods Website";
+
+  return `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+      <div style="background: #060606; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
+        <h2 style="margin: 0; color: #FE4747;">${title}</h2>
+      </div>
+      <div style="background: #f9f9f9; padding: 20px; border: 1px solid #e0e0e0; border-radius: 0 0 8px 8px;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333; width: 140px;">Name:</td>
+            <td style="padding: 8px 0; color: #555;">${data.name}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333;">Email:</td>
+            <td style="padding: 8px 0; color: #555;"><a href="mailto:${data.email}">${data.email}</a></td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333;">Phone:</td>
+            <td style="padding: 8px 0; color: #555;"><a href="tel:${data.phone || ''}">${data.phone || "Not provided"}</a></td>
+          </tr>
+          ${data.location ? `
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333;">Location:</td>
+            <td style="padding: 8px 0; color: #555;">${data.location}</td>
+          </tr>` : ""}
+          ${data.modelName && data.modelName !== "Not specified" ? `
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333;">Model:</td>
+            <td style="padding: 8px 0; color: #555;">${data.modelName}</td>
+          </tr>` : ""}
+          ${data.configuration && data.configuration !== "N/A" && data.configuration !== "Not specified" ? `
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333;">Configuration:</td>
+            <td style="padding: 8px 0; color: #555;">${data.configuration}</td>
+          </tr>` : ""}
+          ${data.message ? `
+          <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #333; vertical-align: top;">Message:</td>
+            <td style="padding: 8px 0; color: #555; white-space: pre-wrap;">${data.message}</td>
+          </tr>` : ""}
+        </table>
+        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;">
+        <p style="font-size: 12px; color: #999; margin: 0;">
+          Received at: ${new Date().toLocaleString("en-GB", { timeZone: "Europe/Bucharest" })} (Bucharest time)
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * Attempt to send email via Edge Function → Resend
+ * Sends the properly formatted {to, subject, html} payload that the endpoint expects.
+ * 
+ * If the Edge Function is known to be down, resets the status every 5 minutes
+ * to allow a retry (the TTL in supabase-direct handles this).
+ */
+async function sendViaEdgeFunction(
+  data: ContactSubmission,
+  source: "configure" | "contact"
+): Promise<boolean> {
+  // Skip if we already know the Edge Function is down
+  if (isEdgeFunctionDown()) {
+    diagLog("warn", "Edge Function known to be down, skipping email attempt");
+    return false;
+  }
+
+  try {
+    const subject = source === "configure"
+      ? `🏠 New Config Request: ${data.modelName || "Unknown"} — ${data.name}`
+      : `📩 New Contact: ${data.name}`;
+
+    const html = buildEmailHtml(data, source);
+
+    diagLog("info", `Sending ${source} email...`, { to: ADMIN_EMAIL, url: `${API_URL}/send-email` });
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000); // 10s timeout
+
+    const response = await fetch(`${API_URL}/send-email`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${publicAnonKey}`,
+      },
+      body: JSON.stringify({
+        to: ADMIN_EMAIL,
+        subject,
+        html,
+      }),
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeout);
+
+    if (!response.ok) {
+      const text = await response.text().catch(() => "");
+      diagLog("error", `Edge Function returned ${response.status}`, text);
+      
+      // Mark down on 404 (not deployed) or 500+ (server error)
+      if (response.status === 404 || response.status >= 500) {
+        setEdgeFunctionStatus(false);
+      }
+      return false;
+    }
+
+    // Edge Function is working! Mark it as up.
+    setEdgeFunctionStatus(true);
+    diagLog("info", "Email sent via Edge Function → Resend");
+    return true;
+  } catch (err: any) {
+    diagLog("error", "Edge Function call failed", err?.message || String(err));
+    setEdgeFunctionStatus(false);
+    return false;
+  }
+}
+
+/**
+ * Send a configure/quote request email (from ContactModal)
+ * 
+ * Saves lead to DB first (reliable), then attempts Edge Function email delivery.
+ */
+export async function sendConfigureRequest(
+  data: ContactSubmission
+): Promise<SendEmailResult> {
+  const { id, lead } = buildLead("configure", data);
+
+  // Step 1: Save lead to database (reliable — shows in LeadsManagement)
+  const dataSaved = await saveLead(id, lead);
+
+  // Step 2: Reset Edge Function status so we always try sending email
+  // (the function is now confirmed deployed)
+  resetEdgeFunctionStatus();
+
+  // Step 3: Attempt email via Edge Function → Resend (best-effort)
+  const emailSent = await sendViaEdgeFunction(data, "configure");
+
+  // Step 4: Update lead if email was sent
+  if (emailSent && dataSaved) {
+    await markEmailSent(id, lead);
+  }
+
+  return {
+    success: dataSaved,
+    emailSent,
+    dataSaved,
+    error: !dataSaved ? "Failed to save submission" : undefined,
+  };
+}
+
+/**
+ * Send a general contact form email (from ContactPage)
+ * 
+ * Saves lead to DB first (reliable), then attempts Edge Function email delivery.
+ */
+export async function sendContactMessage(
+  data: ContactSubmission
+): Promise<SendEmailResult> {
+  const { id, lead } = buildLead("contact", data);
+
+  // Step 1: Save lead to database (reliable — shows in LeadsManagement)
+  const dataSaved = await saveLead(id, lead);
+
+  // Step 2: Reset Edge Function status so we always try sending email
+  // (the function is now confirmed deployed)
+  resetEdgeFunctionStatus();
+
+  // Step 3: Attempt email via Edge Function → Resend (best-effort)
+  const emailSent = await sendViaEdgeFunction(data, "contact");
+
+  // Step 4: Update lead if email was sent
+  if (emailSent && dataSaved) {
+    await markEmailSent(id, lead);
+  }
+
+  return {
+    success: dataSaved,
+    emailSent,
+    dataSaved,
+    error: !dataSaved ? "Failed to save submission" : undefined,
+  };
+}

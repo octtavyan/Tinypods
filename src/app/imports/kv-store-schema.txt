@@ -1,0 +1,151 @@
+create table public.kv_store_c6f59878 (
+  key text not null,
+  value jsonb not null,
+  constraint kv_store_c6f59878_pkey primary key (key)
+) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx15 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx16 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx17 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx18 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx19 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx20 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx21 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx22 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx23 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx24 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx25 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx26 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx27 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx28 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx29 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx30 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx31 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx32 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx33 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx34 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx35 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx36 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx37 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx38 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx39 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx40 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx41 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx42 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx43 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx44 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx1 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx2 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx3 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx4 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx5 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx6 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx7 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx8 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx9 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx10 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx11 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx12 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx13 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx14 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx45 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx46 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx47 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx48 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx49 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx50 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx51 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx52 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx53 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx54 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx55 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx56 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx57 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx58 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx59 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx60 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx61 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx62 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx63 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx64 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx65 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx66 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx67 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx68 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx69 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx70 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx71 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
+
+create index IF not exists kv_store_c6f59878_key_idx72 on public.kv_store_c6f59878 using btree (key text_pattern_ops) TABLESPACE pg_default;
