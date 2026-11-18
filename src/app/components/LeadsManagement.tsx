@@ -301,6 +301,44 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
     }
   };
 
+  const handleToggleOptOutAll = async (next: boolean) => {
+    const targets = leads.filter(l => !!l.optedOut !== next);
+    if (targets.length === 0) return;
+    if (!window.confirm(
+      next
+        ? `Mark all ${targets.length} lead${targets.length === 1 ? '' : 's'} as opted-out from broadcasts?`
+        : `Opt all ${targets.length} lead${targets.length === 1 ? '' : 's'} back in to broadcasts?`
+    )) return;
+
+    const optedOutAt = next ? new Date().toISOString() : undefined;
+    let failed = 0;
+    const updatedIds = new Set<string>();
+
+    for (const lead of targets) {
+      try {
+        const existing = await kvGet(lead.id);
+        if (!existing) { failed++; continue; }
+        const success = await kvSet(lead.id, { ...existing, optedOut: next, optedOutAt });
+        if (success) updatedIds.add(lead.id);
+        else failed++;
+      } catch {
+        failed++;
+      }
+    }
+
+    setLeads(prev => prev.map(l =>
+      updatedIds.has(l.id) ? { ...l, optedOut: next, optedOutAt } : l
+    ));
+
+    if (failed === 0) {
+      toast.success(next ? `Opted out ${updatedIds.size} lead${updatedIds.size === 1 ? '' : 's'}` : `Opted in ${updatedIds.size} lead${updatedIds.size === 1 ? '' : 's'}`);
+    } else if (updatedIds.size === 0) {
+      toast.error(`Failed to update ${failed} lead${failed === 1 ? '' : 's'}`);
+    } else {
+      toast.warning(`Updated ${updatedIds.size}, failed ${failed}`);
+    }
+  };
+
   const handleToggleOptOut = async (id: string, next: boolean) => {
     try {
       const existingLead = await kvGet(id);
@@ -567,7 +605,25 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                       className="w-[60px] text-center px-2 py-4 text-sm font-medium text-gray-400"
                       title="Opt out of broadcast emails"
                     >
-                      Opt-out
+                      <div className="flex flex-col items-center gap-1">
+                        <input
+                          type="checkbox"
+                          aria-label="Toggle opt-out for all leads"
+                          title={leads.every(l => l.optedOut)
+                            ? 'Click to opt all leads back in'
+                            : 'Click to opt all leads out of broadcasts'}
+                          checked={leads.length > 0 && leads.every(l => l.optedOut)}
+                          ref={(el) => {
+                            if (el) {
+                              const optedCount = leads.filter(l => l.optedOut).length;
+                              el.indeterminate = optedCount > 0 && optedCount < leads.length;
+                            }
+                          }}
+                          onChange={(e) => handleToggleOptOutAll(e.target.checked)}
+                          className="w-4 h-4 accent-red-500 cursor-pointer"
+                        />
+                        <span className="text-[10px] uppercase tracking-wider">Opt-out</span>
+                      </div>
                     </th>
                     <th className="text-left px-6 py-4 text-sm font-medium text-gray-400">Name</th>
                     <th className="text-left px-6 py-4 text-sm font-medium text-gray-400">Email/Phone</th>
