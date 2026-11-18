@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense, startTransition } from "react";
+import { useState, useEffect } from "react";
 import { LandingPage } from "./components/LandingPage";
 import { ModelDetailPage } from "./components/ModelDetailPage";
 import { ContactPage } from "./components/ContactPage";
@@ -8,31 +8,18 @@ import { TermsPage } from "./components/TermsPage";
 import { PrivacyPage } from "./components/PrivacyPage";
 import { WhatsAppButton } from "./components/WhatsAppButton";
 import { Toaster } from "./components/ui/sonner";
-import { LoadingSpinner } from "./components/LoadingSpinner";
 import { ResourceHints } from "./components/ResourceHints";
 import { supabase } from "./utils/supabase/client";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ModelPricesProvider } from "./contexts/ModelPricesContext";
 import { checkAndClearCache } from "./utils/cache-version";
 import { warmupEdgeFunction } from "./utils/cms-data";
-import LeadsManagement from "./components/LeadsManagement"; // DIRECT IMPORT - NOT LAZY
-
-// Meta Pixel type declarations
-declare global {
-  interface Window {
-    fbq: any;
-    _fbq: any;
-    hj: any;
-    _hjSettings: any;
-  }
-}
-
-// Lazy load admin components
-const LoginPage = lazy(() => import("./components/LoginPage").then(m => ({ default: m.LoginPage })));
-const SignupPage = lazy(() => import("./components/SignupPage").then(m => ({ default: m.SignupPage })));
-const AdminDashboard = lazy(() => import("./components/AdminDashboard").then(m => ({ default: m.AdminDashboard })));
-const PageEditor = lazy(() => import("./components/PageEditorNew").then(m => ({ default: m.PageEditorNew })));
-const SupabaseConnectionTest = lazy(() => import("./components/SupabaseConnectionTest").then(m => ({ default: m.SupabaseConnectionTest })));
+import LeadsManagement from "./components/LeadsManagement";
+import { LoginPage } from "./components/LoginPage";
+import { SignupPage } from "./components/SignupPage";
+import { AdminDashboard } from "./components/AdminDashboard";
+import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
+import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
 
 type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest";
 
@@ -44,9 +31,7 @@ export default function App() {
 
   // Wrap setView in startTransition to avoid suspense errors with lazy components
   const changeView = (newView: View) => {
-    startTransition(() => {
-      setView(newView);
-    });
+    setView(newView);
   };
 
   // 🚀 AUTOMATIC CACHE CLEARING ON VERSION CHANGE
@@ -402,23 +387,17 @@ export default function App() {
       // Handle token refresh errors
       if (event === 'TOKEN_REFRESHED' && !session) {
         await supabase.auth.signOut();
-        startTransition(() => {
-          setIsAuthenticated(false);
-        });
+        setIsAuthenticated(false);
         if (view !== "public") {
           changeView("login");
         }
       } else if (event === 'SIGNED_OUT') {
-        startTransition(() => {
-          setIsAuthenticated(false);
-        });
+        setIsAuthenticated(false);
         if (view !== "public") {
           changeView("login");
         }
       } else {
-        startTransition(() => {
-          setIsAuthenticated(!!session);
-        });
+        setIsAuthenticated(!!session);
         if (!session && view !== "public") {
           changeView("login");
         }
@@ -463,73 +442,71 @@ export default function App() {
         {/* WhatsApp Button - Show on public pages only */}
         {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
-        <Suspense fallback={<LoadingSpinner />}>
-          {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
-          {view === "faq" && <FAQPage />}
-          {view === "about" && <AboutPage />}
-          {view === "terms" && <TermsPage />}
-          {view === "privacy" && <PrivacyPage />}
-          {view === "login" && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
-          {view === "signup" && (
-            <SignupPage 
-              onSignupSuccess={() => changeView("login")}
-              onBackToLogin={() => changeView("login")}
-            />
-          )}
-          {/* Protected Routes - Only render if authenticated */}
-          {view === "dashboard" && isAuthenticated && (
-            <AdminDashboard 
-              onLogout={handleLogout} 
-              onEditPage={handleEditPage}
-              onViewWebsite={handleViewWebsite}
-              onViewLeads={() => changeView("leads")}
-            />
-          )}
-          {view === "dashboard" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
-          {view === "editor" && editingPageId && isAuthenticated && (
-            <PageEditor 
-              pageId={editingPageId} 
-              onBack={handleBackToDashboard}
-              onViewWebsite={handleViewWebsite}
-            />
-          )}
-          {view === "editor" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
-          {view === "modelDetail" && modelIdFromUrl && (
-            <ModelDetailPage modelId={modelIdFromUrl} />
-          )}
-          {view === "leads" && isAuthenticated && (
-            <LeadsManagement 
-              onBack={handleBackToDashboard}
-              onViewWebsite={handleViewWebsite}
-              onLogout={handleLogout}
-            />
-          )}
-          {view === "leads" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
-          {view === "contact" && <ContactPage />}
-          {view === "connectionTest" && (
-            <SupabaseConnectionTest />
-          )}
-        </Suspense>
+        {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
+        {view === "faq" && <FAQPage />}
+        {view === "about" && <AboutPage />}
+        {view === "terms" && <TermsPage />}
+        {view === "privacy" && <PrivacyPage />}
+        {view === "login" && (
+          <LoginPage 
+            onLoginSuccess={handleLoginSuccess} 
+            onSignupClick={() => changeView("signup")}
+          />
+        )}
+        {view === "signup" && (
+          <SignupPage 
+            onSignupSuccess={() => changeView("login")}
+            onBackToLogin={() => changeView("login")}
+          />
+        )}
+        {/* Protected Routes - Only render if authenticated */}
+        {view === "dashboard" && isAuthenticated && (
+          <AdminDashboard 
+            onLogout={handleLogout} 
+            onEditPage={handleEditPage}
+            onViewWebsite={handleViewWebsite}
+            onViewLeads={() => changeView("leads")}
+          />
+        )}
+        {view === "dashboard" && !isAuthenticated && (
+          <LoginPage 
+            onLoginSuccess={handleLoginSuccess} 
+            onSignupClick={() => changeView("signup")}
+          />
+        )}
+        {view === "editor" && editingPageId && isAuthenticated && (
+          <PageEditor 
+            pageId={editingPageId} 
+            onBack={handleBackToDashboard}
+            onViewWebsite={handleViewWebsite}
+          />
+        )}
+        {view === "editor" && !isAuthenticated && (
+          <LoginPage 
+            onLoginSuccess={handleLoginSuccess} 
+            onSignupClick={() => changeView("signup")}
+          />
+        )}
+        {view === "modelDetail" && modelIdFromUrl && (
+          <ModelDetailPage modelId={modelIdFromUrl} />
+        )}
+        {view === "leads" && isAuthenticated && (
+          <LeadsManagement 
+            onBack={handleBackToDashboard}
+            onViewWebsite={handleViewWebsite}
+            onLogout={handleLogout}
+          />
+        )}
+        {view === "leads" && !isAuthenticated && (
+          <LoginPage 
+            onLoginSuccess={handleLoginSuccess} 
+            onSignupClick={() => changeView("signup")}
+          />
+        )}
+        {view === "contact" && <ContactPage />}
+        {view === "connectionTest" && (
+          <SupabaseConnectionTest />
+        )}
         <ResourceHints />
       </ModelPricesProvider>
     </LanguageProvider>
