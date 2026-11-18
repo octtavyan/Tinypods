@@ -12,6 +12,7 @@ import {
 } from "../utils/backup";
 import { CacheTestPanel } from "./CacheTestPanel";
 import { applyContentUpdate } from "../utils/contentUpdate";
+import { fillMissingRomanian } from "../utils/fillMissingRo";
 
 /**
  * Maintenance / developer tools: full backup & restore, the hero-image fallback
@@ -42,6 +43,28 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
       console.error(e);
     } finally {
       setUpdating(false);
+    }
+  };
+
+  const [filling, setFilling] = useState(false);
+  const handleFillRo = async () => {
+    if (!window.confirm("Scan all CMS sections, models and site settings and automatically translate any missing Romanian text from English? Existing Romanian is never overwritten. A backup is saved first.")) return;
+    setFilling(true);
+    try {
+      const r = await fillMissingRomanian();
+      if (r.ok && r.translated > 0) {
+        toast.success(`Filled ${r.translated} Romanian fields in ${r.sections.length} records${r.remaining ? ` (${r.remaining} still missing)` : ""}. Backup: ${r.backupKey}`, { duration: 9000 });
+        onDataChanged?.();
+      } else if (r.ok) {
+        toast.success("Nothing to translate: Romanian is complete.");
+      } else {
+        toast.error(r.error || "Romanian fill failed");
+      }
+    } catch (e) {
+      toast.error("Romanian fill failed — check console");
+      console.error(e);
+    } finally {
+      setFilling(false);
     }
   };
 
@@ -148,6 +171,24 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
         >
           <CheckCircle2 className="w-4 h-4" />
           {updating ? "Applying..." : "Apply content update"}
+        </button>
+      </div>
+
+      <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+        <h3 className="text-white mb-1">Fill missing Romanian</h3>
+        <p className="text-white/40 text-sm mb-5">
+          Scans every CMS section, the models registry and site settings. Any English text without a Romanian version is
+          translated automatically (reviewed dictionary first, then Claude if an API key is configured, otherwise a free
+          translation service). Existing Romanian is never overwritten. A backup (backup:fill-ro:*) is saved first.
+          Review the generated Romanian afterwards.
+        </p>
+        <button
+          onClick={handleFillRo}
+          disabled={filling}
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm transition-colors"
+        >
+          <CheckCircle2 className="w-4 h-4" />
+          {filling ? "Translating..." : "Fill missing Romanian"}
         </button>
       </div>
 

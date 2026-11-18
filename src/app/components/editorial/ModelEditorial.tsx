@@ -15,8 +15,9 @@ export function profileFor(slug: string, description = "") {
 export function ModelEditorial({ slug, name, size, dimensions, description }: Props) {
   const { openQuote } = useQuote();
   const area = formatArea(size);
-  const T = useRo({ p: deepMap(profileFor(slug, description), (t) => fill(t, { name, area, dims: dimensions })), shared: SHARED_TECHNICAL, ui: UI });
-  const p = T.p;
+  // Translate the tokenised profile first, then fill {name}/{area}/{dims}.
+  const T = useRo({ p: profileFor(slug, description), shared: SHARED_TECHNICAL, ui: UI });
+  const p = deepMap(T.p, (t) => fill(t, { name, area, dims: dimensions }));
   const ui = T.ui;
   const f = (t: string) => t;
 

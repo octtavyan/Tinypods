@@ -493,7 +493,7 @@ export const UI = {
   waysToUse: "Ways to use it", spacePlanning: "Space planning", constructionComfort: "Construction and comfort",
   insulationNote: "Insulation values are material properties, not a whole-building energy rating.",
   constructionLink: "Construction and materials", configuration: "Configuration", questions: "Questions",
-  about: "About", compareAll: "Compare all models", explore: "Explore", quote: "Quote", models: "Models",
+  about: "Learn about", compareAll: "Compare all models", explore: "Explore", quote: "Quote", models: "Models",
   compareRange: "Compare the range", bestFor: "Best for", confirmedInQuote: "Confirmed in quotation",
   gallery: "Gallery", photos: "photos", viewAll: "View all photos", noPhotos: "Photos coming soon",
   howItWorks: "How it works", requestQuote: "Request a quote", exploreModels: "Explore the models",
