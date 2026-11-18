@@ -42,6 +42,7 @@ export function ContactModalV2({
   const [errors, setErrors] = useState({ name: false, email: false, phone: false });
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [phoneError, setPhoneError] = useState<string>("");
+  const [showAllTurnkey, setShowAllTurnkey] = useState(false);
 
   // Real-time phone validation
   useEffect(() => {
@@ -179,11 +180,11 @@ export function ContactModalV2({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-white rounded-2xl w-full max-w-[700px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-white rounded-2xl w-full max-w-[860px] max-h-[95vh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+        <div className="flex items-center justify-between px-4 sm:px-7 py-3 sm:py-5 border-b border-gray-100">
           <div>
-            <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] text-gray-900">
+            <h3 className="font-['Poppins:Medium',sans-serif] text-[18px] sm:text-[22px] text-gray-900">
               {t(language, "Configure your Tinypod", "Configureaza-ti tinypodul")}
             </h3>
             {/* Step indicator */}
@@ -211,12 +212,12 @@ export function ContactModalV2({
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto flex-1 p-6">
+        <div className="overflow-y-auto flex-1 p-4 sm:p-6">
           {/* Step 1 - Select Model */}
           {step === 1 && (
-            <div className="space-y-4">
-              <p className="text-gray-500 text-sm">{t(language, "Choose your model", "Alege modelul tau")}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-3 sm:space-y-4">
+              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Choose your model", "Alege modelul tau")}</p>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {[
                   { name: "Black Star", img: blackstarImage, size: "32 sqm" },
                   { name: "Bunky", img: bunkyImage, size: "18 sqm" },
@@ -231,32 +232,30 @@ export function ContactModalV2({
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
-                    <div className="aspect-[4/3] overflow-hidden bg-gray-100">
+                    <div
+                      className={`absolute top-2 right-2 z-10 w-6 h-6 rounded-full flex items-center justify-center transition-colors shadow-sm ${
+                        selectedModel === model.name
+                          ? "bg-[#16a34a]"
+                          : "bg-white/90 border border-gray-200"
+                      }`}
+                    >
+                      <Check
+                        className={`w-3.5 h-3.5 ${
+                          selectedModel === model.name ? "text-white" : "text-gray-300"
+                        }`}
+                        strokeWidth={3}
+                      />
+                    </div>
+                    <div className="aspect-[4/3] sm:aspect-[4/3] overflow-hidden bg-gray-100">
                       <OptimizedImage
                         src={model.img}
                         alt={model.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div className="p-3 flex items-center justify-between">
-                      <div>
-                        <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">{model.name === "Bunky" ? "Bunkie" : model.name}</p>
-                        <p className="text-xs text-gray-400">{model.size}</p>
-                      </div>
-                      <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                          selectedModel === model.name
-                            ? "bg-[#16a34a]"
-                            : "bg-gray-100 border border-gray-200"
-                        }`}
-                      >
-                        <Check
-                          className={`w-3.5 h-3.5 ${
-                            selectedModel === model.name ? "text-white" : "text-gray-300"
-                          }`}
-                          strokeWidth={3}
-                        />
-                      </div>
+                    <div className="p-2.5 sm:p-3 text-left">
+                      <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">{model.name === "Bunky" ? "Bunkie" : model.name}</p>
+                      <p className="text-[11px] sm:text-xs text-gray-400">{model.size}</p>
                     </div>
                   </button>
                 ))}
@@ -270,49 +269,54 @@ export function ContactModalV2({
           )}
 
           {/* Step 2 - Configuration */}
-          {step === 2 && (
-            <div className="space-y-4">
+          {step === 2 && (() => {
+            const turnkeyList = language === "en" ? turnkeyItems.en : turnkeyItems.ro;
+            const baseList = language === "en" ? baseItems.en : baseItems.ro;
+            const visibleTurnkey = showAllTurnkey ? turnkeyList : turnkeyList.slice(0, baseList.length);
+            const hasMoreTurnkey = turnkeyList.length > baseList.length;
+            return (
+            <div className="space-y-3 sm:space-y-4">
               {/* Model thumbnail */}
-              <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                <div className="w-16 h-12 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
+              <div className="flex items-center gap-3 p-2.5 sm:p-3 bg-gray-50 rounded-xl">
+                <div className="w-14 h-10 sm:w-16 sm:h-12 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
                   <OptimizedImage src={modelImage} alt={selectedModel} className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-900 font-['Poppins:Medium',sans-serif]">{selectedModel === "Bunky" ? "Bunkie" : selectedModel}</p>
+                  <p className="text-sm sm:text-base text-gray-900 font-['Poppins:Medium',sans-serif]">{selectedModel === "Bunky" ? "Bunkie" : selectedModel}</p>
                   <p className="text-xs text-gray-400">{modelSize}</p>
                 </div>
               </div>
 
-              <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
+              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Choose your configuration", "Alege configuratia")}</p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {/* Base Structure */}
               <button
                 type="button"
                 onClick={() => setSelectedConfig("base")}
-                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 flex flex-col justify-start ${
+                className={`relative w-full text-left rounded-xl border-2 p-3 sm:p-4 transition-all duration-200 flex flex-col justify-start ${
                   selectedConfig === "base" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
                 }`}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">
+                <div
+                  className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                    selectedConfig === "base"
+                      ? "bg-[#16a34a]"
+                      : "bg-white border border-gray-200"
+                  }`}
+                >
+                  <Check
+                    className={`w-3.5 h-3.5 ${selectedConfig === "base" ? "text-white" : "text-gray-300"}`}
+                    strokeWidth={3}
+                  />
+                </div>
+                <div className="mb-2 sm:mb-3 pr-8">
+                  <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">
                     {t(language, "Base Structure", "Structura de baza")}
                   </p>
-                  <div
-                    className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                      selectedConfig === "base"
-                        ? "bg-[#16a34a]"
-                        : "bg-gray-100 border border-gray-200"
-                    }`}
-                  >
-                    <Check
-                      className={`w-3.5 h-3.5 ${selectedConfig === "base" ? "text-white" : "text-gray-300"}`}
-                      strokeWidth={3}
-                    />
-                  </div>
                 </div>
-                <ul className="text-xs text-gray-500 space-y-1.5">
-                  {(language === "en" ? baseItems.en : baseItems.ro).map((item, i) => (
+                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1 sm:space-y-1.5">
+                  {baseList.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-gray-300 mt-0.5">-</span>
                       <span>{item}</span>
@@ -325,40 +329,73 @@ export function ContactModalV2({
               <button
                 type="button"
                 onClick={() => setSelectedConfig("turnkey")}
-                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 flex flex-col justify-start ${
+                className={`relative w-full text-left rounded-xl border-2 p-3 sm:p-4 transition-all duration-200 flex flex-col justify-start ${
                   selectedConfig === "turnkey" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
                 }`}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">
+                <div
+                  className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                    selectedConfig === "turnkey"
+                      ? "bg-[#16a34a]"
+                      : "bg-white border border-gray-200"
+                  }`}
+                >
+                  <Check
+                    className={`w-3.5 h-3.5 ${selectedConfig === "turnkey" ? "text-white" : "text-gray-300"}`}
+                    strokeWidth={3}
+                  />
+                </div>
+                <div className="mb-2 sm:mb-3 pr-8">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">
                       {t(language, "Turnkey", "La cheie")}
                     </p>
                     <span className="px-2 py-0.5 bg-[#060606] text-white text-[10px] rounded-full">
                       {t(language, "Popular", "Popular")}
                     </span>
                   </div>
-                  <div
-                    className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                      selectedConfig === "turnkey"
-                        ? "bg-[#16a34a]"
-                        : "bg-gray-100 border border-gray-200"
-                    }`}
-                  >
-                    <Check
-                      className={`w-3.5 h-3.5 ${selectedConfig === "turnkey" ? "text-white" : "text-gray-300"}`}
-                      strokeWidth={3}
-                    />
-                  </div>
                 </div>
-                <ul className="text-xs text-gray-500 space-y-1.5">
-                  {(language === "en" ? turnkeyItems.en : turnkeyItems.ro).map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-gray-300 mt-0.5">-</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1 sm:space-y-1.5">
+                  {/* Mobile: respect showAllTurnkey; Desktop: always show all */}
+                  <span className="contents sm:hidden">
+                    {visibleTurnkey.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-gray-300 mt-0.5">-</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </span>
+                  <span className="hidden sm:contents">
+                    {turnkeyList.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-gray-300 mt-0.5">-</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </span>
                 </ul>
+                {hasMoreTurnkey && (
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowAllTurnkey((v) => !v);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setShowAllTurnkey((v) => !v);
+                      }
+                    }}
+                    className="sm:hidden mt-2 text-[11px] text-[#060606] underline self-start cursor-pointer"
+                  >
+                    {showAllTurnkey
+                      ? t(language, "View less", "Vezi mai putin")
+                      : t(language, `View more (+${turnkeyList.length - baseList.length})`, `Vezi mai mult (+${turnkeyList.length - baseList.length})`)}
+                  </span>
+                )}
               </button>
               </div>
               {!selectedConfig && (
@@ -367,7 +404,8 @@ export function ContactModalV2({
                 </p>
               )}
             </div>
-          )}
+            );
+          })()}
 
           {/* Step 3 - Contact */}
           {step === 3 && (
@@ -385,7 +423,7 @@ export function ContactModalV2({
                 </div>
               </div>
 
-              <p className="text-gray-500 text-sm">{t(language, "Your contact details", "Datele tale de contact")}</p>
+              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Your contact details", "Datele tale de contact")}</p>
 
               <div className="space-y-3">
                 <div>
@@ -412,9 +450,9 @@ export function ContactModalV2({
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">{t(language, "Phone", "Telefon")} *</label>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 items-stretch">
                     <Select value={selectedCountryCode} onValueChange={setSelectedCountryCode}>
-                      <SelectTrigger className={`w-[110px] h-[42px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
+                      <SelectTrigger className={`w-[110px] h-[48px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
                         <SelectValue>
                           {(() => {
                             const country = getCountryByCode(selectedCountryCode);
@@ -443,7 +481,7 @@ export function ContactModalV2({
                         const value = e.target.value.replace(/[^\d\s]/g, "");
                         setFormData({ ...formData, phone: value });
                       }}
-                      className={`flex-1 px-4 py-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                      className={`flex-1 h-[48px] px-4 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
                         return country ? `${country.mobileDigits} ${t(language, "digits", "cifre")}` : t(language, "Your phone number", "Numarul tau de telefon");
@@ -460,7 +498,11 @@ export function ContactModalV2({
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#060606] transition-colors text-sm resize-none"
                     rows={3}
-                    placeholder={t(language, "Tell us more about your project...", "Spune-ne mai multe despre proiectul tau...")}
+                    placeholder={t(
+                      language,
+                      "Tell us more about your project like location, accessibility, type of land, utilities, what you plan to use the tinyhome for...",
+                      "Spune-ne mai multe despre proiectul tau, cum ar fi locatia, accesibilitatea, tipul de teren, utilitati, pentru ce planuiesti sa folosesti tinyhome-ul..."
+                    )}
                   />
                 </div>
               </div>
