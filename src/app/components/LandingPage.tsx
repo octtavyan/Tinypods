@@ -13,58 +13,8 @@ import { Header } from "./Header";
 import { useLanguage } from "../contexts/LanguageContext";
 import { ContactModal } from "./ContactModal";
 import { Skeleton, SkeletonText, SkeletonHeading } from "./ui/skeleton";
-
-interface MediaItem {
-  id: string;
-  url: string;
-  filename: string;
-  type: string;
-}
-
-// ─── Hardcoded hero image fallback ──────────────────────────────
-// This URL is baked into the JS bundle so first-time visitors see the
-// hero instantly WITHOUT waiting for any Supabase fetch.
-// To update: change the hero in the CMS → open admin → copy the new URL
-// from the "Hero Fallback" panel → paste here and redeploy.
-const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media/cms/1772783856746_hvyixe_26.webp';
-// ⬆ PASTE YOUR FIRST HERO IMAGE URL ABOVE (full Supabase storage URL)
-// Example: 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media-uploads/hero-abc123.jpg'
-
-// ─── Hero image cache helpers ───────────────────────────────────
-const HERO_CACHE_KEY = 'tinypods_hero_images';
-const HERO_CACHE_VERSION_KEY = 'tinypods_hero_cache_v';
-
-function getCachedHeroImages(): string[] {
-  try {
-    const raw = localStorage.getItem(HERO_CACHE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch {}
-  // Ultimate fallback: use the hardcoded hero image
-  if (HARDCODED_HERO_IMAGE && HARDCODED_HERO_IMAGE.length > 80) {
-    return [HARDCODED_HERO_IMAGE];
-  }
-  return [];
-}
-
-function setCachedHeroImages(urls: string[]) {
-  try {
-    // Store clean URLs without cache-busting params
-    const cleanUrls = urls.map(u => u.split('?')[0]);
-    localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(cleanUrls));
-  } catch {}
-}
-
-function getCachedHeroMedia(): MediaItem[] {
-  return getCachedHeroImages().map((url, i) => ({
-    id: `cached-${i}`,
-    url,
-    filename: `hero-${i}.jpg`,
-    type: 'image/jpeg',
-  }));
-}
+import { getCachedHeroMedia, syncHeroCache } from "../utils/hero-cache";
+import type { MediaItem } from "../utils/hero-cache";
 
 interface HeroContent {
   heading: string;
@@ -333,12 +283,10 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
             image2: localizedContent.image2
           });
           
-          // Cache hero image URLs for instant load on next visit
+          // Auto-sync hero cache: compares gallery hash,
+          // only writes to localStorage if gallery actually changed
           if (newMedia.length > 0) {
-            const urls = newMedia
-              .filter((m: MediaItem) => m.url)
-              .map((m: MediaItem) => m.url);
-            setCachedHeroImages(urls);
+            syncHeroCache(newMedia);
           }
         }
         // If no CMS data, hero will continue showing the default fallback content

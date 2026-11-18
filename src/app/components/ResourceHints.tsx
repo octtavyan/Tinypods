@@ -1,14 +1,12 @@
 import { useEffect } from 'react';
-
-// Must match the constant in LandingPage.tsx
-const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media/cms/1772783856746_hvyixe_26.webp';
+import { getHeroFallbackUrl } from '../utils/hero-cache';
 
 /**
  * Resource Hints Component
- * Preloads critical resources to optimize initial page load
+ * Preloads critical resources to optimize initial page load:
  * - Preconnect to Supabase for faster API + image loading
- * - Preload cached hero image so it starts downloading before React even renders
- * - Falls back to hardcoded hero URL for first-time visitors
+ * - Preload the hero image so it starts downloading before React renders
+ * - Uses the automated hero-cache utility (no manual URL pasting needed)
  * - DNS prefetch for external services
  */
 export function ResourceHints() {
@@ -30,22 +28,8 @@ export function ResourceHints() {
     cleanupLinks.push(dnsPrefetch);
 
     // Preload hero image — starts downloading immediately, before CMS data loads
-    // Priority: localStorage cache → hardcoded fallback
-    let heroUrl: string | null = null;
-    try {
-      const cachedRaw = localStorage.getItem('tinypods_hero_images');
-      if (cachedRaw) {
-        const cachedUrls: string[] = JSON.parse(cachedRaw);
-        if (cachedUrls.length > 0 && cachedUrls[0]) {
-          heroUrl = cachedUrls[0];
-        }
-      }
-    } catch {}
-
-    // Fallback to hardcoded URL for first-time visitors
-    if (!heroUrl && HARDCODED_HERO_IMAGE && HARDCODED_HERO_IMAGE.length > 80) {
-      heroUrl = HARDCODED_HERO_IMAGE;
-    }
+    // Priority: localStorage cache → seed fallback (all managed by hero-cache utility)
+    const heroUrl = getHeroFallbackUrl();
 
     if (heroUrl) {
       const heroPreload = document.createElement('link');
