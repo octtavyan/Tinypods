@@ -242,10 +242,21 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
 
   const handleCopyHeroUrl = () => {
     if (heroImageUrl) {
-      navigator.clipboard.writeText(heroImageUrl);
-      setHeroUrlCopied(true);
-      toast.success("Copied! Paste into HARDCODED_HERO_IMAGE in LandingPage.tsx & ResourceHints.tsx", { duration: 6000 });
-      setTimeout(() => setHeroUrlCopied(false), 3000);
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = heroImageUrl;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        setHeroUrlCopied(true);
+        toast.success("Copied! Paste into HARDCODED_HERO_IMAGE in LandingPage.tsx & ResourceHints.tsx", { duration: 6000 });
+        setTimeout(() => setHeroUrlCopied(false), 3000);
+      } catch {
+        toast.error("Copy failed — please select and copy the URL manually");
+      }
     }
   };
 
