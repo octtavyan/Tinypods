@@ -11,6 +11,7 @@ import {
   getCurrentHeroImageUrl,
 } from "../utils/backup";
 import { CacheTestPanel } from "./CacheTestPanel";
+import { applyContentUpdate } from "../utils/contentUpdate";
 
 /**
  * Maintenance / developer tools: full backup & restore, the hero-image fallback
@@ -23,6 +24,26 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
   const [heroImageUrl, setHeroImageUrl] = useState<string | null>(null);
   const [heroUrlCopied, setHeroUrlCopied] = useState(false);
   const [loadingHeroUrl, setLoadingHeroUrl] = useState(false);
+
+  const [updating, setUpdating] = useState(false);
+  const handleContentUpdate = async () => {
+    if (!window.confirm("Apply the corrected model dimensions, evidence-based claims, FAQ additions and SEO defaults to the live content?\n\nAffected keys are backed up first. Images, prices, slugs and leads are not touched.")) return;
+    setUpdating(true);
+    try {
+      const r = await applyContentUpdate();
+      if (r.ok) {
+        toast.success(`Content updated (${r.changed.length} items). Backup: ${r.backupKey}`, { duration: 8000 });
+        onDataChanged?.();
+      } else {
+        toast.error(r.error || "Content update failed");
+      }
+    } catch (e) {
+      toast.error("Content update failed — check console");
+      console.error(e);
+    } finally {
+      setUpdating(false);
+    }
+  };
 
   const handleExportBackup = async () => {
     setExporting(true);
@@ -113,6 +134,23 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
 
   return (
     <div className="space-y-8">
+      <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+        <h3 className="text-white mb-1">Apply TinyPods content update</h3>
+        <p className="text-white/40 text-sm mb-5">
+          Writes the corrected dimensions (Bunkie 19.2 m², Blackstar 24 m², Nova 32 m² external footprint),
+          replaces unsupported claims, adds size/insulation/window FAQs and updates SEO defaults, in EN and RO.
+          Affected keys are backed up first (backup:content-update:*). Safe to run more than once.
+        </p>
+        <button
+          onClick={handleContentUpdate}
+          disabled={updating}
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm transition-colors"
+        >
+          <CheckCircle2 className="w-4 h-4" />
+          {updating ? "Applying..." : "Apply content update"}
+        </button>
+      </div>
+
       <div>
         <div className="flex items-center gap-3 mb-2">
           <Download className="w-5 h-5 text-[#818cf8]" />
