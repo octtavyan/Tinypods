@@ -84,14 +84,12 @@ async function tryEdgeFunction(endpoint: string, timeout?: number): Promise<Resp
     
     // 404 or other error from the function
     if (response.status === 404) {
-      console.warn('⚠️ Edge Function returned 404 for', endpoint);
       setEdgeFunctionStatus(false);
       return null;
     }
     
     return response;
   } catch (error) {
-    console.warn('⚠️ Edge Function unreachable, switching to direct DB access');
     setEdgeFunctionStatus(false);
     return null;
   }
@@ -117,7 +115,6 @@ try {
   
   // Clear old cache if version changed
   if (savedCacheVersion !== CMS_CACHE_VERSION) {
-    console.log('🔄 Cache version changed - clearing cache');
     localStorage.removeItem('cms-cache');
     localStorage.removeItem('cms-content-version');
     localStorage.setItem('cms-cache-version', CMS_CACHE_VERSION);
@@ -128,14 +125,13 @@ try {
       Object.entries(parsed).forEach(([key, value]: [string, any]) => {
         cache.set(key, value);
       });
-      console.log('✅ Cache loaded from storage:', cache.size, 'items');
     }
     
     // Load saved content version
     serverContentVersion = localStorage.getItem('cms-content-version');
   }
 } catch (e) {
-  console.warn('⚠️ Cache loading error:', e);
+  // Cache loading failed - start fresh
 }
 
 function getCached(key: string): any | null {
@@ -157,12 +153,11 @@ function saveCache(): void {
     });
     localStorage.setItem('cms-cache', JSON.stringify(cacheObj));
   } catch (e) {
-    console.warn('⚠️ Cache save error:', e);
+    // Cache save failed - non-critical
   }
 }
 
 function clearCache(): void {
-  console.log('🧹 Clearing all cache');
   cache.clear();
   localStorage.removeItem('cms-cache');
   localStorage.removeItem('cms-content-version');
@@ -227,10 +222,7 @@ async function checkContentVersion(): Promise<boolean> {
         
         if (!serverContentVersion || serverContentVersion !== newVersion) {
           if (serverContentVersion && serverContentVersion !== 'legacy') {
-            console.log('🔄 Content version changed:', serverContentVersion, '→', newVersion);
             clearCache();
-          } else {
-            console.log('✅ Content version initialized:', newVersion);
           }
           serverContentVersion = newVersion;
           localStorage.setItem('cms-content-version', newVersion);
@@ -238,22 +230,18 @@ async function checkContentVersion(): Promise<boolean> {
           return;
         }
         
-        console.log('✅ Content version unchanged - using cache');
         resolve(false);
         return;
       }
       
       // Fallback: check version directly from DB
-      console.log('📦 Checking version via direct DB...');
       const version = await getVersionDirect();
       if (version) {
         const newVersion = typeof version === 'string' ? version : String(version);
         if (!serverContentVersion || serverContentVersion !== newVersion) {
           if (serverContentVersion && serverContentVersion !== 'legacy') {
-            console.log('🔄 Content version changed (direct DB):', serverContentVersion, '→', newVersion);
             clearCache();
           } else {
-            console.log('✅ Content version initialized (direct DB):', newVersion);
           }
           serverContentVersion = newVersion;
           localStorage.setItem('cms-content-version', newVersion);
@@ -265,7 +253,6 @@ async function checkContentVersion(): Promise<boolean> {
       }
       
       // No version exists yet - set one
-      console.log('📝 No content version found, creating one...');
       const timestamp = Date.now().toString();
       await kvSet("content:version", timestamp);
       serverContentVersion = timestamp;
@@ -273,8 +260,6 @@ async function checkContentVersion(): Promise<boolean> {
       resolve(true);
       return;
     } catch (error) {
-      const errorMsg = error instanceof Error ? error.message : String(error);
-      console.warn('⚠️ Version check error:', errorMsg);
       resolve(false); // Use cache on error
     }
   });
@@ -379,7 +364,6 @@ export async function getPages(): Promise<Page[]> {
   
   // If content unchanged and we have cache, return it instantly
   if (!needsFetch && cached) {
-    console.log('⚡ Pages loaded from cache (instant)');
     return cached;
   }
   
@@ -389,15 +373,12 @@ export async function getPages(): Promise<Page[]> {
     
     if (response && response.ok) {
       const data = await response.json();
-      console.log('✅ Pages loaded from Edge Function:', data.pages?.length || 0);
       setCache('pages', data.pages);
       return data.pages;
     }
     
     // Fallback: Direct DB query
-    console.log('📦 Fetching pages via direct DB...');
     const pages = await getPagesDirect();
-    console.log('✅ Pages loaded from direct DB:', pages.length);
     
     if (pages.length > 0) {
       setCache('pages', pages);
@@ -407,7 +388,6 @@ export async function getPages(): Promise<Page[]> {
     // Return cached data if available
     return cached || [];
   } catch (error) {
-    console.error('❌ Error fetching pages:', error);
     return cached || [];
   }
 }
@@ -419,16 +399,11 @@ export async function warmupEdgeFunction(): Promise<void> {
   warmupCalled = true;
   
   try {
-    console.log('🔥 Warming up Edge Function...');
     const response = await tryEdgeFunction('/version', 8000);
     
     if (response && response.ok) {
-      console.log('✅ Edge Function warmed up');
-    } else {
-      console.log('📦 Edge Function unavailable - using direct DB access');
     }
   } catch (error) {
-    console.warn('⚠️ Edge Function warmup failed - using direct DB access');
   }
 }
 
@@ -525,7 +500,6 @@ export async function getSections(pageId: string): Promise<Section[]> {
     }
     
     // Fallback: Direct DB
-    console.log('📦 Fetching sections via direct DB for', pageId);
     const sections = await getSectionsDirect(pageId);
     if (sections.length > 0) {
       setCache(`sections-${pageId}`, sections);
@@ -561,7 +535,6 @@ export async function getSection(pageId: string, sectionName: string): Promise<S
     }
     
     // Fallback: Direct DB
-    console.log('📦 Fetching section via direct DB:', sectionName);
     const section = await getSectionDirect(pageId, sectionName);
     if (section) {
       setCache(cacheKey, section);
@@ -594,15 +567,11 @@ export async function getPageSections(pageId: string, sectionNames: string[]): P
   
   // If everything is cached, return immediately
   if (uncachedSections.length === 0) {
-    console.log('⚡ All sections loaded from cache (instant)');
     return results;
   }
   
-  console.log('📡 Fetching', uncachedSections.length, 'sections...');
-  
   // If Edge Function is known to be down, go straight to direct DB
   if (isEdgeFunctionDown()) {
-    console.log('📦 Using direct DB for batch section fetch');
     const allSections = await getSectionsDirect(pageId);
     
     for (const section of allSections) {
@@ -675,25 +644,19 @@ export async function updateSection(
       return true;
     }
     
-    console.warn('⚠️ Edge Function write failed:', response.status);
-    
-    // Fallback: write directly via Supabase client
-    console.log('📦 Attempting direct DB write...');
+    // Edge Function write failed - fallback to direct DB write
     const sectionKey = `section:${pageId}:${sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
-    const success = await kvSet(sectionKey, content);
-    if (success) {
-      // Update content version
+    const fallbackSuccess = await kvSet(sectionKey, content);
+    if (fallbackSuccess) {
       await kvSet("content:version", Date.now().toString());
       const cacheKey = `section-${pageId}-${sectionName}`;
       cache.delete(cacheKey);
       cache.delete(`sections-${pageId}`);
-      serverContentVersion = null; // Force version re-check on next read
+      serverContentVersion = null;
       saveCache();
     }
-    return success;
+    return fallbackSuccess;
   } catch (error) {
-    console.error('❌ Update section error:', error);
-    
     // Last resort: direct DB
     try {
       const sectionKey = `section:${pageId}:${sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
@@ -707,7 +670,6 @@ export async function updateSection(
       }
       return success;
     } catch (dbError) {
-      console.error('❌ Direct DB write also failed:', dbError);
       return false;
     }
   }
@@ -738,5 +700,4 @@ export function forceClearCMSCache(): void {
   // Reset version check debounce so next fetch checks immediately
   _versionCheckPromise = null;
   _versionCheckTimestamp = 0;
-  console.log('✅ CMS cache cleared + edge function status reset');
 }

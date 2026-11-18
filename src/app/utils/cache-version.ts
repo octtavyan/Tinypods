@@ -31,9 +31,6 @@ export function checkAndClearCache(): boolean {
     
     // Version mismatch - clear everything!
     if (storedVersion !== APP_VERSION) {
-      console.log(`🔄 Version changed: ${storedVersion || 'none'} → ${APP_VERSION}`);
-      console.log('🧹 Clearing all cache...');
-      
       // Clear localStorage (except auth tokens)
       const authToken = localStorage.getItem('auth_token');
       const supabaseAuth = localStorage.getItem('supabase.auth.token');
@@ -50,14 +47,12 @@ export function checkAndClearCache(): boolean {
       // Store new version
       localStorage.setItem(VERSION_KEY, APP_VERSION);
       
-      console.log('✅ Cache cleared successfully!');
       return true; // Cache was cleared
     }
     
     // Version matches - no action needed
     return false;
   } catch (error) {
-    console.error('Error checking cache version:', error);
     return false;
   }
 }
@@ -66,8 +61,6 @@ export function checkAndClearCache(): boolean {
  * Force clear cache manually (for admin panel)
  */
 export function forceClearCache(): void {
-  console.log('🧹 Force clearing all cache...');
-  
   const authToken = localStorage.getItem('auth_token');
   const supabaseAuth = localStorage.getItem('supabase.auth.token');
   
@@ -78,8 +71,6 @@ export function forceClearCache(): void {
   if (supabaseAuth) localStorage.setItem('supabase.auth.token', supabaseAuth);
   
   localStorage.setItem(VERSION_KEY, APP_VERSION);
-  
-  console.log('✅ Cache force cleared!');
 }
 
 /**

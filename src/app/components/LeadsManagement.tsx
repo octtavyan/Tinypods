@@ -121,11 +121,10 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
           return;
         }
       } catch (edgeErr) {
-        console.warn('[LeadsManagement] Edge Function unavailable, falling back to direct DB');
+        // Edge Function unavailable, falling back to direct DB
       }
 
       // Fallback: Direct DB query
-      console.log('[LeadsManagement] Fetching leads via direct DB...');
       const rows = await kvGetByPrefix('lead:');
       const leadsData = rows
         .map(r => r.value as Lead)
@@ -135,7 +134,6 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
           return dateB - dateA;
         });
       
-      console.log(`[LeadsManagement] Loaded ${leadsData.length} leads from direct DB`);
       setLeads(leadsData);
     } catch (err) {
       console.error('[LeadsManagement] Error:', err);
@@ -174,7 +172,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
           return;
         }
       } catch (edgeErr) {
-        console.warn('[LeadsManagement] Edge Function unavailable for test lead, using direct DB');
+        // Edge Function unavailable for test lead, using direct DB
       }
 
       // Fallback: Create test lead directly in DB
@@ -233,7 +231,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
           return;
         }
       } catch (edgeErr) {
-        console.warn('[LeadsManagement] Edge Function unavailable for delete, using direct DB');
+        // Edge Function unavailable for delete, using direct DB
       }
 
       // Fallback: Delete directly from DB
@@ -274,7 +272,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
           return;
         }
       } catch (edgeErr) {
-        console.warn('[LeadsManagement] Edge Function unavailable for status update, using direct DB');
+        // Edge Function unavailable for status update, using direct DB
       }
 
       // Fallback: Update directly in DB
@@ -385,12 +383,10 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
       // Clear local in-memory + localStorage cache so admin sees fresh content immediately
       forceClearCMSCache();
       
-      console.log('🔄 Global cache version updated:', newCacheVersion);
       toast.success("Cache cleared for all users! Content will refresh on next page load.", {
         duration: 5000,
       });
     } catch (cacheErr) {
-      console.warn('Failed to update global cache version:', cacheErr);
       toast.error("Failed to clear cache - please try again");
     }
   };
@@ -428,7 +424,6 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
         toast.error('Failed to send email');
       }
     } catch (err) {
-      console.error('Failed to retry email:', err);
       toast.error('Failed to retry email');
     } finally {
       setRetryingEmail(null);

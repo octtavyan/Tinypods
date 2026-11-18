@@ -11,10 +11,9 @@ import { Toaster } from "./components/ui/sonner";
 import { LoadingSpinner } from "./components/LoadingSpinner";
 import { ResourceHints } from "./components/ResourceHints";
 import { supabase } from "./utils/supabase/client";
-import { projectId, publicAnonKey } from "./utils/supabase/info";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ModelPricesProvider } from "./contexts/ModelPricesContext";
-import { checkAndClearCache, getAppVersion } from "./utils/cache-version";
+import { checkAndClearCache } from "./utils/cache-version";
 import { warmupEdgeFunction } from "./utils/cms-data";
 import LeadsManagement from "./components/LeadsManagement"; // DIRECT IMPORT - NOT LAZY
 
@@ -45,84 +44,66 @@ export default function App() {
 
   // 🚀 AUTOMATIC CACHE CLEARING ON VERSION CHANGE
   useEffect(() => {
-    const cacheCleared = checkAndClearCache();
-    if (cacheCleared) {
-      console.log(`✅ All users now on version ${getAppVersion()}`);
-    }
+    checkAndClearCache();
     
     // Warm up Edge Function to reduce cold start delays
     warmupEdgeFunction();
   }, []);
 
-  // Set page title
+  // Dynamic SEO meta tags per page
   useEffect(() => {
-    document.title = "TINYPODS - Modern Modular Homes in Romania | Quality Passive Housing Solutions";
-    
-    // Add/update meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute('content', 'Discover TINYPODS premium modular homes in Romania. Modern, eco-friendly passive house designs with quick installation. Black Star & Bunkie models - Your quality housing solution.');
-    
-    // Add Open Graph meta tags for social sharing
-    const ogTags = [
-      { property: 'og:title', content: 'TINYPODS - Modern Modular Homes in Romania' },
-      { property: 'og:description', content: 'Premium quality modular homes built in Romania. Eco-friendly passive house designs with modern aesthetics. Ready in 8 weeks.' },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://tinypods.ro' },
-      { property: 'og:site_name', content: 'TINYPODS' },
-      { property: 'og:image', content: 'https://tinypods.ro/og-image.jpg' }, // You can update this with actual image URL
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:locale', content: 'en_US' },
-      { property: 'og:locale:alternate', content: 'ro_RO' }
-    ];
-    
-    ogTags.forEach(({ property, content }) => {
-      let tag = document.querySelector(`meta[property="${property}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('property', property);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-    });
-    
-    // Add Twitter Card meta tags
-    const twitterTags = [
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'TINYPODS - Modern Modular Homes in Romania' },
-      { name: 'twitter:description', content: 'Premium quality modular homes built in Romania. Eco-friendly passive house designs.' },
-      { name: 'twitter:image', content: 'https://tinypods.ro/og-image.jpg' }
-    ];
-    
-    twitterTags.forEach(({ name, content }) => {
-      let tag = document.querySelector(`meta[name="${name}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('name', name);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-    });
-    
-    // Add favicon
-    const favicon = document.createElement('link');
-    favicon.rel = 'icon';
-    favicon.type = 'image/svg+xml';
-    favicon.href = '/favicon.svg'; // Removed /public/ prefix - files in /public are served from root
-    document.head.appendChild(favicon);
-    
-    // Add Facebook domain verification meta tag
-    const metaTag = document.createElement('meta');
-    metaTag.name = 'facebook-domain-verification';
-    metaTag.content = 'ssay43jd7k6nxqsg2cpvkgw4cnetx4';
-    document.head.appendChild(metaTag);
-    
-    // Suppress Meta Pixel console warnings
+    const seoMap: Record<string, { title: string; description: string }> = {
+      public: {
+        title: 'TINYPODS - Premium Modular Tiny Homes in Romania | Transportable Passive Houses',
+        description: 'TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, triple-glazed windows, and passive house standards. Ready to move in within 8 weeks. Transportable to your location. Blackstar & Bunkie models available.',
+      },
+      modelDetail: {
+        title: 'TINYPODS Model Details - Modular Tiny Home Specifications & Features',
+        description: 'Explore TINYPODS modular tiny home specifications, floor plans, and features. High-performance insulation, energy-efficient windows, turnkey delivery. Built in Romania, transported to your site.',
+      },
+      contact: {
+        title: 'Contact TINYPODS - Get a Quote for Your Modular Tiny Home',
+        description: 'Contact TINYPODS for a free consultation on our modular tiny homes. Request pricing, delivery options, and customization details for Blackstar and Bunkie models.',
+      },
+      faq: {
+        title: 'TINYPODS FAQ - Modular Tiny Homes Questions & Answers',
+        description: 'Frequently asked questions about TINYPODS modular tiny homes. Learn about construction, insulation, transport, installation timeline, warranties, and pricing.',
+      },
+      about: {
+        title: 'About TINYPODS - Romanian Modular Tiny Home Builder',
+        description: 'TINYPODS is a Romanian modular tiny home builder specializing in premium passive houses with exceptional insulation, energy efficiency, and modern design. Delivered ready to move in.',
+      },
+      terms: {
+        title: 'Terms & Conditions - TINYPODS Modular Homes',
+        description: 'TINYPODS terms and conditions for modular tiny home purchases, delivery, and warranty.',
+      },
+      privacy: {
+        title: 'Privacy Policy - TINYPODS Modular Homes',
+        description: 'TINYPODS privacy policy detailing how we handle personal data and protect your information.',
+      },
+    };
+
+    const seo = seoMap[view] || seoMap.public;
+    document.title = seo.title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', seo.description);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', seo.title);
+
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', seo.description);
+
+    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
+    if (twitterTitle) twitterTitle.setAttribute('content', seo.title);
+
+    const twitterDesc = document.querySelector('meta[property="twitter:description"]');
+    if (twitterDesc) twitterDesc.setAttribute('content', seo.description);
+  }, [view]);
+
+  // Suppress Meta Pixel console warnings
+  useEffect(() => {
     const originalConsoleWarn = console.warn;
     const originalConsoleError = console.error;
     

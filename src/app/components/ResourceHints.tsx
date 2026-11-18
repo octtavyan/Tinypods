@@ -38,7 +38,6 @@ export function ResourceHints() {
           heroPreload.fetchPriority = 'high';
           document.head.appendChild(heroPreload);
           cleanupLinks.push(heroPreload);
-          console.log('🚀 Hero image preload injected:', cachedUrls[0].substring(0, 80) + '...');
         }
       }
     } catch {}

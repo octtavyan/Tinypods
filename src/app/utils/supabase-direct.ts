@@ -166,7 +166,6 @@ export async function kvDelete(key: string): Promise<boolean> {
     .eq("key", key);
 
   if (error) {
-    console.error(`[Direct DB] Error deleting key "${key}":`, error.message);
     return false;
   }
   return true;

@@ -69,7 +69,6 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
         toast.error(error.message || "Failed to initialize CMS");
       }
     } catch (error) {
-      console.error("Init error:", error);
       toast.error("Failed to initialize CMS");
     } finally {
       setInitializing(false);
@@ -150,7 +149,6 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
       // Clear local in-memory + localStorage cache so admin sees fresh content immediately
       forceClearCMSCache();
       
-      console.log('🔄 Global cache version updated:', newCacheVersion);
       toast.success("Cache cleared for all users! Content will refresh on next page load.", {
         duration: 5000,
       });
@@ -158,7 +156,6 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
       // Reload pages to show fresh data in admin
       loadPages();
     } catch (cacheErr) {
-      console.warn('Failed to update global cache version:', cacheErr);
       toast.error("Failed to clear cache - please try again");
     }
   };

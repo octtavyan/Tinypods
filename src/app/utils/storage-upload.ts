@@ -122,12 +122,12 @@ async function optimizeImage(file: File): Promise<{ blob: Blob; type: string }> 
 
     // Try WebP first (smaller), fall back to JPEG
     let blob = await canvasToBlob(canvas, "image/webp", WEBP_QUALITY);
-    let outputType = "image/webp";
+    let targetType = "image/webp";
 
     // If WebP isn't supported or produced a larger file, try JPEG
     if (!blob || blob.size === 0) {
       blob = await canvasToBlob(canvas, "image/jpeg", JPEG_QUALITY);
-      outputType = "image/jpeg";
+      targetType = "image/jpeg";
     }
 
     if (!blob) {
@@ -147,13 +147,8 @@ async function optimizeImage(file: File): Promise<{ blob: Blob; type: string }> 
       return { blob: file, type: file.type };
     }
 
-    const savedKB = Math.round((file.size - blob.size) / 1024);
     const savedPct = Math.round((1 - blob.size / file.size) * 100);
-    console.log(
-      `Image optimized: ${file.name} — ${formatSize(file.size)} → ${formatSize(blob.size)} (saved ${savedKB}KB / ${savedPct}%)`
-    );
-
-    return { blob, type: outputType };
+    return { blob, type: targetType };
   } catch (err) {
     console.warn("Image optimization failed, uploading original:", err);
     return { blob: file, type: file.type };

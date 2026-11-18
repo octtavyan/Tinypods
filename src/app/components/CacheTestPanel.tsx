@@ -25,7 +25,6 @@ export function CacheTestPanel() {
     try {
       const startTime = Date.now();
       const url = `${API_URL}/version`;
-      console.log('🧪 Testing URL:', url);
       
       const response = await fetch(url, {
         headers: {
