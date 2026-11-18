@@ -17,8 +17,12 @@ export function iconFor(text: string): LucideIcon {
 }
 
 /** Splits CMS spec text ("Title - description" blocks separated by blank lines) into icon rows. */
-export function SpecList({ text }: { text: string }) {
-  const blocks = (text || "").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+export function SpecList({ text, hideInsulationThickness = false }: { text: string; hideInsulationThickness?: boolean }) {
+  // Insulation thickness conflicts for some models until engineering confirms it: show a pointer to the project specification instead.
+  const redact = (b: string) => hideInsulationThickness && /insulation|izola/i.test(b)
+    ? b.replace(/\b\d+([.,]\d+)?\s?cm\b/gi, "").replace(/\s{2,}/g, " ").replace(/^\s*/, "").replace(/(closed cell\)|closed-cell\))?/i, "$1") + " Thickness: see project specification."
+    : b;
+  const blocks = (text || "").split(/\n\s*\n/).map((b) => redact(b.trim())).filter(Boolean);
   return (
     <ul className="divide-y divide-[#202321]/10 border-y border-[#202321]/10">
       {blocks.map((b, i) => {

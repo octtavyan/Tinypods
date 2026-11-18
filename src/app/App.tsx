@@ -33,6 +33,7 @@ import { ConstructionPage } from "./components/editorial/ConstructionPage";
 import { HowItWorksPage } from "./components/editorial/HowItWorksPage";
 import { QuoteProvider } from "./contexts/QuoteContext";
 import { applySeo, breadcrumbLd } from "./utils/seo";
+import { FAQ_MASTER } from "./content/copy";
 import { NotFoundPage } from "./components/editorial/NotFoundPage";
 
 type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks" | "notFound";
@@ -86,6 +87,7 @@ export default function App() {
     };
     const crumbs: Record<string, { name: string; path?: string }[]> = {
       models: [{ name: "Home", path: "/" }, { name: "Models" }],
+      faq: [{ name: "Home", path: "/" }, { name: "FAQ" }],
     };
     const noindexViews = ["login", "signup", "dashboard", "editor", "leads", "connectionTest", "settings", "unsubscribe", "notFound"];
     if (noindexViews.includes(view)) {
@@ -93,7 +95,10 @@ export default function App() {
       return;
     }
     const p = pages[view] || pages.public;
-    applySeo({ ...p, jsonLd: crumbs[view] ? [breadcrumbLd(crumbs[view])] : [] });
+    const ld: object[] = crumbs[view] ? [breadcrumbLd(crumbs[view])] : [];
+    // FAQ markup mirrors the visible Q&A on the page.
+    if (view === "faq") ld.push({ "@type": "FAQPage", mainEntity: FAQ_MASTER.flatMap((g) => g.items).map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) });
+    applySeo({ ...p, jsonLd: ld });
   }, [view]);
 
   // Suppress Meta Pixel console warnings

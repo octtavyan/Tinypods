@@ -248,6 +248,17 @@ export const HOME = {
     notSureSub: "Compare the models side by side.",
     cta: "Compare all models",
   },
+  included: {
+    eyebrow: "WHAT IS INCLUDED",
+    headline: "Base structure, turnkey and optional upgrades.",
+    body: "Each model can be quoted as a base structure or as a turnkey building, with optional upgrades listed separately. The exact inclusions and exclusions differ by model and are shown on each model page and confirmed in your quotation.",
+    items: [
+      { title: "Base structure", text: "The building structure and envelope. Standard items are listed on the model page." },
+      { title: "Turnkey", text: "Adds finishes and equipment to the base structure. The turnkey scope is itemised per model." },
+      { title: "Optional upgrades", text: "Selected extras listed separately, subject to the model and its technical constraints." },
+    ],
+    cta: "Compare the models",
+  },
   difference: {
     eyebrow: "BUILT AROUND PERFORMANCE",
     headline: "The details behind a more considered space.",
@@ -398,9 +409,18 @@ export const HOW_IT_WORKS = {
     { title: "Handover", text: "Review the completed building and the agreed scope. Receive the relevant handover information and guidance for the selected equipment and finishes." },
   ],
   cta: "Let's discuss your project.",
+  needsTitle: "What we need from you",
+  needs: ["Delivery address and access route, including any constraints.", "Your intended use for the building.", "Utility availability at the site.", "Preferred model and completion level.", "Confirmation of any local permission checks."],
+  notIncludedTitle: "What is not automatically included?",
+  notIncludedBody: "Items such as permits, site preparation, support works, crane or placement, external utility connections and transport are only included when your quotation lists them. Check the scope of your quotation before ordering.",
 };
 
 export const FAQ_MASTER: FaqGroup[] = [
+  { group: "Models and sizes", items: [
+    { q: "What does external footprint mean?", a: "The area shown for each model is calculated from the building's external dimensions (length × width). It is not the net usable interior floor area." },
+    { q: "How big is each model?", a: "Black Star measures 3.2 × 7.5 m externally (24 m² external footprint) with a main level and a sleeping loft. Bunkie measures 3.2 × 6 m (19.2 m²) on a single level. Nova measures 3.2 × 10 m (32 m²) on a single level." },
+    { q: "Which model has a sleeping loft?", a: "Black Star is the model with a dedicated sleeping loft. Bunkie and Nova are single-level models." },
+  ]},
   { group: "General", items: [
     { q: "What is a Tinypod?", a: "A Tinypod is a compact modular building designed for uses such as working, guest accommodation or compact living. Explore the current models on the Models page." },
     { q: "How do I choose the right model?", a: "Start with the intended use, the number of people who will use the space, the equipment required and the available site. Compare the models or contact the team for guidance." },
@@ -410,6 +430,7 @@ export const FAQ_MASTER: FaqGroup[] = [
     { q: "What is the structure made from?", a: "Tinypods uses a galvanized steel structural frame. The detailed structural specification is confirmed for the selected model." },
     { q: "What insulation is used?", a: "Tinypods uses closed-cell rigid polyurethane foam, with approximate thermal conductivity of 0.021 W/(m·K) as a material value. Installed thickness can differ by model and by building element (wall, roof, floor), so it is confirmed in the project specification for your selected unit." },
     { q: "Is a Tinypod suitable for winter?", a: "The insulated construction is designed to support thermal comfort. Year-round suitability depends on the complete specification, including windows, ventilation, heating and cooling equipment, site conditions and local climate. Ask us to confirm the right configuration for your location." },
+    { q: "What do the window performance values mean?", a: "Window thermal performance (Uw) is a property of the complete window element and depends on its size and configuration. Refer to the supplier datasheet in your technical documentation for the values that apply to your windows." },
     { q: "What exterior finish is available?", a: "The specified cladding system includes Novatik METAL CLICK / CLICK S Mat. Available colours and finishes are confirmed for the selected model." },
     { q: "Are windows included?", a: "Window arrangements are part of the selected model and configuration. Exact profiles, glazing and opening types should be confirmed in the technical specification." },
   ]},
@@ -421,12 +442,18 @@ export const FAQ_MASTER: FaqGroup[] = [
   ]},
   { group: "Delivery and placement", items: [
     { q: "How long does production and delivery take?", a: "Timing depends on the selected model, specification, production schedule, transport route and site readiness. Your proposal will include the current estimated schedule." },
+    { q: "Can Tinypods be delivered outside Romania?", a: "Delivery outside Romania may be possible depending on the destination, route, regulations and transport requirements. Share your location so this can be assessed." },
+    { q: "What site preparation is required?", a: "Typically the access route, the support and placement solution and the utility connection points need to be planned. The exact requirements depend on the project and are agreed in the technical documentation." },
     { q: "Can you deliver to my property?", a: "Delivery feasibility depends on the destination, route, building dimensions and weight, access and lifting requirements. Share your location so these details can be assessed." },
     { q: "Do I need a foundation?", a: "The building requires an appropriate support and placement solution. Ground screws or other systems may be considered depending on the site and engineering requirements." },
     { q: "Do I need a building permit?", a: "Requirements depend on the location, land status, building configuration and intended use. Check with the relevant local authority and qualified local professionals before ordering." },
     { q: "Can I move the building later?", a: "Relocation may be possible depending on the model, chassis, transport configuration, route and site access. It should be assessed for the specific project." },
   ]},
   { group: "Pricing and ordering", items: [
+    { q: "What is the difference between base structure and turnkey?", a: "The two options differ in the scope of finishing and equipment supplied. The exact inclusions, exclusions and optional upgrades are listed per model and confirmed in your quotation." },
+    { q: "Does the price include VAT, transport and placement?", a: "Your quotation states clearly whether VAT, transport, crane or placement, site preparation and utility connections are included. Do not assume these are covered unless they are listed." },
+    { q: "What does the warranty cover?", a: "Warranty scope, duration and exclusions are specified in your contract and technical documentation. Supplier warranties on individual components, such as windows, can differ from the warranty on the building as a whole." },
+    { q: "How do payment stages and quotation validity work?", a: "Payment stages and the validity period of a quotation are set out in your quotation and contract." },
     { q: "How much does a Tinypod cost?", a: "Pricing depends on the model, completion level, selected equipment, finishes, transport and placement requirements. Contact us for a tailored quotation." },
     { q: "What is included in the quotation?", a: "The quotation should list the building specification, included equipment, optional items, transport, placement, utility connections and any exclusions." },
     { q: "How do I start?", a: "Contact us with your preferred model, location and intended use. We will help define the next steps." },

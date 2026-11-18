@@ -11,6 +11,7 @@ import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { ContactFormSwitch } from "./ContactFormSwitch";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { useModels, getModelName } from "../contexts/ModelsContext";
 
 interface ContactContent {
   title?: string;
@@ -32,6 +33,12 @@ export function ContactPage() {
     phone: "",
     message: ""
   });
+  const { enabledModels } = useModels();
+  const [preferredModel, setPreferredModel] = useState("");
+  const [location, setLocation] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [countrySearchQuery, setCountrySearchQuery] = useState<string>("");
@@ -130,6 +137,11 @@ export function ContactPage() {
     if (errors.name || errors.email) {
       return;
     }
+    if (!consent) {
+      setFormError(language === 'en' ? "Please accept the privacy policy to send your message." : "Vă rugăm să acceptați politica de confidențialitate pentru a trimite mesajul.");
+      return;
+    }
+    setFormError("");
 
     // Validate phone format based on selected country - EXACT digit match
     const selectedCountry = getCountryByCode(selectedCountryCode);
@@ -155,7 +167,7 @@ export function ContactPage() {
         name: formData.name,
         email: formData.email,
         phone: fullPhoneNumber,
-        message: formData.message,
+        message: [preferredModel && `Preferred model: ${preferredModel}`, location && `Delivery location: ${location}`, formData.message].filter(Boolean).join("\n\n"),
       });
 
       if (!result.success) {
@@ -164,8 +176,11 @@ export function ContactPage() {
 
       toast.success(language === 'en' ? "Message sent successfully!" : "Mesaj trimis cu succes!");
       setFormData({ name: "", email: "", phone: "", message: "" });
+      setPreferredModel(""); setLocation(""); setConsent(false); setSent(true);
     } catch (error) {
       // Error sending contact form - notify user
+      setSent(false);
+      setFormError(language === 'en' ? "Failed to send message. Please try again, or contact us by phone or email." : "Eroare la trimiterea mesajului. Încercați din nou sau contactați-ne telefonic ori prin email.");
       toast.error(language === 'en' ? "Failed to send message. Please try again." : "Eroare la trimiterea mesajului. Încercați din nou.");
     } finally {
       setIsSubmitting(false);
@@ -302,10 +317,12 @@ export function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name */}
                 <div>
-                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
+                  <label htmlFor="contact-name" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     {language === 'en' ? 'Name' : 'Nume'} <span className="text-red-400">*</span>
                   </label>
                   <input
+                    id="contact-name"
+                    aria-invalid={!!validationErrors.name}
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -323,10 +340,12 @@ export function ContactPage() {
 
                 {/* Email */}
                 <div>
-                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
+                  <label htmlFor="contact-email" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     Email <span className="text-red-400">*</span>
                   </label>
                   <input
+                    id="contact-email"
+                    aria-invalid={!!validationErrors.email}
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -420,12 +439,31 @@ export function ContactPage() {
                   })()}
                 </div>
 
+                {/* Preferred model + delivery location */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-model" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{language === 'en' ? 'Preferred model' : 'Model preferat'}</label>
+                    <select id="contact-model" value={preferredModel} onChange={(e) => setPreferredModel(e.target.value)}
+                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif] [&>option]:text-black">
+                      <option value="">{language === 'en' ? 'Not sure yet' : 'Încă nu sunt sigur'}</option>
+                      {enabledModels.map((m) => <option key={m.id} value={getModelName(m, 'en')}>{getModelName(m, language)}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="contact-location" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{language === 'en' ? 'Delivery location' : 'Locația de livrare'}</label>
+                    <input id="contact-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} autoComplete="address-level2"
+                      placeholder={language === 'en' ? 'Town or region' : 'Localitate sau regiune'}
+                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif]" />
+                  </div>
+                </div>
+
                 {/* Message */}
                 <div>
-                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
+                  <label htmlFor="contact-message" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     {language === 'en' ? 'Message' : 'Mesaj'} <span className="text-red-400">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
@@ -433,6 +471,20 @@ export function ContactPage() {
                     placeholder={language === 'en' ? 'Tell us about your project...' : 'Spuneți-ne despre proiectul dumneavoastră...'}
                     required
                   />
+                </div>
+
+                {/* Consent */}
+                <div className="flex items-start gap-3">
+                  <input id="contact-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 w-4 h-4 accent-white" />
+                  <label htmlFor="contact-consent" className="font-['Inter',sans-serif] text-[14px] text-white/80">
+                    {language === 'en' ? 'I agree that Tinypods may use my details to reply to this enquiry, as described in the ' : 'Sunt de acord ca Tinypods să folosească datele mele pentru a răspunde acestei solicitări, conform '}
+                    <a href="/privacy" className="underline underline-offset-4">{language === 'en' ? 'privacy policy' : 'politicii de confidențialitate'}</a>.
+                  </label>
+                </div>
+
+                <div aria-live="polite" role="status">
+                  {formError && <p className="text-red-400 text-sm">{formError}</p>}
+                  {sent && <p className="text-green-400 text-sm">{language === 'en' ? 'Thank you. Your message has been sent and we will reply as soon as possible.' : 'Mulțumim. Mesajul a fost trimis și vă vom răspunde cât mai curând.'}</p>}
                 </div>
 
                 {/* Submit Button */}

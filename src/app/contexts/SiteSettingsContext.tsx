@@ -20,6 +20,8 @@ export interface PromoItem {
   secondaryRo: string;
   footerEn: string;
   footerRo: string;
+  /** Last valid day (YYYY-MM-DD). A promo without a current/future expiry is never shown. */
+  expiresAt?: string;
   // Optional stock-model images shown side-by-side in the modal (display only).
   imageOneUrl?: string;
   imageTwoUrl?: string;
@@ -175,9 +177,15 @@ export function getAllPromos(s: SiteSettings): PromoItem[] {
 }
 
 /** Returns the first enabled promo, or null if none enabled. */
+export function isPromoCurrent(p: PromoItem, now = new Date()): boolean {
+  if (!p.expiresAt) return false;
+  const end = new Date(`${p.expiresAt}T23:59:59`);
+  return !isNaN(end.getTime()) && end.getTime() >= now.getTime();
+}
+
+/** Returns the first enabled promo with a valid, unexpired end date, or null. */
 export function getActivePromo(s: SiteSettings): PromoItem | null {
-  const list = getAllPromos(s);
-  return list.find((p) => p.enabled) || null;
+  return getAllPromos(s).find((p) => p.enabled && isPromoCurrent(p)) || null;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -246,8 +254,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   promoPrimaryRo: "Da, sunt interesat!",
   promoSecondaryEn: "No thank you",
   promoSecondaryRo: "Nu, mulțumesc",
-  promoFooterEn: "Limited stock • Offer ends soon",
-  promoFooterRo: "Stoc limitat • Oferta se încheie curând",
+  promoFooterEn: "",
+  promoFooterRo: "",
 
   promos: [],
 

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /test-connection
+Disallow: /unsubscribe
+
+Sitemap: https://www.tinypods.ro/sitemap.xml

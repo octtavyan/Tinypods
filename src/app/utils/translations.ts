@@ -52,7 +52,7 @@ export const translations = {
     
     // Models
     blackstar: "Black Star",
-    bunky: "Bunky",
+    bunky: "Bunkie",
     configure: "Configure",
     
     // Default Content
@@ -132,7 +132,7 @@ export const translations = {
     
     // Models
     blackstar: "Black Star",
-    bunky: "Bunky",
+    bunky: "Bunkie",
     configure: "Configurare",
     
     // Default Content

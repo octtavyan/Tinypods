@@ -137,7 +137,7 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
       <div className="bg-white/5 border border-white/10 rounded-xl p-6">
         <h3 className="text-white mb-1">Apply TinyPods content update</h3>
         <p className="text-white/40 text-sm mb-5">
-          Writes the corrected dimensions (Bunkie 19.2 m², Blackstar 24 m², Nova 32 m² external footprint),
+          Writes the corrected dimensions (Bunkie 19.2 m², Black Star 24 m², Nova 32 m² external footprint),
           replaces unsupported claims, adds size/insulation/window FAQs and updates SEO defaults, in EN and RO.
           Affected keys are backed up first (backup:content-update:*). Safe to run more than once.
         </p>

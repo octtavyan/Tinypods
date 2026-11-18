@@ -35,8 +35,8 @@ const CARD = {
 
 const INTRO = {
   blackstar: {
-    en: "Blackstar combines a 3.2 × 7.5 metre external footprint with a full-height living area and a dedicated sleeping loft. A kitchen, bathroom and generous glazing make it suitable for weekend retreats, premium rentals, guest accommodation and compact living. Closed-cell sprayed polyurethane foam insulation (supplier reference λ ≈ 0.021 W/(m·K)) and Salamander greenEvolution 76 MD Premium windows complete the envelope.",
-    ro: "Blackstar combină o amprentă exterioară de 3,2 × 7,5 metri cu o zonă de zi la înălțime completă și o mansardă dedicată pentru dormit. Bucătăria, baia și geamurile generoase îl fac potrivit pentru escapade de weekend, închirieri premium, cazare pentru oaspeți și locuit compact. Izolația din spumă poliuretanică pulverizată cu celule închise (λ de referință ≈ 0,021 W/(m·K)) și ferestrele Salamander greenEvolution 76 MD Premium completează anvelopa.",
+    en: "Black Star combines a 3.2 × 7.5 metre external footprint with a full-height living area and a dedicated sleeping loft. A kitchen, bathroom and generous glazing make it suitable for weekend retreats, premium rentals, guest accommodation and compact living. Closed-cell sprayed polyurethane foam insulation (supplier reference λ ≈ 0.021 W/(m·K)) and Salamander greenEvolution 76 MD Premium windows complete the envelope.",
+    ro: "Black Star combină o amprentă exterioară de 3,2 × 7,5 metri cu o zonă de zi la înălțime completă și o mansardă dedicată pentru dormit. Bucătăria, baia și geamurile generoase îl fac potrivit pentru escapade de weekend, închirieri premium, cazare pentru oaspeți și locuit compact. Izolația din spumă poliuretanică pulverizată cu celule închise (λ de referință ≈ 0,021 W/(m·K)) și ferestrele Salamander greenEvolution 76 MD Premium completează anvelopa.",
   },
   bunky: {
     en: "Bunkie is the most compact TinyPods model, designed around a simple single-level layout. Its 3.2 × 6 metre external footprint combines a bright main space with a compact kitchen and bathroom, making it suitable for a garden office, guest accommodation, holiday retreat or independently operated rental unit. Closed-cell sprayed polyurethane foam insulation (supplier reference λ ≈ 0.021 W/(m·K)) and Salamander greenEvolution 76 MD Premium windows complete the envelope.",
@@ -57,18 +57,18 @@ const LEVEL = {
 const FAQ_EN = [
   ["How big is a TinyPod?", "TinyPods models are 3.2 metres wide. Current external lengths range from 6 metres for Bunkie to 10 metres for Nova. Areas quoted are rectangular external footprints, not net usable area."],
   ["How big is Bunkie?", "Bunkie has external dimensions of 3.2 × 6 metres, giving it a rectangular external footprint of 19.2 m²."],
-  ["How big is Blackstar?", "Blackstar measures 3.2 × 7.5 metres externally, giving it a rectangular external footprint of 24 m². It also features a dedicated sleeping loft."],
+  ["How big is Black Star?", "Black Star measures 3.2 × 7.5 metres externally, giving it a rectangular external footprint of 24 m². It also features a dedicated sleeping loft."],
   ["How big is Nova?", "Nova measures 3.2 × 10 metres externally, giving it a rectangular external footprint of 32 m²."],
   ["What windows does TinyPods use?", "The referenced TinyPods glazing package uses Salamander greenEvolution 76 MD Premium PVC profiles, insulated glazing and Roto NX hardware. Quoted complete-window Uw values vary by element, approximately 0.93–1.19 W/(m²K)."],
-  ["Which model is best for a garden office or Airbnb?", "Bunkie suits a garden office, guest pod or compact Airbnb. Blackstar, with its sleeping loft, suits holiday and rental use. Nova suits longer stays, couples and small families."],
+  ["Which model is best for a garden office or Airbnb?", "Bunkie suits a garden office, guest pod or compact Airbnb. Black Star, with its sleeping loft, suits holiday and rental use. Nova suits longer stays, couples and small families."],
 ];
 const FAQ_RO = [
   ["Cât de mare este un TinyPod?", "Modelele TinyPods au o lățime de 3,2 metri. Lungimile exterioare actuale variază de la 6 metri la Bunkie la 10 metri la Nova. Suprafețele indicate sunt amprente exterioare dreptunghiulare, nu suprafață utilă netă."],
   ["Cât de mare este Bunkie?", "Bunkie are dimensiunile exterioare de 3,2 × 6 metri, adică o amprentă exterioară dreptunghiulară de 19,2 m²."],
-  ["Cât de mare este Blackstar?", "Blackstar măsoară 3,2 × 7,5 metri la exterior, adică o amprentă exterioară dreptunghiulară de 24 m², și are o mansardă dedicată pentru dormit."],
+  ["Cât de mare este Black Star?", "Black Star măsoară 3,2 × 7,5 metri la exterior, adică o amprentă exterioară dreptunghiulară de 24 m², și are o mansardă dedicată pentru dormit."],
   ["Cât de mare este Nova?", "Nova măsoară 3,2 × 10 metri la exterior, adică o amprentă exterioară dreptunghiulară de 32 m²."],
   ["Ce ferestre folosește TinyPods?", "Pachetul de geamuri de referință folosește profile PVC Salamander greenEvolution 76 MD Premium, geam termoizolant și feronerie Roto NX. Valorile Uw ale ferestrei complete, din ofertă, variază în funcție de element, aproximativ 0,93–1,19 W/(m²K)."],
-  ["Ce model este potrivit pentru birou de grădină sau Airbnb?", "Bunkie se potrivește ca birou de grădină, cameră pentru oaspeți sau Airbnb compact. Blackstar, cu mansarda pentru dormit, e potrivit pentru vacanțe și închirieri. Nova se potrivește sejururilor lungi, cuplurilor și familiilor mici."],
+  ["Ce model este potrivit pentru birou de grădină sau Airbnb?", "Bunkie se potrivește ca birou de grădină, cameră pentru oaspeți sau Airbnb compact. Black Star, cu mansarda pentru dormit, e potrivit pentru vacanțe și închirieri. Nova se potrivește sejururilor lungi, cuplurilor și familiilor mici."],
 ];
 const INSUL_EN = "We use closed-cell sprayed polyurethane foam. The current supplier reference lists thermal conductivity of approximately λ 0.021 W/(m·K); a lower value means less heat passes through the material. Final installed thickness depends on the model specification.";
 const INSUL_RO = "Folosim spumă poliuretanică pulverizată cu celule închise. Referința actuală a furnizorului indică o conductivitate termică de aproximativ λ 0,021 W/(m·K); o valoare mai mică înseamnă că trece mai puțină căldură prin material. Grosimea finală montată depinde de specificația modelului.";
@@ -184,7 +184,8 @@ export async function applyContentUpdate(): Promise<ContentUpdateResult> {
       m.dimensions = SIZE[k].dim;
       m.descriptionEn = CARD[k].en;
       m.descriptionRo = CARD[k].ro;
-      if (k === "blackstar") { m.nameEn = "Blackstar"; m.nameRo = "Blackstar"; }
+      if (k === "blackstar") { m.nameEn = "Black Star"; m.nameRo = "Black Star"; }
+      if (k === "bunky") { m.nameEn = "Bunkie"; m.nameRo = "Bunkie"; }
     }
     writes.push(["models:registry", reg]);
   }
@@ -201,7 +202,8 @@ export async function applyContentUpdate(): Promise<ContentUpdateResult> {
       };
       set("model1", "blackstar");
       set("model2", "bunky");
-      if (c.model1) c.model1.name = "Blackstar";
+      if (c.model1) c.model1.name = "Black Star";
+      if (c.model2) c.model2.name = "Bunkie";
       return c;
     });
     writes.push(["section:landing-page:models-section", cards]);
@@ -253,8 +255,8 @@ export async function applyContentUpdate(): Promise<ContentUpdateResult> {
   // 6. SEO defaults in site settings (only the two meta text fields + keywords)
   const settings = await load("site:settings");
   if (settings) {
-    settings.defaultMetaDescriptionEn = "TINYPODS builds prefabricated compact homes in Romania: Bunkie 19.2 m², Blackstar 24 m² and Nova 32 m² external footprints, with closed-cell insulation, insulated windows and efficient systems.";
-    settings.defaultMetaDescriptionRo = "TINYPODS construiește case compacte prefabricate în România: Bunkie 19,2 m², Blackstar 24 m² și Nova 32 m² amprentă exterioară, cu izolație cu celule închise, ferestre izolate și sisteme eficiente.";
+    settings.defaultMetaDescriptionEn = "TINYPODS builds prefabricated compact homes in Romania: Bunkie 19.2 m², Black Star 24 m² and Nova 32 m² external footprints, with closed-cell insulation, insulated windows and efficient systems.";
+    settings.defaultMetaDescriptionRo = "TINYPODS construiește case compacte prefabricate în România: Bunkie 19,2 m², Black Star 24 m² și Nova 32 m² amprentă exterioară, cu izolație cu celule închise, ferestre izolate și sisteme eficiente.";
     settings.defaultKeywords = "tiny homes Romania, modular homes, transportable homes, prefab homes Romania, garden office, guest house, loft tiny house, case modulare, case mici, TINYPODS";
     writes.push(["site:settings", settings]);
   }

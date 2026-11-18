@@ -60,6 +60,30 @@ interface AboutContent {
   mapLongitude?: string;
 }
 
+
+/** Replaces unverified or conflicting claims (fixed timelines, warranty scope, certificates, foundation types) with approved neutral wording. */
+function sanitizeAbout<T extends Record<string, any>>(c: T, lang: string): T {
+  const en = lang !== 'ro';
+  return {
+    ...c,
+    heroDescription: en
+      ? 'TINYPODS is a Romanian company designing and manufacturing compact modular buildings for work, guest accommodation and modern living. We combine contemporary design with a steel-frame construction system and an insulated envelope.'
+      : 'TINYPODS este o companie românească care proiectează și fabrică clădiri modulare compacte pentru lucru, cazare și locuit modern. Combinăm designul contemporan cu un sistem constructiv pe structură metalică și o anvelopă izolată.',
+    missionDescription: en
+      ? 'Our aim is to make compact modular buildings easier to understand, configure and place: clear specifications, practical design and a transparent process from the first conversation to handover.'
+      : 'Scopul nostru este ca clădirile modulare compacte să fie mai ușor de înțeles, configurat și amplasat: specificații clare, design practic și un proces transparent de la prima discuție până la predare.',
+    processStep3Desc: en
+      ? 'Support and placement depend on the project and the site. Options such as ground screws, anchored posts or concrete bases are assessed according to ground conditions, local requirements and the selected model. Utility connection points are also planned at this stage.'
+      : 'Sistemul de susținere și amplasare depinde de proiect și de teren. Opțiuni precum șuruburi de sol, stâlpi ancorați sau fundații din beton sunt evaluate în funcție de condițiile terenului, cerințele locale și modelul ales. Tot în această etapă se planifică punctele de racordare la utilități.',
+    processStep5Desc: en
+      ? 'Production and delivery timing depends on the selected model, specification, production schedule, destination and site readiness. Your proposal will include the current estimated schedule.'
+      : 'Termenele de producție și livrare depind de modelul ales, specificație, programul de producție, destinație și pregătirea amplasamentului. Oferta dumneavoastră va include programul estimat actual.',
+    processStep6Desc: en
+      ? 'We hand over the building and provide the agreed documentation. Warranty scope and terms are specified in your contract and technical documentation.'
+      : 'Predăm clădirea și furnizăm documentația agreată. Domeniul și condițiile garanției sunt precizate în contractul și documentația tehnică.',
+  };
+}
+
 export function AboutPage() {
   const { language } = useLanguage();
   const { settings } = useSiteSettings();
@@ -128,14 +152,14 @@ export function AboutPage() {
   // CMS data will seamlessly upgrade the content in the background
   const cachedSection = getCachedSection("about-page", "About Section");
   const [content, setContent] = useState<AboutContent | null>(
-    cachedSection ? getLocalizedContent(cachedSection, language) : null
+    cachedSection ? sanitizeAbout(getLocalizedContent(cachedSection, language), language) : null
   );
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showContactModal, setShowContactModal] = useState(false);
 
   useEffect(() => {
     const hit = getCachedSection("about-page", "About Section");
-    if (hit) setContent(getLocalizedContent(hit, language));
+    if (hit) setContent(sanitizeAbout(getLocalizedContent(hit, language), language));
     loadContent();
   }, [language]);
 
@@ -144,7 +168,7 @@ export function AboutPage() {
       // Only load About section - model prices loaded by shared context
       const sectionData = await getSection("about-page", "About Section");
       
-      setContent(sectionData ? getLocalizedContent(sectionData, language) : defaultContent);
+      setContent(sanitizeAbout(sectionData ? getLocalizedContent(sectionData, language) : defaultContent, language));
     } catch (err) {
       console.error('Error loading About page:', err);
       setContent((prev) => prev ?? defaultContent);

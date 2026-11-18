@@ -55,6 +55,19 @@ interface ModelDetailPageProps {
   modelId: string;
 }
 
+/** Fixed day/week promises are not approved for publication; fall back to neutral timeline wording. */
+function safeTimeline(c: ModelDetailContent, lang: string): ModelDetailContent {
+  const d = lang === 'ro' ? buildDefaultModelDetailsContentRo({ nameEn: '', size: '', dimensions: '' } as any) : buildDefaultModelDetailsContent({ nameEn: '', size: '', dimensions: '' } as any);
+  const bad = (t?: string) => !t || /\d/.test(t);
+  return {
+    ...c,
+    timelineStep1Title: d.timelineStep1Title, timelineStep2Title: d.timelineStep2Title, timelineStep3Title: d.timelineStep3Title,
+    timelineStep1Description: bad(c.timelineStep1Description) ? d.timelineStep1Description : c.timelineStep1Description,
+    timelineStep2Description: bad(c.timelineStep2Description) ? d.timelineStep2Description : c.timelineStep2Description,
+    timelineStep3Description: bad(c.timelineStep3Description) ? d.timelineStep3Description : c.timelineStep3Description,
+  };
+}
+
 export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const { language } = useLanguage();
   const { models } = useModels();
@@ -137,7 +150,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           // Get localized content
           const localizedContent = getLocalizedContent(currentModelSection, language);
           
-          setContent(localizedContent as ModelDetailContent);
+          setContent(safeTimeline(localizedContent as ModelDetailContent, language));
           
           // Set gallery images
           if (localizedContent.galleryImages) {
@@ -331,7 +344,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
               <div>
                 <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Dimensions & structure' : 'Dimensiuni & structură'}</h2>
-                <SpecList text={content.specs} />
+                <SpecList text={content.specs} hideInsulationThickness={slugForModel === "bunky"} />
               </div>
               <div>
                 <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Features & equipment' : 'Caracteristici & echipamente'}</h2>

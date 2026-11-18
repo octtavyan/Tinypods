@@ -23,7 +23,13 @@ export function PromoCard({ promo, models, lang, onPrimary, onClose, preview }: 
     body: ro ? promo.bodyRo : promo.bodyEn,
     primary: ro ? promo.primaryRo : promo.primaryEn,
     secondary: ro ? promo.secondaryRo : promo.secondaryEn,
-    footer: ro ? promo.footerRo : promo.footerEn,
+    footer: (() => {
+      const raw = (ro ? promo.footerRo : promo.footerEn) || "";
+      const until = promo.expiresAt ? new Date(`${promo.expiresAt}T00:00:00`).toLocaleDateString(ro ? "ro-RO" : "en-GB") : "";
+      // Generic urgency text is replaced by the real end date.
+      if (/limited stock|offer ends soon|stoc limitat/i.test(raw) || !raw) return until ? (ro ? `Ofertă valabilă până la ${until}` : `Offer valid until ${until}`) : "";
+      return raw;
+    })(),
     closeLabel: ro ? "Închide" : "Close",
   };
 

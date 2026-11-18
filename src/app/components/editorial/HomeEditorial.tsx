@@ -22,6 +22,25 @@ export function HomeEditorial() {
         </div>
       </Section>
 
+      <Section tone="white" label="What is included">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <Eyebrow>{h.included.eyebrow}</Eyebrow>
+            <H2 className="!text-[30px] sm:!text-[38px] lg:!text-[46px]">{h.included.headline}</H2>
+            <P className="mt-5">{h.included.body}</P>
+            <div className="mt-6"><TextLink href="/models">{h.included.cta}</TextLink></div>
+          </Reveal>
+          <div className="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+            {h.included.items.map((it, i) => (
+              <Reveal key={it.title} delay={i * 80} className="border border-[#202321]/10 rounded-2xl p-6 bg-[#F5F4EF]">
+                <h3 className={`${display} text-[19px] font-semibold text-[#202321]`}>{it.title}</h3>
+                <p className={`${body} mt-2 text-[15px] leading-[1.65] text-[#4a4d48]`}>{it.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       <Section tone="dark" label="Performance">
         <Reveal className="max-w-3xl">
           <Eyebrow light>{h.difference.eyebrow}</Eyebrow>

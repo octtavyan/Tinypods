@@ -4,6 +4,7 @@ import { Header } from "../Header";
 import { Footer } from "../Footer";
 import { HOW_IT_WORKS } from "../../content/copy";
 import { useQuote } from "../../contexts/QuoteContext";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { Btn, Eyebrow, H2, P, Reveal, Section, display } from "./ui";
 
 export function HowItWorksPage() {
@@ -17,7 +18,7 @@ export function HowItWorksPage() {
       <main>
         <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-            <Eyebrow light>{ui.howItWorks}</Eyebrow>
+            <Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: ui.howItWorks }]} />
             <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{h.headline}</h1>
             <P light className="mt-8 max-w-2xl">{h.intro}</P>
           </div>
@@ -34,6 +35,19 @@ export function HowItWorksPage() {
               </Reveal>
             ))}
           </ol>
+        </Section>
+        <Section tone="white" label={h.needsTitle}>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
+            <Reveal>
+              <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{h.needsTitle}</H2>
+              <ul className="mt-6 space-y-3">{h.needs.map((n) => <li key={n} className="font-['Inter',sans-serif] text-[16px] text-[#202321] pl-4 border-l-2 border-[#B9784E]">{n}</li>)}</ul>
+            </Reveal>
+            <Reveal delay={100}>
+              <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{h.notIncludedTitle}</H2>
+              <P className="mt-6">{h.notIncludedBody}</P>
+              <div className="mt-6 flex gap-5"><a href="/faq" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">FAQ</a><a href="/contact" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">{ui.requestQuote}</a></div>
+            </Reveal>
+          </div>
         </Section>
         <Section tone="dark" label="Start">
           <Reveal className="max-w-3xl">

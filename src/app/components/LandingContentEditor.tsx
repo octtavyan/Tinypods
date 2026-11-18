@@ -303,6 +303,13 @@ export function LandingContentEditor() {
                             className="w-full bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                         </div>
 
+                        <div className="space-y-1">
+                          <label className="text-[10px] text-white/50 uppercase tracking-wider">Valid until (required for the promo to show)</label>
+                          <input type="date" value={p.expiresAt || ""} onChange={(e) => updatePromo(p.id, { expiresAt: e.target.value })}
+                            className="w-full md:w-60 bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
+                          <p className="text-white/40 text-xs">Promos without a current end date are hidden automatically. State eligible models, price, VAT and inclusions in the body text.</p>
+                        </div>
+
                         {/* AI actions for this promo */}
                         <div className="flex items-center gap-2 flex-wrap">
                           <button type="button" onClick={() => handleGeneratePromo(p)} disabled={aiBusy !== null}

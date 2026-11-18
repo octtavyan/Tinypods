@@ -4,6 +4,7 @@ import { Header } from "../Header";
 import { Footer } from "../Footer";
 import { CONSTRUCTION } from "../../content/copy";
 import { useQuote } from "../../contexts/QuoteContext";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { Btn, Eyebrow, H2, P, Reveal, Section, display, body } from "./ui";
 
 export function ConstructionPage() {
@@ -17,7 +18,7 @@ export function ConstructionPage() {
       <main>
         <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-            <Eyebrow light>{c.eyebrow}</Eyebrow>
+            <Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: ui.constructionLink }]} />
             <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{c.headline}</h1>
             <div className="mt-8 max-w-2xl space-y-4">{c.intro.map((t, i) => <P key={i} light>{t}</P>)}</div>
             <nav aria-label={ui.sectionsNav} className="mt-12 flex flex-wrap gap-2">
