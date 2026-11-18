@@ -507,10 +507,10 @@ export function AboutPage() {
               ].filter(step => step.title).map((step) => (
                 <div
                   key={step.num}
-                  className="group relative border border-[#222222] rounded-2xl p-6 sm:p-8 hover:border-[#DC3545]/40 transition-all duration-300 bg-[#0a0a0a]"
+                  className="group relative border border-[#222222] rounded-2xl p-6 sm:p-8 hover:border-[#DC3545]/40 transition-all duration-300 bg-gradient-to-br from-[#111111] to-[#0a0a0a] hover:from-[#151515] hover:to-[#0d0d0d]"
                 >
                   {/* Step Number */}
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] group-hover:border-[#DC3545]/60 transition-colors mb-6">
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] group-hover:border-[#DC3545]/60 transition-colors mb-6 bg-[#060606]">
                     <span className="font-['Poppins:Medium',sans-serif] text-[13px] text-[#888888] group-hover:text-[#DC3545] transition-colors">
                       {step.num}
                     </span>
