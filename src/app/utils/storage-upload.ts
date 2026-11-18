@@ -1,7 +1,7 @@
 import { supabase } from "./supabase/client";
 import { projectId } from "./supabase/info";
 
-const BUCKET_NAME = "media";
+const BUCKET_NAME = "make-c6f59878-media";
 
 // ── Image optimization settings ──────────────────────────────
 const MAX_WIDTH = 1920;   // Max dimension (keeps aspect ratio)
