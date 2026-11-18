@@ -190,27 +190,51 @@ function buildLead(
 /**
  * Save lead to the kv_store table (direct Supabase insert)
  * Stored under `lead:*` key so LeadsManagement picks it up.
+ * 
+ * Now includes retry logic for reliability.
  */
 async function saveLead(
   id: string,
   lead: Record<string, any>
 ): Promise<boolean> {
-  try {
-    const { error } = await supabase
-      .from(TABLE)
-      .upsert({ key: id, value: lead }, { onConflict: "key" });
+  const MAX_RETRIES = 3;
+  
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      diagLog("info", `Saving lead (attempt ${attempt}/${MAX_RETRIES})`, { id });
+      
+      const { error } = await supabase
+        .from(TABLE)
+        .upsert({ key: id, value: lead }, { onConflict: "key" });
 
-    if (error) {
-      console.error("[send-email] DB save failed:", error.message);
+      if (error) {
+        diagLog("error", `DB save failed (attempt ${attempt}/${MAX_RETRIES}):`, error.message);
+        
+        // If this is not the last attempt, wait before retrying
+        if (attempt < MAX_RETRIES) {
+          await new Promise(resolve => setTimeout(resolve, 500 * attempt)); // Exponential backoff
+          continue;
+        }
+        
+        return false;
+      }
+
+      diagLog("info", `✅ Lead saved successfully: ${id}`);
+      return true;
+    } catch (err) {
+      diagLog("error", `DB save exception (attempt ${attempt}/${MAX_RETRIES}):`, err);
+      
+      // If this is not the last attempt, wait before retrying
+      if (attempt < MAX_RETRIES) {
+        await new Promise(resolve => setTimeout(resolve, 500 * attempt)); // Exponential backoff
+        continue;
+      }
+      
       return false;
     }
-
-    console.log(`[send-email] ✅ Lead saved: ${id}`);
-    return true;
-  } catch (err) {
-    console.error("[send-email] DB save exception:", err);
-    return false;
   }
+  
+  return false;
 }
 
 /**

@@ -113,6 +113,23 @@ CREATE POLICY "Allow authenticated write access"
   USING (true)
   WITH CHECK (true);
 
+-- Public lead submissions (forms need to save leads)
+DROP POLICY IF EXISTS "Allow public lead submissions" ON kv_store_c6f59878;
+CREATE POLICY "Allow public lead submissions" 
+  ON kv_store_c6f59878 
+  FOR INSERT 
+  TO anon
+  WITH CHECK (key LIKE 'lead:%');
+
+-- Public lead updates (to mark email as sent)
+DROP POLICY IF EXISTS "Allow public lead updates" ON kv_store_c6f59878;
+CREATE POLICY "Allow public lead updates" 
+  ON kv_store_c6f59878 
+  FOR UPDATE 
+  TO anon
+  USING (key LIKE 'lead:%')
+  WITH CHECK (key LIKE 'lead:%');
+
 -- =====================================================================
 -- STEP 3: SETUP MEDIA STORAGE BUCKET
 -- =====================================================================
