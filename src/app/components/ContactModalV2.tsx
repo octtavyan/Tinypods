@@ -215,7 +215,15 @@ export function ContactModalV2({
           {/* Step 1 - Select Model */}
           {step === 1 && (
             <div className="space-y-4">
-              <p className="text-gray-500 text-sm">{t(language, "Choose your model", "Alege modelul tau")}</p>
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <p className="text-gray-500 text-sm">{t(language, "Choose your model", "Alege modelul tau")}</p>
+                {!selectedModel && (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#FE4747] bg-[#FE4747]/10 px-2 py-1 rounded-full animate-pulse">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FE4747]" />
+                    {t(language, "Tap a card to continue", "Apasa o varianta pentru a continua")}
+                  </span>
+                )}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { name: "Black Star", img: blackstarImage, size: "32 sqm" },
@@ -269,7 +277,15 @@ export function ContactModalV2({
                 </div>
               </div>
 
-              <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
+                {!selectedConfig && (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#FE4747] bg-[#FE4747]/10 px-2 py-1 rounded-full animate-pulse">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FE4747]" />
+                    {t(language, "Tap a card to continue", "Apasa o varianta pentru a continua")}
+                  </span>
+                )}
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Base Structure */}
