@@ -154,6 +154,18 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
       loadedSections.forEach(section => {
         initialContent[section.id] = section.content_en || section.content || {};
         initialContentRo[section.id] = section.content_ro || {};
+        
+        // Debug: log what we loaded for Models Section
+        if (section.sectionName === "Models Section") {
+          const en = initialContent[section.id];
+          console.log("[LOAD DEBUG] Models Section id:", section.id);
+          console.log("[LOAD DEBUG] Models Section has content_en?", !!section.content_en);
+          console.log("[LOAD DEBUG] Models Section has content?", !!section.content);
+          console.log("[LOAD DEBUG] Models Section model1.image:", JSON.stringify(en?.model1?.image));
+          console.log("[LOAD DEBUG] Models Section model2.image:", JSON.stringify(en?.model2?.image));
+          console.log("[LOAD DEBUG] Models Section model1 keys:", Object.keys(en?.model1 || {}));
+          console.log("[LOAD DEBUG] Models Section full EN:", JSON.stringify(en, null, 2));
+        }
       });
       setEditedContent(initialContent);
       setEditedContentRo(initialContentRo);
@@ -226,13 +238,27 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
         const contentEnToSave = editedContent[section.id];
         const contentRoToSave = editedContentRo[section.id];
         
+        // Debug: log what we're saving for Models Section
+        if (section.sectionName === "Models Section") {
+          console.log("[SAVE DEBUG] Models Section content_en:", JSON.stringify({
+            model1_image: contentEnToSave?.model1?.image,
+            model2_image: contentEnToSave?.model2?.image,
+            model1_keys: Object.keys(contentEnToSave?.model1 || {}),
+            model2_keys: Object.keys(contentEnToSave?.model2 || {}),
+          }, null, 2));
+          console.log("[SAVE DEBUG] Models Section content_ro:", JSON.stringify({
+            model1_image: contentRoToSave?.model1?.image,
+            model2_image: contentRoToSave?.model2?.image,
+          }, null, 2));
+        }
+        
         let saved = false;
         
         // Try Edge Function first (skip if known to be down)
         if (!isEdgeFunctionDown()) {
           try {
             const response = await fetch(
-              `${API_URL}/pages/${pageId}/sections/${section.sectionName}`,
+              `${API_URL}/pages/${pageId}/sections/${encodeURIComponent(section.sectionName)}`,
               {
                 method: "PUT",
                 headers: {
@@ -251,9 +277,17 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               setEdgeFunctionStatus(true);
             } else {
               setEdgeFunctionStatus(false);
+              // Debug: log PUT failure
+              if (section.sectionName === "Models Section") {
+                const errorText = await response.text().catch(() => "");
+                console.log("[SAVE DEBUG] Models Section PUT failed:", response.status, errorText);
+              }
             }
           } catch (fetchErr) {
             setEdgeFunctionStatus(false);
+            if (section.sectionName === "Models Section") {
+              console.log("[SAVE DEBUG] Models Section PUT error:", fetchErr);
+            }
           }
         }
         

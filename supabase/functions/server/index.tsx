@@ -1048,7 +1048,7 @@ app.get("/pages/:pageId/sections/:sectionName", async (c) => {
 app.put('/pages/:pageId/sections/:sectionName', async (c) => {
   try {
     const pageId = c.req.param('pageId');
-    const sectionName = c.req.param('sectionName');
+    const sectionName = decodeURIComponent(c.req.param('sectionName'));
     const { content, content_ro } = await c.req.json();
 
     // Convert section name to key format (remove special chars, lowercase, replace spaces with dashes)
