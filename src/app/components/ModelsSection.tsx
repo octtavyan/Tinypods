@@ -4,8 +4,8 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { useModelPrices } from "../contexts/ModelPricesContext";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { OptimizedImage } from "./OptimizedImage";
-import defaultModel1Image from "figma:asset/6940908381d19666ae2e8d38eab8bbef19bbfae6.png";
-import defaultModel2Image from "figma:asset/d2c64149e0568808b03d7ece7d3dffe0b231c92a.png";
+import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
+import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
 
 interface MediaItem {
   id: string;
@@ -134,8 +134,8 @@ export function ModelsSection() {
   };
 
   const ModelCard = ({ model, index }: { model: ModelData; index: number }) => {
-    // Check both 'image' (new) and 'images' (old) for backwards compatibility
-    const imageArray = model.image || (model as any).images;
+    // Always use hardcoded fallback images for model tiles
+    const imageUrl = index === 0 ? defaultModel1Image : defaultModel2Image;
     
     // Get the correct slug from CMS or fallback to computed value
     let modelSlug = '';
@@ -150,23 +150,11 @@ export function ModelsSection() {
     // Fallback if no CMS slugs loaded yet
     if (!modelSlug) {
       modelSlug = model.name.toLowerCase().replace(/\s+/g, '-');
-      if (modelSlug === 'blackstar') {
-        modelSlug = 'black-star-detail';
-      } else if (modelSlug === 'black-star') {
+      if (modelSlug === 'blackstar' || modelSlug === 'black-star') {
         modelSlug = 'black-star-detail';
       } else if (modelSlug === 'bunkie' || modelSlug === 'bunky') {
         modelSlug = 'bunky-detail';
       }
-    }
-    
-    let imageUrl = imageArray && imageArray.length > 0 
-      ? imageArray[0].url 
-      : "";
-    
-    // Add cache-busting parameter for Supabase images
-    if (imageUrl && imageUrl.includes('supabase.co/storage')) {
-      const separator = imageUrl.includes('?') ? '&' : '?';
-      imageUrl = `${imageUrl}${separator}v=${cacheBuster}`;
     }
     
     const handleCardClick = () => {

@@ -670,20 +670,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               <div className="w-1 h-5 bg-blue-500 rounded-full" />
               {label}
             </h3>
-            {/* Tile Image */}
-            <div className="space-y-2">
-              <label className="text-xs text-white/60 uppercase tracking-wider">Tile Image (Landing Page)</label>
-              <p className="text-xs text-white/40">This image appears on the landing page model card.</p>
-              <SimpleGallery
-                label=""
-                value={Array.isArray(modelEN.image) ? modelEN.image : (Array.isArray(modelEN.images) ? modelEN.images : [])}
-                onChange={(imgs) => {
-                  updateNestedEN(modelKey, "image", imgs);
-                  updateNestedRO(modelKey, "image", imgs);
-                }}
-                maxItems={1}
-              />
-            </div>
+            {/* Tile Image - hardcoded, no upload needed */}
             {/* Name */}
             <div className="space-y-2">
               <label className="text-xs text-white/60 uppercase tracking-wider">Name</label>
@@ -698,7 +685,6 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
                 </div>
               </div>
             </div>
-            {/* Price - removed from landing page tiles, managed only on detail pages */}
             {/* Size */}
             <div className="space-y-2">
               <label className="text-xs text-white/60 uppercase tracking-wider">Size</label>
