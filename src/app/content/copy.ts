@@ -153,7 +153,7 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
     ],
     bestUses: [
       { title: "Longer stays", text: "Plan a compact space around daily routines and the equipment needed for comfortable use. Year-round suitability depends on the complete specification and local conditions." },
-      { title: "Family accommodation", text: "The approved layout can be configured around the intended sleeping arrangement and the number of people who will use the space. Show the actual plan and sleeping configuration." },
+      { title: "Family accommodation", text: "The approved layout can be configured around the intended sleeping arrangement and the number of people who will use the space." },
       { title: "A flexible second home", text: "Create a base for longer weekends or seasonal stays. Select equipment and finishes around how you expect to use {name}." },
     ],
     spaceHeadline: "Space planning",

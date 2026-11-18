@@ -50,6 +50,7 @@ interface ModelDetailContent {
   basePriceApproved?: boolean;
   turnkeyPriceApproved?: boolean;
   scopeNote?: string;
+  technicalSpecApproved?: boolean;
   floorPlanImages?: MediaItem[];
   timelineStep1Title: string;
   timelineStep1Description: string;
@@ -115,12 +116,13 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   };
   
   const currentPage = getCurrentPage();
-  const slugForModel = registryModel?.slug || (modelId.toLowerCase().includes('bunk') ? 'bunky' : 'black-star');
+  // Registry first; before it loads (or for unknown ids) derive the slug from the URL id so each model keeps its own copy and metadata.
+  const slugForModel = registryModel?.slug || (['nova', 'bunky', 'black-star'].find((k) => modelId.toLowerCase().includes(k)) ?? (modelId.toLowerCase().includes('bunk') ? 'bunky' : modelId.toLowerCase().includes('black') ? 'black-star' : modelId));
 
   // Default fallback content function - must be defined before use
   const getDefaultContent = (modelId: string, currentLanguage: string = 'en'): ModelDetailContent => {
     // Unverified specs/prices are never hard-coded: defaults are neutral until the CMS record loads.
-    const entry = registryModel || ({ nameEn: modelId.includes('bunk') ? 'Bunkie' : 'Black Star', size: '', dimensions: '' } as any);
+    const entry = registryModel || ({ nameEn: modelId.includes('nova') ? 'Nova' : modelId.includes('bunk') ? 'Bunkie' : 'Black Star', size: '', dimensions: '' } as any);
     const base: any = currentLanguage === 'ro' ? buildDefaultModelDetailsContentRo(entry) : buildDefaultModelDetailsContent(entry);
     return base as ModelDetailContent;
   };
@@ -133,8 +135,11 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const safeDefaults: any = language === 'ro'
     ? buildDefaultModelDetailsContentRo({ nameEn: '', size: registryModel?.size || '', dimensions: registryModel?.dimensions || '' } as any)
     : buildDefaultModelDetailsContent({ nameEn: '', size: registryModel?.size || '', dimensions: registryModel?.dimensions || '' } as any);
-  const specsText = approved ? scrubClaims(content.specs) : safeDefaults.specs;
-  const detailsText = approved ? scrubClaims(content.details) : safeDefaults.details;
+  // Free-form CMS technical text is published only with its own explicit approval (master switch AND technicalSpecApproved),
+  // because older records contain unverified equipment, insulation and warranty claims.
+  const techApproved = approved && !!content.technicalSpecApproved;
+  const specsText = techApproved ? scrubClaims(content.specs) : safeDefaults.specs;
+  const detailsText = techApproved ? scrubClaims(content.details) : safeDefaults.details;
   const offers = resolveOffers(content);
   const modelProfile0 = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const T = useRo({ ui: UI, profile: { tagline: modelProfile0.tagline, layout: modelProfile0.layout, capacity: modelProfile0.capacity || "" } });
@@ -143,7 +148,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const shortDescription = modelProfile.tagline;
   const floorPlans: MediaItem[] = Array.isArray((content as any).floorPlanImages) ? (content as any).floorPlanImages : [];
   const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
-  const seoName = registryModel?.nameEn || content.name;
+  const seoName = registryModel ? getModelName(registryModel, 'en') : content.name;
   const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
   useSeo({
     title: fill(seoProfile.seoTitle, seoVars),
@@ -491,7 +496,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       <ContactFormSwitch 
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
-        preselectedModel={registryModel?.nameEn || displayName}
+        preselectedModel={registryModel ? getModelName(registryModel, 'en') : displayName}
         preselectedConfig={undefined}
       />
 

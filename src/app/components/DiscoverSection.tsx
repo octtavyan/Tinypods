@@ -3,6 +3,7 @@ import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { useModels, getModelName } from "../contexts/ModelsContext";
+import { useRo } from "../utils/autoTranslate";
 
 interface MediaItem {
   id: string;
@@ -28,6 +29,7 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
   const { language } = useLanguage();
   const { enabledModels } = useModels();
   const [content, setContent] = useState<DiscoverContent>(defaultContent);
+  const tr = useRo({ heading: defaultContent.heading, subheading: defaultContent.subheading, description: defaultContent.description });
 
   useEffect(() => {
     loadContent();
@@ -62,7 +64,7 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
       <div className="absolute inset-0 w-full h-full">
         <ImageWithFallback
           src={imageUrl}
-          alt={content.heading}
+          alt={tr.heading}
           className="w-full h-full object-cover z-0"
         />
       </div>
@@ -81,17 +83,17 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
           <div className="flex flex-col items-start gap-4 md:gap-6 lg:gap-8">
             {/* Subheading */}
             <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[12px] md:text-[13px] lg:text-[14px] leading-[23.04px] uppercase tracking-wider">
-              {content.subheading}
+              {tr.subheading}
             </p>
 
             {/* Main Heading */}
             <h2 className="font-['Manrope','Inter',sans-serif] font-semibold text-white text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em] ">
-              {content.heading}
+              {tr.heading}
             </h2>
 
             {/* Description */}
             <p className="font-['Inter',sans-serif] font-light text-[#e7e7e7] text-[16px] md:text-[18px] lg:text-[21px] leading-[28px] md:leading-[32px] lg:leading-[35.36px] max-w-[800px]">
-              {content.description}
+              {tr.description}
             </p>
 
             {/* One button per enabled model (driven by the Models registry) */}

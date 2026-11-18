@@ -428,7 +428,7 @@ export function ContactPage() {
                         const value = e.target.value.replace(/[^\d\s]/g, '');
                         setFormData({ ...formData, phone: value });
                       }}
-                      className="flex-1 min-h-[52px] px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal text-white placeholder:text-white/50"
+                      className="flex-1 min-w-0 min-h-[52px] px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal text-white placeholder:text-white/50"
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
                         if (country) {

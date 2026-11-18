@@ -28,7 +28,7 @@ export function ModelMosaic({ images, alt, className = "", tall = true, priority
     <div className={`${className}`}>
       <div className={`grid gap-1.5 sm:gap-2 rounded-[20px] sm:rounded-[28px] overflow-hidden ${height} ${b ? "grid-cols-1 md:grid-cols-[1.55fr_1fr]" : "grid-cols-1"}`}>
         <button type="button" className={`${tile} min-h-0`} onClick={() => show(0)} aria-label={`${ui.viewAll} (${images.length})`}>
-          <img src={a.url} alt={alt} className={img} loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority ? "high" : "auto"} />
+          <img src={a.url} alt={alt} className={img} loading={priority ? "eager" : "lazy"} decoding="async" {...({ fetchpriority: priority ? "high" : "auto" } as Record<string, string>)} />
         </button>
         {b && (
           <div className={`hidden md:grid gap-1.5 sm:gap-2 min-h-0 ${c ? "grid-rows-2" : "grid-rows-1"}`}>

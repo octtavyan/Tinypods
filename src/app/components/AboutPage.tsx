@@ -210,11 +210,15 @@ export function AboutPage() {
       {/* Hero Section */}
       <section className="pt-[140px] pb-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
         <div className="mb-12">
-          {content.heroTitle && (
+          {content.heroTitle && (content.heroSubtitle ? (
             <p className="font-['Inter',sans-serif] font-normal text-[14px] leading-[23.04px] text-[#DC3545] mb-4">
               {content.heroTitle}
             </p>
-          )}
+          ) : (
+            <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[48px] sm:text-[77px] leading-tight text-white max-w-2xl mb-6">
+              {content.heroTitle}
+            </h1>
+          ))}
           {content.heroSubtitle && (
             <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[48px] sm:text-[77px] leading-tight text-white max-w-2xl mb-6">
               {content.heroSubtitle}

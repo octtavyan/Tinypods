@@ -35,8 +35,13 @@ export function buildDefaultModelDetailsContent(model: ModelEntry) {
 // Romanian variant of the same section (translated static labels).
 export function buildDefaultModelDetailsContentRo(model: ModelEntry) {
   const en = buildDefaultModelDetailsContent(model);
+  const sizeLine = [model.size, model.dimensions].filter(Boolean).join(" - ");
   return {
     ...en,
+    specs:
+      (sizeLine ? `${sizeLine}\n\nSuprafața este calculată din dimensiunile exterioare ale clădirii. Nu reprezintă suprafața utilă interioară netă.\n\n` : "") +
+      `Cadru metalic - Cadru structural din oțel galvanizat (1,4 mm, conform specificației Tinypods actuale). Detaliile structurale finale sunt confirmate în specificația proiectului.\n\nIzolație din poliuretan cu celule închise - Spumă rigidă cu celule închise, densitate aproximativă 30-40 kg/m3 și conductivitate termică de aproximativ 0,021 W/(m.K) (valoare a materialului, nu o clasă energetică a întregii clădiri). Grosimea pentru pereți, acoperiș și pardoseală este confirmată pe model în specificația proiectului.`,
+    details: `Echipamente și finisaje - Ferestrele, încălzirea și răcirea, ventilația, bucătăria, baia și finisajele interioare depind de configurația aleasă. Elementele standard și cele opționale sunt listate în oferta dumneavoastră.`,
     askForInfoButton: "Solicită mai multe informații",
     timelineStep1Title: "Producție",
     timelineStep1Description: "Construit conform specificației agreate.",

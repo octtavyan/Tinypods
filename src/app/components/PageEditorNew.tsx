@@ -1050,6 +1050,16 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               </label>
 
               <div className={`space-y-4 ${contentEN.specApproved ? "" : "opacity-50"}`}>
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" className="mt-1 w-4 h-4" checked={!!contentEN.technicalSpecApproved} onChange={(e) => setF("technicalSpecApproved", e.target.checked)} />
+                  <span>
+                    <span className="block text-sm text-white">Publish the free-text "Specifications" and "Details" blocks below</span>
+                    <span className="block text-xs text-white/50 mt-1">
+                      Tick only after every line in those two text fields (insulation thickness, equipment, brands, windows) has been checked and approved. Until then the public
+                      page shows only the verified size and neutral material information.
+                    </span>
+                  </span>
+                </label>
                 <div className="space-y-1">
                   <label className="text-[10px] text-white/50 uppercase tracking-wider">VAT treatment of the prices below (required)</label>
                   <select className={inputCls} value={contentEN.vatTreatment || ""} onChange={(e) => setF("vatTreatment", e.target.value)}>
@@ -1110,7 +1120,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               return null;
             }
 
-            if (['specApproved','vatTreatment','basePriceApproved','turnkeyPriceApproved','scopeNote'].includes(key)) return null;
+            if (['specApproved','technicalSpecApproved','vatTreatment','basePriceApproved','turnkeyPriceApproved','scopeNote'].includes(key)) return null;
 
             // Skip mainImage (deprecated - gallery images are used instead)
             if (key === 'mainImage') {

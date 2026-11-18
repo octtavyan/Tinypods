@@ -72,8 +72,13 @@ function withSeeds(stored: ModelEntry[] | null | undefined): ModelEntry[] {
 }
 
 /** Localised model name helper. */
+/** Official visible spellings (registry values from older content may read "Blackstar" / "Bunky"). */
+function officialName(n: string): string {
+  return n.replace(/^blackstar$/i, "Black Star").replace(/^bunky$/i, "Bunkie");
+}
+
 export function getModelName(m: ModelEntry, language: "en" | "ro"): string {
-  return (language === "ro" ? m.nameRo : m.nameEn) || m.nameEn || m.nameRo || m.slug;
+  return officialName((language === "ro" ? m.nameRo : m.nameEn) || m.nameEn || m.nameRo || m.slug);
 }
 
 /** Localised model description helper. */
