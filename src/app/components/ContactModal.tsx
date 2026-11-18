@@ -14,13 +14,16 @@ import {
   SelectValue,
 } from "./ui/select";
 import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
-import { useModelPrices } from "../contexts/ModelPricesContext";
+import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
   preselectedModel?: string; // 'Black Star' or 'Bunkie'
   preselectedConfig?: string; // 'base' or 'turnkey'
+  allowedModelIds?: string[];
+  imageOverrides?: Record<string, string>;
+  promoName?: string;
 }
 
 export function ContactModal({ 
@@ -28,11 +31,19 @@ export function ContactModal({
   onClose, 
   preselectedModel, 
   preselectedConfig,
+  allowedModelIds,
+  imageOverrides,
+  promoName,
 }: ContactModalProps) {
   const { language } = useLanguage();
-  const { prices } = useModelPrices(); // Single source of truth for all prices
+  const catalog = useModelCatalog();
+  const models = (allowedModelIds?.length ? catalog.filter((m) => allowedModelIds.includes(m.id)) : catalog).map((m) => ({
+    ...m,
+    image: imageOverrides?.[m.id] || m.image,
+  }));
+  const preselectedId = findCatalogModel(models, preselectedModel)?.id || "";
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectedModel, setSelectedModel] = useState<string>(preselectedModel || "");
+  const [selectedModel, setSelectedModel] = useState<string>(preselectedId);
   const [selectedConfig, setSelectedConfig] = useState<string>(preselectedConfig || "");
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [countrySearchQuery, setCountrySearchQuery] = useState<string>("");
@@ -100,13 +111,13 @@ export function ContactModal({
   
   // Update selections when props change
   useEffect(() => {
-    if (preselectedModel) {
-      setSelectedModel(preselectedModel);
+    if (preselectedId) {
+      setSelectedModel(preselectedId);
     }
     if (preselectedConfig) {
       setSelectedConfig(preselectedConfig);
     }
-  }, [preselectedModel, preselectedConfig]);
+  }, [preselectedId, preselectedConfig]);
   
   const [formData, setFormData] = useState({
     name: "",
@@ -117,23 +128,7 @@ export function ContactModal({
     message: "",
   });
 
-  // Model configurations with prices
-  const models = {
-    blackstar: {
-      name: "Black Star",
-      base: { price: "€16,529", priceVat: prices.blackStarBasePriceVat },
-      turnkey: { price: "€24,793", priceVat: prices.blackStarTurnkeyPriceVat },
-      size: "32 sqm",
-      icon: Building2
-    },
-    bunky: {
-      name: "Bunkie",
-      base: { price: "€12,000", priceVat: prices.bunkyBasePriceVat },
-      turnkey: { price: "€18,000", priceVat: prices.bunkyTurnkeyPriceVat },
-      size: "18 sqm",
-      icon: Home
-    }
-  };
+  const selected = models.find((m) => m.id === selectedModel);
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -178,14 +173,12 @@ export function ContactModal({
       // Only include model/config in email if they are selected
       let modelInfo = '';
       if (selectedModel && selectedConfig) {
-        const modelKey = selectedModel.toLowerCase().replace(' ', '') as 'blackstar' | 'bunky';
         const configType = selectedConfig as 'base' | 'turnkey';
-        const selectedModelData = models[modelKey];
-        const configPrice = selectedModelData[configType].priceVat;
+        const configPrice = (configType === 'base' ? selected?.basePrice : selected?.turnkeyPrice) || '';
         const configName = configType === 'base' 
           ? (language === 'en' ? 'Base Structure' : 'Structură de bază')
           : (language === 'en' ? 'Turnkey' : 'La cheie');
-        modelInfo = `${configName} - ${configPrice} (VAT included)`;
+        modelInfo = configPrice ? `${configName} - ${configPrice} (VAT included)` : configName;
       }
 
       // Combine country code and phone number
@@ -199,8 +192,8 @@ export function ContactModal({
         phone: fullPhoneNumber,
         location: formData.location || 'Not specified',
         type: formData.type || 'Not specified',
-        message: formData.message || 'No message provided',
-        modelName: selectedModel || 'Not specified',
+        message: `${promoName ? `[Promo: ${promoName}] ` : ''}${formData.message || 'No message provided'}`,
+        modelName: selected?.nameEn || 'Not specified',
         configuration: modelInfo || 'Not specified',
       });
 
@@ -222,7 +215,7 @@ export function ContactModal({
         type: "",
         message: "",
       });
-      setSelectedModel(preselectedModel || "");
+      setSelectedModel(preselectedId);
       setSelectedConfig(preselectedConfig || "");
       setValidationErrors({
         name: false,
@@ -275,61 +268,35 @@ export function ContactModal({
                 {language === 'en' ? 'Select Your Model' : 'Selectează Modelul'}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Black Star */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedModel('Black Star')}
-                  className={`relative p-5 rounded-lg border-2 transition-all duration-200 text-left hover:shadow-lg ${
-                    selectedModel === 'Black Star'
-                      ? 'border-[#FE4747] bg-[#FE4747]/5 shadow-md'
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                >
-                  {selectedModel === 'Black Star' && (
-                    <div className="absolute top-3 right-3 w-6 h-6 bg-[#22c55e] rounded-full flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" strokeWidth={3} />
-                    </div>
-                  )}
-                  <div className="flex items-start gap-3">
-                    <div className={`p-2 rounded-lg ${selectedModel === 'Black Star' ? 'bg-[#FE4747]' : 'bg-gray-100'}`}>
-                      <Building2 className={`w-6 h-6 ${selectedModel === 'Black Star' ? 'text-white' : 'text-gray-600'}`} />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-gray-900">
-                        Black Star
-                      </p>
-                      <p className="text-sm text-gray-500 mt-1">32 sqm</p>
-                    </div>
-                  </div>
-                </button>
-
-                {/* Bunky */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedModel('Bunky')}
-                  className={`relative p-5 rounded-lg border-2 transition-all duration-200 text-left hover:shadow-lg ${
-                    selectedModel === 'Bunky'
-                      ? 'border-[#FE4747] bg-[#FE4747]/5 shadow-md'
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                >
-                  {selectedModel === 'Bunky' && (
-                    <div className="absolute top-3 right-3 w-6 h-6 bg-[#22c55e] rounded-full flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" strokeWidth={3} />
-                    </div>
-                  )}
-                  <div className="flex items-start gap-3">
-                    <div className={`p-2 rounded-lg ${selectedModel === 'Bunky' ? 'bg-[#FE4747]' : 'bg-gray-100'}`}>
-                      <Home className={`w-6 h-6 ${selectedModel === 'Bunky' ? 'text-white' : 'text-gray-600'}`} />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-gray-900">
-                        Bunkie
-                      </p>
-                      <p className="text-sm text-gray-500 mt-1">18 sqm</p>
-                    </div>
-                  </div>
-                </button>
+                {models.map((model, i) => {
+                  const active = selectedModel === model.id;
+                  const Icon = i % 2 === 0 ? Building2 : Home;
+                  return (
+                    <button
+                      key={model.id}
+                      type="button"
+                      onClick={() => setSelectedModel(model.id)}
+                      className={`relative p-5 rounded-lg border-2 transition-all duration-200 text-left hover:shadow-lg ${
+                        active ? 'border-[#FE4747] bg-[#FE4747]/5 shadow-md' : 'border-gray-200 hover:border-gray-300'
+                      }`}
+                    >
+                      {active && (
+                        <div className="absolute top-3 right-3 w-6 h-6 bg-[#22c55e] rounded-full flex items-center justify-center">
+                          <Check className="w-4 h-4 text-white" strokeWidth={3} />
+                        </div>
+                      )}
+                      <div className="flex items-start gap-3">
+                        <div className={`p-2 rounded-lg ${active ? 'bg-[#FE4747]' : 'bg-gray-100'}`}>
+                          <Icon className={`w-6 h-6 ${active ? 'text-white' : 'text-gray-600'}`} />
+                        </div>
+                        <div className="flex-1">
+                          <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-gray-900">{model.name}</p>
+                          <p className="text-sm text-gray-500 mt-1">{model.size}</p>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -358,7 +325,7 @@ export function ContactModal({
                           {language === 'en' ? 'Base Structure' : 'Structură de bază'}
                         </p>
                         <p className="font-['Poppins:SemiBold',sans-serif] text-[18px] text-[#060606]">
-                          {selectedModel && models[selectedModel.toLowerCase().replace(' ', '') as 'blackstar' | 'bunky']?.base?.priceVat}
+                          {selected?.basePrice}
                           <span className="text-xs text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
                       </div>
@@ -424,7 +391,7 @@ export function ContactModal({
                           </span>
                         </div>
                         <p className="font-['Poppins:SemiBold',sans-serif] text-[18px] text-[#060606]">
-                          {selectedModel && models[selectedModel.toLowerCase().replace(' ', '') as 'blackstar' | 'bunky']?.turnkey?.priceVat}
+                          {selected?.turnkeyPrice}
                           <span className="text-xs text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
                       </div>
@@ -492,7 +459,7 @@ export function ContactModal({
                           {language === 'en' ? 'Base Structure' : 'Structură de bază'}
                         </p>
                         <p className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#060606]">
-                          {selectedModel && models[selectedModel.toLowerCase().replace(' ', '') as 'blackstar' | 'bunky']?.base?.priceVat}
+                          {selected?.basePrice}
                           <span className="text-sm text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
                       </div>
@@ -558,7 +525,7 @@ export function ContactModal({
                           </span>
                         </div>
                         <p className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#060606]">
-                          {selectedModel && models[selectedModel.toLowerCase().replace(' ', '') as 'blackstar' | 'bunky']?.turnkey?.priceVat}
+                          {selected?.turnkeyPrice}
                           <span className="text-sm text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
                       </div>

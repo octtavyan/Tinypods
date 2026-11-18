@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { LandingPage } from "./components/LandingPage";
 import { ModelDetailPage } from "./components/ModelDetailPage";
 import { ContactPage } from "./components/ContactPage";
@@ -25,6 +25,7 @@ import SiteSettingsEditor from "./components/SiteSettingsEditor";
 import { SiteSettingsProvider, useSiteSettings, getActivePromo } from "./contexts/SiteSettingsContext";
 import { setCloudinaryConfig } from "./utils/cloudinary";
 import { PromoModal } from "./components/PromoModal";
+import { useModelCatalog, selectPromoModels } from "./contexts/useModelCatalog";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
 import { UnsubscribePage } from "./components/UnsubscribePage";
 
@@ -551,8 +552,12 @@ export default function App() {
 
 function PromoHost() {
   const { settings, loading } = useSiteSettings();
+  const catalog = useModelCatalog();
   const [open, setOpen] = useState(false);
   const [configOpen, setConfigOpen] = useState(false);
+
+  const promo = getActivePromo(settings);
+  const promoModels = useMemo(() => selectPromoModels(promo, catalog), [promo, catalog]);
 
   useEffect(() => {
     if (loading) return;
@@ -562,17 +567,31 @@ function PromoHost() {
     return () => clearTimeout(timer);
   }, [loading, settings, settings.promoDelayMs]);
 
+  const overrides = useMemo(
+    () => Object.fromEntries(promoModels.map((m) => [m.id, m.image])),
+    [promoModels]
+  );
+
   return (
     <>
       <PromoModal
         isOpen={open}
+        promo={promo}
+        models={promoModels}
         onClose={() => setOpen(false)}
         onPrimary={() => {
           setOpen(false);
           setConfigOpen(true);
         }}
       />
-      <ContactFormSwitch isOpen={configOpen} onClose={() => setConfigOpen(false)} />
+      <ContactFormSwitch
+        isOpen={configOpen}
+        onClose={() => setConfigOpen(false)}
+        allowedModelIds={promoModels.map((m) => m.id)}
+        imageOverrides={overrides}
+        preselectedModel={promoModels.length === 1 ? promoModels[0].nameEn : undefined}
+        promoName={promo?.name}
+      />
     </>
   );
 }

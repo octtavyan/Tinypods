@@ -23,6 +23,12 @@ export interface PromoItem {
   // Optional stock-model images shown side-by-side in the modal (display only).
   imageOneUrl?: string;
   imageTwoUrl?: string;
+  // Which models this promo features. `allModels` (default when undefined) tracks
+  // the live model registry, so newly added models appear automatically.
+  allModels?: boolean;
+  modelIds?: string[];
+  // Optional per-model custom image (modelId -> url). Missing => model's default image.
+  modelImages?: Record<string, string>;
 }
 
 export interface SiteSettings {
@@ -74,6 +80,8 @@ export interface SiteSettings {
   // Empty => fall back to the first gallery image, then the bundled default.
   formModelImageBlackStar: string;
   formModelImageBunky: string;
+  // Per-model override for any model in the registry (modelId -> url).
+  formModelImages: Record<string, string>;
 
   // Promo Modal
   promoEnabled: boolean;
@@ -126,6 +134,9 @@ export function makeEmptyPromo(): PromoItem {
     footerRo: "",
     imageOneUrl: "",
     imageTwoUrl: "",
+    allModels: true,
+    modelIds: [],
+    modelImages: {},
   };
 }
 
@@ -216,6 +227,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   activeFormType: "form1",
   formModelImageBlackStar: "",
   formModelImageBunky: "",
+  formModelImages: {},
 
   // Promo Modal
   promoEnabled: true,

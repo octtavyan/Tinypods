@@ -1,28 +1,21 @@
 import { useState, useEffect } from "react";
 import { X, Check, ChevronRight, ChevronLeft, ArrowRight, Send } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import { toast } from "sonner@2.0.3";
 import { sendConfigureRequest } from "../utils/send-email";
-import { getSection, getLocalizedContent } from "../utils/cms-data";
+import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
 import { OptimizedImage } from "./OptimizedImage";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
-import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
-import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
 
 interface ContactModalV2Props {
   isOpen: boolean;
   onClose: () => void;
   preselectedModel?: string;
   preselectedConfig?: string;
-}
-
-interface MediaItem {
-  id: string;
-  url: string;
-  filename: string;
-  type: string;
+  allowedModelIds?: string[];
+  imageOverrides?: Record<string, string>;
+  promoName?: string;
 }
 
 const t = (lang: string, en: string, ro: string) => (lang === "en" ? en : ro);
@@ -32,13 +25,21 @@ export function ContactModalV2({
   onClose,
   preselectedModel,
   preselectedConfig,
+  allowedModelIds,
+  imageOverrides,
+  promoName,
 }: ContactModalV2Props) {
   const { language } = useLanguage();
-  const { settings } = useSiteSettings();
+  const catalog = useModelCatalog();
+  const models = (allowedModelIds?.length ? catalog.filter((m) => allowedModelIds.includes(m.id)) : catalog).map((m) => ({
+    ...m,
+    image: imageOverrides?.[m.id] || m.image,
+  }));
+  const preselectedId = findCatalogModel(models, preselectedModel)?.id || "";
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [selectedModel, setSelectedModel] = useState(preselectedModel || "");
+  const [selectedModel, setSelectedModel] = useState(preselectedId);
   const [selectedConfig, setSelectedConfig] = useState(preselectedConfig || "");
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({ name: false, email: false, phone: false });
@@ -65,58 +66,24 @@ export function ContactModalV2({
     }
   }, [formData.phone, selectedCountryCode, language]);
 
-  // Gallery images from CMS
-  const [blackstarImage, setBlackstarImage] = useState<string>(defaultModel1Image);
-  const [bunkyImage, setBunkyImage] = useState<string>(defaultModel2Image);
-
-  // Resolve model card images:
-  //   1. Admin-selected image from Site Settings (Forms section), if set
-  //   2. First gallery image from the model's CMS section
-  //   3. Bundled default asset
   useEffect(() => {
-    const loadImages = async () => {
-      // Black Star
-      if (settings.formModelImageBlackStar) {
-        setBlackstarImage(settings.formModelImageBlackStar);
-      } else {
-        try {
-          const bsSection = await getSection("black-star-detail", "Model Details");
-          const bsContent = getLocalizedContent(bsSection, language);
-          const gallery = bsContent?.galleryImages || bsContent?.mainImage;
-          if (gallery && gallery.length > 0) setBlackstarImage(gallery[0].url);
-        } catch { /* use fallback */ }
-      }
-      // Bunkie
-      if (settings.formModelImageBunky) {
-        setBunkyImage(settings.formModelImageBunky);
-      } else {
-        try {
-          const bkSection = await getSection("bunky-detail", "Model Details");
-          const bkContent = getLocalizedContent(bkSection, language);
-          const gallery = bkContent?.galleryImages || bkContent?.mainImage;
-          if (gallery && gallery.length > 0) setBunkyImage(gallery[0].url);
-        } catch { /* use fallback */ }
-      }
-    };
-    if (isOpen) loadImages();
-  }, [isOpen, language, settings.formModelImageBlackStar, settings.formModelImageBunky]);
-
-  useEffect(() => {
-    if (preselectedModel) setSelectedModel(preselectedModel);
+    if (preselectedId) setSelectedModel(preselectedId);
     if (preselectedConfig) setSelectedConfig(preselectedConfig);
-  }, [preselectedModel, preselectedConfig]);
+  }, [preselectedId, preselectedConfig]);
 
   // If preselected model, skip to step 2
   useEffect(() => {
-    if (isOpen && preselectedModel) {
+    if (isOpen && preselectedId) {
       setStep(2);
     } else if (isOpen) {
       setStep(1);
     }
-  }, [isOpen, preselectedModel]);
+  }, [isOpen, preselectedId]);
 
-  const modelImage = selectedModel === "Black Star" ? blackstarImage : bunkyImage;
-  const modelSize = selectedModel === "Black Star" ? "32 sqm" : "18 sqm";
+  const selected = models.find((m) => m.id === selectedModel);
+  const modelImage = selected?.image || "";
+  const modelSize = selected?.size || "";
+  const modelLabel = selected?.name || "";
 
   const baseItems = {
     en: ["Metal chassis & walls", "Foam insulation", "Electrical & plumbing", "Premium windows", "Terrace (optional)"],
@@ -161,8 +128,8 @@ export function ContactModalV2({
         phone: fullPhone,
         location: "Not specified",
         type: "Not specified",
-        message: formData.message || "No message provided",
-        modelName: selectedModel || "Not specified",
+        message: `${promoName ? `[Promo: ${promoName}] ` : ""}${formData.message || "No message provided"}`,
+        modelName: selected?.nameEn || "Not specified",
         configuration: configName || "Not specified",
       });
 
@@ -170,7 +137,7 @@ export function ContactModalV2({
 
       toast.success(t(language, "Your request has been sent!", "Cererea dumneavoastra a fost trimisa!"));
       setFormData({ name: "", email: "", phone: "", message: "" });
-      setSelectedModel(preselectedModel || "");
+      setSelectedModel(preselectedId);
       setSelectedConfig(preselectedConfig || "");
       setStep(1);
       onClose();
@@ -228,44 +195,41 @@ export function ContactModalV2({
           {step === 1 && (
             <div className="space-y-3 sm:space-y-4">
               <p className="text-gray-500 text-sm sm:text-base">{t(language, "Choose your model", "Alege modelul tau")}</p>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                {[
-                  { name: "Black Star", img: blackstarImage, size: "32 sqm" },
-                  { name: "Bunky", img: bunkyImage, size: "18 sqm" },
-                ].map((model) => (
+              <div className={`grid gap-3 sm:gap-4 ${models.length <= 1 ? "grid-cols-1 max-w-[420px] mx-auto" : models.length === 2 || models.length === 4 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`}>
+                {models.map((model) => (
                   <button
-                    key={model.name}
+                    key={model.id}
                     type="button"
-                    onClick={() => setSelectedModel(model.name)}
+                    onClick={() => setSelectedModel(model.id)}
                     className={`relative rounded-xl overflow-hidden border-2 transition-all duration-200 hover:shadow-lg group ${
-                      selectedModel === model.name
+                      selectedModel === model.id
                         ? "border-[#060606] shadow-md"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
                     <div
                       className={`absolute top-2 right-2 z-10 w-6 h-6 rounded-full flex items-center justify-center transition-colors shadow-sm ${
-                        selectedModel === model.name
+                        selectedModel === model.id
                           ? "bg-[#16a34a]"
                           : "bg-white/90 border border-gray-200"
                       }`}
                     >
                       <Check
                         className={`w-3.5 h-3.5 ${
-                          selectedModel === model.name ? "text-white" : "text-gray-300"
+                          selectedModel === model.id ? "text-white" : "text-gray-300"
                         }`}
                         strokeWidth={3}
                       />
                     </div>
                     <div className="aspect-[4/3] sm:aspect-[4/3] overflow-hidden bg-gray-100">
                       <OptimizedImage
-                        src={model.img}
+                        src={model.image}
                         alt={model.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="p-2.5 sm:p-3 text-left">
-                      <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">{model.name === "Bunky" ? "Bunkie" : model.name}</p>
+                      <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">{model.name}</p>
                       <p className="text-[11px] sm:text-xs text-gray-400">{model.size}</p>
                     </div>
                   </button>
@@ -290,10 +254,10 @@ export function ContactModalV2({
               {/* Model thumbnail */}
               <div className="flex items-center gap-3 p-2.5 sm:p-3 bg-gray-50 rounded-xl">
                 <div className="w-14 h-10 sm:w-16 sm:h-12 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
-                  <OptimizedImage src={modelImage} alt={selectedModel} className="w-full h-full object-cover" />
+                  <OptimizedImage src={modelImage} alt={modelLabel} className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="text-sm sm:text-base text-gray-900 font-['Poppins:Medium',sans-serif]">{selectedModel === "Bunky" ? "Bunkie" : selectedModel}</p>
+                  <p className="text-sm sm:text-base text-gray-900 font-['Poppins:Medium',sans-serif]">{modelLabel}</p>
                   <p className="text-xs text-gray-400">{modelSize}</p>
                 </div>
               </div>
@@ -424,10 +388,10 @@ export function ContactModalV2({
               {/* Summary */}
               <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
                 <div className="w-14 h-10 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
-                  <OptimizedImage src={modelImage} alt={selectedModel} className="w-full h-full object-cover" />
+                  <OptimizedImage src={modelImage} alt={modelLabel} className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-900">{selectedModel === "Bunky" ? "Bunkie" : selectedModel} - {modelSize}</p>
+                  <p className="text-sm text-gray-900">{modelLabel} - {modelSize}</p>
                   <p className="text-xs text-gray-400">
                     {selectedConfig === "base" ? t(language, "Base Structure", "Structura de baza") : t(language, "Turnkey", "La cheie")}
                   </p>

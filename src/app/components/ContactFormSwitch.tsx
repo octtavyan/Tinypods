@@ -7,6 +7,12 @@ interface ContactFormSwitchProps {
   onClose: () => void;
   preselectedModel?: string;
   preselectedConfig?: string;
+  /** Restrict the model step to these model ids (empty/undefined = all enabled models). */
+  allowedModelIds?: string[];
+  /** modelId -> custom image url (e.g. from a promo). */
+  imageOverrides?: Record<string, string>;
+  /** Tagged onto the lead message so you can see which promo it came from. */
+  promoName?: string;
 }
 
 export function ContactFormSwitch(props: ContactFormSwitchProps) {

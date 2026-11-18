@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import {
   FileText, Megaphone, Plus, Trash2, ChevronDown, ChevronUp, ChevronRight,
-  Save, Loader2, Sparkles, Languages,
+  Save, Loader2, Sparkles, Languages, Check, Image as ImageIcon,
 } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import {
@@ -12,6 +12,9 @@ import { forceClearCMSCache } from "../utils/cms-data";
 import { kvSet, isEdgeFunctionDown } from "../utils/supabase-direct";
 import { API_URL } from "../utils/api-url";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
+import { useModels } from "../contexts/ModelsContext";
+import { useModelCatalog, selectPromoModels } from "../contexts/useModelCatalog";
+import { PromoCard } from "./PromoModal";
 import { aiStatus, aiTranslate, aiGenerateField, aiTranslateText } from "../utils/ai-content";
 
 // Promo bilingual field bases (each has an `En` and `Ro` variant on PromoItem).
@@ -38,8 +41,16 @@ export function LandingContentEditor() {
     ? draft.promos
     : getAllPromos(draft);
 
-  const updateField = (field: keyof SiteSettings, value: string) =>
-    setDraft(prev => ({ ...prev, [field]: value }));
+  const { enabledModels } = useModels();
+  const catalog = useModelCatalog();
+
+  const setFormModelImage = (modelId: string, url: string) =>
+    setDraft(prev => ({
+      ...prev,
+      formModelImages: { ...(prev.formModelImages || {}), [modelId]: url },
+      ...(modelId === "black-star-detail" ? { formModelImageBlackStar: url } : {}),
+      ...(modelId === "bunky-detail" ? { formModelImageBunky: url } : {}),
+    }));
 
   const updatePromo = (id: string, patch: Partial<PromoItem>) => {
     setDraft(prev => ({
@@ -129,7 +140,8 @@ export function LandingContentEditor() {
   const handleGeneratePromo = async (p: PromoItem) => {
     setAiBusy(`gen:${p.id}`);
     try {
-      const context = `Promotional modal for a premium modular tiny-home company. Promo name/brief: "${p.name || "seasonal offer"}".`;
+      const featured = selectPromoModels(p, catalog).map(m => m.nameEn).join(", ");
+      const context = `Promotional modal for a premium modular tiny-home company. Promo name/brief: "${p.name || "seasonal offer"}". Featured models: ${featured || "all models"}.`;
       const [headline, sub, body] = await Promise.all([
         aiGenerateField({ label: "Promo headline (short, punchy)", context, current: p.headlineEn }),
         aiGenerateField({ label: "Promo sub-headline (one supporting line)", context, current: p.subEn }),
@@ -216,8 +228,15 @@ export function LandingContentEditor() {
                 <p className="text-white/40 text-xs">Which gallery photo appears on each model card in the stepper's first step. Empty = model's first gallery image.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <ModelImageField label="Black Star Card" pageId="black-star-detail" value={draft.formModelImageBlackStar || ""} onChange={(url) => updateField("formModelImageBlackStar", url)} />
-                <ModelImageField label="Bunkie Card" pageId="bunky-detail" value={draft.formModelImageBunky || ""} onChange={(url) => updateField("formModelImageBunky", url)} />
+                {enabledModels.map((m) => (
+                  <ModelImageField
+                    key={m.id}
+                    label={`${m.nameEn} Card`}
+                    pageId={m.id}
+                    value={draft.formModelImages?.[m.id] || (m.id === "black-star-detail" ? draft.formModelImageBlackStar : m.id === "bunky-detail" ? draft.formModelImageBunky : "") || ""}
+                    onChange={(url) => setFormModelImage(m.id, url)}
+                  />
+                ))}
               </div>
             </div>
           </div>
@@ -229,7 +248,7 @@ export function LandingContentEditor() {
               <h3 className="text-white">Promo Modal</h3>
             </div>
             <p className="text-white/40 text-sm -mt-3">
-              Visitors see the first enabled promo. Use AI to draft English copy and translate it into Romanian.
+              Visitors see the first enabled promo. Choose which models it features: when they click interested they go through the configurator for exactly those models. New models are picked up automatically.
             </p>
 
             <div className="space-y-1.5">
@@ -324,7 +343,7 @@ export function LandingContentEditor() {
                             </div>
                           ))}
                         </div>
-                        <PromoImagePicker promo={p} updatePromo={updatePromo} />
+                        <PromoModelsPicker promo={p} updatePromo={updatePromo} />
                         <PromoPreviewCard promo={p} />
                       </div>
                     )}
@@ -350,89 +369,140 @@ export function LandingContentEditor() {
 
 interface GalleryImage { id: string; url: string; }
 
-const MODEL_GALLERIES = [
-  { key: "black-star", label: "BlackStar", pageId: "black-star-detail" },
-  { key: "bunky", label: "Bunkie", pageId: "bunky-detail" },
-] as const;
+async function loadGallery(pageId: string): Promise<GalleryImage[]> {
+  try {
+    const section = await getSection(pageId, "Model Details");
+    const en = getLocalizedContent(section, "en");
+    const imgs: any[] = en?.galleryImages || [];
+    return imgs.filter((x) => x && x.url).map((x, i) => ({ id: x.id || `${pageId}-${i}`, url: x.url }));
+  } catch {
+    return [];
+  }
+}
 
-function PromoImagePicker({ promo, updatePromo }: { promo: PromoItem; updatePromo: (id: string, patch: Partial<PromoItem>) => void; }) {
-  const [activeModel, setActiveModel] = useState<string>(MODEL_GALLERIES[0].key);
-  const [galleries, setGalleries] = useState<Record<string, GalleryImage[]>>({});
-  const [loading, setLoading] = useState(true);
+function PromoModelsPicker({ promo, updatePromo }: { promo: PromoItem; updatePromo: (id: string, patch: Partial<PromoItem>) => void; }) {
+  const catalog = useModelCatalog();
+  const allModels = promo.allModels !== false;
+  const picked = new Set(promo.modelIds || []);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [gallery, setGallery] = useState<GalleryImage[]>([]);
+  const [loadingGallery, setLoadingGallery] = useState(false);
 
   useEffect(() => {
-    let mounted = true;
-    (async () => {
-      setLoading(true);
-      const result: Record<string, GalleryImage[]> = {};
-      for (const m of MODEL_GALLERIES) {
-        try {
-          const section = await getSection(m.pageId, "Model Details");
-          const en = getLocalizedContent(section, "en");
-          const imgs: any[] = en?.galleryImages || [];
-          result[m.key] = imgs.filter((x) => x && x.url).map((x, i) => ({ id: x.id || `${m.key}-${i}`, url: x.url }));
-        } catch { result[m.key] = []; }
-      }
-      if (mounted) { setGalleries(result); setLoading(false); }
-    })();
-    return () => { mounted = false; };
-  }, []);
+    if (!editing) return;
+    let alive = true;
+    setLoadingGallery(true);
+    loadGallery(editing).then((g) => { if (alive) { setGallery(g); setLoadingGallery(false); } });
+    return () => { alive = false; };
+  }, [editing]);
 
-  const assign = (slot: 1 | 2, url: string) => updatePromo(promo.id, slot === 1 ? { imageOneUrl: url } : { imageTwoUrl: url });
-  const images = galleries[activeModel] || [];
+  const setMode = (all: boolean) =>
+    updatePromo(promo.id, {
+      allModels: all,
+      modelIds: all || (promo.modelIds && promo.modelIds.length > 0) ? promo.modelIds : catalog.map((m) => m.id),
+    });
+
+  const toggle = (id: string) => {
+    if (allModels) {
+      updatePromo(promo.id, { allModels: false, modelIds: catalog.map((m) => m.id).filter((x) => x !== id) });
+      return;
+    }
+    const next = new Set(picked);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    updatePromo(promo.id, { modelIds: Array.from(next) });
+  };
+
+  const setImage = (id: string, url: string) => {
+    const next = { ...(promo.modelImages || {}) };
+    if (url) next[id] = url; else delete next[id];
+    updatePromo(promo.id, { modelImages: next });
+  };
+
+  const featuredCount = allModels ? catalog.length : catalog.filter((m) => picked.has(m.id)).length;
 
   return (
     <div className="mt-4 pt-4 border-t border-[#2a3142] space-y-3">
       <div>
-        <p className="text-white/80 text-xs uppercase tracking-wider">Modal Images (optional)</p>
-        <p className="text-white/40 text-[11px] mt-0.5">Pick up to two stock-model photos to show side-by-side. Display only — no links.</p>
+        <p className="text-white/80 text-xs uppercase tracking-wider">Models in this promo</p>
+        <p className="text-white/40 text-[11px] mt-0.5">
+          Shows each model with its default image (or a custom one). The configurator opened from this promo only offers these models.
+        </p>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        {([1, 2] as const).map((slot) => {
-          const url = slot === 1 ? promo.imageOneUrl : promo.imageTwoUrl;
+
+      <div className="inline-flex bg-[#0f1421] border border-[#2a3142] rounded-lg overflow-hidden text-xs">
+        <button type="button" onClick={() => setMode(true)}
+          className={`px-3 py-1.5 transition-colors ${allModels ? "bg-[#4f46e5] text-white" : "text-white/50 hover:text-white"}`}>
+          All models ({catalog.length}), auto-updates
+        </button>
+        <button type="button" onClick={() => setMode(false)}
+          className={`px-3 py-1.5 transition-colors ${!allModels ? "bg-[#4f46e5] text-white" : "text-white/50 hover:text-white"}`}>
+          Choose models
+        </button>
+      </div>
+
+      {!allModels && featuredCount === 0 && (
+        <p className="text-amber-400/80 text-[11px]">No model selected. The promo will fall back to showing all models.</p>
+      )}
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {catalog.map((m) => {
+          const on = allModels || picked.has(m.id);
+          const custom = promo.modelImages?.[m.id];
+          const img = custom || m.image;
           return (
-            <div key={slot} className="space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] text-white/50 uppercase tracking-wider">Image {slot}</span>
-                {url && <button type="button" onClick={() => assign(slot, "")} className="text-[10px] text-red-400 hover:text-red-300">Clear</button>}
-              </div>
-              <div className="aspect-[4/3] rounded-lg overflow-hidden bg-[#0f1421] border border-[#2a3142] flex items-center justify-center">
-                {url ? <img src={url} alt="" className="w-full h-full object-cover" /> : <span className="text-white/25 text-[11px]">Empty</span>}
+            <div key={m.id} className={`rounded-lg border overflow-hidden transition-colors ${on ? "border-[#4f46e5]" : "border-[#2a3142] opacity-60"}`}>
+              <button type="button" onClick={() => toggle(m.id)} className="relative block w-full aspect-[4/3] bg-[#0f1421]" aria-pressed={on}>
+                {img ? <img src={img} alt="" className="w-full h-full object-cover" /> : <span className="text-white/25 text-[11px]">No image</span>}
+                <span className={`absolute top-1.5 right-1.5 w-5 h-5 rounded-full flex items-center justify-center ${on ? "bg-[#4f46e5]" : "bg-black/50 border border-white/20"}`}>
+                  {on && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
+                </span>
+                {custom && <span className="absolute bottom-1.5 left-1.5 text-[9px] bg-black/70 text-white rounded px-1.5 py-0.5">Custom</span>}
+              </button>
+              <div className="px-2.5 py-2 bg-[#1a1f2e]">
+                <p className="text-white text-xs truncate">{m.nameEn}</p>
+                <div className="flex items-center justify-between mt-1">
+                  <span className="text-white/40 text-[10px] truncate">{m.size}</span>
+                  <button type="button" onClick={() => setEditing(editing === m.id ? null : m.id)}
+                    className="flex items-center gap-1 text-[10px] text-[#818cf8] hover:text-white">
+                    <ImageIcon className="w-3 h-3" /> {editing === m.id ? "Close" : "Image"}
+                  </button>
+                </div>
               </div>
             </div>
           );
         })}
       </div>
-      <div className="flex gap-2">
-        {MODEL_GALLERIES.map((m) => (
-          <button key={m.key} type="button" onClick={() => setActiveModel(m.key)}
-            className={`px-3 py-1.5 rounded-md text-xs transition-colors ${activeModel === m.key ? "bg-[#4f46e5] text-white" : "bg-[#0f1421] text-white/50 hover:text-white border border-[#2a3142]"}`}>
-            {m.label}
-          </button>
-        ))}
-      </div>
-      {loading ? (
-        <div className="flex items-center gap-2 text-white/40 text-xs py-4"><Loader2 className="w-4 h-4 animate-spin" /> Loading galleries…</div>
-      ) : images.length === 0 ? (
-        <p className="text-white/40 text-xs py-4">No images found in this gallery.</p>
-      ) : (
-        <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 max-h-56 overflow-y-auto p-1">
-          {images.map((img) => {
-            const inSlot1 = promo.imageOneUrl === img.url;
-            const inSlot2 = promo.imageTwoUrl === img.url;
-            return (
-              <div key={img.id} className={`relative group rounded-md overflow-hidden border ${inSlot1 || inSlot2 ? "border-[#4f46e5]" : "border-[#2a3142]"}`}>
-                <div className="aspect-square bg-[#0f1421]"><img src={img.url} alt="" className="w-full h-full object-cover" loading="lazy" /></div>
-                {(inSlot1 || inSlot2) && <span className="absolute top-1 left-1 text-[9px] bg-[#4f46e5] text-white rounded px-1 py-0.5">{inSlot1 ? "1" : "2"}</span>}
-                <div className="absolute inset-x-0 bottom-0 flex opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button type="button" onClick={() => assign(1, img.url)} className="flex-1 bg-black/70 hover:bg-[#4f46e5] text-white text-[10px] py-1">1</button>
-                  <button type="button" onClick={() => assign(2, img.url)} className="flex-1 bg-black/70 hover:bg-[#4f46e5] text-white text-[10px] py-1 border-l border-white/10">2</button>
-                </div>
+
+      {editing && (() => {
+        const m = catalog.find((x) => x.id === editing);
+        if (!m) return null;
+        const custom = promo.modelImages?.[m.id] || "";
+        return (
+          <div className="bg-[#0f1421] border border-[#2a3142] rounded-lg p-3 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-white/70 text-xs">Image for <strong>{m.nameEn}</strong></span>
+              <button type="button" onClick={() => setImage(m.id, "")} disabled={!custom}
+                className="text-[11px] text-red-400 hover:text-red-300 disabled:opacity-30">Use default</button>
+            </div>
+            {loadingGallery ? (
+              <div className="flex items-center gap-2 text-white/40 text-xs py-3"><Loader2 className="w-4 h-4 animate-spin" /> Loading gallery…</div>
+            ) : gallery.length === 0 ? (
+              <p className="text-white/40 text-xs">No gallery images for this model yet. Paste a URL below.</p>
+            ) : (
+              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto p-1">
+                {gallery.map((g) => (
+                  <button key={g.id} type="button" onClick={() => setImage(m.id, g.url)}
+                    className={`relative aspect-square rounded-md overflow-hidden border ${custom === g.url ? "border-[#4f46e5] ring-1 ring-[#4f46e5]" : "border-[#2a3142] hover:border-[#4a5568]"}`}>
+                    <img src={g.url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                  </button>
+                ))}
               </div>
-            );
-          })}
-        </div>
-      )}
+            )}
+            <input type="url" value={custom} onChange={(e) => setImage(m.id, e.target.value.trim())} placeholder="or paste an image URL"
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded px-3 py-2 text-white text-xs focus:outline-none focus:border-[#4a5568]" />
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -492,14 +562,8 @@ function ModelImageField({ label, pageId, value, onChange }: { label: string; pa
 
 function PromoPreviewCard({ promo }: { promo: PromoItem }) {
   const [lang, setLang] = useState<'en' | 'ro'>('en');
-  const ro = lang === 'ro';
-  const headline = ro ? promo.headlineRo : promo.headlineEn;
-  const sub = ro ? promo.subRo : promo.subEn;
-  const tagline = ro ? promo.taglineRo : promo.taglineEn;
-  const body = ro ? promo.bodyRo : promo.bodyEn;
-  const primary = ro ? promo.primaryRo : promo.primaryEn;
-  const secondary = ro ? promo.secondaryRo : promo.secondaryEn;
-  const footer = ro ? promo.footerRo : promo.footerEn;
+  const catalog = useModelCatalog();
+  const models = selectPromoModels(promo, catalog);
 
   return (
     <div className="mt-4 pt-4 border-t border-[#2a3142]">
@@ -513,28 +577,7 @@ function PromoPreviewCard({ promo }: { promo: PromoItem }) {
         </div>
       </div>
       <div className="bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl p-4 flex justify-center">
-        <div className="w-full max-w-[400px] bg-white rounded-[18px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] p-6 text-black relative">
-          <button type="button" disabled className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-black/40" aria-hidden>✕</button>
-          <div className="flex flex-col items-center text-center">
-            <div className="w-10 h-10 rounded-full bg-[#e8f5f0] flex items-center justify-center mb-3"><span className="text-[#2f8f6f]" style={{ fontSize: 18 }}>☀</span></div>
-            <h2 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.15, color: '#0a0a0a' }}>{headline || <span className="text-black/30 italic">Headline</span>}</h2>
-            <p className="mt-1.5 text-black/80" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.35 }}>{sub || <span className="text-black/30 italic">Sub-headline</span>}</p>
-            {tagline && <p className="mt-3 italic text-[#2f8f6f]" style={{ fontSize: 15, lineHeight: 1.35 }}>“{tagline}”</p>}
-            {body && <p className="mt-3 text-black/70" style={{ fontSize: 12.5, lineHeight: 1.55 }}>{body}</p>}
-            {(promo.imageOneUrl || promo.imageTwoUrl) && (
-              <div className="w-full mt-3 grid grid-cols-2 gap-2">
-                {[promo.imageOneUrl, promo.imageTwoUrl].map((url, i) => url ? (
-                  <div key={i} className="aspect-[4/3] overflow-hidden rounded-[10px] bg-[#f1f1f0]"><img src={url} alt="" className="w-full h-full object-cover" /></div>
-                ) : <div key={i} />)}
-              </div>
-            )}
-            <div className="w-full mt-4 flex flex-col gap-2">
-              <div className="w-full rounded-[10px] bg-[#2f8f6f] text-white text-center" style={{ fontSize: 13, fontWeight: 700, padding: '9px 16px' }}>{primary || 'Primary Button'}</div>
-              <div className="w-full rounded-[10px] bg-[#f1f1f0] text-black/80 text-center" style={{ fontSize: 13, padding: '9px 16px' }}>{secondary || 'Secondary Button'}</div>
-            </div>
-            {footer && <p className="mt-3 uppercase text-black/45" style={{ fontSize: 10, letterSpacing: '0.04em' }}>{footer}</p>}
-          </div>
-        </div>
+        <PromoCard promo={promo} models={models} lang={lang} onPrimary={() => {}} onClose={() => {}} preview />
       </div>
     </div>
   );
