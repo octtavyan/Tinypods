@@ -315,7 +315,7 @@ export function ContactModalV2({
                     {t(language, "Base Structure", "Structura de baza")}
                   </p>
                 </div>
-                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1.5 leading-snug">
+                <ul className="text-[11px] sm:text-xs text-gray-500 flex flex-col gap-y-1.5 leading-[1.4]">
                   {baseList.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-gray-300 mt-0.5">-</span>
@@ -355,7 +355,7 @@ export function ContactModalV2({
                     </span>
                   </div>
                 </div>
-                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1.5 leading-snug">
+                <ul className="text-[11px] sm:text-xs text-gray-500 flex flex-col gap-y-1.5 leading-[1.4]">
                   {/* Mobile: respect showAllTurnkey; Desktop: always show all */}
                   <span className="contents sm:hidden">
                     {visibleTurnkey.map((item, i) => (
@@ -452,7 +452,7 @@ export function ContactModalV2({
                   <label className="block text-xs text-gray-500 mb-1">{t(language, "Phone", "Telefon")} *</label>
                   <div className="flex gap-2 items-stretch">
                     <Select value={selectedCountryCode} onValueChange={setSelectedCountryCode}>
-                      <SelectTrigger className={`w-[110px] h-[48px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
+                      <SelectTrigger className={`w-[110px] !h-[48px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
                         <SelectValue>
                           {(() => {
                             const country = getCountryByCode(selectedCountryCode);
