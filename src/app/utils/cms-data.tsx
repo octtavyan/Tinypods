@@ -98,10 +98,15 @@ async function tryEdgeFunction(endpoint: string, timeout?: number): Promise<Resp
 }
 
 // Cache version for force clearing old data
-const CMS_CACHE_VERSION = "13.0.0"; // Bumped - DB persistence fix, UNIQUE constraint, onConflict fix
+const CMS_CACHE_VERSION = "14.0.0"; // Bumped - fix: getSection now checks content version, debounced version checks
 
 // Content version from server
 let serverContentVersion: string | null = null;
+
+// Deduplication: only run one version check per page load cycle
+let _versionCheckPromise: Promise<boolean> | null = null;
+let _versionCheckTimestamp = 0;
+const VERSION_CHECK_DEBOUNCE = 5000; // Re-check at most every 5 seconds
 
 // Use localStorage for persistent cache across page loads
 const cache = new Map<string, { data: any; timestamp: number }>();
@@ -203,61 +208,78 @@ async function fetchWithTimeout(url: string, options: RequestInit, timeout: numb
 
 // Check if content has changed on server (fast version check)
 async function checkContentVersion(): Promise<boolean> {
-  try {
-    // Try Edge Function first
-    const response = await tryEdgeFunction('/version', VERSION_CHECK_TIMEOUT);
-    
-    if (response && response.ok) {
-      const data = await response.json();
-      const newVersion = data.version;
-      
-      if (!serverContentVersion || serverContentVersion !== newVersion) {
-        if (serverContentVersion && serverContentVersion !== 'legacy') {
-          console.log('🔄 Content version changed:', serverContentVersion, '→', newVersion);
-          clearCache();
-        } else {
-          console.log('✅ Content version initialized:', newVersion);
-        }
-        serverContentVersion = newVersion;
-        localStorage.setItem('cms-content-version', newVersion);
-        return true;
-      }
-      
-      console.log('✅ Content version unchanged - using cache');
-      return false;
-    }
-    
-    // Fallback: check version directly from DB
-    console.log('📦 Checking version via direct DB...');
-    const version = await getVersionDirect();
-    if (version) {
-      const newVersion = typeof version === 'string' ? version : String(version);
-      if (!serverContentVersion || serverContentVersion !== newVersion) {
-        if (serverContentVersion && serverContentVersion !== 'legacy') {
-          console.log('🔄 Content version changed (direct DB):', serverContentVersion, '→', newVersion);
-          clearCache();
-        } else {
-          console.log('✅ Content version initialized (direct DB):', newVersion);
-        }
-        serverContentVersion = newVersion;
-        localStorage.setItem('cms-content-version', newVersion);
-        return true;
-      }
-      return false;
-    }
-    
-    // No version exists yet - set one
-    console.log('📝 No content version found, creating one...');
-    const timestamp = Date.now().toString();
-    await kvSet("content:version", timestamp);
-    serverContentVersion = timestamp;
-    localStorage.setItem('cms-content-version', timestamp);
-    return true;
-  } catch (error) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
-    console.warn('⚠️ Version check error:', errorMsg);
-    return false; // Use cache on error
+  const now = Date.now();
+  
+  // Debounce version checks to avoid excessive requests
+  if (_versionCheckPromise && now - _versionCheckTimestamp < VERSION_CHECK_DEBOUNCE) {
+    return _versionCheckPromise;
   }
+  
+  _versionCheckTimestamp = now;
+  _versionCheckPromise = new Promise(async (resolve) => {
+    try {
+      // Try Edge Function first
+      const response = await tryEdgeFunction('/version', VERSION_CHECK_TIMEOUT);
+      
+      if (response && response.ok) {
+        const data = await response.json();
+        const newVersion = data.version;
+        
+        if (!serverContentVersion || serverContentVersion !== newVersion) {
+          if (serverContentVersion && serverContentVersion !== 'legacy') {
+            console.log('🔄 Content version changed:', serverContentVersion, '→', newVersion);
+            clearCache();
+          } else {
+            console.log('✅ Content version initialized:', newVersion);
+          }
+          serverContentVersion = newVersion;
+          localStorage.setItem('cms-content-version', newVersion);
+          resolve(true);
+          return;
+        }
+        
+        console.log('✅ Content version unchanged - using cache');
+        resolve(false);
+        return;
+      }
+      
+      // Fallback: check version directly from DB
+      console.log('📦 Checking version via direct DB...');
+      const version = await getVersionDirect();
+      if (version) {
+        const newVersion = typeof version === 'string' ? version : String(version);
+        if (!serverContentVersion || serverContentVersion !== newVersion) {
+          if (serverContentVersion && serverContentVersion !== 'legacy') {
+            console.log('🔄 Content version changed (direct DB):', serverContentVersion, '→', newVersion);
+            clearCache();
+          } else {
+            console.log('✅ Content version initialized (direct DB):', newVersion);
+          }
+          serverContentVersion = newVersion;
+          localStorage.setItem('cms-content-version', newVersion);
+          resolve(true);
+          return;
+        }
+        resolve(false);
+        return;
+      }
+      
+      // No version exists yet - set one
+      console.log('📝 No content version found, creating one...');
+      const timestamp = Date.now().toString();
+      await kvSet("content:version", timestamp);
+      serverContentVersion = timestamp;
+      localStorage.setItem('cms-content-version', timestamp);
+      resolve(true);
+      return;
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : String(error);
+      console.warn('⚠️ Version check error:', errorMsg);
+      resolve(false); // Use cache on error
+    }
+  });
+  
+  return _versionCheckPromise;
 }
 
 // Page structure
@@ -519,8 +541,11 @@ export async function getSection(pageId: string, sectionName: string): Promise<S
   const cacheKey = `section-${pageId}-${sectionName}`;
   const cached = getCached(cacheKey);
   
-  // If we have cache and version hasn't changed, return instantly
-  if (cached && serverContentVersion) {
+  // Always check server content version to detect changes pushed from admin
+  const needsFetch = await checkContentVersion();
+  
+  // If version unchanged and we have cache, return instantly
+  if (!needsFetch && cached) {
     return cached;
   }
   
@@ -553,10 +578,13 @@ export async function getSection(pageId: string, sectionName: string): Promise<S
 export async function getPageSections(pageId: string, sectionNames: string[]): Promise<Map<string, Section>> {
   const results = new Map<string, Section>();
   
-  // Check cache first
+  // Always check server version first to detect admin-pushed changes
+  const needsFetch = await checkContentVersion();
+  
+  // Check cache first (only valid if version hasn't changed)
   const uncachedSections: string[] = [];
   for (const sectionName of sectionNames) {
-    const cached = getCached(`section-${pageId}-${sectionName}`);
+    const cached = !needsFetch ? getCached(`section-${pageId}-${sectionName}`) : null;
     if (cached) {
       results.set(sectionName, cached);
     } else {
@@ -707,5 +735,8 @@ export function forceClearCMSCache(): void {
   // Also reset edge function status and probe promise so it tries again
   resetEdgeFunctionStatus();
   _edgeProbePromise = null;
+  // Reset version check debounce so next fetch checks immediately
+  _versionCheckPromise = null;
+  _versionCheckTimestamp = 0;
   console.log('✅ CMS cache cleared + edge function status reset');
 }
