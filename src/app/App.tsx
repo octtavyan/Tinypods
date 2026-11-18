@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense, startTransition } from "react";
 import { LandingPage } from "./components/LandingPage";
 import { ModelDetailPage } from "./components/ModelDetailPage";
 import { ContactPage } from "./components/ContactPage";
@@ -41,6 +41,13 @@ export default function App() {
   const [modelIdFromUrl, setModelIdFromUrl] = useState<string | null>(null);
   const [editingPageId, setEditingPageId] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // Wrap setView in startTransition to avoid suspense errors with lazy components
+  const changeView = (newView: View) => {
+    startTransition(() => {
+      setView(newView);
+    });
+  };
 
   // 🚀 AUTOMATIC CACHE CLEARING ON VERSION CHANGE
   useEffect(() => {
@@ -288,13 +295,13 @@ export default function App() {
       
       // Check for connection test
       if (path === "/test-connection") {
-        setView("connectionTest");
+        changeView("connectionTest");
         return;
       }
       
       // Check for model detail pages (both /model/X and direct /X formats)
       if (path.startsWith("/model/")) {
-        setView("modelDetail");
+        changeView("modelDetail");
         // Extract modelId from /model/something
         setModelIdFromUrl(path.split("/model/")[1]);
         return;
@@ -305,49 +312,49 @@ export default function App() {
       const directModelPaths = ['bunkie', 'bunky', 'bunky-detail', 'black-star', 'black-star-detail', 'blackstar'];
       const pathSegment = path.replace(/^\//, ''); // Remove leading slash
       if (directModelPaths.some(modelPath => pathSegment.includes(modelPath))) {
-        setView("modelDetail");
+        changeView("modelDetail");
         setModelIdFromUrl(pathSegment);
         return;
       }
       
       // Check for contact page
       if (path === "/contact") {
-        setView("contact");
+        changeView("contact");
         return;
       }
       
       // Check for FAQ page
       if (path === "/faq") {
-        setView("faq");
+        changeView("faq");
         return;
       }
       
       // Check for About page
       if (path === "/about") {
-        setView("about");
+        changeView("about");
         return;
       }
       
       // Check for Terms page
       if (path === "/terms") {
-        setView("terms");
+        changeView("terms");
         return;
       }
       
       // Check for Privacy page
       if (path === "/privacy") {
-        setView("privacy");
+        changeView("privacy");
         return;
       }
       
       if (path === "/admin") {
-        setView("dashboard");
+        changeView("dashboard");
         return;
       }
       
       // Default to public view
       if (path === "/") {
-        setView("public");
+        changeView("public");
       }
     };
 
@@ -379,7 +386,7 @@ export default function App() {
           // Only go to dashboard if explicitly on /admin route
           const path = window.location.pathname;
           if (session && path === "/admin") {
-            setView("dashboard");
+            changeView("dashboard");
           }
         }
       } catch (error) {
@@ -397,17 +404,17 @@ export default function App() {
         await supabase.auth.signOut();
         setIsAuthenticated(false);
         if (view !== "public") {
-          setView("login");
+          changeView("login");
         }
       } else if (event === 'SIGNED_OUT') {
         setIsAuthenticated(false);
         if (view !== "public") {
-          setView("login");
+          changeView("login");
         }
       } else {
         setIsAuthenticated(!!session);
         if (!session && view !== "public") {
-          setView("login");
+          changeView("login");
         }
       }
     });
@@ -417,27 +424,27 @@ export default function App() {
 
   const handleLoginSuccess = () => {
     setIsAuthenticated(true);
-    setView("dashboard");
+    changeView("dashboard");
   };
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    setView("public");
+    changeView("public");
     window.history.pushState({}, "", "/");
   };
 
   const handleEditPage = (pageId: string) => {
     setEditingPageId(pageId);
-    setView("editor");
+    changeView("editor");
   };
 
   const handleBackToDashboard = () => {
     setEditingPageId(null);
-    setView("dashboard");
+    changeView("dashboard");
   };
 
   const handleViewWebsite = () => {
-    setView("public");
+    changeView("public");
   };
 
   // Removed checkingAuth blocking - page loads immediately
@@ -450,7 +457,7 @@ export default function App() {
         {/* WhatsApp Button - Show on public pages only */}
         {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
-        {view === "public" && <LandingPage onAdminClick={() => setView("login")} />}
+        {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
         {view === "faq" && <FAQPage />}
         {view === "about" && <AboutPage />}
         {view === "terms" && <TermsPage />}
@@ -459,15 +466,15 @@ export default function App() {
           <Suspense fallback={<LoadingSpinner />}>
             <LoginPage 
               onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => setView("signup")}
+              onSignupClick={() => changeView("signup")}
             />
           </Suspense>
         )}
         {view === "signup" && (
           <Suspense fallback={<LoadingSpinner />}>
             <SignupPage 
-              onSignupSuccess={() => setView("login")}
-              onBackToLogin={() => setView("login")}
+              onSignupSuccess={() => changeView("login")}
+              onBackToLogin={() => changeView("login")}
             />
           </Suspense>
         )}
@@ -478,7 +485,7 @@ export default function App() {
               onLogout={handleLogout} 
               onEditPage={handleEditPage}
               onViewWebsite={handleViewWebsite}
-              onViewLeads={() => setView("leads")}
+              onViewLeads={() => changeView("leads")}
             />
           </Suspense>
         )}
@@ -486,7 +493,7 @@ export default function App() {
           <Suspense fallback={<LoadingSpinner />}>
             <LoginPage 
               onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => setView("signup")}
+              onSignupClick={() => changeView("signup")}
             />
           </Suspense>
         )}
@@ -503,7 +510,7 @@ export default function App() {
           <Suspense fallback={<LoadingSpinner />}>
             <LoginPage 
               onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => setView("signup")}
+              onSignupClick={() => changeView("signup")}
             />
           </Suspense>
         )}
@@ -521,7 +528,7 @@ export default function App() {
           <Suspense fallback={<LoadingSpinner />}>
             <LoginPage 
               onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => setView("signup")}
+              onSignupClick={() => changeView("signup")}
             />
           </Suspense>
         )}

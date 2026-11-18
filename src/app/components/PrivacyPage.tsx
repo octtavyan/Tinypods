@@ -4,7 +4,6 @@ import { Footer } from "./Footer";
 import { ContactModal } from "./ContactModal";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
-import { Skeleton, SkeletonText, SkeletonHeading } from "./ui/skeleton";
 
 interface PrivacyContent {
   title?: string;

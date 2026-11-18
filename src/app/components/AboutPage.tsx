@@ -7,7 +7,6 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { OptimizedImage } from "./OptimizedImage";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ChevronLeft, ChevronRight, Facebook, Instagram } from "lucide-react";
-import { Skeleton, SkeletonText, SkeletonHeading, SkeletonImage } from "./ui/skeleton";
 
 interface MediaItem {
   id: string;
@@ -126,7 +125,6 @@ export function AboutPage() {
   // Initialize with defaults so the page renders INSTANTLY (no loading skeleton)
   // CMS data will seamlessly upgrade the content in the background
   const [content, setContent] = useState<AboutContent>(defaultContent);
-  const [loading, setLoading] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showContactModal, setShowContactModal] = useState(false);
 
