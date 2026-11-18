@@ -1,7 +1,8 @@
 import { supabase } from "./supabase/client";
-import { projectId } from "./supabase/info";
+import { projectId, publicAnonKey } from "./supabase/info";
+import { API_URL } from "./api-url";
 
-const BUCKET_NAME = "make-c6f59878-media";
+const BUCKET_NAME = "media";
 
 // ── Image optimization settings ──────────────────────────────
 const MAX_WIDTH = 1920;   // Max dimension (keeps aspect ratio)
@@ -21,11 +22,24 @@ async function ensureBucket() {
   try {
     const { data, error } = await supabase.storage.getBucket(BUCKET_NAME);
     if (error && error.message?.includes("not found")) {
-      // Bucket must be created via SQL Editor (SETUP_COMPLETE.sql) — 
-      // client-side creation is blocked by RLS on storage.buckets.
-      console.warn(
-        `Storage bucket "${BUCKET_NAME}" not found. Run SETUP_COMPLETE.sql in the Supabase SQL Editor to create it.`
-      );
+      // Try to create the bucket via Edge Function (uses service role key)
+      console.log(`Storage bucket "${BUCKET_NAME}" not found — requesting creation via Edge Function...`);
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const token = session?.access_token || publicAnonKey;
+        await fetch(`${API_URL}/ensure-storage`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        console.log(`✅ Storage bucket creation requested`);
+      } catch (e) {
+        console.warn(
+          `Could not auto-create bucket "${BUCKET_NAME}". Run SETUP_COMPLETE.sql in the Supabase SQL Editor.`
+        );
+      }
     }
   } catch (e) {
     console.warn("Bucket check failed:", e);

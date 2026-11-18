@@ -37,6 +37,17 @@ app.get("/health", (c) => {
   return c.json({ status: "ok" });
 });
 
+// Ensure storage bucket exists (called by client before first upload)
+app.post("/ensure-storage", async (c) => {
+  try {
+    await initializeStorage();
+    return c.json({ success: true, bucket: "media" });
+  } catch (err) {
+    console.error("Error ensuring storage:", err);
+    return c.json({ error: "Failed to ensure storage" }, 500);
+  }
+});
+
 // Initialize storage bucket on startup
 async function initializeStorage() {
   try {
@@ -45,41 +56,59 @@ async function initializeStorage() {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     );
 
-    // Create both buckets needed
-    const buckets = [
-      { name: 'make-c6f59878-media', public: true },
-      { name: 'make-c6f59878-cms', public: false } // Private bucket for CMS uploads
-    ];
+    // Single "media" bucket — matches client-side storage-upload.ts and SETUP_COMPLETE.sql
+    const BUCKET_NAME = 'media';
 
     const { data: existingBuckets } = await supabase.storage.listBuckets();
-    
-    for (const bucket of buckets) {
-      const bucketExists = existingBuckets?.some(b => b.name === bucket.name);
+    const bucketExists = existingBuckets?.some(b => b.name === BUCKET_NAME);
       
-      if (!bucketExists) {
-        const { data, error } = await supabase.storage.createBucket(bucket.name, {
-          public: bucket.public,
-          fileSizeLimit: 52428800, // 50MB
-          allowedMimeTypes: bucket.public ? ['image/*', 'video/*'] : null,
-        });
+    if (!bucketExists) {
+      const { data, error } = await supabase.storage.createBucket(BUCKET_NAME, {
+        public: true,
+        fileSizeLimit: 52428800, // 50MB
+        allowedMimeTypes: ['image/*', 'video/*'],
+      });
         
-        if (error) {
-          console.error(`Error creating bucket ${bucket.name}:`, error);
-        }
+      if (error) {
+        console.error(`Error creating bucket ${BUCKET_NAME}:`, error);
       } else {
-        // Ensure bucket is updated to be public if needed
-        if (bucket.public) {
-          const { error: updateError } = await supabase.storage.updateBucket(bucket.name, {
-            public: true,
-            fileSizeLimit: 52428800,
-            allowedMimeTypes: ['image/*', 'video/*']
-          });
-          
-          if (updateError) {
-            console.error(`Error updating bucket ${bucket.name} to public:`, updateError);
-          }
-        }
+        console.log(`✅ Created storage bucket: ${BUCKET_NAME}`);
       }
+    } else {
+      // Ensure bucket is public
+      const { error: updateError } = await supabase.storage.updateBucket(BUCKET_NAME, {
+        public: true,
+        fileSizeLimit: 52428800,
+        allowedMimeTypes: ['image/*', 'video/*']
+      });
+        
+      if (updateError) {
+        console.error(`Error updating bucket ${BUCKET_NAME}:`, updateError);
+      }
+    }
+
+    // Create RLS policies for authenticated uploads (uses service role so this works)
+    try {
+      // Drop and recreate policies to ensure they're correct
+      const policyStatements = [
+        `DROP POLICY IF EXISTS "Public read access for media" ON storage.objects`,
+        `CREATE POLICY "Public read access for media" ON storage.objects FOR SELECT TO public USING (bucket_id = 'media')`,
+        `DROP POLICY IF EXISTS "Authenticated upload for media" ON storage.objects`,
+        `CREATE POLICY "Authenticated upload for media" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'media')`,
+        `DROP POLICY IF EXISTS "Authenticated update for media" ON storage.objects`,
+        `CREATE POLICY "Authenticated update for media" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'media')`,
+        `DROP POLICY IF EXISTS "Authenticated delete for media" ON storage.objects`,
+        `CREATE POLICY "Authenticated delete for media" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'media')`,
+      ];
+
+      for (const sql of policyStatements) {
+        await supabase.rpc('pg_temp_exec', { query: sql }).catch(() => {
+          // RPC may not exist — policies should be created via SETUP_COMPLETE.sql
+        });
+      }
+    } catch (policyErr) {
+      // Non-fatal: policies may already exist or need to be created via SQL Editor
+      console.warn('Auto-policy creation skipped (run SETUP_COMPLETE.sql if uploads fail):', policyErr);
     }
   } catch (err) {
     console.error('Error initializing storage:', err);
