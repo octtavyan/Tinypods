@@ -21,6 +21,15 @@ interface MediaItem {
   type: string;
 }
 
+// ─── Hardcoded hero image fallback ──────────────────────────────
+// This URL is baked into the JS bundle so first-time visitors see the
+// hero instantly WITHOUT waiting for any Supabase fetch.
+// To update: change the hero in the CMS → open admin → copy the new URL
+// from the "Hero Fallback" panel → paste here and redeploy.
+const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media-uploads/';
+// ⬆ PASTE YOUR FIRST HERO IMAGE URL ABOVE (full Supabase storage URL)
+// Example: 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media-uploads/hero-abc123.jpg'
+
 // ─── Hero image cache helpers ───────────────────────────────────
 const HERO_CACHE_KEY = 'tinypods_hero_images';
 const HERO_CACHE_VERSION_KEY = 'tinypods_hero_cache_v';
@@ -28,8 +37,15 @@ const HERO_CACHE_VERSION_KEY = 'tinypods_hero_cache_v';
 function getCachedHeroImages(): string[] {
   try {
     const raw = localStorage.getItem(HERO_CACHE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
   } catch {}
+  // Ultimate fallback: use the hardcoded hero image
+  if (HARDCODED_HERO_IMAGE && HARDCODED_HERO_IMAGE.length > 80) {
+    return [HARDCODED_HERO_IMAGE];
+  }
   return [];
 }
 
@@ -328,7 +344,6 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
         // If no CMS data, hero will continue showing the default fallback content
       } catch (error) {
         // Continue with default content on error
-        console.error('Error loading landing page:', error);
       }
     };
 

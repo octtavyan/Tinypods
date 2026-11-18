@@ -41,7 +41,7 @@ interface AdminNavigationProps {
   onClearCache?: () => void;
   newLeadsCount?: number;
   isRefreshing?: boolean;
-  activeView?: 'dashboard' | 'leads';
+  activeView?: 'dashboard' | 'leads' | 'settings';
 }
 
 export function AdminNavigation({
