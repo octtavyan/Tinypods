@@ -26,7 +26,7 @@ interface MediaItem {
 // hero instantly WITHOUT waiting for any Supabase fetch.
 // To update: change the hero in the CMS → open admin → copy the new URL
 // from the "Hero Fallback" panel → paste here and redeploy.
-const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media-uploads/';
+const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media/cms/1772783856746_hvyixe_26.webp';
 // ⬆ PASTE YOUR FIRST HERO IMAGE URL ABOVE (full Supabase storage URL)
 // Example: 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media-uploads/hero-abc123.jpg'
 

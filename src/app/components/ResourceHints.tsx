@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 // Must match the constant in LandingPage.tsx
-const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media-uploads/';
+const HARDCODED_HERO_IMAGE = 'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media/cms/1772783856746_hvyixe_26.webp';
 
 /**
  * Resource Hints Component
