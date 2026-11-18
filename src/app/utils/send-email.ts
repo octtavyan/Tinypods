@@ -272,11 +272,11 @@ function buildEmailHtml(data: ContactSubmission, source: "configure" | "contact"
           </tr>
           <tr>
             <td style="padding: 8px 0; font-weight: bold; color: #333;">Email:</td>
-            <td style="padding: 8px 0; color: #555;"><a href="mailto:${data.email}">${data.email}</a></td>
+            <td style="padding: 8px 0; color: #555;"><a href="mailto:${data.email}" clicktracking="off">${data.email}</a></td>
           </tr>
           <tr>
             <td style="padding: 8px 0; font-weight: bold; color: #333;">Phone:</td>
-            <td style="padding: 8px 0; color: #555;"><a href="tel:${data.phone || ''}">${data.phone || "Not provided"}</a></td>
+            <td style="padding: 8px 0; color: #555;"><a href="tel:${(data.phone || '').replace(/[^+\d]/g, '')}" clicktracking="off">${data.phone || "Not provided"}</a></td>
           </tr>
           ${data.location ? `
           <tr>

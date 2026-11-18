@@ -692,8 +692,8 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                             >
                               {lead.email}
                             </a>
-                            <a 
-                              href={`tel:${lead.phone}`}
+                            <a
+                              href={`tel:${(lead.phone || '').replace(/[^+\d]/g, '')}`}
                               className="text-blue-400 text-sm underline hover:text-blue-300 transition-colors"
                             >
                               {lead.phone}
