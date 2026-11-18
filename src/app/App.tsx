@@ -21,7 +21,7 @@ import { AdminDashboard } from "./components/AdminDashboard";
 import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
 import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
 import SiteSettingsEditor from "./components/SiteSettingsEditor";
-import { SiteSettingsProvider } from "./contexts/SiteSettingsContext";
+import { SiteSettingsProvider, useSiteSettings } from "./contexts/SiteSettingsContext";
 import { PromoModal } from "./components/PromoModal";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
 
@@ -32,18 +32,6 @@ export default function App() {
   const [modelIdFromUrl, setModelIdFromUrl] = useState<string | null>(null);
   const [editingPageId, setEditingPageId] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [promoOpen, setPromoOpen] = useState(false);
-  const [promoConfiguratorOpen, setPromoConfiguratorOpen] = useState(false);
-
-  useEffect(() => {
-    if (view !== "public") return;
-    if (sessionStorage.getItem("promoModalShown") === "1") return;
-    const timer = setTimeout(() => {
-      setPromoOpen(true);
-      sessionStorage.setItem("promoModalShown", "1");
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, [view]);
 
   // Wrap setView in startTransition to avoid suspense errors with lazy components
   const changeView = (newView: View) => {
@@ -540,21 +528,39 @@ export default function App() {
               onSignupClick={() => changeView("signup")}
             />
           )}
-          <PromoModal
-            isOpen={promoOpen}
-            onClose={() => setPromoOpen(false)}
-            onPrimary={() => {
-              setPromoOpen(false);
-              setPromoConfiguratorOpen(true);
-            }}
-          />
-          <ContactFormSwitch
-            isOpen={promoConfiguratorOpen}
-            onClose={() => setPromoConfiguratorOpen(false)}
-          />
+          {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <PromoHost />}
           <ResourceHints />
         </SiteSettingsProvider>
       </ModelPricesProvider>
     </LanguageProvider>
   );
 }
+
+function PromoHost() {
+  const { settings, loading } = useSiteSettings();
+  const [open, setOpen] = useState(false);
+  const [configOpen, setConfigOpen] = useState(false);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!settings.promoEnabled) return;
+    const delay = Math.max(0, Number(settings.promoDelayMs) || 0);
+    const timer = setTimeout(() => setOpen(true), delay);
+    return () => clearTimeout(timer);
+  }, [loading, settings.promoEnabled, settings.promoDelayMs]);
+
+  return (
+    <>
+      <PromoModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        onPrimary={() => {
+          setOpen(false);
+          setConfigOpen(true);
+        }}
+      />
+      <ContactFormSwitch isOpen={configOpen} onClose={() => setConfigOpen(false)} />
+    </>
+  );
+}
+

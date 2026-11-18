@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText } from "lucide-react";
+import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { AdminNavigation } from "./AdminNavigation";
 import { useSiteSettings, DEFAULT_SETTINGS, type SiteSettings } from "../contexts/SiteSettingsContext";
@@ -88,6 +88,7 @@ export default function SiteSettingsEditor({
     { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "seo", label: "SEO", icon: Search },
     { id: "forms", label: "Forms", icon: FileText },
+    { id: "promo", label: "Promo Modal", icon: Megaphone },
   ];
 
   const renderField = (
@@ -371,6 +372,69 @@ export default function SiteSettingsEditor({
                     placeholder: "tiny homes Romania, modular homes, passive house...",
                     help: "Comma-separated keywords. Used in the meta keywords tag.",
                   })}
+                </div>
+              )}
+
+              {/* ── Promo Modal ───────────────────────── */}
+              {activeSection === "promo" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Megaphone className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Promo Modal</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Shown to every visitor when they enter the site. Primary button opens the configurator.
+                  </p>
+
+                  <div className="flex items-center justify-between bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3">
+                    <div>
+                      <p className="text-white text-sm">Enabled</p>
+                      <p className="text-white/40 text-xs">Toggle the promo modal on or off for all visitors.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setDraft(prev => ({ ...prev, promoEnabled: !prev.promoEnabled }))}
+                      className={`relative w-12 h-6 rounded-full transition-colors ${draft.promoEnabled ? "bg-[#2f8f6f]" : "bg-[#2a3142]"}`}
+                      aria-pressed={draft.promoEnabled}
+                    >
+                      <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-transform ${draft.promoEnabled ? "translate-x-6" : "translate-x-0.5"}`} />
+                    </button>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs text-white/60 uppercase tracking-wider">Open Delay (ms)</label>
+                    <p className="text-xs text-white/30">How long to wait after page load before opening the modal.</p>
+                    <input
+                      type="number"
+                      min={0}
+                      value={draft.promoDelayMs}
+                      onChange={(e) => setDraft(prev => ({ ...prev, promoDelayMs: Number(e.target.value) || 0 }))}
+                      className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div className="space-y-4">
+                      <h3 className="text-white/80 text-sm uppercase tracking-wider">English</h3>
+                      {renderField("Headline", "promoHeadlineEn")}
+                      {renderField("Sub-headline", "promoSubEn")}
+                      {renderField("Tagline", "promoTaglineEn")}
+                      {renderField("Body", "promoBodyEn", { type: "textarea" })}
+                      {renderField("Primary Button", "promoPrimaryEn")}
+                      {renderField("Secondary Button", "promoSecondaryEn")}
+                      {renderField("Footer Note", "promoFooterEn")}
+                    </div>
+                    <div className="space-y-4">
+                      <h3 className="text-white/80 text-sm uppercase tracking-wider">Romanian</h3>
+                      {renderField("Headline", "promoHeadlineRo")}
+                      {renderField("Sub-headline", "promoSubRo")}
+                      {renderField("Tagline", "promoTaglineRo")}
+                      {renderField("Body", "promoBodyRo", { type: "textarea" })}
+                      {renderField("Primary Button", "promoPrimaryRo")}
+                      {renderField("Secondary Button", "promoSecondaryRo")}
+                      {renderField("Footer Note", "promoFooterRo")}
+                    </div>
+                  </div>
                 </div>
               )}
 

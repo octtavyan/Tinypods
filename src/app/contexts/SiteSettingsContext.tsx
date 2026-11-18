@@ -47,6 +47,24 @@ export interface SiteSettings {
 
   // Forms
   activeFormType: string; // "form1" (classic) | "form2" (modern stepper)
+
+  // Promo Modal
+  promoEnabled: boolean;
+  promoDelayMs: number;
+  promoHeadlineEn: string;
+  promoHeadlineRo: string;
+  promoSubEn: string;
+  promoSubRo: string;
+  promoTaglineEn: string;
+  promoTaglineRo: string;
+  promoBodyEn: string;
+  promoBodyRo: string;
+  promoPrimaryEn: string;
+  promoPrimaryRo: string;
+  promoSecondaryEn: string;
+  promoSecondaryRo: string;
+  promoFooterEn: string;
+  promoFooterRo: string;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -94,6 +112,26 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
   // Forms
   activeFormType: "form1",
+
+  // Promo Modal
+  promoEnabled: true,
+  promoDelayMs: 1500,
+  promoHeadlineEn: "Summer Stock Sale",
+  promoHeadlineRo: "Stoc de Vară",
+  promoSubEn: "Up to 10% OFF Ready Tiny Homes",
+  promoSubRo: "Până la 10% REDUCERE la Case Tiny gata de livrare",
+  promoTaglineEn: "Your dream TinyPod is ready now – at the best price of the season.",
+  promoTaglineRo: "TinyPod-ul tău de vis este gata acum – la cel mai bun preț al sezonului.",
+  promoBodyEn:
+    "For a limited time only, save up to 10% on our most popular ready-to-deliver TinyPods. Fully equipped, high-quality homes with modern insulation and beautiful interiors — ready to move in immediately.",
+  promoBodyRo:
+    "Pentru o perioadă limitată, economisești până la 10% la cele mai populare TinyPods gata de livrare. Case complet echipate, de înaltă calitate, cu izolație modernă și interioare frumoase — gata să te muți imediat.",
+  promoPrimaryEn: "Yes, I am interested!",
+  promoPrimaryRo: "Da, sunt interesat!",
+  promoSecondaryEn: "No thank you",
+  promoSecondaryRo: "Nu, mulțumesc",
+  promoFooterEn: "Limited stock • Offer ends soon",
+  promoFooterRo: "Stoc limitat • Oferta se încheie curând",
 };
 
 const KV_KEY = "site:settings";

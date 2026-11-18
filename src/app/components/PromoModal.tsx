@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { X, Sun } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 interface PromoModalProps {
   isOpen: boolean;
@@ -8,34 +9,21 @@ interface PromoModalProps {
   onPrimary: () => void;
 }
 
-const COPY = {
-  en: {
-    headline: "Summer Stock Sale",
-    sub: "Up to 10% OFF Ready Tiny Homes",
-    tagline: "Your dream TinyPod is ready now – at the best price of the season.",
-    body:
-      "For a limited time only, save up to 10% on our most popular ready-to-deliver TinyPods. Fully equipped, high-quality homes with modern insulation and beautiful interiors — ready to move in immediately.",
-    primary: "Yes, I am interested!",
-    secondary: "No thank you",
-    footer: "Limited stock • Offer ends soon",
-    closeLabel: "Close",
-  },
-  ro: {
-    headline: "Stoc de Vară",
-    sub: "Până la 10% REDUCERE la Case Tiny gata de livrare",
-    tagline: "TinyPod-ul tău de vis este gata acum – la cel mai bun preț al sezonului.",
-    body:
-      "Pentru o perioadă limitată, economisești până la 10% la cele mai populare TinyPods gata de livrare. Case complet echipate, de înaltă calitate, cu izolație modernă și interioare frumoase — gata să te muți imediat.",
-    primary: "Da, sunt interesat!",
-    secondary: "Nu, mulțumesc",
-    footer: "Stoc limitat • Oferta se încheie curând",
-    closeLabel: "Închide",
-  },
-} as const;
-
 export function PromoModal({ isOpen, onClose, onPrimary }: PromoModalProps) {
   const { language } = useLanguage();
-  const t = COPY[language === "ro" ? "ro" : "en"];
+  const { settings } = useSiteSettings();
+  const ro = language === "ro";
+
+  const t = {
+    headline: ro ? settings.promoHeadlineRo : settings.promoHeadlineEn,
+    sub: ro ? settings.promoSubRo : settings.promoSubEn,
+    tagline: ro ? settings.promoTaglineRo : settings.promoTaglineEn,
+    body: ro ? settings.promoBodyRo : settings.promoBodyEn,
+    primary: ro ? settings.promoPrimaryRo : settings.promoPrimaryEn,
+    secondary: ro ? settings.promoSecondaryRo : settings.promoSecondaryEn,
+    footer: ro ? settings.promoFooterRo : settings.promoFooterEn,
+    closeLabel: ro ? "Închide" : "Close",
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -94,19 +82,23 @@ export function PromoModal({ isOpen, onClose, onPrimary }: PromoModalProps) {
             {t.sub}
           </p>
 
-          <p
-            style={{ fontSize: "clamp(18px, 4vw, 20px)", lineHeight: 1.35 }}
-            className="mt-3 sm:mt-5 italic text-[#2f8f6f]"
-          >
-            “{t.tagline}”
-          </p>
+          {t.tagline && (
+            <p
+              style={{ fontSize: "clamp(18px, 4vw, 20px)", lineHeight: 1.35 }}
+              className="mt-3 sm:mt-5 italic text-[#2f8f6f]"
+            >
+              “{t.tagline}”
+            </p>
+          )}
 
-          <p
-            style={{ fontSize: "clamp(13.5px, 3.2vw, 15px)", lineHeight: 1.55 }}
-            className="mt-3 sm:mt-5 text-black/70"
-          >
-            {t.body}
-          </p>
+          {t.body && (
+            <p
+              style={{ fontSize: "clamp(13.5px, 3.2vw, 15px)", lineHeight: 1.55 }}
+              className="mt-3 sm:mt-5 text-black/70"
+            >
+              {t.body}
+            </p>
+          )}
 
           <div className="w-full mt-5 sm:mt-7 flex flex-col gap-2.5 sm:gap-3">
             <button
@@ -127,12 +119,14 @@ export function PromoModal({ isOpen, onClose, onPrimary }: PromoModalProps) {
             </button>
           </div>
 
-          <p
-            style={{ fontSize: "11.5px", letterSpacing: "0.02em" }}
-            className="mt-4 sm:mt-5 text-black/45 uppercase"
-          >
-            {t.footer}
-          </p>
+          {t.footer && (
+            <p
+              style={{ fontSize: "11.5px", letterSpacing: "0.02em" }}
+              className="mt-4 sm:mt-5 text-black/45 uppercase"
+            >
+              {t.footer}
+            </p>
+          )}
         </div>
       </div>
     </div>
