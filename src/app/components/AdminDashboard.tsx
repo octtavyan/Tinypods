@@ -9,6 +9,7 @@ import { AdminNavigation } from "./AdminNavigation";
 import { CacheTestPanel } from "./CacheTestPanel";
 import { toast } from "sonner@2.0.3";
 import { forceClearCache, getAppVersion } from "../utils/cache-version";
+import { forceClearCMSCache } from "../utils/cms-data";
 
 interface AdminDashboardProps {
   onLogout: () => void;
@@ -146,10 +147,16 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
         } catch (e) { /* Edge Function unavailable, direct DB write already done */ }
       }
       
+      // Clear local in-memory + localStorage cache so admin sees fresh content immediately
+      forceClearCMSCache();
+      
       console.log('🔄 Global cache version updated:', newCacheVersion);
-      toast.success("Cache cleared for all users! Mobile devices will update on next page load.", {
+      toast.success("Cache cleared for all users! Content will refresh on next page load.", {
         duration: 5000,
       });
+      
+      // Reload pages to show fresh data in admin
+      loadPages();
     } catch (cacheErr) {
       console.warn('Failed to update global cache version:', cacheErr);
       toast.error("Failed to clear cache - please try again");

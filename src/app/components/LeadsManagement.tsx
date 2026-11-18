@@ -1,20 +1,6 @@
-import { useState, useEffect } from 'react';
-import { Trash2, Mail, ChevronDown, ChevronUp, CheckCircle, XCircle, Activity, Send, RefreshCw } from 'lucide-react';
-import { Button } from './ui/button';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
-import { publicAnonKey } from '../utils/supabase/info';
-import { API_URL } from '../utils/api-url';
-import { supabase } from '../utils/supabase/client';
 import { kvGetByPrefix, kvGet, kvSet, kvDelete } from '../utils/supabase-direct';
 import { AdminNavigation } from './AdminNavigation';
-import { toast } from "sonner@2.0.3";
-import { runEmailDiagnostics, getEmailDiagnosticLogs } from '../utils/send-email';
+import { forceClearCMSCache } from '../utils/cms-data';
 
 interface Lead {
   id: string;
@@ -364,22 +350,28 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
       }
 
       // Store in database for cross-user cache invalidation
-      await fetch(
-        `${API_URL}/cache/version`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session.access_token}`,
-          },
-          body: JSON.stringify({
-            version: newCacheVersion
-          }),
-        }
-      );
+      try {
+        await fetch(
+          `${API_URL}/cache/version`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${session.access_token}`,
+            },
+            body: JSON.stringify({ version: newCacheVersion }),
+          }
+        );
+      } catch (e) { /* Edge Function unavailable */ }
+      
+      // Also write directly to DB as backup
+      await kvSet("content:version", newCacheVersion);
+      
+      // Clear local in-memory + localStorage cache so admin sees fresh content immediately
+      forceClearCMSCache();
       
       console.log('🔄 Global cache version updated:', newCacheVersion);
-      toast.success("🔥 Cache cleared for all users! Mobile devices will update on next page load.", {
+      toast.success("Cache cleared for all users! Content will refresh on next page load.", {
         duration: 5000,
       });
     } catch (cacheErr) {

@@ -1,17 +1,5 @@
-import { useState, useEffect } from "react";
-import { supabase } from "../utils/supabase/client";
-import { publicAnonKey } from "../utils/supabase/info";
-import { API_URL } from "../utils/api-url";
-import { getSectionsDirect, kvSet, isEdgeFunctionDown, setEdgeFunctionStatus } from "../utils/supabase-direct";
-import { uploadFiles } from "../utils/storage-upload";
-import { toast } from "sonner@2.0.3";
-import { ArrowLeft, Save, Info, RefreshCw } from "lucide-react";
-import { SimpleGallery } from "./SimpleGallery";
-import { FAQEditor } from "./editors/FAQEditor";
-import { TermsEditor } from "./editors/TermsEditor";
-import { PrivacyEditor } from "./editors/PrivacyEditor";
-import { AboutEditor } from "./editors/AboutEditor";
 import { ContactEditor } from "./editors/ContactEditor";
+import { forceClearCMSCache } from "../utils/cms-data";
 
 interface Section {
   id: string;
@@ -292,7 +280,23 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
       if (!versionSaved) {
         console.error('❌ Failed to update content version');
       }
-      await forceCacheClear(session.access_token);
+      
+      // Try Edge Function cache bump (best effort)
+      if (!isEdgeFunctionDown()) {
+        try {
+          await fetch(`${API_URL}/cache/version`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${session.access_token}`,
+            },
+            body: JSON.stringify({ version: Date.now().toString() }),
+          });
+        } catch (e) { /* Edge Function unavailable */ }
+      }
+      
+      // Clear local in-memory + localStorage cache so admin sees fresh content immediately
+      forceClearCMSCache();
 
       if (failedCount === 0) {
         toast.success(`✅ All ${savedCount} sections saved! Cache cleared.`, {
@@ -308,43 +312,6 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
       toast.error("Failed to save changes");
     } finally {
       setSaving(false);
-    }
-  };
-
-  const forceCacheClear = async (accessToken?: string) => {
-    const newCacheVersion = Date.now().toString();
-    
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const token = accessToken || session?.access_token;
-      
-      if (!token) {
-        toast.error("Not authenticated");
-        return;
-      }
-
-      // Store in database for cross-user cache invalidation
-      await fetch(
-        `${API_URL}/cache/version`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            version: newCacheVersion
-          }),
-        }
-      );
-      
-      console.log('🔄 Global cache version updated:', newCacheVersion);
-      toast.success("🔄 Cache cleared for all users! Prices will update on next page load.", {
-        duration: 5000,
-      });
-    } catch (cacheErr) {
-      console.warn('Failed to update global cache version:', cacheErr);
-      toast.error("Failed to clear cache - please try again");
     }
   };
 
