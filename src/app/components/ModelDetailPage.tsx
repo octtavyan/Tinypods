@@ -305,24 +305,24 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       {/* Header */}
       <Header currentPage={currentPage} />
       
-      {/* Title band (dark so the transparent header stays legible) */}
-      <div className="bg-[#202321] pt-[120px] pb-24 sm:pb-32">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div>
-            <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-4 text-white/60">TINYPODS</p>
-            <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-white">{content.name}</h1>
-          </div>
-          <div className="sm:text-right">
-            <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-white leading-tight">{content.baseStructurePriceVat}</p>
-            <p className="font-['Inter',sans-serif] text-[14px] text-white/60">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
-          </div>
-        </div>
-      </div>
+      {/* Charcoal strip behind the transparent header only */}
+      <div className="bg-[#202321] h-[84px]" aria-hidden />
 
       {/* Light details area */}
       <div className="bg-[#F5F4EF] pb-16 sm:pb-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-          <div className="-mt-16 sm:-mt-24 relative">
+          <div className="pt-10 sm:pt-14 pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-4 text-[#B9784E]">TINYPODS</p>
+              <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{content.name}</h1>
+            </div>
+            <div className="sm:text-right">
+              <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#202321] leading-tight">{content.baseStructurePriceVat}</p>
+              <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
+            </div>
+          </div>
+
+          <div className="relative">
             <ModelMosaic images={galleryImages} alt={content.name} />
           </div>
 
