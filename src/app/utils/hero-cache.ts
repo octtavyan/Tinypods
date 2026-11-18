@@ -14,8 +14,11 @@
 
 // One-time seed for the very first visitor who has no localStorage yet.
 // After the first CMS fetch this is never used again.
+// Delivered via Cloudinary (fetch) so it never hits Supabase egress — Cloudinary
+// pulls the source once and serves every subsequent request from its global CDN.
+// The underlying source file is kept in storage (protected from cleanup).
 const SEED_HERO_IMAGE =
-  'https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media/cms/1772783856746_hvyixe_26.webp';
+  'https://res.cloudinary.com/driv1havv/image/fetch/f_auto,q_auto/https://dxmhvjyiuidbtwamsuqv.supabase.co/storage/v1/object/public/media/cms/1772783856746_hvyixe_26.webp';
 
 // localStorage keys
 const FALLBACK_URL_KEY   = 'tinypods_hero_fallback_url';

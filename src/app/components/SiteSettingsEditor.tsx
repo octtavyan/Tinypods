@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone, Cloud, CheckCircle2, XCircle, Loader2, RefreshCw } from "lucide-react";
+import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone, Cloud, CheckCircle2, XCircle, Loader2, RefreshCw, ScanSearch, AlertTriangle } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { AdminNavigation } from "./AdminNavigation";
 import { useSiteSettings, DEFAULT_SETTINGS, makeEmptyPromo, getAllPromos, type SiteSettings, type PromoItem } from "../contexts/SiteSettingsContext";
@@ -9,7 +9,7 @@ import { forceClearCMSCache } from "../utils/cms-data";
 import { kvSet, kvGet, kvGetByPrefix, isEdgeFunctionDown } from "../utils/supabase-direct";
 import { API_URL } from "../utils/api-url";
 import { projectId } from "../utils/supabase/info";
-import { replaceSupabaseUrls } from "../utils/cloudinary";
+import { replaceSupabaseUrls, extractPublicId } from "../utils/cloudinary";
 
 interface SiteSettingsEditorProps {
   onBack: () => void;
@@ -660,6 +660,25 @@ interface MigrationProgress {
   log: string[];
 }
 
+interface AuditFile {
+  name: string;
+  path: string; // e.g. "cms/123_abc.webp"
+  size: number;
+  supabaseUrl: string;
+  cloudinaryUrl: string | null;
+  publicId: string | null;
+}
+
+interface AuditResult {
+  total: number;
+  used: AuditFile[];
+  orphaned: AuditFile[];
+  orphanedBytes: number;
+}
+
+// Hero seed source file — never delete this one (used by hero-cache.ts fallback).
+const PROTECTED_FILENAMES = new Set<string>(["1772783856746_hvyixe_26.webp"]);
+
 function CloudinaryCDNSection({
   draft,
   setDraft,
@@ -672,6 +691,13 @@ function CloudinaryCDNSection({
   const [migProgress, setMigProgress] = useState<MigrationProgress>({ total: 0, done: 0, failed: 0, log: [] });
   const [urlReplaceStatus, setUrlReplaceStatus] = useState<"idle" | "running" | "done" | "error">("idle");
   const abortRef = useRef(false);
+
+  // Audit + cleanup state
+  const [auditStatus, setAuditStatus] = useState<"idle" | "running" | "done" | "error">("idle");
+  const [audit, setAudit] = useState<AuditResult | null>(null);
+  const [auditLog, setAuditLog] = useState<string[]>([]);
+  const [deleteStatus, setDeleteStatus] = useState<"idle" | "deleting" | "done" | "error">("idle");
+  const [deleteLog, setDeleteLog] = useState<string[]>([]);
 
   const updateField = (field: keyof SiteSettings, value: string | boolean) => {
     setDraft((prev) => ({ ...prev, [field]: value }));
@@ -844,6 +870,181 @@ function CloudinaryCDNSection({
     }
   };
 
+  // ── Storage Audit (read-only) ────────────────────────────────────
+  // Cross-references every file in the Supabase media/cms bucket against all
+  // CMS content (and the Cloudinary URL map) to find files no longer referenced.
+  const runAudit = async () => {
+    setAuditStatus("running");
+    setAudit(null);
+    setAuditLog([]);
+    const log = (m: string) => setAuditLog((p) => [m, ...p].slice(0, 80));
+    const normUrl = (u: string) => u.split("?")[0].trim();
+
+    try {
+      // 1. Build the set of URLs actually referenced anywhere in CMS content.
+      //    Exclude the media catalog and the cloudinary map itself (those are
+      //    catalogs, not "usage").
+      log("Scanning CMS content for referenced image URLs…");
+      const allEntries = await kvGetByPrefix("").catch(() => [] as { key: string; value: any }[]);
+      const referenced = new Set<string>();
+      for (const { key, value } of allEntries) {
+        if (key.startsWith("media:") || key.startsWith("cloudinary:")) continue;
+        if (!value) continue;
+        const s = typeof value === "string" ? value : JSON.stringify(value);
+        const matches = s.match(/https?:\/\/[^"'\\\s)]+/g) || [];
+        for (const m of matches) referenced.add(normUrl(m));
+      }
+      log(`Found ${referenced.size} distinct URL(s) referenced in content.`);
+
+      // 2. Load the Cloudinary URL map (supabaseUrl -> cloudinaryUrl).
+      const urlMap: Record<string, string> = (await kvGet("cloudinary:url-map")) || {};
+
+      // 3. List every file in the media/cms bucket.
+      log("Listing files in Supabase media/cms…");
+      const { data: files, error } = await supabase.storage
+        .from("media")
+        .list("cms", { limit: 1000, sortBy: { column: "name", order: "asc" } });
+      if (error) {
+        log(`❌ Failed to list storage: ${error.message}`);
+        setAuditStatus("error");
+        return;
+      }
+      const imageFiles = (files || []).filter(
+        (f) => f.name && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name),
+      );
+      log(`Found ${imageFiles.length} file(s) in storage.`);
+
+      // 4. Classify each file as used or orphaned.
+      const used: AuditFile[] = [];
+      const orphaned: AuditFile[] = [];
+      for (const f of imageFiles) {
+        const supabaseUrl = `https://${projectId}.supabase.co/storage/v1/object/public/media/cms/${f.name}`;
+        const cloudinaryUrl = urlMap[supabaseUrl] || null;
+        const publicId = cloudinaryUrl ? extractPublicId(cloudinaryUrl) : null;
+        const item: AuditFile = {
+          name: f.name,
+          path: `cms/${f.name}`,
+          size: (f as any)?.metadata?.size ?? 0,
+          supabaseUrl,
+          cloudinaryUrl,
+          publicId,
+        };
+
+        const isProtected = PROTECTED_FILENAMES.has(f.name);
+        const isUsed =
+          isProtected ||
+          referenced.has(normUrl(supabaseUrl)) ||
+          (cloudinaryUrl ? referenced.has(normUrl(cloudinaryUrl)) : false);
+
+        if (isUsed) used.push(item);
+        else orphaned.push(item);
+      }
+
+      const orphanedBytes = orphaned.reduce((sum, o) => sum + (o.size || 0), 0);
+      setAudit({ total: imageFiles.length, used, orphaned, orphanedBytes });
+      log(`✅ Audit complete: ${used.length} used, ${orphaned.length} orphaned.`);
+      setAuditStatus("done");
+    } catch (e: any) {
+      log(`Fatal error: ${e?.message}`);
+      setAuditStatus("error");
+    }
+  };
+
+  // ── Delete orphaned files (Supabase + Cloudinary) ────────────────
+  const deleteOrphans = async () => {
+    if (!audit || audit.orphaned.length === 0) return;
+    const count = audit.orphaned.length;
+    const confirmed = window.confirm(
+      `Delete ${count} orphaned file(s) from BOTH Supabase Storage and Cloudinary?\n\n` +
+        `This is permanent. Files currently referenced in your content are NOT in this list and will not be touched.`,
+    );
+    if (!confirmed) return;
+
+    setDeleteStatus("deleting");
+    setDeleteLog([]);
+    const log = (m: string) => setDeleteLog((p) => [m, ...p].slice(0, 80));
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+      if (!token) {
+        log("❌ You must be logged in to delete files.");
+        setDeleteStatus("error");
+        return;
+      }
+
+      const orphans = audit.orphaned;
+
+      // 1. Delete from Supabase Storage (service role, server-side).
+      log(`Deleting ${orphans.length} file(s) from Supabase Storage…`);
+      const storageResp = await fetch(`${API_URL}/cloudinary/delete-storage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ paths: orphans.map((o) => o.path) }),
+      });
+      const storageData = await storageResp.json().catch(() => ({}));
+      if (storageResp.ok) {
+        log(`✅ Supabase: removed ${storageData.removed ?? 0} file(s).`);
+        if (storageData.errors?.length) log(`⚠️ Supabase errors: ${storageData.errors.join("; ")}`);
+      } else {
+        log(`❌ Supabase delete failed: ${storageData.error ?? storageResp.status}`);
+      }
+
+      // 2. Destroy on Cloudinary (signed, server-side). Only those with a known publicId.
+      const publicIds = orphans.map((o) => o.publicId).filter((id): id is string => !!id);
+      if (publicIds.length > 0) {
+        log(`Destroying ${publicIds.length} asset(s) on Cloudinary…`);
+        const cldResp = await fetch(`${API_URL}/cloudinary/destroy`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({
+            publicIds,
+            cloudName: draft.cloudinaryCloudName,
+            apiKey: draft.cloudinaryApiKey,
+          }),
+        });
+        const cldData = await cldResp.json().catch(() => ({}));
+        if (cldResp.ok) {
+          log(`✅ Cloudinary: destroyed ${cldData.destroyed ?? 0} asset(s).`);
+          if (cldData.failed?.length) {
+            log(`⚠️ Cloudinary failures: ${cldData.failed.map((f: any) => `${f.publicId} (${f.reason})`).join("; ")}`);
+          }
+        } else {
+          log(`❌ Cloudinary destroy failed: ${cldData.error ?? cldResp.status}`);
+        }
+      } else {
+        log("ℹ️ No Cloudinary public IDs found for orphans (nothing migrated for these).");
+      }
+
+      // 3. Prune the URL map so it only contains live entries.
+      const urlMap: Record<string, string> = (await kvGet("cloudinary:url-map")) || {};
+      let pruned = 0;
+      for (const o of orphans) {
+        if (urlMap[o.supabaseUrl]) {
+          delete urlMap[o.supabaseUrl];
+          pruned++;
+        }
+      }
+      if (pruned > 0) {
+        await kvSet("cloudinary:url-map", urlMap);
+        log(`✅ Pruned ${pruned} stale entry/entries from the URL map.`);
+      }
+
+      log("✅ Cleanup complete.");
+      setDeleteStatus("done");
+      toast.success(`Deleted ${orphans.length} orphaned file(s).`);
+      // Refresh audit to reflect the new state.
+      await runAudit();
+    } catch (e: any) {
+      log(`Fatal error: ${e?.message}`);
+      setDeleteStatus("error");
+      toast.error(`Cleanup failed: ${e?.message}`);
+    }
+  };
+
+  const fmtBytes = (b: number) =>
+    b < 1024 ? `${b} B` : b < 1024 * 1024 ? `${(b / 1024).toFixed(0)} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`;
+
   const pct =
     migProgress.total > 0
       ? Math.round((migProgress.done / migProgress.total) * 100)
@@ -912,14 +1113,11 @@ function CloudinaryCDNSection({
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs text-white/60 uppercase tracking-wider">API Secret <span className="normal-case text-white/30">(for signed operations)</span></label>
-            <input
-              type="password"
-              value={draft.cloudinaryApiSecret || ""}
-              onChange={(e) => updateField("cloudinaryApiSecret", e.target.value)}
-              placeholder="••••••••••••••••"
-              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
-            />
+            <label className="text-xs text-white/60 uppercase tracking-wider">API Secret <span className="normal-case text-white/30">(server-side)</span></label>
+            <div className="w-full bg-[#0f1421] border border-[#2a3142] rounded-lg px-4 py-3 text-white/50 text-sm flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" />
+              Stored securely as the <code className="text-[#818cf8] mx-1">CLOUDINARY_API_SECRET</code> server secret — never exposed to the browser.
+            </div>
           </div>
         </div>
 
@@ -1042,6 +1240,114 @@ function CloudinaryCDNSection({
           <div className="mt-3 flex items-center gap-2 text-green-400 text-sm">
             <CheckCircle2 className="w-4 h-4" />
             Migration complete! Enable Cloudinary above and save settings.
+          </div>
+        )}
+      </div>
+
+      {/* ── Storage Audit & Cleanup ─────────────────────────────────── */}
+      <div className="border-t border-[#2a3142] pt-6">
+        <h3 className="text-white text-sm font-medium mb-1 flex items-center gap-2">
+          <ScanSearch className="w-4 h-4 text-[#818cf8]" />
+          Storage Audit & Cleanup
+        </h3>
+        <p className="text-white/40 text-xs mb-4">
+          Cross-references every file in the Supabase <code className="text-white/60">media/cms</code> bucket
+          against all live CMS content and the Cloudinary URL map. Files not referenced anywhere are
+          flagged as orphaned (old editor leftovers). The hero seed image is protected and never deleted.
+          <strong className="text-white/70"> This step only reads — nothing is deleted until you click delete.</strong>
+        </p>
+
+        <button
+          type="button"
+          onClick={runAudit}
+          disabled={auditStatus === "running"}
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5]/20 hover:bg-[#4f46e5]/30 disabled:opacity-40 border border-[#4f46e5]/40 rounded-lg text-[#818cf8] text-sm transition-colors"
+        >
+          {auditStatus === "running" ? <Loader2 className="w-4 h-4 animate-spin" /> : <ScanSearch className="w-4 h-4" />}
+          {auditStatus === "running" ? "Auditing…" : "Run Audit"}
+        </button>
+
+        {/* Audit log */}
+        {auditLog.length > 0 && (
+          <div className="mt-4 bg-[#0a0d14] border border-[#2a3142] rounded-lg p-3 max-h-44 overflow-y-auto">
+            {auditLog.map((line, i) => (
+              <p key={i} className="text-xs font-mono text-white/50 leading-5">{line}</p>
+            ))}
+          </div>
+        )}
+
+        {/* Audit results */}
+        {audit && auditStatus === "done" && (
+          <div className="mt-4 space-y-4">
+            <div className="grid grid-cols-3 gap-3">
+              <div className="bg-[#1a1f2e] border border-[#2a3142] rounded-lg p-3 text-center">
+                <p className="text-white text-2xl font-semibold">{audit.total}</p>
+                <p className="text-white/40 text-xs uppercase tracking-wider mt-1">Total Files</p>
+              </div>
+              <div className="bg-[#1a1f2e] border border-[#2f8f6f]/30 rounded-lg p-3 text-center">
+                <p className="text-[#3ddc97] text-2xl font-semibold">{audit.used.length}</p>
+                <p className="text-white/40 text-xs uppercase tracking-wider mt-1">In Use</p>
+              </div>
+              <div className="bg-[#1a1f2e] border border-amber-500/30 rounded-lg p-3 text-center">
+                <p className="text-amber-400 text-2xl font-semibold">{audit.orphaned.length}</p>
+                <p className="text-white/40 text-xs uppercase tracking-wider mt-1">Orphaned</p>
+              </div>
+            </div>
+
+            {audit.orphaned.length > 0 ? (
+              <>
+                <div className="flex items-start gap-2 p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <p className="text-amber-200/80 text-xs">
+                    {audit.orphaned.length} file(s) (~{fmtBytes(audit.orphanedBytes)}) are not referenced
+                    in any content. Deleting removes them from both Supabase Storage and Cloudinary.
+                  </p>
+                </div>
+
+                {/* Orphan list */}
+                <div className="bg-[#0a0d14] border border-[#2a3142] rounded-lg max-h-52 overflow-y-auto divide-y divide-[#1a1f2e]">
+                  {audit.orphaned.map((o) => (
+                    <div key={o.name} className="flex items-center justify-between px-3 py-2 text-xs">
+                      <span className="text-white/50 font-mono truncate mr-3">{o.name}</span>
+                      <span className="flex items-center gap-2 flex-shrink-0">
+                        <span className="text-white/30">{fmtBytes(o.size)}</span>
+                        {o.cloudinaryUrl ? (
+                          <span className="text-[#3ddc97]/70" title="Has Cloudinary copy">CDN</span>
+                        ) : (
+                          <span className="text-white/20" title="No Cloudinary copy">—</span>
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={deleteOrphans}
+                  disabled={deleteStatus === "deleting"}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-red-500/20 hover:bg-red-500/30 disabled:opacity-40 border border-red-500/40 rounded-lg text-red-400 text-sm transition-colors"
+                >
+                  {deleteStatus === "deleting" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                  {deleteStatus === "deleting"
+                    ? "Deleting…"
+                    : `Delete ${audit.orphaned.length} Orphaned File(s)`}
+                </button>
+              </>
+            ) : (
+              <div className="flex items-center gap-2 text-green-400 text-sm">
+                <CheckCircle2 className="w-4 h-4" />
+                No orphaned files — storage is clean.
+              </div>
+            )}
+
+            {/* Delete log */}
+            {deleteLog.length > 0 && (
+              <div className="bg-[#0a0d14] border border-[#2a3142] rounded-lg p-3 max-h-44 overflow-y-auto">
+                {deleteLog.map((line, i) => (
+                  <p key={i} className="text-xs font-mono text-white/50 leading-5">{line}</p>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

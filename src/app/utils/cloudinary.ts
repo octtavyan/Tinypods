@@ -95,12 +95,32 @@ export function isCloudinaryUrl(url: string): boolean {
 }
 
 /**
- * Extract the public_id from a Cloudinary delivery URL.
- * Returns null if the URL is not a Cloudinary URL.
+ * Extract the public_id from a Cloudinary delivery URL — the identifier needed
+ * for signed operations like `destroy`. Keeps folders, but strips any leading
+ * transformation segment, the version (`v123456/`), and the file extension.
+ * Returns null if the URL is not an upload-style Cloudinary URL.
+ *
+ * e.g. https://res.cloudinary.com/x/image/upload/f_auto/v1712/folder/name.webp
+ *   -> "folder/name"
  */
 export function extractPublicId(url: string): string | null {
-  const match = url.match(/\/image\/upload\/(?:[^/]+\/)*([^?#]+)$/);
-  return match ? match[1] : null;
+  const m = url.match(/\/image\/upload\/(.+)$/);
+  if (!m) return null;
+  let rest = m[1].split(/[?#]/)[0]; // drop query/hash
+
+  let parts = rest.split("/");
+  // Drop a leading transformation segment (contains an underscore param like f_auto,q_auto)
+  if (parts.length > 1 && /(^|,)[a-z]+_/.test(parts[0])) {
+    parts = parts.slice(1);
+  }
+  // Drop a leading version segment (v followed by digits)
+  if (parts.length > 1 && /^v\d+$/.test(parts[0])) {
+    parts = parts.slice(1);
+  }
+  let publicId = parts.join("/");
+  // Strip file extension
+  publicId = publicId.replace(/\.[^/.]+$/, "");
+  return publicId || null;
 }
 
 /**

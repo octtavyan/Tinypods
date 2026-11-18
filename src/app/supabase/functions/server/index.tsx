@@ -1961,6 +1961,122 @@ app.post("/media/optimize-all", async (c) => {
   }
 });
 
+// ── Cloudinary cleanup endpoints ──────────────────────────────────────────────
+
+/** SHA-1 hex digest (used for Cloudinary signed requests). */
+async function sha1Hex(input: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(input));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function requireAuth(c: any): Promise<boolean> {
+  const accessToken = c.req.header("Authorization")?.split(" ")[1];
+  if (!accessToken) return false;
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+  );
+  const { data: { user }, error } = await supabase.auth.getUser(accessToken);
+  return !!user && !error;
+}
+
+/**
+ * Delete files from the Supabase "media" storage bucket (service role).
+ * Body: { paths: string[] }  e.g. ["cms/123_abc.webp"]
+ */
+app.post("/cloudinary/delete-storage", async (c) => {
+  try {
+    if (!(await requireAuth(c))) return c.json({ error: "Unauthorized" }, 401);
+
+    const { paths } = await c.req.json();
+    if (!Array.isArray(paths) || paths.length === 0) {
+      return c.json({ error: "No paths provided" }, 400);
+    }
+
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+    );
+
+    // Remove in batches of 100 (Supabase limit per call)
+    let removed = 0;
+    const errors: string[] = [];
+    for (let i = 0; i < paths.length; i += 100) {
+      const batch = paths.slice(i, i + 100);
+      const { data, error } = await supabase.storage.from("media").remove(batch);
+      if (error) {
+        errors.push(error.message);
+      } else {
+        removed += data?.length ?? batch.length;
+      }
+    }
+
+    return c.json({ ok: errors.length === 0, removed, errors });
+  } catch (err: any) {
+    console.error("delete-storage error:", err);
+    return c.json({ error: err.message }, 500);
+  }
+});
+
+/**
+ * Destroy assets on Cloudinary (signed). Secret read from env, never the client.
+ * Body: { publicIds: string[], cloudName: string, apiKey: string }
+ */
+app.post("/cloudinary/destroy", async (c) => {
+  try {
+    if (!(await requireAuth(c))) return c.json({ error: "Unauthorized" }, 401);
+
+    const { publicIds, cloudName, apiKey } = await c.req.json();
+    const apiSecret = Deno.env.get("CLOUDINARY_API_SECRET");
+
+    if (!apiSecret) {
+      return c.json({ error: "CLOUDINARY_API_SECRET is not configured on the server." }, 400);
+    }
+    if (!cloudName || !apiKey) {
+      return c.json({ error: "Missing cloudName or apiKey." }, 400);
+    }
+    if (!Array.isArray(publicIds) || publicIds.length === 0) {
+      return c.json({ error: "No publicIds provided" }, 400);
+    }
+
+    let destroyed = 0;
+    const failed: { publicId: string; reason: string }[] = [];
+
+    for (const publicId of publicIds) {
+      try {
+        const timestamp = Math.floor(Date.now() / 1000);
+        // Cloudinary signature: SHA1 of sorted params (public_id, timestamp) + api_secret
+        const signature = await sha1Hex(
+          `public_id=${publicId}&timestamp=${timestamp}${apiSecret}`,
+        );
+        const form = new FormData();
+        form.append("public_id", publicId);
+        form.append("timestamp", String(timestamp));
+        form.append("api_key", apiKey);
+        form.append("signature", signature);
+
+        const resp = await fetch(
+          `https://api.cloudinary.com/v1_1/${cloudName}/image/destroy`,
+          { method: "POST", body: form },
+        );
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.result === "ok") {
+          destroyed++;
+        } else {
+          failed.push({ publicId, reason: data.result ?? data?.error?.message ?? `HTTP ${resp.status}` });
+        }
+      } catch (e: any) {
+        failed.push({ publicId, reason: e.message });
+      }
+    }
+
+    return c.json({ ok: failed.length === 0, destroyed, failed });
+  } catch (err: any) {
+    console.error("cloudinary/destroy error:", err);
+    return c.json({ error: err.message }, 500);
+  }
+});
+
 // Serve with path prefix stripping.
 // Supabase Edge Functions gateway strips /functions/v1/ but keeps the function
 // name as a prefix.  e.g. a request to
