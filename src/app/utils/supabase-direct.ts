@@ -108,7 +108,6 @@ export async function kvSet(key: string, value: any): Promise<boolean> {
     console.error(`[Direct DB] Error setting key "${key}":`, error.message, error);
     return false;
   }
-  console.log(`[Direct DB] ✅ Saved key "${key}"`);
   return true;
 }
 

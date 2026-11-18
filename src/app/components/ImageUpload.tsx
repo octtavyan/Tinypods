@@ -42,7 +42,7 @@ export function ImageUpload({ label, value, onChange, id, placeholder }: ImageUp
           await deleteFile(decodeURIComponent(path));
         }
       } catch (error) {
-        console.warn("Could not delete file from storage:", error);
+        // Could not delete file from storage - non-critical
       }
     }
     onChange(null as any);

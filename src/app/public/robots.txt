@@ -1,0 +1,27 @@
+# TINYPODS - www.tinypods.ro
+# Robots.txt for search engine crawlers
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /test-connection
+Disallow: /login
+Disallow: /signup
+
+# Sitemap location
+Sitemap: https://www.tinypods.ro/sitemap.xml
+
+# Crawl-delay (optional, be polite to crawlers)
+Crawl-delay: 1
+
+# Google specific
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /test-connection
+
+# Bing specific
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /test-connection

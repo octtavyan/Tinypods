@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://www.tinypods.ro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.tinypods.ro/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- Model: Blackstar -->
+  <url>
+    <loc>https://www.tinypods.ro/model/black-star</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/model/black-star"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/model/black-star"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- Model: Bunkie -->
+  <url>
+    <loc>https://www.tinypods.ro/model/bunky</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/model/bunky"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/model/bunky"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- About Us -->
+  <url>
+    <loc>https://www.tinypods.ro/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/about"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://www.tinypods.ro/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/contact"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- FAQ -->
+  <url>
+    <loc>https://www.tinypods.ro/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/faq"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/faq"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- Terms & Conditions -->
+  <url>
+    <loc>https://www.tinypods.ro/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/terms"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/terms"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+  <!-- Privacy Policy -->
+  <url>
+    <loc>https://www.tinypods.ro/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.tinypods.ro/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.tinypods.ro/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <lastmod>2026-03-06</lastmod>
+  </url>
+
+</urlset>

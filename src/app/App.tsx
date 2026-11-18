@@ -52,26 +52,51 @@ export default function App() {
 
   // Dynamic SEO meta tags per page
   useEffect(() => {
-    const seoMap: Record<string, { title: string; description: string }> = {
+    const SITE_URL = 'https://www.tinypods.ro';
+    
+    // Map view to URL path for canonical
+    const pathMap: Record<string, string> = {
+      public: '/',
+      contact: '/contact',
+      faq: '/faq',
+      about: '/about',
+      terms: '/terms',
+      privacy: '/privacy',
+      modelDetail: modelIdFromUrl ? `/model/${modelIdFromUrl}` : '/',
+    };
+
+    const seoMap: Record<string, { title: string; description: string; keywords?: string }> = {
       public: {
         title: 'TINYPODS - Premium Modular Tiny Homes in Romania | Transportable Passive Houses',
         description: 'TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, triple-glazed windows, and passive house standards. Ready to move in within 8 weeks. Transportable to your location. Blackstar & Bunkie models available.',
       },
       modelDetail: {
-        title: 'TINYPODS Model Details - Modular Tiny Home Specifications & Features',
-        description: 'Explore TINYPODS modular tiny home specifications, floor plans, and features. High-performance insulation, energy-efficient windows, turnkey delivery. Built in Romania, transported to your site.',
+        title: modelIdFromUrl?.includes('black') 
+          ? 'TINYPODS Blackstar - Premium Modular Tiny Home | Specifications & Gallery'
+          : modelIdFromUrl?.includes('bunk')
+          ? 'TINYPODS Bunkie - Compact Modular Tiny Home | Specifications & Gallery'
+          : 'TINYPODS Model Details - Modular Tiny Home Specifications & Features',
+        description: modelIdFromUrl?.includes('black')
+          ? 'Explore the TINYPODS Blackstar modular tiny home. Premium insulation, triple-glazed windows, passive house standards. View gallery, floor plans, and request a quote. Transportable to your location.'
+          : modelIdFromUrl?.includes('bunk')
+          ? 'Discover the TINYPODS Bunkie compact modular tiny home. Energy-efficient, modern design with premium insulation. View gallery, specs, and get pricing. Delivered ready to move in.'
+          : 'Explore TINYPODS modular tiny home specifications, floor plans, and features. High-performance insulation, energy-efficient windows, turnkey delivery.',
+        keywords: 'TINYPODS, modular tiny home, passive house, floor plan, specifications, gallery, transportable home, Romania',
       },
       contact: {
-        title: 'Contact TINYPODS - Get a Quote for Your Modular Tiny Home',
-        description: 'Contact TINYPODS for a free consultation on our modular tiny homes. Request pricing, delivery options, and customization details for Blackstar and Bunkie models.',
+        title: 'Contact TINYPODS - Get a Free Quote for Your Modular Tiny Home',
+        description: 'Contact TINYPODS for a free consultation on our modular tiny homes. Request pricing, delivery options, and customization details for Blackstar and Bunkie models. Phone: +40 752 109 002.',
+        keywords: 'contact TINYPODS, tiny home quote, modular home pricing, free consultation, Romania',
       },
       faq: {
         title: 'TINYPODS FAQ - Modular Tiny Homes Questions & Answers',
         description: 'Frequently asked questions about TINYPODS modular tiny homes. Learn about construction, insulation, transport, installation timeline, warranties, and pricing.',
+        keywords: 'TINYPODS FAQ, tiny home questions, modular home construction, insulation, transport, warranty',
       },
       about: {
         title: 'About TINYPODS - Romanian Modular Tiny Home Builder',
         description: 'TINYPODS is a Romanian modular tiny home builder specializing in premium passive houses with exceptional insulation, energy efficiency, and modern design. Delivered ready to move in.',
+        keywords: 'about TINYPODS, Romanian home builder, modular construction, passive house builder, eco-friendly homes',
       },
       terms: {
         title: 'Terms & Conditions - TINYPODS Modular Homes',
@@ -84,23 +109,60 @@ export default function App() {
     };
 
     const seo = seoMap[view] || seoMap.public;
+    const pagePath = pathMap[view] || '/';
+    const pageUrl = `${SITE_URL}${pagePath}`;
+    
     document.title = seo.title;
 
+    // Update meta description
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', seo.description);
 
+    // Update keywords if page-specific ones exist
+    if (seo.keywords) {
+      let metaKeywords = document.querySelector('meta[name="keywords"]');
+      if (metaKeywords) metaKeywords.setAttribute('content', seo.keywords);
+    }
+
+    // Update canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
+    if (canonical) canonical.href = pageUrl;
+
+    // Update Open Graph tags
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', seo.title);
 
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', seo.description);
 
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', pageUrl);
+
+    // Update Twitter tags
     const twitterTitle = document.querySelector('meta[property="twitter:title"]');
     if (twitterTitle) twitterTitle.setAttribute('content', seo.title);
 
     const twitterDesc = document.querySelector('meta[property="twitter:description"]');
     if (twitterDesc) twitterDesc.setAttribute('content', seo.description);
-  }, [view]);
+
+    const twitterUrl = document.querySelector('meta[property="twitter:url"]');
+    if (twitterUrl) twitterUrl.setAttribute('content', pageUrl);
+
+    // Update hreflang tags  
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
+      (link as HTMLLinkElement).href = pageUrl;
+    });
+
+    // Noindex admin/internal pages
+    const metaRobots = document.querySelector('meta[name="robots"]');
+    if (metaRobots) {
+      const isAdminPage = ['login', 'signup', 'dashboard', 'editor', 'leads', 'connectionTest'].includes(view);
+      metaRobots.setAttribute('content', isAdminPage 
+        ? 'noindex, nofollow' 
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+    }
+  }, [view, modelIdFromUrl]);
 
   // Suppress Meta Pixel console warnings
   useEffect(() => {

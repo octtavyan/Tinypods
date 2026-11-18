@@ -78,20 +78,16 @@ export function PageEditor({ pageId, onBack, onViewWebsite }: PageEditorProps) {
             loadedSections = data.sections || [];
             loadedFromEdge = true;
             setEdgeFunctionStatus(true);
-            console.log('✅ Sections loaded from Edge Function:', loadedSections.length);
           } else {
-            console.log('📦 Edge Function returned', response.status, '- using direct DB');
             setEdgeFunctionStatus(false);
           }
         } catch (fetchErr) {
-          console.log('📦 Edge Function unreachable - using direct DB');
           setEdgeFunctionStatus(false);
         }
       }
       
       // Fallback: Direct DB query
       if (!loadedFromEdge) {
-        console.log('📦 Loading sections via direct DB for page:', pageId);
         const dbSections = await getSectionsDirect(pageId);
         loadedSections = dbSections.map((s: any) => ({
           id: s.id || s._key || `${pageId}:${s.sectionName?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
@@ -101,11 +97,6 @@ export function PageEditor({ pageId, onBack, onViewWebsite }: PageEditorProps) {
           content_en: s.content_en,
           content_ro: s.content_ro,
         }));
-        console.log('✅ Sections loaded from direct DB:', loadedSections.length);
-      }
-      
-      if (loadedSections.length === 0) {
-        console.warn('⚠️ No sections found for page:', pageId);
       }
       
       setSections(loadedSections);
@@ -319,10 +310,8 @@ export function PageEditor({ pageId, onBack, onViewWebsite }: PageEditorProps) {
             const success = await kvSet(sectionKey, sectionData);
             if (success) {
               saved = true;
-              console.log('✅ Saved via direct DB:', section.sectionName);
             }
           } catch (dbErr) {
-            console.error('❌ Direct DB save failed for', section.sectionName, dbErr);
           }
         }
         
