@@ -14,7 +14,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import { ModelPricesProvider } from "./contexts/ModelPricesContext";
 import { ModelsProvider } from "./contexts/ModelsContext";
 import { checkAndClearCache } from "./utils/cache-version";
-import { warmupEdgeFunction } from "./utils/cms-data";
+import { warmupEdgeFunction, getSection, getLocalizedContent } from "./utils/cms-data";
 import LeadsManagement from "./components/LeadsManagement";
 import { LoginPage } from "./components/LoginPage";
 import { SignupPage } from "./components/SignupPage";
@@ -48,6 +48,20 @@ export default function App() {
     
     // Warm up Edge Function to reduce cold start delays
     warmupEdgeFunction();
+
+    // Prefetch the About page content and its first images so opening it is instant
+    getSection("about-page", "About Section")
+      .then((sec) => {
+        if (!sec) return;
+        const c: any = getLocalizedContent(sec, "en");
+        [c.heroImageLeft?.[0], c.heroImageRight?.[0], ...(c.galleryImages || []).slice(0, 5)]
+          .filter((m) => m?.url)
+          .forEach((m) => {
+            const i = new Image();
+            i.src = m.url;
+          });
+      })
+      .catch(() => {});
   }, []);
 
   // Dynamic SEO meta tags per page

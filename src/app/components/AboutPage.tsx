@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ContactFormSwitch } from "./ContactFormSwitch";
-import { getSection, getLocalizedContent } from "../utils/cms-data";
+import { getSection, getCachedSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
 import { OptimizedImage } from "./OptimizedImage";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
@@ -126,11 +126,16 @@ export function AboutPage() {
 
   // Initialize with defaults so the page renders INSTANTLY (no loading skeleton)
   // CMS data will seamlessly upgrade the content in the background
-  const [content, setContent] = useState<AboutContent>(defaultContent);
+  const cachedSection = getCachedSection("about-page", "About Section");
+  const [content, setContent] = useState<AboutContent | null>(
+    cachedSection ? getLocalizedContent(cachedSection, language) : null
+  );
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showContactModal, setShowContactModal] = useState(false);
 
   useEffect(() => {
+    const hit = getCachedSection("about-page", "About Section");
+    if (hit) setContent(getLocalizedContent(hit, language));
     loadContent();
   }, [language]);
 
@@ -139,14 +144,10 @@ export function AboutPage() {
       // Only load About section - model prices loaded by shared context
       const sectionData = await getSection("about-page", "About Section");
       
-      if (sectionData) {
-        const localizedContent = getLocalizedContent(sectionData, language);
-        setContent(localizedContent);
-      }
-      // If no CMS data, defaults are already showing — no action needed
+      setContent(sectionData ? getLocalizedContent(sectionData, language) : defaultContent);
     } catch (err) {
       console.error('Error loading About page:', err);
-      // Defaults are already showing — no action needed
+      setContent((prev) => prev ?? defaultContent);
     }
   };
 
@@ -169,6 +170,14 @@ export function AboutPage() {
   const goToSlide = (index: number) => {
     setCurrentSlide(index);
   };
+
+  if (!content) {
+    return (
+      <div className="min-h-screen bg-[#060606]">
+        <Header currentPage="about" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#060606]">

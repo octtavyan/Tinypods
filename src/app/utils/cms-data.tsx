@@ -522,6 +522,10 @@ export async function getSections(pageId: string): Promise<Section[]> {
 const _bgRevalidating = new Set<string>();
 
 // Get a single section with smart caching + direct DB fallback
+export function getCachedSection(pageId: string, sectionName: string): Section | null {
+  return getCached(`section-${pageId}-${sectionName}`);
+}
+
 export async function getSection(pageId: string, sectionName: string): Promise<Section | null> {
   const cacheKey = `section-${pageId}-${sectionName}`;
   const cached = getCached(cacheKey);

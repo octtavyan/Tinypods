@@ -1,6 +1,7 @@
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
-import { Upload, X } from "lucide-react";
+import { Upload, X, Sparkles } from "lucide-react";
+import { ABOUT_SUGGESTED_EN, ABOUT_SUGGESTED_RO, ABOUT_SUGGESTED_MEDIA } from "./aboutSuggestedContent";
 import { BilingualField } from "../BilingualField";
 import { MediaManager } from "../MediaManager";
 import { ImageWithFallback } from "../figma/ImageWithFallback";
@@ -44,8 +45,24 @@ export function AboutEditor({
     await onMediaUpload(field, files);
   };
 
+  const applySuggested = () => {
+    if (!window.confirm("Replace the About page text and images in this editor with suggested content? Nothing is published until you press Save.")) return;
+    Object.entries(ABOUT_SUGGESTED_EN).forEach(([k, v]) => onContentChange(k, v));
+    Object.entries(ABOUT_SUGGESTED_RO).forEach(([k, v]) => onContentRoChange(k, v));
+    Object.entries(ABOUT_SUGGESTED_MEDIA).forEach(([k, v]) => onContentChange(k, v));
+  };
+
   return (
     <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4 bg-[#0f1419] border border-[#4f46e5]/40 rounded-lg p-4">
+        <p className="text-xs text-white/70">
+          Fill every section (EN + RO text, hero, gallery, mission and story images from the Black Star and Bunkie galleries). Review, then Save.
+        </p>
+        <Button type="button" onClick={applySuggested} className="shrink-0 bg-[#4f46e5] hover:bg-[#4338ca] text-white">
+          <Sparkles className="w-4 h-4 mr-2" />
+          Fill with suggested content
+        </Button>
+      </div>
       {/* Hero Section */}
       <div className="bg-[#0f1419] border border-[#1a1f2e] rounded-lg p-6">
         <div className="flex items-center gap-2 mb-4">
