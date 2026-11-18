@@ -104,6 +104,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
   const [diagRunning, setDiagRunning] = useState(false);
   const [diagResults, setDiagResults] = useState<any>(null);
   const [retryingEmail, setRetryingEmail] = useState<string | null>(null);
+  const [sendingWhatsapp, setSendingWhatsapp] = useState<string | null>(null);
   const [broadcastOpen, setBroadcastOpen] = useState(false);
 
   // Calculate new leads count
@@ -529,6 +530,44 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
     }
   };
 
+  const resendWhatsApp = async (leadId: string) => {
+    setSendingWhatsapp(leadId);
+    try {
+      const lead = leads.find(l => l.id === leadId);
+      if (!lead) {
+        toast.error('Lead not found');
+        return;
+      }
+      const response = await fetch(`${API_URL}/notify-whatsapp`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${publicAnonKey}`,
+        },
+        body: JSON.stringify({
+          name: lead.name,
+          email: lead.email,
+          phone: lead.phone || '',
+          location: lead.location || '',
+          modelName: lead.modelName || '',
+          configuration: lead.configuration || '',
+          message: lead.additionalInfo || '',
+          source: 'manual-resend',
+        }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok && body?.sent) {
+        toast.success('WhatsApp notification sent');
+      } else {
+        toast.error(`WhatsApp not sent: ${body?.error || 'check CALLMEBOT_API_KEY'}`);
+      }
+    } catch (err) {
+      toast.error('Failed to send WhatsApp notification');
+    } finally {
+      setSendingWhatsapp(null);
+    }
+  };
+
   const retryEmail = async (leadId: string) => {
     setRetryingEmail(leadId);
     try {
@@ -797,6 +836,31 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                                 <div className="text-white text-sm bg-[#1a1a1a] border border-gray-700 rounded-lg p-4 whitespace-pre-wrap">
                                   {lead.additionalInfo || 'No message provided'}
                                 </div>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => resendWhatsApp(lead.id)}
+                                  disabled={sendingWhatsapp === lead.id}
+                                  className="border-green-700 text-green-400 hover:bg-green-950/30"
+                                >
+                                  {sendingWhatsapp === lead.id ? (
+                                    <><RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" /> Sending…</>
+                                  ) : (
+                                    <><MessageSquare className="w-3.5 h-3.5 mr-1.5" /> Send to my WhatsApp</>
+                                  )}
+                                </Button>
+                                {lead.phone && (
+                                  <a
+                                    href={`https://wa.me/${(lead.phone || '').replace(/[^\d]/g, '').replace(/^0/, '40')}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-700 px-3 py-1.5 text-sm text-gray-300 hover:bg-gray-800"
+                                  >
+                                    <MessageSquare className="w-3.5 h-3.5" /> Chat lead on WhatsApp
+                                  </a>
+                                )}
                               </div>
                               <NoteEditor
                                 key={`note-${lead.id}-${lead.notesUpdatedAt || ''}`}
