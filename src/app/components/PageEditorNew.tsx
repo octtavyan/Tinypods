@@ -5,7 +5,9 @@ import { API_URL } from "../utils/api-url";
 import { getSectionsDirect, kvSet, isEdgeFunctionDown, setEdgeFunctionStatus } from "../utils/supabase-direct";
 import { uploadFiles } from "../utils/storage-upload";
 import { toast } from "sonner@2.0.3";
-import { ArrowLeft, Save, Info, RefreshCw } from "lucide-react";
+import { ArrowLeft, Save, Info, RefreshCw, Languages, Sparkles } from "lucide-react";
+import { getSection } from "../utils/cms-data";
+import { aiStatus, aiTranslate, aiGenerateModel } from "../utils/ai-content";
 import { SimpleGallery } from "./SimpleGallery";
 import { FAQEditor } from "./editors/FAQEditor";
 import { TermsEditor } from "./editors/TermsEditor";
@@ -83,6 +85,112 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
 
   const updateCard = (patch: Partial<ModelEntry>) =>
     setCardDraft((prev) => (prev ? { ...prev, ...patch } : prev));
+
+  // ── AI: automated translation + content generation ──
+  const [aiBusy, setAiBusy] = useState<null | "translate" | "generate">(null);
+  const [aiAvailable, setAiAvailable] = useState(false);
+  useEffect(() => {
+    aiStatus().then(setAiAvailable);
+  }, []);
+
+  // Media-ish keys must be copied straight from EN (never "translated").
+  const MEDIA_KEYS = new Set([
+    "mainImage", "galleryImages", "timelineImage", "tileImage", "media", "image", "images",
+  ]);
+  const mergePreserveMedia = (en: any, ro: any): any => {
+    if (en === null || typeof en !== "object" || Array.isArray(en)) return ro;
+    const out: any = { ...(ro && typeof ro === "object" ? ro : {}) };
+    for (const k of Object.keys(en)) {
+      if (MEDIA_KEYS.has(k)) out[k] = en[k];
+      else if (en[k] && typeof en[k] === "object" && !Array.isArray(en[k])) {
+        out[k] = mergePreserveMedia(en[k], ro?.[k]);
+      }
+    }
+    return out;
+  };
+
+  const handleTranslateAll = async () => {
+    setAiBusy("translate");
+    try {
+      // Translate every section's EN content into RO in one call.
+      const enBundle: Record<string, any> = {};
+      sections.forEach((s) => { enBundle[s.id] = editedContent[s.id] || {}; });
+      const roBundle = await aiTranslate(enBundle, "ro");
+      setEditedContentRo((prev) => {
+        const next = { ...prev };
+        for (const id of Object.keys(enBundle)) {
+          next[id] = mergePreserveMedia(enBundle[id], roBundle?.[id] ?? {});
+        }
+        return next;
+      });
+
+      // Translate the landing-card RO fields too.
+      if (cardDraft) {
+        const cardRo = await aiTranslate(
+          { name: cardDraft.nameEn, description: cardDraft.descriptionEn },
+          "ro"
+        );
+        updateCard({
+          nameRo: cardRo?.name || cardDraft.nameRo,
+          descriptionRo: cardRo?.description || cardDraft.descriptionRo,
+        });
+      }
+      toast.success("Translated EN → RO. Review the RO fields, then Save.", { duration: 5000 });
+    } catch (e: any) {
+      toast.error(`Translation failed: ${e?.message || e}`);
+    } finally {
+      setAiBusy(null);
+    }
+  };
+
+  const handleGenerateFromModels = async () => {
+    if (!cardDraft) return;
+    setAiBusy("generate");
+    try {
+      // Gather up to 3 OTHER models' "Model Details" content as style references.
+      const others = models.filter((m) => m.id !== cardDraft.id).slice(0, 3);
+      const references: any[] = [];
+      for (const m of others) {
+        try {
+          const sec: any = await getSection(m.id, "Model Details");
+          const content = sec?.content_en || sec?.content;
+          if (content) references.push({ name: m.nameEn, size: m.size, content });
+        } catch { /* skip */ }
+      }
+      if (references.length === 0) {
+        toast.error("No existing model content found to learn from");
+        setAiBusy(null);
+        return;
+      }
+
+      const gen = await aiGenerateModel({
+        name: cardDraft.nameEn,
+        brief: cardDraft.descriptionEn,
+        size: cardDraft.size,
+        dimensions: cardDraft.dimensions,
+        references,
+      });
+
+      const md = sections.find((s) => s.sectionName === "Model Details");
+      if (md && gen?.en) {
+        setEditedContent((prev) => ({ ...prev, [md.id]: { ...(prev[md.id] || {}), ...gen.en } }));
+        setEditedContentRo((prev) => ({ ...prev, [md.id]: { ...(prev[md.id] || {}), ...gen.ro } }));
+      }
+      if (gen?.card) {
+        updateCard({
+          size: gen.card.size || cardDraft.size,
+          dimensions: gen.card.dimensions || cardDraft.dimensions,
+          descriptionEn: gen.card.descriptionEn || cardDraft.descriptionEn,
+          descriptionRo: gen.card.descriptionRo || cardDraft.descriptionRo,
+        });
+      }
+      toast.success("Content generated from existing models. Review & Save.", { duration: 5000 });
+    } catch (e: any) {
+      toast.error(`Generation failed: ${e?.message || e}`);
+    } finally {
+      setAiBusy(null);
+    }
+  };
 
   // Auto-resize all textareas after content loads
   useEffect(() => {
@@ -938,14 +1046,25 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
             </button>
             <h1 className="text-xl font-semibold text-white">{pageTitle}</h1>
           </div>
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="flex items-center gap-2 px-6 py-2 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm font-medium transition-colors"
-          >
-            <Save className="w-4 h-4" />
-            {saving ? 'Saving...' : 'Save All Changes'}
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleTranslateAll}
+              disabled={!aiAvailable || aiBusy !== null || saving}
+              title={aiAvailable ? "Auto-translate all English content into Romanian" : "AI key not configured (ANTHROPIC_API_KEY)"}
+              className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
+            >
+              <Languages className="w-4 h-4" />
+              {aiBusy === "translate" ? "Translating…" : "Translate EN → RO"}
+            </button>
+            <button
+              onClick={handleSave}
+              disabled={saving || aiBusy !== null}
+              className="flex items-center gap-2 px-6 py-2 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm font-medium transition-colors"
+            >
+              <Save className="w-4 h-4" />
+              {saving ? 'Saving...' : 'Save All Changes'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -981,11 +1100,27 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
                 Visible in menu &amp; landing page
               </label>
             </div>
-            <p className="text-xs text-white/50 mb-5">
+            <p className="text-xs text-white/50 mb-4">
               These control how this model appears in the header "Models" dropdown and its thumbnail
               card on the landing page. URL slug: <code className="text-[#818cf8]">/model/{cardDraft.slug}</code>
               {cardDraft.builtin && <span className="ml-2 text-[10px] uppercase tracking-wide bg-white/10 px-1.5 py-0.5 rounded">built-in</span>}
             </p>
+
+            {/* AI content generation from existing models */}
+            <div className="mb-5 flex items-center gap-3 flex-wrap">
+              <button
+                onClick={handleGenerateFromModels}
+                disabled={!aiAvailable || aiBusy !== null || saving}
+                title={aiAvailable ? "Draft specs, details, inclusions & prices based on your other models" : "AI key not configured (ANTHROPIC_API_KEY)"}
+                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] hover:from-[#6d28d9] hover:to-[#4338ca] disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
+              >
+                <Sparkles className="w-4 h-4" />
+                {aiBusy === "generate" ? "Generating…" : "AI: Generate content from other models"}
+              </button>
+              <span className="text-xs text-white/40">
+                Fills specs, details, inclusions &amp; suggested prices (EN + RO). Review before saving.
+              </span>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>

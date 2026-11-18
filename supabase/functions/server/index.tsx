@@ -5,6 +5,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import * as kv from './kv_store.tsx';
 import { sendEmail } from './email.tsx';
 import { translateText } from './translate.tsx';
+import { hasAIKey, aiTranslate, aiGenerateModel } from './ai.tsx';
 import { notifyLeadWhatsApp } from './whatsapp.tsx';
 
 const FUNCTION_NAME = 'make-server-c6f59878';
@@ -1356,6 +1357,47 @@ app.post("/translate-object", async (c) => {
   } catch (err) {
     console.error('Object translation error:', err);
     return c.json({ error: "Failed to translate object" }, 500);
+  }
+});
+
+// ── AI (Claude) endpoints: automated translation + content generation ──
+app.get("/ai/status", (c) => {
+  return c.json({ hasKey: hasAIKey() });
+});
+
+// Translate an object's string values between EN/RO with Claude (structure-preserving).
+app.post("/ai/translate", async (c) => {
+  try {
+    if (!hasAIKey()) return c.json({ error: "AI key not configured" }, 400);
+    const { content, targetLang } = await c.req.json();
+    if (!content || typeof content !== "object") {
+      return c.json({ error: "Content object is required" }, 400);
+    }
+    const translated = await aiTranslate(content, targetLang === "en" ? "en" : "ro");
+    return c.json({ translated });
+  } catch (err) {
+    console.error("[AI] translate error:", err);
+    return c.json({ error: String(err?.message || err) }, 500);
+  }
+});
+
+// Generate a full model content set (EN+RO + card fields) styled after existing models.
+app.post("/ai/generate-model", async (c) => {
+  try {
+    if (!hasAIKey()) return c.json({ error: "AI key not configured" }, 400);
+    const body = await c.req.json();
+    if (!body?.name) return c.json({ error: "name is required" }, 400);
+    const result = await aiGenerateModel({
+      name: body.name,
+      brief: body.brief,
+      size: body.size,
+      dimensions: body.dimensions,
+      references: Array.isArray(body.references) ? body.references : [],
+    });
+    return c.json({ result });
+  } catch (err) {
+    console.error("[AI] generate-model error:", err);
+    return c.json({ error: String(err?.message || err) }, 500);
   }
 });
 
