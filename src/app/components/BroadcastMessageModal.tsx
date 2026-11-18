@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
 import { X, Send, RefreshCw, CheckCircle, XCircle, Eye } from "lucide-react";
 import { Button } from "./ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { toast } from "sonner@2.0.3";
 import { API_URL } from "../utils/api-url";
 import { publicAnonKey } from "../utils/supabase/info";
-import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { useSiteSettings, getAllPromos, type PromoItem } from "../contexts/SiteSettingsContext";
 
 interface BroadcastMessageModalProps {
   isOpen: boolean;
@@ -125,13 +124,20 @@ export function BroadcastMessageModal({
   excludedCount = 0,
 }: BroadcastMessageModalProps) {
   const { settings } = useSiteSettings();
+  const allPromos = useMemo(() => getAllPromos(settings), [settings]);
   const [template, setTemplate] = useState<Template>("blank");
   const [lang, setLang] = useState<Lang>("en");
+  const [promoId, setPromoId] = useState<string>(allPromos[0]?.id || "");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [progress, setProgress] = useState({ sent: 0, failed: 0, total: 0 });
+
+  const selectedPromo: PromoItem | undefined = useMemo(
+    () => allPromos.find((p) => p.id === promoId) || allPromos[0],
+    [allPromos, promoId]
+  );
 
   const uniqueRecipients = useMemo(() => {
     const set = new Set<string>();
@@ -142,19 +148,20 @@ export function BroadcastMessageModal({
     return [...set];
   }, [recipients]);
 
-  const applyPromoTemplate = (nextLang: Lang = lang) => {
+  const applyPromoTemplate = (nextLang: Lang = lang, promo: PromoItem | undefined = selectedPromo) => {
+    if (!promo) return;
     const ro = nextLang === "ro";
-    const headline = ro ? settings.promoHeadlineRo : settings.promoHeadlineEn;
-    const sub = ro ? settings.promoSubRo : settings.promoSubEn;
-    const body = ro ? settings.promoBodyRo : settings.promoBodyEn;
-    setSubject(`${headline} — ${sub}`);
+    const headline = ro ? promo.headlineRo : promo.headlineEn;
+    const sub = ro ? promo.subRo : promo.subEn;
+    const body = ro ? promo.bodyRo : promo.bodyEn;
+    setSubject(`${headline}${sub ? ` — ${sub}` : ""}`);
     setMessage(body);
   };
 
   const onTemplateChange = (v: string) => {
     const t = (v as Template) || "blank";
     setTemplate(t);
-    if (t === "promo") applyPromoTemplate(lang);
+    if (t === "promo") applyPromoTemplate(lang, selectedPromo);
     else {
       setSubject("");
       setMessage("");
@@ -164,19 +171,25 @@ export function BroadcastMessageModal({
   const onLangChange = (v: string) => {
     const l = (v as Lang) || "en";
     setLang(l);
-    if (template === "promo") applyPromoTemplate(l);
+    if (template === "promo") applyPromoTemplate(l, selectedPromo);
+  };
+
+  const onPromoIdChange = (id: string) => {
+    setPromoId(id);
+    const p = allPromos.find((x) => x.id === id);
+    if (template === "promo") applyPromoTemplate(lang, p);
   };
 
   const buildHtmlFor = (email: string) => {
-    if (template === "promo") {
+    if (template === "promo" && selectedPromo) {
       const ro = lang === "ro";
       return buildPromoHtml({
-        headline: ro ? settings.promoHeadlineRo : settings.promoHeadlineEn,
-        sub: ro ? settings.promoSubRo : settings.promoSubEn,
-        tagline: ro ? settings.promoTaglineRo : settings.promoTaglineEn,
-        body: message.trim() || (ro ? settings.promoBodyRo : settings.promoBodyEn),
-        footer: ro ? settings.promoFooterRo : settings.promoFooterEn,
-        primaryCta: ro ? settings.promoPrimaryRo : settings.promoPrimaryEn,
+        headline: ro ? selectedPromo.headlineRo : selectedPromo.headlineEn,
+        sub: ro ? selectedPromo.subRo : selectedPromo.subEn,
+        tagline: ro ? selectedPromo.taglineRo : selectedPromo.taglineEn,
+        body: message.trim() || (ro ? selectedPromo.bodyRo : selectedPromo.bodyEn),
+        footer: ro ? selectedPromo.footerRo : selectedPromo.footerEn,
+        primaryCta: ro ? selectedPromo.primaryRo : selectedPromo.primaryEn,
         email,
         lang,
       });
@@ -187,7 +200,7 @@ export function BroadcastMessageModal({
   const previewHtml = useMemo(
     () => buildHtmlFor(uniqueRecipients[0] || "preview@example.com"),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [template, lang, subject, message, settings, uniqueRecipients]
+    [template, lang, subject, message, selectedPromo, uniqueRecipients]
   );
 
   const canSend = !sending && subject.trim() && message.trim() && uniqueRecipients.length > 0;
@@ -281,35 +294,57 @@ export function BroadcastMessageModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="text-xs text-gray-400 uppercase tracking-wider">Template</label>
-              <Select value={template} onValueChange={onTemplateChange} disabled={sending}>
-                <SelectTrigger className="bg-[#1a1a1a] border-gray-700 text-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="blank">New Message (blank)</SelectItem>
-                  <SelectItem value="promo">Promo Deal (from Site Settings)</SelectItem>
-                </SelectContent>
-              </Select>
+              <select
+                value={template}
+                onChange={(e) => onTemplateChange(e.target.value)}
+                disabled={sending}
+                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#FE4747]"
+              >
+                <option value="blank">New Message (blank)</option>
+                <option value="promo">Promo Deal (from Site Settings)</option>
+              </select>
             </div>
             {template === "promo" && (
               <div className="space-y-1.5">
                 <label className="text-xs text-gray-400 uppercase tracking-wider">Language</label>
-                <Select value={lang} onValueChange={onLangChange} disabled={sending}>
-                  <SelectTrigger className="bg-[#1a1a1a] border-gray-700 text-white">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="ro">Romanian</SelectItem>
-                  </SelectContent>
-                </Select>
+                <select
+                  value={lang}
+                  onChange={(e) => onLangChange(e.target.value)}
+                  disabled={sending}
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#FE4747]"
+                >
+                  <option value="en">English</option>
+                  <option value="ro">Romanian</option>
+                </select>
               </div>
             )}
           </div>
 
           {template === "promo" && (
+            <div className="space-y-1.5">
+              <label className="text-xs text-gray-400 uppercase tracking-wider">Select Promo</label>
+              {allPromos.length === 0 ? (
+                <p className="text-yellow-400 text-sm">No promos defined. Add one in Site Settings → Promo Modal.</p>
+              ) : (
+                <select
+                  value={selectedPromo?.id || ""}
+                  onChange={(e) => onPromoIdChange(e.target.value)}
+                  disabled={sending}
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#FE4747]"
+                >
+                  {allPromos.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name || "(unnamed)"} {p.enabled ? "" : "— disabled"}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+          )}
+
+          {template === "promo" && (
             <div className="bg-[#0f1a14] border border-[#2f8f6f]/30 rounded-lg px-4 py-3 text-xs text-[#9ee0c2]">
-              Promo uses the headline, sub-headline, tagline, CTA and footer from <strong>Site Settings → Promo Modal</strong>. The body below is the editable description that appears in the email.
+              Promo uses the headline, sub-headline, tagline, CTA and footer from the selected promo in <strong>Site Settings → Promo Modal</strong>. The body below is the editable description that appears in the email.
             </div>
           )}
 

@@ -2,6 +2,26 @@ import { createContext, useContext, useState, useEffect, useCallback, type React
 import { kvGet, kvSet } from "../utils/supabase-direct";
 
 // ── Types ────────────────────────────────────────────────────────
+export interface PromoItem {
+  id: string;
+  name: string; // internal label shown in admin/broadcast
+  enabled: boolean;
+  headlineEn: string;
+  headlineRo: string;
+  subEn: string;
+  subRo: string;
+  taglineEn: string;
+  taglineRo: string;
+  bodyEn: string;
+  bodyRo: string;
+  primaryEn: string;
+  primaryRo: string;
+  secondaryEn: string;
+  secondaryRo: string;
+  footerEn: string;
+  footerRo: string;
+}
+
 export interface SiteSettings {
   // Company
   companyName: string;
@@ -65,6 +85,70 @@ export interface SiteSettings {
   promoSecondaryRo: string;
   promoFooterEn: string;
   promoFooterRo: string;
+
+  // Multi-promo list (preferred). Legacy promo* fields above are kept
+  // for backward-compat and used as a fallback when this list is empty.
+  promos: PromoItem[];
+}
+
+export function makeEmptyPromo(): PromoItem {
+  return {
+    id: `promo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    name: "New Promo",
+    enabled: false,
+    headlineEn: "",
+    headlineRo: "",
+    subEn: "",
+    subRo: "",
+    taglineEn: "",
+    taglineRo: "",
+    bodyEn: "",
+    bodyRo: "",
+    primaryEn: "Yes, I am interested!",
+    primaryRo: "Da, sunt interesat!",
+    secondaryEn: "No thank you",
+    secondaryRo: "Nu, mulțumesc",
+    footerEn: "",
+    footerRo: "",
+  };
+}
+
+/**
+ * Build a PromoItem from the legacy promo* fields. Used for migration
+ * and as a fallback if no promos are configured yet.
+ */
+export function promoFromLegacy(s: SiteSettings): PromoItem {
+  return {
+    id: "promo-default",
+    name: s.promoHeadlineEn || "Default Promo",
+    enabled: !!s.promoEnabled,
+    headlineEn: s.promoHeadlineEn,
+    headlineRo: s.promoHeadlineRo,
+    subEn: s.promoSubEn,
+    subRo: s.promoSubRo,
+    taglineEn: s.promoTaglineEn,
+    taglineRo: s.promoTaglineRo,
+    bodyEn: s.promoBodyEn,
+    bodyRo: s.promoBodyRo,
+    primaryEn: s.promoPrimaryEn,
+    primaryRo: s.promoPrimaryRo,
+    secondaryEn: s.promoSecondaryEn,
+    secondaryRo: s.promoSecondaryRo,
+    footerEn: s.promoFooterEn,
+    footerRo: s.promoFooterRo,
+  };
+}
+
+/** Returns all promos, falling back to legacy single-promo if list is empty. */
+export function getAllPromos(s: SiteSettings): PromoItem[] {
+  if (Array.isArray(s.promos) && s.promos.length > 0) return s.promos;
+  return [promoFromLegacy(s)];
+}
+
+/** Returns the first enabled promo, or null if none enabled. */
+export function getActivePromo(s: SiteSettings): PromoItem | null {
+  const list = getAllPromos(s);
+  return list.find((p) => p.enabled) || null;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -132,6 +216,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   promoSecondaryRo: "Nu, mulțumesc",
   promoFooterEn: "Limited stock • Offer ends soon",
   promoFooterRo: "Stoc limitat • Oferta se încheie curând",
+
+  promos: [],
 };
 
 const KV_KEY = "site:settings";
@@ -165,7 +251,15 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
       const stored = await kvGet(KV_KEY);
       if (stored && typeof stored === "object") {
         // Merge with defaults so new fields are always present
-        setSettings({ ...DEFAULT_SETTINGS, ...stored });
+        const merged: SiteSettings = { ...DEFAULT_SETTINGS, ...stored };
+        // Migrate legacy single-promo fields into promos[] if list is empty
+        if (!Array.isArray(merged.promos) || merged.promos.length === 0) {
+          merged.promos = [promoFromLegacy(merged)];
+        }
+        setSettings(merged);
+      } else {
+        // No stored settings yet — seed promos with the legacy defaults
+        setSettings({ ...DEFAULT_SETTINGS, promos: [promoFromLegacy(DEFAULT_SETTINGS)] });
       }
     } catch {
       // Use defaults on error

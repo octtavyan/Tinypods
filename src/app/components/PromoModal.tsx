@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { X, Sun } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { useSiteSettings, getActivePromo } from "../contexts/SiteSettingsContext";
 
 interface PromoModalProps {
   isOpen: boolean;
@@ -13,17 +13,20 @@ export function PromoModal({ isOpen, onClose, onPrimary }: PromoModalProps) {
   const { language } = useLanguage();
   const { settings } = useSiteSettings();
   const ro = language === "ro";
+  const promo = getActivePromo(settings);
 
-  const t = {
-    headline: ro ? settings.promoHeadlineRo : settings.promoHeadlineEn,
-    sub: ro ? settings.promoSubRo : settings.promoSubEn,
-    tagline: ro ? settings.promoTaglineRo : settings.promoTaglineEn,
-    body: ro ? settings.promoBodyRo : settings.promoBodyEn,
-    primary: ro ? settings.promoPrimaryRo : settings.promoPrimaryEn,
-    secondary: ro ? settings.promoSecondaryRo : settings.promoSecondaryEn,
-    footer: ro ? settings.promoFooterRo : settings.promoFooterEn,
-    closeLabel: ro ? "Închide" : "Close",
-  };
+  const t = promo
+    ? {
+        headline: ro ? promo.headlineRo : promo.headlineEn,
+        sub: ro ? promo.subRo : promo.subEn,
+        tagline: ro ? promo.taglineRo : promo.taglineEn,
+        body: ro ? promo.bodyRo : promo.bodyEn,
+        primary: ro ? promo.primaryRo : promo.primaryEn,
+        secondary: ro ? promo.secondaryRo : promo.secondaryEn,
+        footer: ro ? promo.footerRo : promo.footerEn,
+        closeLabel: ro ? "Închide" : "Close",
+      }
+    : null;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -39,7 +42,7 @@ export function PromoModal({ isOpen, onClose, onPrimary }: PromoModalProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !t) return null;
 
   return (
     <div

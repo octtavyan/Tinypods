@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { AdminNavigation } from "./AdminNavigation";
-import { useSiteSettings, DEFAULT_SETTINGS, type SiteSettings } from "../contexts/SiteSettingsContext";
+import { useSiteSettings, DEFAULT_SETTINGS, makeEmptyPromo, getAllPromos, type SiteSettings, type PromoItem } from "../contexts/SiteSettingsContext";
+import { Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { supabase } from "../utils/supabase/client";
 import { forceClearCMSCache } from "../utils/cms-data";
 import { kvSet, isEdgeFunctionDown } from "../utils/supabase-direct";
@@ -29,6 +30,46 @@ export default function SiteSettingsEditor({
   const [draft, setDraft] = useState<SiteSettings>(settings);
   const [saving, setSaving] = useState(false);
   const [activeSection, setActiveSection] = useState("company");
+  const [expandedPromos, setExpandedPromos] = useState<Set<string>>(new Set());
+
+  // Ensure draft has promos array (migrate legacy if needed)
+  const promos: PromoItem[] = Array.isArray(draft.promos) && draft.promos.length > 0
+    ? draft.promos
+    : getAllPromos(draft);
+
+  const updatePromo = (id: string, patch: Partial<PromoItem>) => {
+    setDraft(prev => ({
+      ...prev,
+      promos: (prev.promos && prev.promos.length > 0 ? prev.promos : getAllPromos(prev))
+        .map(p => p.id === id ? { ...p, ...patch } : p),
+    }));
+  };
+
+  const addPromo = () => {
+    const next = makeEmptyPromo();
+    setDraft(prev => ({
+      ...prev,
+      promos: [...(prev.promos && prev.promos.length > 0 ? prev.promos : getAllPromos(prev)), next],
+    }));
+    setExpandedPromos(prev => new Set(prev).add(next.id));
+  };
+
+  const removePromo = (id: string) => {
+    if (!window.confirm("Delete this promo?")) return;
+    setDraft(prev => ({
+      ...prev,
+      promos: (prev.promos && prev.promos.length > 0 ? prev.promos : getAllPromos(prev))
+        .filter(p => p.id !== id),
+    }));
+  };
+
+  const togglePromoExpanded = (id: string) => {
+    setExpandedPromos(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
 
   // Sync draft when settings load
   useEffect(() => {
@@ -383,23 +424,8 @@ export default function SiteSettingsEditor({
                     <h2 className="text-white">Promo Modal</h2>
                   </div>
                   <p className="text-white/40 text-sm -mt-4">
-                    Shown to every visitor when they enter the site. Primary button opens the configurator.
+                    Manage multiple promo deals. Visitors see the first enabled promo. Broadcast emails can use any of them.
                   </p>
-
-                  <div className="flex items-center justify-between bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3">
-                    <div>
-                      <p className="text-white text-sm">Enabled</p>
-                      <p className="text-white/40 text-xs">Toggle the promo modal on or off for all visitors.</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setDraft(prev => ({ ...prev, promoEnabled: !prev.promoEnabled }))}
-                      className={`relative w-12 h-6 rounded-full transition-colors ${draft.promoEnabled ? "bg-[#2f8f6f]" : "bg-[#2a3142]"}`}
-                      aria-pressed={draft.promoEnabled}
-                    >
-                      <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-transform ${draft.promoEnabled ? "translate-x-6" : "translate-x-0.5"}`} />
-                    </button>
-                  </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs text-white/60 uppercase tracking-wider">Open Delay (ms)</label>
@@ -413,28 +439,109 @@ export default function SiteSettingsEditor({
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div className="space-y-4">
-                      <h3 className="text-white/80 text-sm uppercase tracking-wider">English</h3>
-                      {renderField("Headline", "promoHeadlineEn")}
-                      {renderField("Sub-headline", "promoSubEn")}
-                      {renderField("Tagline", "promoTaglineEn")}
-                      {renderField("Body", "promoBodyEn", { type: "textarea" })}
-                      {renderField("Primary Button", "promoPrimaryEn")}
-                      {renderField("Secondary Button", "promoSecondaryEn")}
-                      {renderField("Footer Note", "promoFooterEn")}
-                    </div>
-                    <div className="space-y-4">
-                      <h3 className="text-white/80 text-sm uppercase tracking-wider">Romanian</h3>
-                      {renderField("Headline", "promoHeadlineRo")}
-                      {renderField("Sub-headline", "promoSubRo")}
-                      {renderField("Tagline", "promoTaglineRo")}
-                      {renderField("Body", "promoBodyRo", { type: "textarea" })}
-                      {renderField("Primary Button", "promoPrimaryRo")}
-                      {renderField("Secondary Button", "promoSecondaryRo")}
-                      {renderField("Footer Note", "promoFooterRo")}
-                    </div>
+                  <div className="space-y-3">
+                    {promos.map((p) => {
+                      const isOpen = expandedPromos.has(p.id);
+                      return (
+                        <div key={p.id} className="bg-[#1a1f2e] border border-[#2a3142] rounded-lg overflow-hidden">
+                          <div className="flex items-center gap-3 px-4 py-3">
+                            <button
+                              type="button"
+                              onClick={() => updatePromo(p.id, { enabled: !p.enabled })}
+                              className={`relative w-10 h-5 rounded-full transition-colors flex-shrink-0 ${p.enabled ? "bg-[#2f8f6f]" : "bg-[#2a3142]"}`}
+                              aria-pressed={p.enabled}
+                              title={p.enabled ? "Enabled" : "Disabled"}
+                            >
+                              <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-transform ${p.enabled ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+                            </button>
+                            <input
+                              type="text"
+                              value={p.name}
+                              onChange={(e) => updatePromo(p.id, { name: e.target.value })}
+                              placeholder="Promo name (internal label)"
+                              className="flex-1 bg-transparent border-none text-white text-sm focus:outline-none placeholder:text-white/30"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => togglePromoExpanded(p.id)}
+                              className="p-1.5 text-white/60 hover:text-white"
+                              title={isOpen ? "Collapse" : "Expand"}
+                            >
+                              {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removePromo(p.id)}
+                              className="p-1.5 text-red-400 hover:text-red-300"
+                              title="Delete"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+
+                          {isOpen && (
+                            <div className="px-4 pb-4 border-t border-[#2a3142] pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                              {(["En", "Ro"] as const).map((suffix) => (
+                                <div key={suffix} className="space-y-3">
+                                  <h4 className="text-white/80 text-xs uppercase tracking-wider">
+                                    {suffix === "En" ? "English" : "Romanian"}
+                                  </h4>
+                                  {([
+                                    ["Headline", `headline${suffix}` as const],
+                                    ["Sub-headline", `sub${suffix}` as const],
+                                    ["Tagline", `tagline${suffix}` as const],
+                                  ]).map(([label, key]) => (
+                                    <div key={key} className="space-y-1">
+                                      <label className="text-[10px] text-white/50 uppercase tracking-wider">{label}</label>
+                                      <input
+                                        type="text"
+                                        value={(p as any)[key] || ""}
+                                        onChange={(e) => updatePromo(p.id, { [key]: e.target.value } as any)}
+                                        className="w-full bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                                      />
+                                    </div>
+                                  ))}
+                                  <div className="space-y-1">
+                                    <label className="text-[10px] text-white/50 uppercase tracking-wider">Body</label>
+                                    <textarea
+                                      value={(p as any)[`body${suffix}`] || ""}
+                                      onChange={(e) => updatePromo(p.id, { [`body${suffix}`]: e.target.value } as any)}
+                                      rows={3}
+                                      className="w-full bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568] resize-none"
+                                    />
+                                  </div>
+                                  {([
+                                    ["Primary Button", `primary${suffix}` as const],
+                                    ["Secondary Button", `secondary${suffix}` as const],
+                                    ["Footer Note", `footer${suffix}` as const],
+                                  ]).map(([label, key]) => (
+                                    <div key={key} className="space-y-1">
+                                      <label className="text-[10px] text-white/50 uppercase tracking-wider">{label}</label>
+                                      <input
+                                        type="text"
+                                        value={(p as any)[key] || ""}
+                                        onChange={(e) => updatePromo(p.id, { [key]: e.target.value } as any)}
+                                        className="w-full bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={addPromo}
+                    className="w-full flex items-center justify-center gap-2 bg-[#2f8f6f] hover:bg-[#267559] text-white rounded-lg px-4 py-3 text-sm transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Promo
+                  </button>
                 </div>
               )}
 

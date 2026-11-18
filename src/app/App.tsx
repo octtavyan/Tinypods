@@ -21,7 +21,7 @@ import { AdminDashboard } from "./components/AdminDashboard";
 import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
 import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
 import SiteSettingsEditor from "./components/SiteSettingsEditor";
-import { SiteSettingsProvider, useSiteSettings } from "./contexts/SiteSettingsContext";
+import { SiteSettingsProvider, useSiteSettings, getActivePromo } from "./contexts/SiteSettingsContext";
 import { PromoModal } from "./components/PromoModal";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
 import { UnsubscribePage } from "./components/UnsubscribePage";
@@ -551,11 +551,11 @@ function PromoHost() {
 
   useEffect(() => {
     if (loading) return;
-    if (!settings.promoEnabled) return;
+    if (!getActivePromo(settings)) return;
     const delay = Math.max(0, Number(settings.promoDelayMs) || 0);
     const timer = setTimeout(() => setOpen(true), delay);
     return () => clearTimeout(timer);
-  }, [loading, settings.promoEnabled, settings.promoDelayMs]);
+  }, [loading, settings, settings.promoDelayMs]);
 
   return (
     <>
