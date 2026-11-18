@@ -67,10 +67,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
             
             {/* Header */}
             <div className="flex flex-col md:flex-row items-start justify-between w-full gap-8">
-              <h2 className="font-['Poppins:Medium',sans-serif] text-[#14171c] text-[42px] md:text-[57px] lg:text-[77px] leading-tight md:leading-[84.48px] md:flex-shrink-0 md:w-[650px]">
+              <h2 className="font-['Manrope','Inter',sans-serif] font-semibold text-[#14171c] text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em]  md:flex-shrink-0 md:w-[650px]">
                 {content.heading}
               </h2>
-              <p className="font-['Poppins:Light',sans-serif] text-[#737579] text-[14px] leading-[23.04px] md:w-[400px] md:flex-shrink-0 whitespace-pre-wrap">
+              <p className="font-['Inter',sans-serif] font-light text-[#737579] text-[14px] leading-[23.04px] md:w-[400px] md:flex-shrink-0 whitespace-pre-wrap">
                 {content.description}
               </p>
             </div>
@@ -101,10 +101,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
               <div className="flex flex-col md:flex-row gap-8 md:gap-[53px] items-center justify-center w-full">
                 {/* Feature 1 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-black text-[18px] leading-[21.504px] whitespace-pre-wrap">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-black text-[18px] leading-[21.504px] whitespace-pre-wrap">
                     {content.feature1.title}
                   </h3>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature1.description}
                   </p>
                 </div>
@@ -114,10 +114,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
 
                 {/* Feature 2 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-black text-[18px] leading-[21.504px]">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-black text-[18px] leading-[21.504px]">
                     {content.feature2.title}
                   </h3>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature2.description}
                   </p>
                 </div>
@@ -127,10 +127,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
 
                 {/* Feature 3 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-black text-[18px] leading-[21.504px]">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-black text-[18px] leading-[21.504px]">
                     {content.feature3.title}
                   </h3>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature3.description}
                   </p>
                 </div>

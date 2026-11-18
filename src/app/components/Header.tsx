@@ -138,8 +138,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 onClick={() => setModelsOpen((v) => !v)}
                 aria-haspopup="menu"
                 aria-expanded={modelsOpen}
-                className={`relative flex items-center gap-1.5 font-['Inter:Regular',sans-serif] text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 group ${
-                  isModelActive ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/70"
+                className={`relative flex items-center gap-1.5 font-['Inter',sans-serif] font-normal text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 group ${
+                  isModelActive ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/70"
                 }`}
               >
                 {language === "en" ? "Models" : "Modele"}
@@ -174,7 +174,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                     onClick={() => handleNavigation("models")}
                     className="w-full text-left px-4 py-2.5 text-[16px] transition-colors text-white/90 hover:bg-white/5 hover:text-white border-b border-white/10 mb-1"
                   >
-                    <span className="font-['Inter:Regular',sans-serif]">{language === "en" ? "All models" : "Toate modelele"}</span>
+                    <span className="font-['Inter',sans-serif] font-normal">{language === "en" ? "All models" : "Toate modelele"}</span>
                   </button>
                   {enabledModels.map((m) => {
                     const active = currentPage === m.slug || currentPage === m.id;
@@ -187,7 +187,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                           active ? "bg-white/10 text-white" : "text-white/75 hover:bg-white/5 hover:text-white"
                         }`}
                       >
-                        <span className="font-['Inter:Regular',sans-serif]">{getModelName(m, language)}</span>
+                        <span className="font-['Inter',sans-serif] font-normal">{getModelName(m, language)}</span>
                         {m.size && <span className="text-white/40 text-[13px]">{m.size}</span>}
                       </button>
                     );
@@ -201,8 +201,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className={`relative font-['Inter:Regular',sans-serif] text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 ${
-                  currentPage === item.id ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/70"
+                className={`relative font-['Inter',sans-serif] font-normal text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 ${
+                  currentPage === item.id ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/70"
                 } group`}
               >
                 {language === "en" ? item.labelEn : item.labelRo}
@@ -217,7 +217,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             <LanguageSwitch />
             <button
               onClick={() => openQuote()}
-              className="font-['Inter:Medium',sans-serif] text-[15px] bg-white text-[#202321] hover:bg-[#F5F4EF] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
+              className="font-['Inter',sans-serif] font-medium text-[15px] bg-white text-[#202321] hover:bg-[#F5F4EF] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
             >
               {language === "en" ? "Request a quote" : "Cere o ofertă"}
             </button>
@@ -227,7 +227,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
           <div className="flex lg:hidden items-center gap-3">
             <button
               onClick={() => openQuote()}
-              className="font-['Inter:Medium',sans-serif] text-[13px] bg-white text-[#202321] rounded-[8px] px-3 py-2 min-h-[40px]"
+              className="font-['Inter',sans-serif] font-medium text-[13px] bg-white text-[#202321] rounded-[8px] px-3 py-2 min-h-[40px]"
             >
               {language === "en" ? "Quote" : "Ofertă"}
             </button>
@@ -250,8 +250,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 onClick={() => setMobileModelsOpen((v) => !v)}
                 aria-expanded={mobileModelsOpen}
-                className={`flex items-center justify-between font-['Inter:Regular',sans-serif] text-[20px] transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
-                  isModelActive ? "text-white font-['Inter:Medium',sans-serif] bg-white/5" : "text-white/70"
+                className={`flex items-center justify-between font-['Inter',sans-serif] font-normal text-[20px] transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
+                  isModelActive ? "text-white font-['Inter',sans-serif] font-medium bg-white/5" : "text-white/70"
                 }`}
               >
                 {language === "en" ? "Models" : "Modele"}
@@ -261,7 +261,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 <div className="flex flex-col pl-3 border-l border-white/10 ml-3">
                   <button
                     onClick={() => handleNavigation("models")}
-                    className="font-['Inter:Regular',sans-serif] text-[18px] text-white/90 text-left py-2.5 px-3 rounded-lg hover:bg-white/5"
+                    className="font-['Inter',sans-serif] font-normal text-[18px] text-white/90 text-left py-2.5 px-3 rounded-lg hover:bg-white/5"
                   >
                     {language === "en" ? "All models" : "Toate modelele"}
                   </button>
@@ -271,8 +271,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                       <button
                         key={m.id}
                         onClick={() => handleModelClick(m.slug)}
-                        className={`font-['Inter:Regular',sans-serif] text-[18px] transition-colors text-left py-2.5 px-3 rounded-lg hover:bg-white/5 ${
-                          active ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/60"
+                        className={`font-['Inter',sans-serif] font-normal text-[18px] transition-colors text-left py-2.5 px-3 rounded-lg hover:bg-white/5 ${
+                          active ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/60"
                         }`}
                       >
                         {getModelName(m, language)}
@@ -287,8 +287,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 <button
                   key={item.id}
                   onClick={() => handleNavigation(item.id)}
-                  className={`font-['Inter:Regular',sans-serif] text-[20px] hover:text-white transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
-                    currentPage === item.id ? "text-white font-['Inter:Medium',sans-serif] bg-white/5" : "text-white/70"
+                  className={`font-['Inter',sans-serif] font-normal text-[20px] hover:text-white transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
+                    currentPage === item.id ? "text-white font-['Inter',sans-serif] font-medium bg-white/5" : "text-white/70"
                   }`}
                 >
                   {language === "en" ? item.labelEn : item.labelRo}

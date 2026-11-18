@@ -72,10 +72,10 @@ const ImageOnlySectionComponent = ({ sectionName, defaultContent, showFeatures =
               <div className="flex flex-col md:flex-row gap-8 md:gap-[53px] items-center justify-center max-w-[1280px] mx-auto mt-12 md:mt-16 lg:mt-[60px]">
                 {/* Feature 1 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[18px] leading-[21.504px]">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[18px] leading-[21.504px]">
                     {content.feature1.title}
                   </h3>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature1.description}
                   </p>
                 </div>
@@ -85,10 +85,10 @@ const ImageOnlySectionComponent = ({ sectionName, defaultContent, showFeatures =
 
                 {/* Feature 2 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[18px] leading-[21.504px]">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[18px] leading-[21.504px]">
                     {content.feature2.title}
                   </h3>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature2.description}
                   </p>
                 </div>
@@ -98,10 +98,10 @@ const ImageOnlySectionComponent = ({ sectionName, defaultContent, showFeatures =
 
                 {/* Feature 3 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[18px] leading-[21.504px]">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[18px] leading-[21.504px]">
                     {content.feature3.title}
                   </h3>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature3.description}
                   </p>
                 </div>

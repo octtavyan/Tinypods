@@ -15,7 +15,7 @@ export function LanguageSwitch() {
       aria-label="Switch Language"
     >
       <Globe className="w-4 h-4" />
-      <span className="font-['Poppins:Medium',sans-serif] text-[14px]">
+      <span className="font-['Manrope','Inter',sans-serif] font-medium text-[14px]">
         {language === 'en' ? 'Language: EN' : 'Limba: RO'}
       </span>
     </button>

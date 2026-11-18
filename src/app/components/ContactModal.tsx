@@ -247,7 +247,7 @@ export function ContactModal({
       >
         {/* Header - Sticky Top */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 flex-shrink-0">
-          <h3 className="font-['Poppins:Medium',sans-serif] text-[22px] text-[#060606]">
+          <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[22px] text-[#060606]">
             {language === 'en' ? 'Configure' : 'Configurează'}
           </h3>
           <button
@@ -264,7 +264,7 @@ export function ContactModal({
           <div className="p-6 space-y-6">
             {/* Model Selection */}
             <div>
-              <label className="block font-['Poppins:Medium',sans-serif] text-[16px] text-gray-900 mb-3">
+              <label className="block font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-3">
                 {language === 'en' ? 'Select Your Model' : 'Selectează Modelul'}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -290,7 +290,7 @@ export function ContactModal({
                           <Icon className={`w-6 h-6 ${active ? 'text-white' : 'text-gray-600'}`} />
                         </div>
                         <div className="flex-1">
-                          <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-gray-900">{model.name}</p>
+                          <p className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] text-gray-900">{model.name}</p>
                           <p className="text-sm text-gray-500 mt-1">{model.size}</p>
                         </div>
                       </div>
@@ -303,7 +303,7 @@ export function ContactModal({
             {/* Configuration Selection - MOBILE: Collapsible tiles, DESKTOP: Full tiles */}
             {selectedModel && (
               <div className="animate-in fade-in duration-300" ref={configSectionRef}>
-                <label className="block font-['Poppins:Medium',sans-serif] text-[16px] text-gray-900 mb-3">
+                <label className="block font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-3">
                   {language === 'en' ? 'Select Configuration' : 'Selectează Configurația'}
                 </label>
                 
@@ -321,10 +321,10 @@ export function ContactModal({
                       className="w-full p-4 flex items-center justify-between bg-transparent text-left hover:bg-gray-50/50 transition-colors"
                     >
                       <div className="flex-1">
-                        <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-gray-900 mb-1">
+                        <p className="font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-1">
                           {language === 'en' ? 'Base Structure' : 'Structură de bază'}
                         </p>
-                        <p className="font-['Poppins:SemiBold',sans-serif] text-[18px] text-[#060606]">
+                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[18px] text-[#060606]">
                           {selected?.basePrice}
                           <span className="text-xs text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
@@ -383,14 +383,14 @@ export function ContactModal({
                     >
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-gray-900">
+                          <p className="font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900">
                             {language === 'en' ? 'Turnkey' : 'La cheie'}
                           </p>
                           <span className="px-2 py-0.5 bg-[#22c55e] text-white text-xs rounded-full font-medium">
                             {language === 'en' ? 'Popular' : 'Popular'}
                           </span>
                         </div>
-                        <p className="font-['Poppins:SemiBold',sans-serif] text-[18px] text-[#060606]">
+                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[18px] text-[#060606]">
                           {selected?.turnkeyPrice}
                           <span className="text-xs text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
@@ -455,10 +455,10 @@ export function ContactModal({
                       className="w-full p-6 flex items-start justify-between bg-transparent text-left hover:bg-gray-50/50 transition-colors"
                     >
                       <div className="flex-1">
-                        <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-gray-900 mb-2">
+                        <p className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] text-gray-900 mb-2">
                           {language === 'en' ? 'Base Structure' : 'Structură de bază'}
                         </p>
-                        <p className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#060606]">
+                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[20px] text-[#060606]">
                           {selected?.basePrice}
                           <span className="text-sm text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
@@ -517,14 +517,14 @@ export function ContactModal({
                     >
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-gray-900">
+                          <p className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] text-gray-900">
                             {language === 'en' ? 'Turnkey' : 'La cheie'}
                           </p>
                           <span className="px-2 py-0.5 bg-[#22c55e] text-white text-xs rounded-full font-medium">
                             {language === 'en' ? 'Popular' : 'Popular'}
                           </span>
                         </div>
-                        <p className="font-['Poppins:SemiBold',sans-serif] text-[20px] text-[#060606]">
+                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[20px] text-[#060606]">
                           {selected?.turnkeyPrice}
                           <span className="text-sm text-gray-500 font-normal ml-1">(VAT incl.)</span>
                         </p>
@@ -582,7 +582,7 @@ export function ContactModal({
 
             {/* Contact Information */}
             <div className="space-y-4" ref={contactSectionRef}>
-              <h4 className="font-['Poppins:Medium',sans-serif] text-[16px] text-gray-900 mb-3">
+              <h4 className="font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-3">
                 {language === 'en' ? 'Your Contact Information' : 'Informațiile Tale de Contact'}
               </h4>
 

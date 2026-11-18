@@ -56,7 +56,7 @@ function Container() {
 
 function Frame51() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Poppins:Medium',sans-serif] items-start leading-[84.48px] left-[153.08px] not-italic text-white top-[416.68px] w-[1139px]">
+    <div className="absolute content-stretch flex flex-col font-['Manrope','Inter',sans-serif] font-medium items-start leading-[84.48px] left-[153.08px] not-italic text-white top-[416.68px] w-[1139px]">
       <p className="relative shrink-0 text-[77px] w-[843.781px]">modern quality solutions</p>
       <p className="relative shrink-0 text-[23px] w-[843.781px]">design-driven homes for modern life style</p>
     </div>
@@ -201,7 +201,7 @@ function Frame30() {
       <Frame1 />
       <p className="font-['Inter:Thin',sans-serif] font-thin leading-[normal] not-italic relative shrink-0 text-[6.223px] text-nowrap text-white whitespace-pre">
         <span className="font-['Inter:Thin_Italic',sans-serif] italic">tiny</span>
-        <span className="font-['Inter:Bold',sans-serif] font-bold">PODS</span>
+        <span className="font-['Inter',sans-serif] font-semibold font-bold">PODS</span>
       </p>
     </div>
   );
@@ -210,7 +210,7 @@ function Frame30() {
 function Frame42() {
   return (
     <div className="content-stretch flex flex-col gap-[0.945px] items-center justify-end relative shrink-0 w-full">
-      <div className="flex flex-col font-['Inter:Bold',sans-serif] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[13.65px] text-center text-white w-full">
+      <div className="flex flex-col font-['Inter',sans-serif] font-semibold font-bold justify-center leading-[0] not-italic relative shrink-0 text-[13.65px] text-center text-white w-full">
         <p className="leading-[normal]">bunkie</p>
       </div>
       <Frame30 />
@@ -255,7 +255,7 @@ function Frame45() {
 function TextPadding() {
   return (
     <div className="box-border content-stretch flex items-center justify-center px-[2px] py-0 relative shrink-0" data-name="Text padding">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[28px] not-italic relative shrink-0 text-[#191919] text-[20px] text-nowrap whitespace-pre">Discover</p>
+      <p className="font-['Inter',sans-serif] font-normal leading-[28px] not-italic relative shrink-0 text-[#191919] text-[20px] text-nowrap whitespace-pre">Discover</p>
     </div>
   );
 }
@@ -275,12 +275,12 @@ function Buttons() {
 function Frame40() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-center justify-end relative shrink-0 w-full">
-      <div className="font-['Inter:Bold',sans-serif] font-bold leading-[1.41] not-italic relative shrink-0 text-[0px] text-center text-white w-full">
+      <div className="font-['Inter',sans-serif] font-semibold font-bold leading-[1.41] not-italic relative shrink-0 text-[0px] text-center text-white w-full">
         <p className="mb-0">
           <span className="text-[20px]">{`24 m² external footprint - `}</span>
-          <span className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[16px]">3.2 × 7.5 m</span>
+          <span className="font-['Inter',sans-serif] font-normal font-normal not-italic text-[16px]">3.2 × 7.5 m</span>
         </p>
-        <p className="font-['Inter:Regular',sans-serif] font-normal text-[16px]">specifically build for your Garden Office/Air Bnb/Tiny Living</p>
+        <p className="font-['Inter',sans-serif] font-normal font-normal text-[16px]">specifically build for your Garden Office/Air Bnb/Tiny Living</p>
       </div>
       <Buttons />
     </div>
@@ -291,7 +291,7 @@ function Frame53() {
   return (
     <div className="basis-0 grow min-h-px min-w-px relative shrink-0 w-[408.031px]">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex flex-col h-full items-center justify-between px-0 py-[49px] relative w-[408.031px]">
-        <p className="font-['Poppins:Medium',sans-serif] leading-[84.48px] not-italic relative shrink-0 text-[34px] text-center text-white w-full">Black Star</p>
+        <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] not-italic relative shrink-0 text-[34px] text-center text-white w-full">Black Star</p>
         <Frame40 />
       </div>
     </div>
@@ -421,7 +421,7 @@ function Frame31() {
       <Frame4 />
       <p className="font-['Inter:Thin',sans-serif] font-thin leading-[normal] not-italic relative shrink-0 text-[4.487px] text-nowrap text-white whitespace-pre">
         <span className="font-['Inter:Thin_Italic',sans-serif] italic">tiny</span>
-        <span className="font-['Inter:Bold',sans-serif] font-bold">PODS</span>
+        <span className="font-['Inter',sans-serif] font-semibold font-bold">PODS</span>
       </p>
     </div>
   );
@@ -430,7 +430,7 @@ function Frame31() {
 function Frame43() {
   return (
     <div className="content-stretch flex flex-col gap-[0.681px] items-center justify-end relative shrink-0 w-full">
-      <div className="flex flex-col font-['Inter:Bold',sans-serif] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.842px] text-center text-white w-full">
+      <div className="flex flex-col font-['Inter',sans-serif] font-semibold font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.842px] text-center text-white w-full">
         <p className="leading-[normal]">bunky</p>
       </div>
       <Frame31 />
@@ -469,7 +469,7 @@ function Frame46() {
 function TextPadding1() {
   return (
     <div className="box-border content-stretch flex items-center justify-center px-[2px] py-0 relative shrink-0" data-name="Text padding">
-      <p className="font-['Poppins:Regular',sans-serif] leading-[28px] not-italic relative shrink-0 text-[#191919] text-[20px] text-nowrap whitespace-pre">Discover</p>
+      <p className="font-['Inter',sans-serif] font-normal leading-[28px] not-italic relative shrink-0 text-[#191919] text-[20px] text-nowrap whitespace-pre">Discover</p>
     </div>
   );
 }
@@ -489,12 +489,12 @@ function Buttons1() {
 function Frame41() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-center justify-end relative shrink-0 w-full">
-      <div className="font-['Inter:Bold',sans-serif] font-bold leading-[1.41] not-italic relative shrink-0 text-[0px] text-center text-white w-full">
+      <div className="font-['Inter',sans-serif] font-semibold font-bold leading-[1.41] not-italic relative shrink-0 text-[0px] text-center text-white w-full">
         <p className="mb-0">
           <span className="text-[20px]">{`19.2 m² external footprint - `}</span>
-          <span className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[16px]">3.2 × 6 m</span>
+          <span className="font-['Inter',sans-serif] font-normal font-normal not-italic text-[16px]">3.2 × 6 m</span>
         </p>
-        <p className="font-['Inter:Regular',sans-serif] font-normal text-[16px]">specifically build for your Garden Office/Air Bnb/Tiny Living</p>
+        <p className="font-['Inter',sans-serif] font-normal font-normal text-[16px]">specifically build for your Garden Office/Air Bnb/Tiny Living</p>
       </div>
       <Buttons1 />
     </div>
@@ -505,7 +505,7 @@ function Frame55() {
   return (
     <div className="basis-0 grow min-h-px min-w-px relative shrink-0 w-[408.031px]">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex flex-col h-full items-center justify-between px-0 py-[49px] relative w-[408.031px]">
-        <p className="font-['Poppins:Medium',sans-serif] leading-[84.48px] not-italic relative shrink-0 text-[34px] text-center text-white w-full">Bunky</p>
+        <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] not-italic relative shrink-0 text-[34px] text-center text-white w-full">Bunky</p>
         <Frame41 />
       </div>
     </div>
@@ -553,8 +553,8 @@ function Frame10() {
 function Container7() {
   return (
     <div className="content-stretch flex gap-[282px] items-center not-italic relative shrink-0 w-[1136px]" data-name="Container">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[84.48px] relative shrink-0 text-[#14171c] text-[77px] w-[359.039px]">Move in 8 weeks</p>
-      <p className="basis-0 font-['Poppins:Light',sans-serif] grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#737579] text-[14px]">No heavy construction, no stress, after is fabricated offsite we will delivered it to your location and place in position in 1 day!</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] relative shrink-0 text-[#14171c] text-[77px] w-[359.039px]">Move in 8 weeks</p>
+      <p className="basis-0 font-['Inter',sans-serif] font-light grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#737579] text-[14px]">No heavy construction, no stress, after is fabricated offsite we will delivered it to your location and place in position in 1 day!</p>
     </div>
   );
 }
@@ -585,8 +585,8 @@ function Container10() {
 function Container11() {
   return (
     <div className="absolute h-[92px] left-0 top-0 w-[426.672px]" data-name="Container">
-      <p className="absolute font-['Poppins:Regular',sans-serif] leading-[18.2px] left-[10px] not-italic text-[#06060b] text-[14px] text-nowrap top-[53px] whitespace-pre">Built with precision in 60 days</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[27.3px] left-[10px] not-italic text-[#06060b] text-[21px] text-nowrap top-[21px] whitespace-pre">Prefabrication</p>
+      <p className="absolute font-['Inter',sans-serif] font-normal leading-[18.2px] left-[10px] not-italic text-[#06060b] text-[14px] text-nowrap top-[53px] whitespace-pre">Built with precision in 60 days</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[27.3px] left-[10px] not-italic text-[#06060b] text-[21px] text-nowrap top-[21px] whitespace-pre">Prefabrication</p>
       <Container10 />
     </div>
   );
@@ -599,8 +599,8 @@ function Container12() {
 function Container13() {
   return (
     <div className="absolute h-[92px] left-[426.67px] top-0 w-[426.672px]" data-name="Container">
-      <p className="absolute font-['Poppins:Regular',sans-serif] leading-[18.2px] left-[10px] not-italic text-[#999999] text-[14px] text-nowrap top-[52px] whitespace-pre">Delivered to you in 2 days.</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[27.3px] left-[10px] not-italic text-[#999999] text-[21px] text-nowrap top-[20px] whitespace-pre">Transport</p>
+      <p className="absolute font-['Inter',sans-serif] font-normal leading-[18.2px] left-[10px] not-italic text-[#999999] text-[14px] text-nowrap top-[52px] whitespace-pre">Delivered to you in 2 days.</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[27.3px] left-[10px] not-italic text-[#999999] text-[21px] text-nowrap top-[20px] whitespace-pre">Transport</p>
       <Container12 />
     </div>
   );
@@ -613,8 +613,8 @@ function Container14() {
 function Container15() {
   return (
     <div className="absolute h-[92px] left-[853.34px] top-0 w-[426.672px]" data-name="Container">
-      <p className="absolute font-['Poppins:Regular',sans-serif] leading-[18.2px] left-[10px] not-italic text-[#999999] text-[14px] text-nowrap top-[52px] whitespace-pre">Ready to move-in in 3 days.</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[27.3px] left-[10px] not-italic text-[#999999] text-[21px] text-nowrap top-[20px] whitespace-pre">Delivery</p>
+      <p className="absolute font-['Inter',sans-serif] font-normal leading-[18.2px] left-[10px] not-italic text-[#999999] text-[14px] text-nowrap top-[52px] whitespace-pre">Ready to move-in in 3 days.</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[27.3px] left-[10px] not-italic text-[#999999] text-[21px] text-nowrap top-[20px] whitespace-pre">Delivery</p>
       <Container14 />
     </div>
   );
@@ -647,11 +647,11 @@ function Frame2() {
 function Frame54() {
   return (
     <div className="content-stretch flex gap-[282px] items-center not-italic relative shrink-0 w-[1136px]">
-      <div className="font-['Poppins:Medium',sans-serif] leading-[84.48px] relative shrink-0 text-[77px] text-nowrap text-white whitespace-pre">
+      <div className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] relative shrink-0 text-[77px] text-nowrap text-white whitespace-pre">
         <p className="mb-0">{`Radical `}</p>
         <p>efficiency</p>
       </div>
-      <p className="basis-0 font-['Poppins:Light',sans-serif] grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#9d9d9d] text-[14px]">A compact building envelope helps reduce the space that needs to be heated and cooled. TinyPods combines continuous insulation, high-performance glazing and efficient heating, cooling and ventilation to create comfortable compact spaces for year-round use.</p>
+      <p className="basis-0 font-['Inter',sans-serif] font-light grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#9d9d9d] text-[14px]">A compact building envelope helps reduce the space that needs to be heated and cooled. TinyPods combines continuous insulation, high-performance glazing and efficient heating, cooling and ventilation to create comfortable compact spaces for year-round use.</p>
     </div>
   );
 }
@@ -673,8 +673,8 @@ function CertificatOficialPassivhausPentruCaseleModulareBiobuilds() {
 function Frame5() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Closed Cell Foam insulation</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Closed-cell sprayed polyurethane foam (supplier reference λ ≈ 0.021 W/(m·K)) follows the shape of the structure, limiting gaps in the insulation layer.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">Closed Cell Foam insulation</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Closed-cell sprayed polyurethane foam (supplier reference λ ≈ 0.021 W/(m·K)) follows the shape of the structure, limiting gaps in the insulation layer.`}</p>
     </div>
   );
 }
@@ -686,8 +686,8 @@ function Container17() {
 function Frame6() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[21.504px] relative shrink-0 text-[18px] text-white w-full">Consumption reduced up to 95%</p>
-      <div className="font-['Poppins:Regular',sans-serif] leading-[21.504px] relative shrink-0 text-[#888888] text-[14px] w-full">
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[21.504px] relative shrink-0 text-[18px] text-white w-full">Consumption reduced up to 95%</p>
+      <div className="font-['Inter',sans-serif] font-normal leading-[21.504px] relative shrink-0 text-[#888888] text-[14px] w-full">
         <p className="mb-0">{`On heating and cooling energy, through `}</p>
         <p>ultra-efficient design.</p>
       </div>
@@ -698,8 +698,8 @@ function Frame6() {
 function Frame7() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Compact by design</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Smaller internal volumes can require less energy to condition than much larger buildings; actual consumption depends on climate, orientation, occupancy and equipment.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">Compact by design</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Smaller internal volumes can require less energy to condition than much larger buildings; actual consumption depends on climate, orientation, occupancy and equipment.`}</p>
     </div>
   );
 }
@@ -733,7 +733,7 @@ function Container18() {
 function Container19() {
   return (
     <div className="absolute h-[168px] leading-[0] left-[152px] not-italic text-nowrap text-white top-[857.29px] w-[1136px]" data-name="Container">
-      <div className="absolute font-['Poppins:Light',sans-serif] leading-[23.04px] left-[656px] text-[14px] top-[39px] whitespace-pre">
+      <div className="absolute font-['Inter',sans-serif] font-light leading-[23.04px] left-[656px] text-[14px] top-[39px] whitespace-pre">
         <p className="mb-0">{`We spend over 80% of our lives indoors. You deserve a healthy `}</p>
         <p className="mb-0">{`environment, and Modular actively protects you from 98% `}</p>
         <p className="mb-0">
@@ -742,7 +742,7 @@ function Container19() {
         </p>
         <p className="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-solid underline">matters.</p>
       </div>
-      <div className="absolute font-['Poppins:Medium',sans-serif] leading-[84.48px] left-0 text-[77px] top-[-12px] whitespace-pre">
+      <div className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] left-0 text-[77px] top-[-12px] whitespace-pre">
         <p className="mb-0">Clean Modern</p>
         <p>Perfect</p>
       </div>
@@ -765,7 +765,7 @@ function Section2() {
 function Container20() {
   return (
     <div className="content-stretch flex gap-[282px] items-center leading-[0] relative shrink-0 w-[1136px]" data-name="Container">
-      <div className="font-['Poppins:Medium',sans-serif] leading-[84.48px] not-italic relative shrink-0 text-[#14171c] text-[77px] text-nowrap whitespace-pre">
+      <div className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] not-italic relative shrink-0 text-[#14171c] text-[77px] text-nowrap whitespace-pre">
         <p className="mb-0">Metal structure</p>
         <p>with chasis</p>
       </div>
@@ -791,8 +791,8 @@ function SanctuarulFamilieiTaleOCasaModularaBiobuildsCasaPasivaCuDesignInteriorM
 function Frame14() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[21.504px] relative shrink-0 text-[18px] text-black w-full">337T CO2 saved per house</p>
-      <div className="font-['Poppins:Regular',sans-serif] leading-[21.504px] relative shrink-0 text-[#888888] text-[14px] w-full">
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[21.504px] relative shrink-0 text-[18px] text-black w-full">337T CO2 saved per house</p>
+      <div className="font-['Inter',sans-serif] font-normal leading-[21.504px] relative shrink-0 text-[#888888] text-[14px] w-full">
         <p className="mb-0">{`Choose sustainably for the future of your `}</p>
         <p>family and the planet.</p>
       </div>
@@ -807,8 +807,8 @@ function Container21() {
 function Frame21() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">98% natural materials</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Sheathing, membranes and durable facade finishes protect against weather.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-black w-full">98% natural materials</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Sheathing, membranes and durable facade finishes protect against weather.`}</p>
     </div>
   );
 }
@@ -816,8 +816,8 @@ function Frame21() {
 function Frame22() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">EPD Certificate</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Insulated windows and doors provide daylight while limiting heat transfer and air leakage.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-black w-full">EPD Certificate</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Insulated windows and doors provide daylight while limiting heat transfer and air leakage.`}</p>
     </div>
   );
 }
@@ -870,8 +870,8 @@ function CasaEcoDinMaterialeOrganiceModularDeLaBiobuildsOCasaPasivaPremiumCuDesi
 function Frame26() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Continuous air filtration</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Ventilation helps keep indoor air fresh.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">Continuous air filtration</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Ventilation helps keep indoor air fresh.`}</p>
     </div>
   );
 }
@@ -883,8 +883,8 @@ function Container22() {
 function Frame27() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Optimal oxygen level</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Large glazed openings connect the interior with its surroundings.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">Optimal oxygen level</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Large glazed openings connect the interior with its surroundings.`}</p>
     </div>
   );
 }
@@ -892,8 +892,8 @@ function Frame27() {
 function Frame28() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[21.504px] relative shrink-0 text-[18px] text-white w-full">Recharge</p>
-      <div className="font-['Poppins:Regular',sans-serif] leading-[21.504px] relative shrink-0 text-[#888888] text-[14px] w-full">
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[21.504px] relative shrink-0 text-[18px] text-white w-full">Recharge</p>
+      <div className="font-['Inter',sans-serif] font-normal leading-[21.504px] relative shrink-0 text-[#888888] text-[14px] w-full">
         <p className="mb-0">{`Air quality improves sleep by `}</p>
         <p>up to 70%.</p>
       </div>
@@ -942,8 +942,8 @@ function Container23() {
 function Container24() {
   return (
     <div className="absolute content-stretch flex gap-[282px] items-center left-[152px] not-italic top-[790.39px] w-[1136px]" data-name="Container">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[84.48px] relative shrink-0 text-[77px] text-white w-[444.523px]">{`Secure & Intelligent`}</p>
-      <p className="basis-0 font-['Poppins:Light',sans-serif] grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#9d9d9d] text-[14px]">TINYPODS puts your wellness first. Wide windows link you with the outdoors, innovative lighting and blinds cater to your requirements and is defining the place to call your home</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] relative shrink-0 text-[77px] text-white w-[444.523px]">{`Secure & Intelligent`}</p>
+      <p className="basis-0 font-['Inter',sans-serif] font-light grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#9d9d9d] text-[14px]">TINYPODS puts your wellness first. Wide windows link you with the outdoors, innovative lighting and blinds cater to your requirements and is defining the place to call your home</p>
     </div>
   );
 }
@@ -971,8 +971,8 @@ function Frame47() {
 function Frame32() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Amazing sound insulation</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`By design the insulation and top quality windows create complete  tranquillity.`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">Amazing sound insulation</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`By design the insulation and top quality windows create complete  tranquillity.`}</p>
     </div>
   );
 }
@@ -984,8 +984,8 @@ function Container25() {
 function Frame33() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">AI automations</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full">Velux system, AC and smart locks included in turnkey models</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">AI automations</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full">Velux system, AC and smart locks included in turnkey models</p>
     </div>
   );
 }
@@ -993,8 +993,8 @@ function Frame33() {
 function Frame34() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Heat recovery ventilation</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full">For a healthy environment in wich you do not need to open the windows</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-white w-full">Heat recovery ventilation</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full">For a healthy environment in wich you do not need to open the windows</p>
     </div>
   );
 }
@@ -1027,8 +1027,8 @@ function Section6() {
 function Frame12() {
   return (
     <div className="content-stretch flex items-start justify-between not-italic relative shrink-0 w-[1136px]">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[84.48px] relative shrink-0 text-[#14171c] text-[77px] text-nowrap whitespace-pre">Architecture</p>
-      <p className="font-['Poppins:Light',sans-serif] leading-[23.04px] relative shrink-0 text-[#737579] text-[14px] w-[425px] whitespace-pre-wrap">{`Complete architectural project with detailed construction structures/installations  for every approval needed by the authorities`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] relative shrink-0 text-[#14171c] text-[77px] text-nowrap whitespace-pre">Architecture</p>
+      <p className="font-['Inter',sans-serif] font-light leading-[23.04px] relative shrink-0 text-[#737579] text-[14px] w-[425px] whitespace-pre-wrap">{`Complete architectural project with detailed construction structures/installations  for every approval needed by the authorities`}</p>
     </div>
   );
 }
@@ -1065,8 +1065,8 @@ function Frame48() {
 function Frame36() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px] whitespace-pre-wrap">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">{`No classic foundation  needed`}</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full">{`Our models  can be placed on ground screws. It's faster,  cheaper & reliable`}</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-black w-full">{`No classic foundation  needed`}</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full">{`Our models  can be placed on ground screws. It's faster,  cheaper & reliable`}</p>
     </div>
   );
 }
@@ -1078,8 +1078,8 @@ function Container27() {
 function Frame37() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">{`Easily expandable `}</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full">Different configurations that can be extended in the future</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-black w-full">{`Easily expandable `}</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full">Different configurations that can be extended in the future</p>
     </div>
   );
 }
@@ -1087,8 +1087,8 @@ function Frame37() {
 function Frame38() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">Relocation</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full">You need to move someplace else? Why not take your home with you?</p>
+      <p className="font-['Manrope','Inter',sans-serif] font-medium relative shrink-0 text-[18px] text-black w-full">Relocation</p>
+      <p className="font-['Inter',sans-serif] font-normal relative shrink-0 text-[#888888] text-[14px] w-full">You need to move someplace else? Why not take your home with you?</p>
     </div>
   );
 }
@@ -1118,7 +1118,7 @@ function Frame9() {
 function TextPadding2() {
   return (
     <div className="box-border content-stretch flex items-center justify-center px-[2px] py-0 relative shrink-0" data-name="Text padding">
-      <p className="font-['Inter:Semi_Bold',sans-serif] font-semibold leading-[28px] not-italic relative shrink-0 text-[#191919] text-[18px] text-nowrap whitespace-pre">Discover</p>
+      <p className="font-['Inter',sans-serif] font-semibold font-semibold leading-[28px] not-italic relative shrink-0 text-[#191919] text-[18px] text-nowrap whitespace-pre">Discover</p>
     </div>
   );
 }
@@ -1134,12 +1134,12 @@ function Buttons2() {
 function Frame13() {
   return (
     <div className="absolute content-stretch flex flex-col gap-[8px] items-start left-[152px] top-[329.68px] w-[1136px]">
-      <p className="font-['Poppins:Medium',sans-serif] leading-[23.04px] min-w-full not-italic relative shrink-0 text-[14px] text-white w-[min-content]">DOWNLOAD</p>
-      <div className="font-['Poppins:Medium',sans-serif] leading-[84.48px] not-italic relative shrink-0 text-[77px] text-nowrap text-white whitespace-pre">
+      <p className="font-['Manrope','Inter',sans-serif] font-medium leading-[23.04px] min-w-full not-italic relative shrink-0 text-[14px] text-white w-[min-content]">DOWNLOAD</p>
+      <div className="font-['Manrope','Inter',sans-serif] font-medium leading-[84.48px] not-italic relative shrink-0 text-[77px] text-nowrap text-white whitespace-pre">
         <p className="mb-0">{`Discover the `}</p>
         <p>modesls</p>
       </div>
-      <p className="font-['Poppins:Light',sans-serif] leading-[35.36px] min-w-full not-italic relative shrink-0 text-[#e7e7e7] text-[21px] w-[min-content]">We have transparent prices and configuration right here</p>
+      <p className="font-['Inter',sans-serif] font-light leading-[35.36px] min-w-full not-italic relative shrink-0 text-[#e7e7e7] text-[21px] w-[min-content]">We have transparent prices and configuration right here</p>
       <Buttons2 />
     </div>
   );
@@ -1175,14 +1175,14 @@ function Section7() {
 function Container28() {
   return (
     <div className="absolute h-[46px] left-[80px] top-[529.95px] w-[464px]" data-name="Container">
-      <p className="absolute font-['Poppins:Light',sans-serif] leading-[23.04px] left-[337px] not-italic text-[#737579] text-[14px] text-nowrap top-[24px] whitespace-pre">{`&`}</p>
+      <p className="absolute font-['Inter',sans-serif] font-light leading-[23.04px] left-[337px] not-italic text-[#737579] text-[14px] text-nowrap top-[24px] whitespace-pre">{`&`}</p>
     </div>
   );
 }
 
 function Frame20() {
   return (
-    <div className="absolute content-end flex flex-wrap font-['Poppins:Light',sans-serif] gap-[19px] items-end leading-[23.04px] left-[80px] not-italic text-[14px] text-nowrap top-[330px] w-[453px] whitespace-pre">
+    <div className="absolute content-end flex flex-wrap font-['Inter',sans-serif] font-light gap-[19px] items-end leading-[23.04px] left-[80px] not-italic text-[14px] text-nowrap top-[330px] w-[453px] whitespace-pre">
       <p className="relative shrink-0 text-[#737579]">TINYPODS S.R.L ; VAT50508421 ; (EUID): ROONRC.J2024019956002</p>
       <p className="relative shrink-0 text-[#737579]">© 2025 All rights reserved.</p>
       <p className="[text-underline-position:from-font] decoration-solid relative shrink-0 text-[#cfd0d5] underline">{`Terms & Conditions`}</p>
@@ -1239,7 +1239,7 @@ function Container29() {
 
 function Frame19() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Poppins:Regular',sans-serif] gap-[8px] items-start leading-[21.6px] left-[1128.94px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[126px]">
+    <div className="absolute content-stretch flex flex-col font-['Inter',sans-serif] font-normal gap-[8px] items-start leading-[21.6px] left-[1128.94px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[126px]">
       <p className="relative shrink-0 w-full">hello@tinypods.ro</p>
       <p className="relative shrink-0 w-full">+40 752 109 002</p>
     </div>
@@ -1248,7 +1248,7 @@ function Frame19() {
 
 function Frame18() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Poppins:Regular',sans-serif] gap-[8px] items-start leading-[21.6px] left-[914.75px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[83px]">
+    <div className="absolute content-stretch flex flex-col font-['Inter',sans-serif] font-normal gap-[8px] items-start leading-[21.6px] left-[914.75px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[83px]">
       <p className="relative shrink-0 w-full">Electrician</p>
       <p className="relative shrink-0 w-full">Sales Agent</p>
     </div>
@@ -1257,7 +1257,7 @@ function Frame18() {
 
 function Frame17() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Poppins:Regular',sans-serif] gap-[8px] items-start leading-[21.6px] left-[687.56px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[65px]">
+    <div className="absolute content-stretch flex flex-col font-['Inter',sans-serif] font-normal gap-[8px] items-start leading-[21.6px] left-[687.56px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[65px]">
       <p className="relative shrink-0 w-full">Blackstar</p>
       <p className="relative shrink-0 w-full">Bunky</p>
     </div>
@@ -1266,7 +1266,7 @@ function Frame17() {
 
 function Frame16() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Poppins:Regular',sans-serif] gap-[8px] items-start leading-[21.6px] left-[487.38px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[55px]">
+    <div className="absolute content-stretch flex flex-col font-['Inter',sans-serif] font-normal gap-[8px] items-start leading-[21.6px] left-[487.38px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[55px]">
       <p className="relative shrink-0 w-full">Efficient</p>
       <p className="relative shrink-0 w-full">Healthy</p>
       <p className="relative shrink-0 w-full">Prefab</p>
@@ -1277,7 +1277,7 @@ function Frame16() {
 
 function Frame15() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Poppins:Regular',sans-serif] gap-[8px] items-start leading-[21.6px] left-[298.19px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[70px]">
+    <div className="absolute content-stretch flex flex-col font-['Inter',sans-serif] font-normal gap-[8px] items-start leading-[21.6px] left-[298.19px] not-italic text-[#b3b3b3] text-[14px] top-[34px] w-[70px]">
       <p className="relative shrink-0 w-full">Catalog</p>
       <p className="relative shrink-0 w-full">Configure</p>
       <p className="relative shrink-0 w-full">About</p>
@@ -1326,11 +1326,11 @@ function Container30() {
       <Frame17 />
       <Frame16 />
       <Frame15 />
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[24px] left-[1128.94px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Contact</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[24px] left-[914.75px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Careers</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[24px] left-[687.56px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Configurator</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[24px] left-[487.38px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Principles</p>
-      <p className="absolute font-['Poppins:Medium',sans-serif] leading-[24px] left-[298.19px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Menu</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[24px] left-[1128.94px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Contact</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[24px] left-[914.75px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Careers</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[24px] left-[687.56px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Configurator</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[24px] left-[487.38px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Principles</p>
+      <p className="absolute font-['Manrope','Inter',sans-serif] font-medium leading-[24px] left-[298.19px] not-italic text-[14px] text-nowrap text-white top-[2px] whitespace-pre">Menu</p>
       <Frame50 />
     </div>
   );

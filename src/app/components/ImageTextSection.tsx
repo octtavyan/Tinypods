@@ -70,10 +70,10 @@ export function ImageTextSection({ sectionName, defaultContent, priority = false
       <div className="absolute bottom-0 left-0 right-0 pb-12 md:pb-16 lg:pb-[80px]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
           <div className="flex flex-col md:flex-row gap-8 items-start justify-between">
-            <h2 className="font-['Poppins:Medium',sans-serif] text-white text-[42px] md:text-[57px] lg:text-[77px] leading-tight md:leading-[84.48px] whitespace-pre-wrap md:flex-shrink-0 md:w-[650px]">
+            <h2 className="font-['Manrope','Inter',sans-serif] font-semibold text-white text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em]  whitespace-pre-wrap md:flex-shrink-0 md:w-[650px]">
               {content.heading}
             </h2>
-            <p className="font-['Poppins:Light',sans-serif] text-[#9d9d9d] text-[14px] leading-[23.04px] md:w-[400px] md:flex-shrink-0">
+            <p className="font-['Inter',sans-serif] font-light text-[#9d9d9d] text-[14px] leading-[23.04px] md:w-[400px] md:flex-shrink-0">
               {content.description}
             </p>
           </div>

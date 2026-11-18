@@ -19,7 +19,7 @@ export function WhatsAppButton() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
       {/* Text Label - Just text with shadow for visibility on any background */}
-      <p className="text-white font-['Poppins:Medium',sans-serif] text-[14px] whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+      <p className="text-white font-['Manrope','Inter',sans-serif] font-medium text-[14px] whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
         {language === 'en' ? 'Questions?' : 'Ai întrebări?'}
       </p>
       

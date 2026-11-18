@@ -291,7 +291,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
       {/* Top Bar */}
       <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-black/60 backdrop-blur-sm border-b border-white/10 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-white/80 font-['Poppins:Regular',sans-serif] text-[14px]">
+          <span className="text-white/80 font-['Inter',sans-serif] font-normal text-[14px]">
             {currentIndex + 1} / {images.length}
           </span>
         </div>
@@ -306,7 +306,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
           >
             <ZoomOut className="w-5 h-5" />
           </button>
-          <span className="text-white/60 text-[13px] font-['Poppins:Regular',sans-serif] min-w-[50px] text-center">
+          <span className="text-white/60 text-[13px] font-['Inter',sans-serif] font-normal min-w-[50px] text-center">
             {Math.round(zoom * 100)}%
           </span>
           <button

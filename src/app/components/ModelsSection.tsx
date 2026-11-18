@@ -143,18 +143,18 @@ export function ModelsSection() {
       </div>
       <div className="absolute inset-0 bg-black/20 pointer-events-none z-10" />
       <div className="absolute inset-0 flex flex-col items-center justify-between px-6 py-8 md:py-12 lg:py-[49px] pointer-events-none z-20">
-        <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[24px] md:text-[28px] lg:text-[34px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110">
+        <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[24px] md:text-[28px] lg:text-[34px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110">
           {card.name}
         </h3>
         <div className="flex flex-col gap-4 md:gap-6 items-center w-full max-w-[408px] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]">
-          <div className="font-['Inter:Bold',sans-serif] text-center text-white">
+          <div className="font-['Inter',sans-serif] font-semibold text-center text-white">
             <p className="mb-2">
               <span className="text-[18px] md:text-[20px]">{card.size} - </span>
-              <span className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">{card.dimensions}</span>
+              <span className="font-['Inter',sans-serif] font-normal font-normal text-[14px] md:text-[16px]">{card.dimensions}</span>
             </p>
-            <p className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">{card.description}</p>
+            <p className="font-['Inter',sans-serif] font-normal font-normal text-[14px] md:text-[16px]">{card.description}</p>
           </div>
-          <div className="w-full bg-white text-[#191919] px-6 py-3 md:px-[22px] md:py-[16px] rounded-[8px] font-['Poppins:Regular',sans-serif] text-[16px] md:text-[20px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:shadow-lg">
+          <div className="w-full bg-white text-[#191919] px-6 py-3 md:px-[22px] md:py-[16px] rounded-[8px] font-['Inter',sans-serif] font-normal text-[16px] md:text-[20px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:shadow-lg">
             {language === "ro" ? "Descoperă" : "Discover"}
           </div>
         </div>
@@ -179,16 +179,16 @@ export function ModelsSection() {
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/25 pointer-events-none z-10" />
       <div className="absolute inset-0 flex flex-col items-center justify-between px-5 py-7 md:py-9 pointer-events-none z-20">
-        <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[22px] md:text-[26px] text-center">{card.name}</h3>
+        <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[22px] md:text-[26px] text-center">{card.name}</h3>
         <div className="flex flex-col gap-3 items-center w-full max-w-[340px]">
-          <div className="font-['Inter:Bold',sans-serif] text-center text-white">
+          <div className="font-['Inter',sans-serif] font-semibold text-center text-white">
             <p className="mb-1.5">
               <span className="text-[16px] md:text-[18px]">{card.size} - </span>
-              <span className="font-['Inter:Regular',sans-serif] font-normal text-[13px] md:text-[14px]">{card.dimensions}</span>
+              <span className="font-['Inter',sans-serif] font-normal font-normal text-[13px] md:text-[14px]">{card.dimensions}</span>
             </p>
-            <p className="font-['Inter:Regular',sans-serif] font-normal text-[13px] md:text-[14px]">{card.description}</p>
+            <p className="font-['Inter',sans-serif] font-normal font-normal text-[13px] md:text-[14px]">{card.description}</p>
           </div>
-          <div className="w-full bg-white text-[#191919] px-5 py-3 rounded-[8px] font-['Poppins:Regular',sans-serif] text-[15px] md:text-[17px] text-center transition-all duration-500 group-hover:shadow-lg">
+          <div className="w-full bg-white text-[#191919] px-5 py-3 rounded-[8px] font-['Inter',sans-serif] font-normal text-[15px] md:text-[17px] text-center transition-all duration-500 group-hover:shadow-lg">
             {language === "ro" ? "Descoperă" : "Discover"}
           </div>
         </div>

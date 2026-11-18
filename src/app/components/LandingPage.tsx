@@ -69,7 +69,7 @@ function Frame51({ heading, subheading, onConfigureClick }: { heading: string; s
   
   return (
     <div className="absolute left-0 right-0 top-[40%] sm:top-[40%] md:top-[40.7%] flex justify-center px-4 sm:px-6 md:px-8">
-      <div className="w-full max-w-[1280px] flex flex-col items-start font-['Poppins:Medium',sans-serif] not-italic text-white">
+      <div className="w-full max-w-[1280px] flex flex-col items-start font-['Manrope','Inter',sans-serif] font-medium not-italic text-white">
         {heading ? (
           <p className="relative shrink-0 text-[42px] sm:text-[52px] md:text-[62px] lg:text-[77px] leading-tight sm:leading-tight md:leading-[1.1] max-w-full break-words">{heading}</p>
         ) : (
@@ -86,7 +86,7 @@ function Frame51({ heading, subheading, onConfigureClick }: { heading: string; s
         {heading || subheading ? (
           <button
             onClick={onConfigureClick}
-            className="mt-6 sm:mt-8 bg-white hover:bg-gray-100 text-[#060606] font-['Poppins:Medium',sans-serif] px-8 sm:px-12 py-3 sm:py-4 rounded-md text-[14px] sm:text-[16px] transition-all duration-200 hover:scale-105 shadow-lg"
+            className="mt-6 sm:mt-8 bg-white hover:bg-gray-100 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium px-8 sm:px-12 py-3 sm:py-4 rounded-md text-[14px] sm:text-[16px] transition-all duration-200 hover:scale-105 shadow-lg"
           >
             {language === 'en' ? 'Configure Yours' : 'Configurează'}
           </button>
@@ -492,7 +492,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       {/* Mobile Sticky Configure Button - Shows only when scrolled, with proper spacing from WhatsApp */}
       <button
         onClick={() => setShowContactModal(true)}
-        className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
+        className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
@@ -502,7 +502,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       {/* Desktop Sticky Configure Button - Positioned above WhatsApp */}
       <button
         onClick={() => setShowContactModal(true)}
-        className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
+        className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >

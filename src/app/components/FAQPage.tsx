@@ -89,12 +89,12 @@ export function FAQPage() {
           {/* Header */}
           <div className="mb-12 md:mb-16">
             {content.title && (
-              <h1 className="font-['Poppins:SemiBold',sans-serif] text-[40px] md:text-[56px] lg:text-[64px] text-white mb-4">
+              <h1 className="font-['Manrope','Inter',sans-serif] font-semibold text-[40px] md:text-[56px] lg:text-[64px] text-white mb-4">
                 {content.title}
               </h1>
             )}
             {content.subtitle && (
-              <p className="font-['Inter:Regular',sans-serif] text-[18px] md:text-[20px] text-white/80">
+              <p className="font-['Inter',sans-serif] font-normal text-[18px] md:text-[20px] text-white/80">
                 {content.subtitle}
               </p>
             )}
@@ -111,7 +111,7 @@ export function FAQPage() {
                   onClick={() => toggleFAQ(index)}
                   className="w-full flex items-center justify-between p-6 text-left"
                 >
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[18px] md:text-[20px] text-white pr-4">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] md:text-[20px] text-white pr-4">
                     {faq.question}
                   </h3>
                   <ChevronDown
@@ -126,7 +126,7 @@ export function FAQPage() {
                   }`}
                 >
                   <div className="px-6 pb-6">
-                    <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-white/70 leading-relaxed">
+                    <p className="font-['Inter',sans-serif] font-normal text-[16px] md:text-[18px] text-white/70 leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>
@@ -142,14 +142,14 @@ export function FAQPage() {
       {/* Configure Buttons */}
       <button
         onClick={() => setShowContactModal(true)}
-        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
-        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>

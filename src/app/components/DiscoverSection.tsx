@@ -79,17 +79,17 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
           <div className="flex flex-col items-start gap-4 md:gap-6 lg:gap-8">
             {/* Subheading */}
-            <p className="font-['Poppins:Medium',sans-serif] text-white text-[12px] md:text-[13px] lg:text-[14px] leading-[23.04px] uppercase tracking-wider">
+            <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[12px] md:text-[13px] lg:text-[14px] leading-[23.04px] uppercase tracking-wider">
               {content.subheading}
             </p>
 
             {/* Main Heading */}
-            <h2 className="font-['Poppins:Medium',sans-serif] text-white text-[42px] md:text-[57px] lg:text-[77px] leading-tight md:leading-[84.48px]">
+            <h2 className="font-['Manrope','Inter',sans-serif] font-semibold text-white text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em] ">
               {content.heading}
             </h2>
 
             {/* Description */}
-            <p className="font-['Poppins:Light',sans-serif] text-[#e7e7e7] text-[16px] md:text-[18px] lg:text-[21px] leading-[28px] md:leading-[32px] lg:leading-[35.36px] max-w-[800px]">
+            <p className="font-['Inter',sans-serif] font-light text-[#e7e7e7] text-[16px] md:text-[18px] lg:text-[21px] leading-[28px] md:leading-[32px] lg:leading-[35.36px] max-w-[800px]">
               {content.description}
             </p>
 
@@ -101,7 +101,7 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
                   onClick={() => handleNavigate(m.slug)}
                   className="flex-1 sm:min-w-[170px] bg-white hover:bg-white/90 text-[#191919] px-8 py-4 sm:px-[30px] sm:py-[18px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 hover:shadow-lg active:scale-[0.98]"
                 >
-                  <span className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[#191919] text-[16px] md:text-[18px] leading-[28px]">
+                  <span className="font-['Inter',sans-serif] font-semibold font-semibold text-[#191919] text-[16px] md:text-[18px] leading-[28px]">
                     {getModelName(m, language)}
                   </span>
                 </button>

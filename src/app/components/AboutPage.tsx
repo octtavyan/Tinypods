@@ -187,17 +187,17 @@ export function AboutPage() {
       <section className="pt-[140px] pb-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
         <div className="mb-12">
           {content.heroTitle && (
-            <p className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[23.04px] text-[#DC3545] mb-4">
+            <p className="font-['Inter',sans-serif] font-normal text-[14px] leading-[23.04px] text-[#DC3545] mb-4">
               {content.heroTitle}
             </p>
           )}
           {content.heroSubtitle && (
-            <h1 className="font-['Poppins:Medium',sans-serif] text-[48px] sm:text-[77px] leading-tight text-white max-w-2xl mb-6">
+            <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[48px] sm:text-[77px] leading-tight text-white max-w-2xl mb-6">
               {content.heroSubtitle}
             </h1>
           )}
           {content.heroDescription && (
-            <p className="font-['Poppins:Regular',sans-serif] text-[16px] sm:text-[18px] leading-relaxed text-[#888888] max-w-2xl">
+            <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] leading-relaxed text-[#888888] max-w-2xl">
               {content.heroDescription}
             </p>
           )}
@@ -234,7 +234,7 @@ export function AboutPage() {
       {content.galleryImages && content.galleryImages.length > 0 && (
         <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
           {content.galleryTitle && (
-            <h2 className="font-['Poppins:Medium',sans-serif] text-[40px] sm:text-[56px] leading-tight text-white mb-8">
+            <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[40px] sm:text-[56px] leading-tight text-white mb-8">
               {content.galleryTitle}
             </h2>
           )}
@@ -355,21 +355,21 @@ export function AboutPage() {
               {/* Text Side */}
               <div>
                 {content.missionTitle && (
-                  <h2 className="font-['Poppins:Medium',sans-serif] text-[36px] sm:text-[48px] leading-tight text-white mb-8">
+                  <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[36px] sm:text-[48px] leading-tight text-white mb-8">
                     {content.missionTitle}
                   </h2>
                 )}
                 {content.missionDescription && (
                   <div className="space-y-4">
                     {content.missionDescription.split('\n').filter(Boolean).map((paragraph, i) => (
-                      <p key={i} className="font-['Poppins:Regular',sans-serif] text-[15px] sm:text-[16px] leading-relaxed text-[#aaaaaa]">
+                      <p key={i} className="font-['Inter',sans-serif] font-normal text-[15px] sm:text-[16px] leading-relaxed text-[#aaaaaa]">
                         {paragraph}
                       </p>
                     ))}
                   </div>
                 )}
                 <div className="mt-8">
-                  <p className="text-gray-400 text-[14px] font-['Poppins:Medium',sans-serif] mb-4">
+                  <p className="text-gray-400 text-[14px] font-['Manrope','Inter',sans-serif] font-medium mb-4">
                     {language === 'en' ? 'Follow us on social media' : 'Urmărește-ne pe social media'}
                   </p>
                   <div className="flex gap-4">
@@ -378,7 +378,7 @@ export function AboutPage() {
                       href={settings.facebookUrl || "https://www.facebook.com/profile.php?id=61579009795373"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-['Poppins:Medium',sans-serif] text-[14px] px-6 py-3 bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
+                      className="inline-flex items-center gap-2 font-['Manrope','Inter',sans-serif] font-medium text-[14px] px-6 py-3 bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
                     >
                       <Facebook className="w-5 h-5" />
                       Facebook
@@ -389,7 +389,7 @@ export function AboutPage() {
                       href={settings.instagramUrl || "https://www.instagram.com/tinypodsoffice"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-['Poppins:Medium',sans-serif] text-[14px] px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                      className="inline-flex items-center gap-2 font-['Manrope','Inter',sans-serif] font-medium text-[14px] px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                     >
                       <Instagram className="w-5 h-5" />
                       Instagram
@@ -429,14 +429,14 @@ export function AboutPage() {
               {/* Text Side */}
               <div className="order-2 md:order-1">
                 {content.storyTitle && (
-                  <h2 className="font-['Poppins:Medium',sans-serif] text-[36px] sm:text-[48px] leading-tight text-white mb-8">
+                  <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[36px] sm:text-[48px] leading-tight text-white mb-8">
                     {content.storyTitle}
                   </h2>
                 )}
                 {content.storyDescription && (
                   <div className="space-y-4">
                     {content.storyDescription.split('\n').filter(Boolean).map((paragraph, i) => (
-                      <p key={i} className="font-['Poppins:Regular',sans-serif] text-[15px] sm:text-[16px] leading-relaxed text-[#aaaaaa]">
+                      <p key={i} className="font-['Inter',sans-serif] font-normal text-[15px] sm:text-[16px] leading-relaxed text-[#aaaaaa]">
                         {paragraph}
                       </p>
                     ))}
@@ -470,7 +470,7 @@ export function AboutPage() {
       {content.processTitle && (
         <section className="py-20 bg-[#060606]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
-            <h2 className="font-['Poppins:Medium',sans-serif] text-[40px] sm:text-[56px] leading-tight text-white text-center mb-16">
+            <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[40px] sm:text-[56px] leading-tight text-white text-center mb-16">
               {content.processTitle}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -488,19 +488,19 @@ export function AboutPage() {
                 >
                   {/* Step Number */}
                   <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] group-hover:border-[#DC3545]/60 transition-colors mb-6 bg-[#060606]">
-                    <span className="font-['Poppins:Medium',sans-serif] text-[13px] text-[#888888] group-hover:text-[#DC3545] transition-colors">
+                    <span className="font-['Manrope','Inter',sans-serif] font-medium text-[13px] text-[#888888] group-hover:text-[#DC3545] transition-colors">
                       {step.num}
                     </span>
                   </div>
                   {/* Divider */}
                   <div className="w-full h-px bg-[#222222] group-hover:bg-[#DC3545]/30 transition-colors mb-6" />
                   {/* Title */}
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[18px] sm:text-[20px] text-white mb-4">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] sm:text-[20px] text-white mb-4">
                     {step.title}
                   </h3>
                   {/* Description */}
                   {step.desc && (
-                    <p className="font-['Poppins:Regular',sans-serif] text-[13px] sm:text-[14px] leading-relaxed text-[#888888]">
+                    <p className="font-['Inter',sans-serif] font-normal text-[13px] sm:text-[14px] leading-relaxed text-[#888888]">
                       {step.desc}
                     </p>
                   )}
@@ -516,36 +516,36 @@ export function AboutPage() {
         <section className="py-20 bg-[#0a0a0a]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
             {content.showroomTitle && (
-              <h2 className="font-['Poppins:Medium',sans-serif] text-[40px] sm:text-[56px] leading-tight text-white mb-6">
+              <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[40px] sm:text-[56px] leading-tight text-white mb-6">
                 {content.showroomTitle}
               </h2>
             )}
             {content.showroomDescription && (
-              <p className="font-['Poppins:Regular',sans-serif] text-[16px] sm:text-[18px] leading-relaxed text-[#888888] mb-8">
+              <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] leading-relaxed text-[#888888] mb-8">
                 {content.showroomDescription}
               </p>
             )}
             
             <div className="mb-8">
               {content.factoryDescription && (
-                <p className="font-['Poppins:Medium',sans-serif] text-[24px] sm:text-[28px] text-white mb-2">
+                <p className="font-['Manrope','Inter',sans-serif] font-medium text-[24px] sm:text-[28px] text-white mb-2">
                   {content.factoryDescription}
                 </p>
               )}
               {content.factoryLocation && (
-                <p className="font-['Poppins:Regular',sans-serif] text-[16px] sm:text-[18px] text-[#888888] mb-6">
+                <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] text-[#888888] mb-6">
                   {content.factoryLocation}
                 </p>
               )}
             </div>
             
             {content.showroomPhone && (
-              <p className="font-['Poppins:Regular',sans-serif] text-[16px] sm:text-[18px] text-[#888888] mb-8">
+              <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] text-[#888888] mb-8">
                 {language === 'en' 
                   ? 'If you are interested in visiting us, please contact us at: '
                   : 'În caz că sunteți interesați să ne faceți o vizită, vă rugăm să ne contactați la numărul de telefon: '
                 }
-                <a href={`tel:${content.showroomPhone.replace(/\s/g, '')}`} className="text-[#DC3545] hover:underline font-['Poppins:Medium',sans-serif]">
+                <a href={`tel:${content.showroomPhone.replace(/\s/g, '')}`} className="text-[#DC3545] hover:underline font-['Manrope','Inter',sans-serif] font-medium">
                   {content.showroomPhone}
                 </a>
               </p>
@@ -558,7 +558,7 @@ export function AboutPage() {
                     href={`https://waze.com/ul?ll=${content.mapLatitude},${content.mapLongitude}&navigate=yes`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-['Poppins:Medium',sans-serif] px-8 py-4 text-[16px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
+                    className="font-['Manrope','Inter',sans-serif] font-medium px-8 py-4 text-[16px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
                   >
                     {language === 'en' ? 'Navigate with Waze' : 'Condu cu Waze'}
                   </a>
@@ -566,7 +566,7 @@ export function AboutPage() {
                     href={`https://www.google.com/maps/dir/?api=1&destination=${content.mapLatitude},${content.mapLongitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-['Poppins:Medium',sans-serif] px-8 py-4 text-[16px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                    className="font-['Manrope','Inter',sans-serif] font-medium px-8 py-4 text-[16px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                   >
                     {language === 'en' ? 'Navigate with Maps' : 'Condu cu Maps'}
                   </a>
@@ -595,14 +595,14 @@ export function AboutPage() {
       {/* Configure Buttons */}
       <button
         onClick={() => setShowContactModal(true)}
-        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
-        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>

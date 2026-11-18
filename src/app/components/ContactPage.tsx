@@ -187,10 +187,10 @@ export function ContactPage() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
           {/* Page Title */}
           <div className="mb-12">
-            <h1 className="font-['Poppins:Medium',sans-serif] text-[42px] sm:text-[52px] md:text-[62px] mb-4">
+            <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[42px] sm:text-[52px] md:text-[62px] mb-4">
               {content?.title || defaultContent.title}
             </h1>
-            <p className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-white/70">
+            <p className="font-['Inter',sans-serif] font-normal text-[16px] md:text-[18px] text-white/70">
               {content?.subtitle || defaultContent.subtitle}
             </p>
           </div>
@@ -204,10 +204,10 @@ export function ContactPage() {
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] mb-2">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
                     {language === 'en' ? 'Address' : 'Adresă'}
                   </h3>
-                  <p className="font-['Inter:Regular',sans-serif] text-white/70">
+                  <p className="font-['Inter',sans-serif] font-normal text-white/70">
                     {contactInfo.address}
                   </p>
                 </div>
@@ -219,12 +219,12 @@ export function ContactPage() {
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] mb-2">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
                     {language === 'en' ? 'Phone' : 'Telefon'}
                   </h3>
                   <a 
                     href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
-                    className="font-['Inter:Regular',sans-serif] text-white/70 hover:text-white transition-colors"
+                    className="font-['Inter',sans-serif] font-normal text-white/70 hover:text-white transition-colors"
                   >
                     {contactInfo.phone}
                   </a>
@@ -237,12 +237,12 @@ export function ContactPage() {
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] mb-2">
+                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
                     {language === 'en' ? 'Email' : 'Email'}
                   </h3>
                   <a 
                     href={`mailto:${contactInfo.email}`}
-                    className="font-['Inter:Regular',sans-serif] text-white/70 hover:text-white transition-colors"
+                    className="font-['Inter',sans-serif] font-normal text-white/70 hover:text-white transition-colors"
                   >
                     {contactInfo.email}
                   </a>
@@ -253,7 +253,7 @@ export function ContactPage() {
               {contactInfo.mapLatitude && contactInfo.mapLongitude && (
                 <>
                   <div className="mt-8">
-                    <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] mb-4">
+                    <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-4">
                       {language === 'en' ? 'Find Us' : 'Găsiți-ne'}
                     </h3>
                     <div className="flex flex-wrap gap-4 mb-6">
@@ -261,7 +261,7 @@ export function ContactPage() {
                         href={`https://waze.com/ul?ll=${contactInfo.mapLatitude},${contactInfo.mapLongitude}&navigate=yes`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-['Poppins:Medium',sans-serif] px-6 py-3 text-[14px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
+                        className="font-['Manrope','Inter',sans-serif] font-medium px-6 py-3 text-[14px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
                       >
                         {language === 'en' ? 'Navigate with Waze' : 'Condu cu Waze'}
                       </a>
@@ -269,7 +269,7 @@ export function ContactPage() {
                         href={`https://www.google.com/maps/dir/?api=1&destination=${contactInfo.mapLatitude},${contactInfo.mapLongitude}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-['Poppins:Medium',sans-serif] px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                        className="font-['Manrope','Inter',sans-serif] font-medium px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                       >
                         {language === 'en' ? 'Navigate with Maps' : 'Condu cu Maps'}
                       </a>
@@ -295,21 +295,21 @@ export function ContactPage() {
 
             {/* Contact Form */}
             <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-white/10">
-              <h2 className="font-['Poppins:Medium',sans-serif] text-[28px] md:text-[32px] mb-6">
+              <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[28px] md:text-[32px] mb-6">
                 {content?.formTitle || defaultContent.formTitle}
               </h2>
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name */}
                 <div>
-                  <label className="block font-['Inter:Regular',sans-serif] text-[14px] mb-2">
+                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     {language === 'en' ? 'Name' : 'Nume'} <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter:Regular',sans-serif]"
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal"
                     placeholder={language === 'en' ? 'Your name' : 'Numele dumneavoastră'}
                     required
                     autoComplete="name"
@@ -323,14 +323,14 @@ export function ContactPage() {
 
                 {/* Email */}
                 <div>
-                  <label className="block font-['Inter:Regular',sans-serif] text-[14px] mb-2">
+                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     Email <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter:Regular',sans-serif]"
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal"
                     placeholder={language === 'en' ? 'your.email@example.com' : 'email@exemplu.ro'}
                     required
                     autoComplete="email"
@@ -344,7 +344,7 @@ export function ContactPage() {
 
                 {/* Phone */}
                 <div>
-                  <label className="block font-['Inter:Regular',sans-serif] text-[14px] mb-2">
+                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     {language === 'en' ? 'Phone' : 'Telefon'} <span className="text-red-400">*</span>
                   </label>
                   <div className="flex gap-2">
@@ -353,7 +353,7 @@ export function ContactPage() {
                       onValueChange={setSelectedCountryCode}
                       onOpenChange={setIsCountryDropdownOpen}
                     >
-                      <SelectTrigger className="w-[140px] min-h-[52px] px-4 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter:Regular',sans-serif] text-white flex items-center">
+                      <SelectTrigger className="w-[140px] min-h-[52px] px-4 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal text-white flex items-center">
                         <SelectValue>
                           {(() => {
                             const country = getCountryByCode(selectedCountryCode);
@@ -392,7 +392,7 @@ export function ContactPage() {
                         const value = e.target.value.replace(/[^\d\s]/g, '');
                         setFormData({ ...formData, phone: value });
                       }}
-                      className="flex-1 min-h-[52px] px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter:Regular',sans-serif] text-white placeholder:text-white/50"
+                      className="flex-1 min-h-[52px] px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal text-white placeholder:text-white/50"
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
                         if (country) {
@@ -422,14 +422,14 @@ export function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label className="block font-['Inter:Regular',sans-serif] text-[14px] mb-2">
+                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
                     {language === 'en' ? 'Message' : 'Mesaj'} <span className="text-red-400">*</span>
                   </label>
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all resize-none font-['Inter:Regular',sans-serif]"
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all resize-none font-['Inter',sans-serif] font-normal"
                     placeholder={language === 'en' ? 'Tell us about your project...' : 'Spuneți-ne despre proiectul dumneavoastră...'}
                     required
                   />
@@ -439,7 +439,7 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-white text-[#060606] py-4 rounded-lg font-['Poppins:Medium',sans-serif] text-[18px] hover:bg-white/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-white text-[#060606] py-4 rounded-lg font-['Manrope','Inter',sans-serif] font-medium text-[18px] hover:bg-white/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     language === 'en' ? 'Sending...' : 'Se trimite...'
@@ -462,14 +462,14 @@ export function ContactPage() {
       {/* Configure Buttons */}
       <button
         onClick={() => setShowContactModal(true)}
-        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
-        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Poppins:Medium',sans-serif] text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>

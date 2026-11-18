@@ -105,7 +105,7 @@ export function Footer() {
             
             {/* Products Column */}
             <div className="flex flex-col gap-2">
-              <p className="font-['Poppins:Medium',sans-serif] text-white text-[14px] leading-[21.6px] mb-1">
+              <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[14px] leading-[21.6px] mb-1">
                 Products
               </p>
               {enabledModels.map((m) => (
@@ -113,7 +113,7 @@ export function Footer() {
                   key={m.id}
                   href={`/model/${m.slug}`}
                   onClick={(e) => handleNavClick(e, `/model/${m.slug}`)}
-                  className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                  className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
                 >
                   {getModelName(m, language)}
                 </a>
@@ -121,7 +121,7 @@ export function Footer() {
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 Custom Builds
               </a>
@@ -129,27 +129,27 @@ export function Footer() {
 
             {/* Company Column */}
             <div className="flex flex-col gap-2">
-              <p className="font-['Poppins:Medium',sans-serif] text-white text-[14px] leading-[21.6px] mb-1">
+              <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[14px] leading-[21.6px] mb-1">
                 Company
               </p>
               <a 
                 href="/about" 
                 onClick={(e) => handleNavClick(e, '/about')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 About Us
               </a>
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 Sustainability
               </a>
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 Careers
               </a>
@@ -157,27 +157,27 @@ export function Footer() {
 
             {/* Support Column */}
             <div className="flex flex-col gap-2">
-              <p className="font-['Poppins:Medium',sans-serif] text-white text-[14px] leading-[21.6px] mb-1">
+              <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[14px] leading-[21.6px] mb-1">
                 Support
               </p>
               <a 
                 href="/faq" 
                 onClick={(e) => handleNavClick(e, '/faq')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 FAQ
               </a>
               <a 
                 href="/contact" 
                 onClick={(e) => handleNavClick(e, '/contact')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 Contact
               </a>
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
                 Financing
               </a>
@@ -185,10 +185,10 @@ export function Footer() {
 
             {/* Contact Info Column */}
             <div className="flex flex-col gap-2">
-              <a href={`mailto:${settings.email || content.email}`} className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
+              <a href={`mailto:${settings.email || content.email}`} className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
                 {settings.email || content.email}
               </a>
-              <a href={`tel:${(settings.phone || content.phone).replace(/\s/g, '')}`} className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
+              <a href={`tel:${(settings.phone || content.phone).replace(/\s/g, '')}`} className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
                 {settings.phone || content.phone}
               </a>
             </div>
@@ -196,7 +196,7 @@ export function Footer() {
 
           {/* Bottom Section - Legal Info and Links */}
           <div className="border-t border-[#333333] pt-6 md:pt-8">
-            <div className="flex flex-wrap items-end gap-4 md:gap-[19px] font-['Poppins:Light',sans-serif] text-[14px] leading-[23.04px]">
+            <div className="flex flex-wrap items-end gap-4 md:gap-[19px] font-['Inter',sans-serif] font-light text-[14px] leading-[23.04px]">
               <p className="text-[#737579]">
                 {settings.legalName ? `${settings.legalName} ; VAT${settings.vatNumber} ; (EUID): ${settings.euid}` : content.legalInfo}
               </p>

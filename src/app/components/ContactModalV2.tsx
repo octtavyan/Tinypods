@@ -162,7 +162,7 @@ export function ContactModalV2({
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-7 py-3 sm:py-5 border-b border-gray-100">
           <div>
-            <h3 className="font-['Poppins:Medium',sans-serif] text-[18px] sm:text-[22px] text-gray-900">
+            <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] sm:text-[22px] text-gray-900">
               {t(language, "Configure your Tinypod", "Configureaza-ti tinypodul")}
             </h3>
             {/* Step indicator */}
@@ -229,7 +229,7 @@ export function ContactModalV2({
                       />
                     </div>
                     <div className="p-2.5 sm:p-3 text-left">
-                      <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">{model.name}</p>
+                      <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">{model.name}</p>
                       <p className="text-[11px] sm:text-xs text-gray-400">{model.size}</p>
                     </div>
                   </button>
@@ -257,7 +257,7 @@ export function ContactModalV2({
                   <OptimizedImage src={modelImage} alt={modelLabel} className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="text-sm sm:text-base text-gray-900 font-['Poppins:Medium',sans-serif]">{modelLabel}</p>
+                  <p className="text-sm sm:text-base text-gray-900 font-['Manrope','Inter',sans-serif] font-medium">{modelLabel}</p>
                   <p className="text-xs text-gray-400">{modelSize}</p>
                 </div>
               </div>
@@ -286,7 +286,7 @@ export function ContactModalV2({
                   />
                 </div>
                 <div className="mb-2 sm:mb-3 pr-8">
-                  <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">
+                  <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">
                     {t(language, "Base Structure", "Structura de baza")}
                   </p>
                 </div>
@@ -322,7 +322,7 @@ export function ContactModalV2({
                 </div>
                 <div className="mb-2 sm:mb-3 pr-8">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-['Poppins:Medium',sans-serif] text-[14px] sm:text-[16px] text-gray-900">
+                    <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">
                       {t(language, "Turnkey", "La cheie")}
                     </p>
                     <span className="px-2 py-0.5 bg-[#060606] text-white text-[10px] rounded-full">
