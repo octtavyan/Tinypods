@@ -639,6 +639,31 @@ export default function SiteSettingsEditor({
                       </button>
                     </div>
                   </div>
+
+                  {/* Form 2 model card images */}
+                  <div className="border-t border-[#2a3142] pt-6 space-y-4">
+                    <div>
+                      <h3 className="text-white text-sm font-medium mb-1">Form 2 — Model Card Images</h3>
+                      <p className="text-white/40 text-xs">
+                        Choose which gallery photo appears on each model card in the stepper's first step.
+                        Leave empty to use the model's first gallery image.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <ModelImageField
+                        label="Black Star Card"
+                        pageId="black-star-detail"
+                        value={draft.formModelImageBlackStar || ""}
+                        onChange={(url) => updateField("formModelImageBlackStar", url)}
+                      />
+                      <ModelImageField
+                        label="Bunkie Card"
+                        pageId="bunky-detail"
+                        value={draft.formModelImageBunky || ""}
+                        onChange={(url) => updateField("formModelImageBunky", url)}
+                      />
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -1524,6 +1549,107 @@ function PromoImagePicker({
             );
           })}
         </div>
+      )}
+    </div>
+  );
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Single-image gallery picker — pick one image from a specific model's gallery
+// ──────────────────────────────────────────────────────────────────────────────
+
+function ModelImageField({
+  label,
+  pageId,
+  value,
+  onChange,
+}: {
+  label: string;
+  pageId: string;
+  value: string;
+  onChange: (url: string) => void;
+}) {
+  const [images, setImages] = useState<GalleryImage[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      setLoading(true);
+      try {
+        const section = await getSection(pageId, "Model Details");
+        const en = getLocalizedContent(section, "en");
+        const imgs: any[] = en?.galleryImages || [];
+        if (mounted) {
+          setImages(imgs.filter((x) => x && x.url).map((x, i) => ({ id: x.id || `${pageId}-${i}`, url: x.url })));
+        }
+      } catch {
+        if (mounted) setImages([]);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    };
+    load();
+    return () => {
+      mounted = false;
+    };
+  }, [pageId]);
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <label className="text-xs text-white/60 uppercase tracking-wider">{label}</label>
+        {value && (
+          <button type="button" onClick={() => onChange("")} className="text-[10px] text-red-400 hover:text-red-300">
+            Clear
+          </button>
+        )}
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="w-24 h-[72px] rounded-lg overflow-hidden bg-[#0f1421] border border-[#2a3142] flex items-center justify-center flex-shrink-0">
+          {value ? (
+            <img src={value} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <span className="text-white/25 text-[10px] text-center px-1">First gallery image</span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          className="px-3 py-2 bg-[#0f1421] hover:bg-[#161c2b] border border-[#2a3142] rounded-lg text-white/70 text-xs transition-colors"
+        >
+          {open ? "Close gallery" : "Choose from gallery"}
+        </button>
+      </div>
+
+      {open && (
+        loading ? (
+          <div className="flex items-center gap-2 text-white/40 text-xs py-3">
+            <Loader2 className="w-4 h-4 animate-spin" /> Loading gallery…
+          </div>
+        ) : images.length === 0 ? (
+          <p className="text-white/40 text-xs py-3">No images found in this gallery.</p>
+        ) : (
+          <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-56 overflow-y-auto p-1">
+            {images.map((img) => (
+              <button
+                key={img.id}
+                type="button"
+                onClick={() => { onChange(img.url); setOpen(false); }}
+                className={`relative rounded-md overflow-hidden border aspect-square bg-[#0f1421] ${
+                  value === img.url ? "border-[#4f46e5] ring-1 ring-[#4f46e5]" : "border-[#2a3142] hover:border-[#4a5568]"
+                }`}
+              >
+                <img src={img.url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                {value === img.url && (
+                  <span className="absolute top-1 left-1 text-[9px] bg-[#4f46e5] text-white rounded px-1">✓</span>
+                )}
+              </button>
+            ))}
+          </div>
+        )
       )}
     </div>
   );

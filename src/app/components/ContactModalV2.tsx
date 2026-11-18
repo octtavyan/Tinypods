@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, Check, ChevronRight, ChevronLeft, ArrowRight, Send } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import { toast } from "sonner@2.0.3";
 import { sendConfigureRequest } from "../utils/send-email";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
@@ -33,6 +34,7 @@ export function ContactModalV2({
   preselectedConfig,
 }: ContactModalV2Props) {
   const { language } = useLanguage();
+  const { settings } = useSiteSettings();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -67,28 +69,37 @@ export function ContactModalV2({
   const [blackstarImage, setBlackstarImage] = useState<string>(defaultModel1Image);
   const [bunkyImage, setBunkyImage] = useState<string>(defaultModel2Image);
 
-  // Load gallery first images from CMS
+  // Resolve model card images:
+  //   1. Admin-selected image from Site Settings (Forms section), if set
+  //   2. First gallery image from the model's CMS section
+  //   3. Bundled default asset
   useEffect(() => {
     const loadImages = async () => {
-      try {
-        const bsSection = await getSection("black-star-detail", "model-detail");
-        if (bsSection) {
+      // Black Star
+      if (settings.formModelImageBlackStar) {
+        setBlackstarImage(settings.formModelImageBlackStar);
+      } else {
+        try {
+          const bsSection = await getSection("black-star-detail", "Model Details");
           const bsContent = getLocalizedContent(bsSection, language);
           const gallery = bsContent?.galleryImages || bsContent?.mainImage;
           if (gallery && gallery.length > 0) setBlackstarImage(gallery[0].url);
-        }
-      } catch { /* use fallback */ }
-      try {
-        const bkSection = await getSection("bunky-detail", "model-detail");
-        if (bkSection) {
+        } catch { /* use fallback */ }
+      }
+      // Bunkie
+      if (settings.formModelImageBunky) {
+        setBunkyImage(settings.formModelImageBunky);
+      } else {
+        try {
+          const bkSection = await getSection("bunky-detail", "Model Details");
           const bkContent = getLocalizedContent(bkSection, language);
           const gallery = bkContent?.galleryImages || bkContent?.mainImage;
           if (gallery && gallery.length > 0) setBunkyImage(gallery[0].url);
-        }
-      } catch { /* use fallback */ }
+        } catch { /* use fallback */ }
+      }
     };
     if (isOpen) loadImages();
-  }, [isOpen, language]);
+  }, [isOpen, language, settings.formModelImageBlackStar, settings.formModelImageBunky]);
 
   useEffect(() => {
     if (preselectedModel) setSelectedModel(preselectedModel);

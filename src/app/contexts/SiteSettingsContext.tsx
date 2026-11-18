@@ -70,6 +70,10 @@ export interface SiteSettings {
 
   // Forms
   activeFormType: string; // "form1" (classic) | "form2" (modern stepper)
+  // Model card images shown in the Form 2 stepper (chosen from model galleries).
+  // Empty => fall back to the first gallery image, then the bundled default.
+  formModelImageBlackStar: string;
+  formModelImageBunky: string;
 
   // Promo Modal
   promoEnabled: boolean;
@@ -210,6 +214,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
   // Forms
   activeFormType: "form1",
+  formModelImageBlackStar: "",
+  formModelImageBunky: "",
 
   // Promo Modal
   promoEnabled: true,
