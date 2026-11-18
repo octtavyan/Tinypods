@@ -215,15 +215,7 @@ export function ContactModalV2({
           {/* Step 1 - Select Model */}
           {step === 1 && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <p className="text-gray-500 text-sm">{t(language, "Choose your model", "Alege modelul tau")}</p>
-                {!selectedModel && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#FE4747] bg-[#FE4747]/10 px-2 py-1 rounded-full animate-pulse">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FE4747]" />
-                    {t(language, "Tap a card to continue", "Apasa o varianta pentru a continua")}
-                  </span>
-                )}
-              </div>
+              <p className="text-gray-500 text-sm">{t(language, "Choose your model", "Alege modelul tau")}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { name: "Black Star", img: blackstarImage, size: "32 sqm" },
@@ -251,15 +243,29 @@ export function ContactModalV2({
                         <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">{model.name === "Bunky" ? "Bunkie" : model.name}</p>
                         <p className="text-xs text-gray-400">{model.size}</p>
                       </div>
-                      {selectedModel === model.name && (
-                        <div className="w-6 h-6 bg-[#060606] rounded-full flex items-center justify-center">
-                          <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
-                        </div>
-                      )}
+                      <div
+                        className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                          selectedModel === model.name
+                            ? "bg-[#16a34a]"
+                            : "bg-gray-100 border border-gray-200"
+                        }`}
+                      >
+                        <Check
+                          className={`w-3.5 h-3.5 ${
+                            selectedModel === model.name ? "text-white" : "text-gray-300"
+                          }`}
+                          strokeWidth={3}
+                        />
+                      </div>
                     </div>
                   </button>
                 ))}
               </div>
+              {!selectedModel && (
+                <p className="text-center text-xs text-gray-400 pt-1">
+                  {t(language, "Select one to proceed", "Selecteaza una pentru a continua")}
+                </p>
+              )}
             </div>
           )}
 
@@ -277,15 +283,7 @@ export function ContactModalV2({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
-                {!selectedConfig && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#FE4747] bg-[#FE4747]/10 px-2 py-1 rounded-full animate-pulse">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FE4747]" />
-                    {t(language, "Tap a card to continue", "Apasa o varianta pentru a continua")}
-                  </span>
-                )}
-              </div>
+              <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Base Structure */}
@@ -300,11 +298,18 @@ export function ContactModalV2({
                   <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">
                     {t(language, "Base Structure", "Structura de baza")}
                   </p>
-                  {selectedConfig === "base" && (
-                    <div className="w-6 h-6 bg-[#060606] rounded-full flex items-center justify-center">
-                      <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
-                    </div>
-                  )}
+                  <div
+                    className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                      selectedConfig === "base"
+                        ? "bg-[#16a34a]"
+                        : "bg-gray-100 border border-gray-200"
+                    }`}
+                  >
+                    <Check
+                      className={`w-3.5 h-3.5 ${selectedConfig === "base" ? "text-white" : "text-gray-300"}`}
+                      strokeWidth={3}
+                    />
+                  </div>
                 </div>
                 <ul className="text-xs text-gray-500 space-y-1.5">
                   {(language === "en" ? baseItems.en : baseItems.ro).map((item, i) => (
@@ -333,11 +338,18 @@ export function ContactModalV2({
                       {t(language, "Popular", "Popular")}
                     </span>
                   </div>
-                  {selectedConfig === "turnkey" && (
-                    <div className="w-6 h-6 bg-[#060606] rounded-full flex items-center justify-center">
-                      <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
-                    </div>
-                  )}
+                  <div
+                    className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                      selectedConfig === "turnkey"
+                        ? "bg-[#16a34a]"
+                        : "bg-gray-100 border border-gray-200"
+                    }`}
+                  >
+                    <Check
+                      className={`w-3.5 h-3.5 ${selectedConfig === "turnkey" ? "text-white" : "text-gray-300"}`}
+                      strokeWidth={3}
+                    />
+                  </div>
                 </div>
                 <ul className="text-xs text-gray-500 space-y-1.5">
                   {(language === "en" ? turnkeyItems.en : turnkeyItems.ro).map((item, i) => (
@@ -349,6 +361,11 @@ export function ContactModalV2({
                 </ul>
               </button>
               </div>
+              {!selectedConfig && (
+                <p className="text-center text-xs text-gray-400 pt-1">
+                  {t(language, "Select one to proceed", "Selecteaza una pentru a continua")}
+                </p>
+              )}
             </div>
           )}
 
