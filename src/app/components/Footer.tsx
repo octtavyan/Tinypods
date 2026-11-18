@@ -3,6 +3,7 @@ import { getSection } from "../utils/cms-data";
 import svgPaths from "../imports/svg-sk9fwd17qf";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { useModels, getModelName } from "../contexts/ModelsContext";
 
 interface FooterLink {
   label: string;
@@ -29,7 +30,8 @@ interface FooterContent {
 }
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { enabledModels } = useModels();
   const { settings } = useSiteSettings();
   const [content, setContent] = useState<FooterContent>({
     companyName: "TINYPODS",
@@ -106,20 +108,16 @@ export function Footer() {
               <p className="font-['Poppins:Medium',sans-serif] text-white text-[14px] leading-[21.6px] mb-1">
                 Products
               </p>
-              <a 
-                href="/model/black-star" 
-                onClick={(e) => handleNavClick(e, '/model/black-star')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
-              >
-                Black Star
-              </a>
-              <a 
-                href="/model/bunky" 
-                onClick={(e) => handleNavClick(e, '/model/bunky')}
-                className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
-              >
-                Bunkie
-              </a>
+              {enabledModels.map((m) => (
+                <a
+                  key={m.id}
+                  href={`/model/${m.slug}`}
+                  onClick={(e) => handleNavClick(e, `/model/${m.slug}`)}
+                  className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
+                >
+                  {getModelName(m, language)}
+                </a>
+              ))}
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}

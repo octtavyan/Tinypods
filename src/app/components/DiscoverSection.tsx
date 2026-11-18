@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { useModels, getModelName } from "../contexts/ModelsContext";
 
 interface MediaItem {
   id: string;
@@ -25,6 +26,7 @@ interface DiscoverSectionProps {
 
 export function DiscoverSection({ sectionName, defaultContent }: DiscoverSectionProps) {
   const { language } = useLanguage();
+  const { enabledModels } = useModels();
   const [content, setContent] = useState<DiscoverContent>(defaultContent);
 
   useEffect(() => {
@@ -91,24 +93,19 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
               {content.description}
             </p>
 
-            {/* Two Buttons - Blackstar and Bunkie */}
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full max-w-[600px] mt-2 md:mt-4">
-              <button 
-                onClick={() => handleNavigate('black-star')}
-                className="flex-1 bg-white hover:bg-white/90 text-[#191919] px-8 py-4 sm:px-[30px] sm:py-[18px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 hover:shadow-lg active:scale-[0.98]"
-              >
-                <span className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[#191919] text-[16px] md:text-[18px] leading-[28px]">
-                  Blackstar
-                </span>
-              </button>
-              <button 
-                onClick={() => handleNavigate('bunky')}
-                className="flex-1 bg-white hover:bg-white/90 text-[#191919] px-8 py-4 sm:px-[30px] sm:py-[18px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 hover:shadow-lg active:scale-[0.98]"
-              >
-                <span className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[#191919] text-[16px] md:text-[18px] leading-[28px]">
-                  Bunkie
-                </span>
-              </button>
+            {/* One button per enabled model (driven by the Models registry) */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 sm:gap-6 w-full max-w-[900px] mt-2 md:mt-4">
+              {enabledModels.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => handleNavigate(m.slug)}
+                  className="flex-1 sm:min-w-[170px] bg-white hover:bg-white/90 text-[#191919] px-8 py-4 sm:px-[30px] sm:py-[18px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 hover:shadow-lg active:scale-[0.98]"
+                >
+                  <span className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-[#191919] text-[16px] md:text-[18px] leading-[28px]">
+                    {getModelName(m, language)}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
