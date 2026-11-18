@@ -28,8 +28,13 @@ import { PromoModal } from "./components/PromoModal";
 import { useModelCatalog, selectPromoModels } from "./contexts/useModelCatalog";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
 import { UnsubscribePage } from "./components/UnsubscribePage";
+import { ModelsPage } from "./components/editorial/ModelsPage";
+import { ConstructionPage } from "./components/editorial/ConstructionPage";
+import { HowItWorksPage } from "./components/editorial/HowItWorksPage";
+import { QuoteProvider } from "./contexts/QuoteContext";
+import { META } from "./content/copy";
 
-type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe";
+type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks";
 
 export default function App() {
   const [view, setView] = useState<View>("public");
@@ -72,6 +77,9 @@ export default function App() {
     const pathMap: Record<string, string> = {
       public: '/',
       contact: '/contact',
+      models: '/models',
+      construction: '/construction',
+      howItWorks: '/how-it-works',
       faq: '/faq',
       about: '/about',
       terms: '/terms',
@@ -97,6 +105,9 @@ export default function App() {
           : 'Explore TINYPODS modular tiny home specifications, floor plans, and features. High-performance insulation, energy-efficient windows, turnkey delivery.',
         keywords: 'TINYPODS, modular tiny home, floor plan, specifications, gallery, transportable home, Romania',
       },
+      models: META.models,
+      construction: META.construction,
+      howItWorks: META.how,
       contact: {
         title: 'Contact TINYPODS - Get a Free Quote for Your Modular Tiny Home',
         description: 'Contact TINYPODS for a free consultation on our modular tiny homes. Request pricing, delivery options, and customization details for Blackstar and Bunkie models. Phone: +40 752 109 002.',
@@ -330,6 +341,10 @@ export default function App() {
         return;
       }
       
+      if (path === "/models") { changeView("models"); return; }
+      if (path === "/construction") { changeView("construction"); return; }
+      if (path === "/how-it-works") { changeView("howItWorks"); return; }
+
       // Check for contact page
       if (path === "/contact") {
         changeView("contact");
@@ -467,12 +482,16 @@ export default function App() {
       <ModelPricesProvider>
         <ModelsProvider>
         <SiteSettingsProvider>
+        <QuoteProvider>
           <Toaster />
           
           {/* WhatsApp Button - Show on public pages only */}
-          {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
+          {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
           {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
+          {view === "models" && <ModelsPage />}
+          {view === "construction" && <ConstructionPage />}
+          {view === "howItWorks" && <HowItWorksPage />}
           {view === "faq" && <FAQPage />}
           {view === "about" && <AboutPage />}
           {view === "terms" && <TermsPage />}
@@ -554,9 +573,10 @@ export default function App() {
               onSignupClick={() => changeView("signup")}
             />
           )}
-          {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <PromoHost />}
+          {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <PromoHost />}
           <CloudinaryBridge />
           <ResourceHints />
+        </QuoteProvider>
         </SiteSettingsProvider>
         </ModelsProvider>
       </ModelPricesProvider>

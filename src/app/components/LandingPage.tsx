@@ -9,6 +9,7 @@ import { ImageOnlySection } from "./ImageOnlySection";
 import { ArchitectureSection } from "./ArchitectureSection";
 import { DiscoverSection } from "./DiscoverSection";
 import { Footer } from "./Footer";
+import { HomeEditorial } from "./editorial/HomeEditorial";
 import { Header } from "./Header";
 import { useLanguage } from "../contexts/LanguageContext";
 import { ContactFormSwitch } from "./ContactFormSwitch";
@@ -337,6 +338,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       />
       <ModelsSection />
       <MoveIn8WeeksSection />
+      <HomeEditorial />
       
       {/* Radical Efficiency Section */}
       <FeatureSection 

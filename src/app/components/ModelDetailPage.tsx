@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
+import { ModelEditorial } from "./editorial/ModelEditorial";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ContactFormSwitch } from "./ContactFormSwitch";
@@ -616,6 +617,14 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           )}
         </div>
       </div>
+
+      <ModelEditorial
+        slug={registryModel?.slug || (modelId.toLowerCase().includes("bunk") ? "bunky" : "black-star")}
+        name={content.name}
+        size={registryModel?.size}
+        dimensions={registryModel?.dimensions}
+        description={registryModel?.descriptionEn}
+      />
 
       {/* Footer */}
       <Footer />

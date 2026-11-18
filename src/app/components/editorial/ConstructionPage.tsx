@@ -1,0 +1,63 @@
+import { Header } from "../Header";
+import { Footer } from "../Footer";
+import { CONSTRUCTION } from "../../content/copy";
+import { useQuote } from "../../contexts/QuoteContext";
+import { Btn, Eyebrow, H2, P, Reveal, Section, display, body } from "./ui";
+
+export function ConstructionPage() {
+  const { openQuote } = useQuote();
+  const c = CONSTRUCTION;
+  return (
+    <div className="min-h-screen bg-[#F5F4EF]">
+      <Header currentPage="construction" />
+      <main>
+        <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
+            <Eyebrow light>{c.eyebrow}</Eyebrow>
+            <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{c.headline}</h1>
+            <div className="mt-8 max-w-2xl space-y-4">{c.intro.map((t, i) => <P key={i} light>{t}</P>)}</div>
+            <nav aria-label="Sections" className="mt-12 flex flex-wrap gap-2">
+              {c.sections.map((s) => (
+                <a key={s.id} href={`#${s.id}`} className={`${body} px-4 py-2 rounded-full border border-white/30 text-white/80 text-[14px] hover:bg-white/10 hover:text-white transition-colors`}>{s.label}</a>
+              ))}
+            </nav>
+          </div>
+        </section>
+
+        {c.sections.map((s, i) => (
+          <Section key={s.id} id={s.id} tone={i % 2 ? "white" : "light"} label={s.label}>
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+              <Reveal className="lg:col-span-5">
+                <Eyebrow>{`0${i + 1} · ${s.label}`}</Eyebrow>
+                <H2>{s.headline}</H2>
+              </Reveal>
+              <Reveal className="lg:col-span-7 space-y-5" delay={100}>
+                {s.body.map((t, k) => <P key={k}>{t}</P>)}
+                {s.specs.length > 0 && (
+                  <dl className="border-t border-[#202321]/15 mt-8">
+                    {s.specs.map(([k, v]) => (
+                      <div key={k} className="grid sm:grid-cols-2 gap-1 sm:gap-6 py-4 border-b border-[#202321]/10">
+                        <dt className={`${body} text-[13px] uppercase tracking-[0.12em] text-[#73766F]`}>{k}</dt>
+                        <dd className={`${display} text-[17px] font-medium text-[#202321]`}>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {s.note && <p className={`${body} text-[14px] text-[#73766F]`}>{s.note}</p>}
+              </Reveal>
+            </div>
+          </Section>
+        ))}
+
+        <Section tone="dark" label="Transparency">
+          <Reveal className="max-w-3xl">
+            <H2 light>{c.transparency.headline}</H2>
+            <P light className="mt-5">{c.transparency.body}</P>
+            <div className="mt-8"><Btn variant="light" onClick={() => openQuote()}>{c.transparency.cta}</Btn></div>
+          </Reveal>
+        </Section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

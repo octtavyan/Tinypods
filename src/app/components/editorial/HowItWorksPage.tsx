@@ -1,0 +1,47 @@
+import { Header } from "../Header";
+import { Footer } from "../Footer";
+import { HOW_IT_WORKS } from "../../content/copy";
+import { useQuote } from "../../contexts/QuoteContext";
+import { Btn, Eyebrow, H2, P, Reveal, Section, display } from "./ui";
+
+export function HowItWorksPage() {
+  const { openQuote } = useQuote();
+  const h = HOW_IT_WORKS;
+  return (
+    <div className="min-h-screen bg-[#F5F4EF]">
+      <Header currentPage="how-it-works" />
+      <main>
+        <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
+            <Eyebrow light>How it works</Eyebrow>
+            <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{h.headline}</h1>
+            <P light className="mt-8 max-w-2xl">{h.intro}</P>
+          </div>
+        </section>
+        <Section tone="light" label="Process">
+          <ol className="divide-y divide-[#202321]/12 border-y border-[#202321]/12">
+            {h.steps.map((s, i) => (
+              <Reveal key={s.title}>
+                <li className="grid md:grid-cols-12 gap-4 md:gap-10 py-8 sm:py-10">
+                  <span className={`${display} md:col-span-1 text-[#B9784E] text-[15px] font-medium pt-2`}>{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className={`${display} md:col-span-4 text-[24px] sm:text-[30px] font-semibold tracking-[-0.01em] text-[#202321]`}>{s.title}</h2>
+                  <P className="md:col-span-7">{s.text}</P>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </Section>
+        <Section tone="dark" label="Start">
+          <Reveal className="max-w-3xl">
+            <H2 light>{h.cta}</H2>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Btn variant="light" onClick={() => openQuote()}>Request a quote</Btn>
+              <Btn variant="ghost-light" href="/models">Explore the models</Btn>
+            </div>
+          </Reveal>
+        </Section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
