@@ -8,6 +8,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import svgPaths from "../imports/svg-8jsx2fn4su";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
+import { useModels } from "../contexts/ModelsContext";
 import { Skeleton, SkeletonText, SkeletonHeading, SkeletonImage } from "./ui/skeleton";
 import { FullscreenGallery } from "./FullscreenGallery";
 
@@ -48,7 +49,12 @@ interface ModelDetailPageProps {
 
 export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const { language } = useLanguage();
+  const { models } = useModels();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Resolve the incoming modelId (which may be a slug or a detail pageId) to a
+  // registry entry so both builtin and admin-added models route/highlight correctly.
+  const registryModel = models.find((m) => m.slug === modelId || m.id === modelId);
   const [showContactModal, setShowContactModal] = useState(false);
   // Removed isLoading state - content displays immediately as it loads
   const [showConfigButton, setShowConfigButton] = useState(false);
@@ -57,6 +63,12 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   // Determine which menu item should be highlighted based on modelId
   // modelId can be "black-star-detail", "black-star", "blackstar", "bunky-detail", "bunky", "bunkie"
   const getCurrentPage = () => {
+    // Prefer the registry slug so the header "Models" dropdown highlights any model.
+    if (registryModel) {
+      if (registryModel.id === 'black-star-detail') return 'blackstar';
+      if (registryModel.id === 'bunky-detail') return 'bunky';
+      return registryModel.slug;
+    }
     const lowerModelId = modelId.toLowerCase();
     if (lowerModelId.includes('black') || lowerModelId.includes('star')) {
       return 'blackstar';
@@ -129,13 +141,14 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     
     const loadContent = async () => {
       try {
-        // Map URL modelId to page ID
+        // Resolve the CMS detail pageId. The registry is the source of truth;
+        // fall back to the legacy map / raw modelId for safety.
         const pageIdMap: Record<string, string> = {
           'black-star': 'black-star-detail',
           'bunky': 'bunky-detail'
         };
-        
-        const pageId = pageIdMap[modelId] || modelId;
+
+        const pageId = registryModel?.id || pageIdMap[modelId] || modelId;
         
         // Only load current model section - prices loaded by shared context
         const currentModelSection = await getSection(pageId, 'Model Details');
@@ -164,7 +177,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     return () => {
       isMounted = false;
     };
-  }, [modelId, language]);
+  }, [modelId, language, registryModel?.id]);
 
   // Scroll detection for showing/hiding mobile button
   useEffect(() => {

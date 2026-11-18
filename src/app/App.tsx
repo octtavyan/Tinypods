@@ -12,6 +12,7 @@ import { ResourceHints } from "./components/ResourceHints";
 import { supabase } from "./utils/supabase/client";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ModelPricesProvider } from "./contexts/ModelPricesContext";
+import { ModelsProvider } from "./contexts/ModelsContext";
 import { checkAndClearCache } from "./utils/cache-version";
 import { warmupEdgeFunction } from "./utils/cms-data";
 import LeadsManagement from "./components/LeadsManagement";
@@ -449,6 +450,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <ModelPricesProvider>
+        <ModelsProvider>
         <SiteSettingsProvider>
           <Toaster />
           
@@ -541,6 +543,7 @@ export default function App() {
           <CloudinaryBridge />
           <ResourceHints />
         </SiteSettingsProvider>
+        </ModelsProvider>
       </ModelPricesProvider>
     </LanguageProvider>
   );

@@ -1,357 +1,290 @@
-import { useState, useEffect } from "react";
-import { getSection, getLocalizedContent, getModelPageSlugs } from "../utils/cms-data";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useModelPrices } from "../contexts/ModelPricesContext";
+import { useModels, getModelName, getModelDescription, type ModelEntry } from "../contexts/ModelsContext";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { OptimizedImage } from "./OptimizedImage";
 import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
 import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
 
-interface MediaItem {
+// Normalised card shape used for rendering, resolved from the registry.
+interface Card {
   id: string;
-  url: string;
-  filename: string;
-  type: string;
-}
-
-interface ModelData {
+  slug: string;
   name: string;
   size: string;
   dimensions: string;
   description: string;
-  buttonText?: string; // Add button text field
-  baseStructurePriceVat?: string;
-  image?: MediaItem[];
-  images?: MediaItem[]; // Keep for backwards compatibility
+  imageUrl: string;
 }
 
-interface ModelsContent {
-  model1: ModelData;
-  model2: ModelData;
-}
+// Builtins keep their bundled default artwork when no custom card image is set.
+const BUILTIN_IMAGES: Record<string, string> = {
+  "black-star-detail": defaultModel1Image,
+  "bunky-detail": defaultModel2Image,
+};
 
 export function ModelsSection() {
   const { language } = useLanguage();
-  const { prices: modelPrices } = useModelPrices(); // Single source of truth from model detail pages
+  const { enabledModels } = useModels();
   const [hoveredModel, setHoveredModel] = useState<number | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
-  
-  // INSTANT LOAD: Start with default content visible
-  const [content, setContent] = useState<ModelsContent>({
-    model1: {
-      name: "Black Star",
-      size: "32 sqm",
-      dimensions: "3.2m by 10m by 3.2m in height",
-      description: "specifically build for your Garden Office/Air Bnb/Tiny Living",
-      image: [{
-        id: "default-model1",
-        url: defaultModel1Image,
-        filename: "model1.png",
-        type: "image/png"
-      }]
-    },
-    model2: {
-      name: "Bunkie",
-      size: "18 sqm",
-      dimensions: "3.2m by 5m by 3.2m in height",
-      description: "specifically build for your Garden Office/Air Bnb/Tiny Living",
-      image: [{
-        id: "default-model2",
-        url: defaultModel2Image,
-        filename: "model2.png",
-        type: "image/png"
-      }]
-    }
-  });
-  const [modelSlugs, setModelSlugs] = useState<{ blackStar: string; bunky: string } | null>(null);
-  // Generate cache-busting timestamp once on mount
-  const [cacheBuster] = useState(() => Date.now());
+
+  // Scroll state (used for the >2 model layout)
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeCard, setActiveCard] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   useEffect(() => {
-    loadContent();
-    loadModelSlugs();
-  }, [language]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 640);
-    };
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Auto-advance slider on mobile
+  const resolveImage = (m: ModelEntry): string =>
+    m.cardImageUrl?.trim() || BUILTIN_IMAGES[m.id] || "";
+
+  const cards: Card[] = enabledModels.map((m) => ({
+    id: m.id,
+    slug: m.slug,
+    name: getModelName(m, language),
+    size: m.size,
+    dimensions: m.dimensions,
+    description: getModelDescription(m, language),
+    imageUrl: resolveImage(m),
+  }));
+
+  const isScrollLayout = cards.length > 2;
+
+  // Auto-advance the 2-up mobile slider only
   useEffect(() => {
-    if (!isAutoPlaying || !isMobile) return;
-
+    if (isScrollLayout || !isAutoPlaying || !isMobile || cards.length < 2) return;
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % 2);
-    }, 4000); // Change slide every 4 seconds
-
+      setCurrentSlide((prev) => (prev + 1) % cards.length);
+    }, 4000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, currentSlide, isMobile]);
+  }, [isAutoPlaying, currentSlide, isMobile, isScrollLayout, cards.length]);
 
-  const loadContent = async () => {
-    try {
-      const sectionData = await getSection("landing-page", "Models Section");
-      
-      if (sectionData) {
-        const localizedContent = getLocalizedContent(sectionData, language) as ModelsContent;
-        setContent(localizedContent);
-      }
-    } catch (err) {
-      // Silently use defaults - no need to log, cms-data already logs
-    }
+  const navigate = (slug: string) => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    window.history.pushState({}, "", `/model/${slug}`);
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
-  const loadModelSlugs = async () => {
-    try {
-      const slugs = await getModelPageSlugs();
-      setModelSlugs(slugs);
-    } catch (err) {
-      // Silently use defaults - no need to log, cms-data already logs
-    }
-  };
-
-  // Render default content immediately - no blocking loading state
-  const models = [content.model1, content.model2];
-
+  // ── Widths for the ≤2 side-by-side layout (hover expand) ──
   const getModelWidth = (index: number) => {
     if (hoveredModel === null) return "50%";
     if (hoveredModel === index) return "55%";
     return "45%";
   };
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % models.length);
+  const nextSlide = () => setCurrentSlide((p) => (p + 1) % cards.length);
+  const prevSlide = () => setCurrentSlide((p) => (p - 1 + cards.length) % cards.length);
+
+  // ── Scroll helpers for the >2 layout ──
+  const updateScrollState = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 8);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 8);
+    const firstCard = el.querySelector<HTMLElement>("[data-card]");
+    const step = firstCard ? firstCard.offsetWidth + 20 : clientWidth * 0.8;
+    setActiveCard(Math.round(scrollLeft / step));
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+  }, [updateScrollState, cards.length]);
+
+  const scrollByCards = (dir: 1 | -1) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector<HTMLElement>("[data-card]");
+    const step = firstCard ? firstCard.offsetWidth + 20 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + models.length) % models.length);
+  const scrollToCard = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector<HTMLElement>("[data-card]");
+    const step = firstCard ? firstCard.offsetWidth + 20 : el.clientWidth * 0.8;
+    el.scrollTo({ left: index * step, behavior: "smooth" });
   };
 
-  const ModelCard = ({ model, index }: { model: ModelData; index: number }) => {
-    // Always use hardcoded fallback images for model tiles
-    const imageUrl = index === 0 ? defaultModel1Image : defaultModel2Image;
-    
-    // Get the correct slug from CMS or fallback to computed value
-    let modelSlug = '';
-    if (modelSlugs) {
-      if (model.name.toLowerCase().includes('black') || model.name.toLowerCase().includes('star')) {
-        modelSlug = modelSlugs.blackStar;
-      } else if (model.name.toLowerCase().includes('bunk')) {
-        modelSlug = modelSlugs.bunky;
-      }
-    }
-    
-    // Fallback if no CMS slugs loaded yet
-    if (!modelSlug) {
-      modelSlug = model.name.toLowerCase().replace(/\s+/g, '-');
-      if (modelSlug === 'blackstar' || modelSlug === 'black-star') {
-        modelSlug = 'black-star-detail';
-      } else if (modelSlug === 'bunkie' || modelSlug === 'bunky') {
-        modelSlug = 'bunky-detail';
-      }
-    }
-    
-    const handleCardClick = () => {
-      // Scroll to top when navigating to model detail
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      window.history.pushState({}, '', `/model/${modelSlug}`);
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    };
-
-    return (
-      <div
-        className="relative h-[500px] md:h-[600px] lg:h-[765px] rounded-[10px] overflow-hidden transition-all duration-[1400ms] ease-in-out group flex-shrink-0 w-full sm:w-auto cursor-pointer"
-        style={{ width: isMobile ? '100%' : getModelWidth(index) }}
-        onMouseEnter={() => !isMobile && setHoveredModel(index)}
-        onMouseLeave={() => !isMobile && setHoveredModel(null)}
-        onClick={handleCardClick}
-        data-model-slug={modelSlug}
-      >
-        {/* Background Image */}
-        <div className="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 pointer-events-none z-0">
-          <OptimizedImage
-            src={imageUrl}
-            alt={model.name}
-            className="w-full h-full object-cover"
-            loading="eager"
-            blurColor="#1a1a1a"
-          />
-        </div>
-
-        {/* Gradient Overlays - pointer-events-none so they don't block clicks */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-10" />
-        <div className="absolute top-0 left-0 right-0 h-[304px] pointer-events-none z-10">
-          <div className="w-full h-full bg-gradient-to-b from-black/30 to-transparent" />
-        </div>
-        
-        {/* Additional dark overlay for better text visibility - always visible */}
-        <div className="absolute inset-0 bg-black/20 pointer-events-none z-10" />
-
-        {/* Content - pointer-events-none so clicks pass through to the card */}
-        <div className="absolute inset-0 flex flex-col items-center justify-between px-6 py-8 md:py-12 lg:py-[49px] pointer-events-none z-20">
-          {/* Model Name */}
-          <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[24px] md:text-[28px] lg:text-[34px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110">
-            {model.name}
-          </h3>
-
-          {/* Details - Always visible */}
-          <div 
-            className="flex flex-col gap-4 md:gap-6 items-center w-full max-w-[408px] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]"
-          >
-            {/* Size and Dimensions */}
-            <div className="font-['Inter:Bold',sans-serif] text-center text-white">
-              <p className="mb-2">
-                <span className="text-[18px] md:text-[20px]">{model.size} - </span>
-                <span className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">
-                  {model.dimensions}
-                </span>
-              </p>
-              <p className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">
-                {model.description}
-              </p>
-            </div>
-
-            {/* Discover Button - Visual only */}
-            <div className="w-full bg-white text-[#191919] px-6 py-3 md:px-[22px] md:py-[16px] rounded-[8px] font-['Poppins:Regular',sans-serif] text-[16px] md:text-[20px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:shadow-lg">
-              {language === 'ro' ? 'Descoperă' : 'Discover'}
-            </div>
+  // ── Full-size card (used in the ≤2 layout) ──
+  const BigCard = ({ card, index }: { card: Card; index: number }) => (
+    <div
+      className="relative h-[500px] md:h-[600px] lg:h-[765px] rounded-[10px] overflow-hidden transition-all duration-[1400ms] ease-in-out group flex-shrink-0 w-full sm:w-auto cursor-pointer"
+      style={{ width: isMobile ? "100%" : getModelWidth(index) }}
+      onMouseEnter={() => !isMobile && setHoveredModel(index)}
+      onMouseLeave={() => !isMobile && setHoveredModel(null)}
+      onClick={() => navigate(card.slug)}
+      data-model-slug={card.slug}
+    >
+      <div className="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 pointer-events-none z-0">
+        {card.imageUrl ? (
+          <OptimizedImage src={card.imageUrl} alt={card.name} className="w-full h-full object-cover" loading="eager" blurColor="#1a1a1a" />
+        ) : (
+          <div className="w-full h-full bg-gray-800" />
+        )}
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-10" />
+      <div className="absolute top-0 left-0 right-0 h-[304px] pointer-events-none z-10">
+        <div className="w-full h-full bg-gradient-to-b from-black/30 to-transparent" />
+      </div>
+      <div className="absolute inset-0 bg-black/20 pointer-events-none z-10" />
+      <div className="absolute inset-0 flex flex-col items-center justify-between px-6 py-8 md:py-12 lg:py-[49px] pointer-events-none z-20">
+        <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[24px] md:text-[28px] lg:text-[34px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110">
+          {card.name}
+        </h3>
+        <div className="flex flex-col gap-4 md:gap-6 items-center w-full max-w-[408px] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]">
+          <div className="font-['Inter:Bold',sans-serif] text-center text-white">
+            <p className="mb-2">
+              <span className="text-[18px] md:text-[20px]">{card.size} - </span>
+              <span className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">{card.dimensions}</span>
+            </p>
+            <p className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">{card.description}</p>
+          </div>
+          <div className="w-full bg-white text-[#191919] px-6 py-3 md:px-[22px] md:py-[16px] rounded-[8px] font-['Poppins:Regular',sans-serif] text-[16px] md:text-[20px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:shadow-lg">
+            {language === "ro" ? "Descoperă" : "Discover"}
           </div>
         </div>
       </div>
-    );
-  };
+    </div>
+  );
 
-  const renderModelCard = (model: ModelData, index: number) => {
-    const modelImage = model.image?.[0] || model.images?.[0];
-    
-    // Create slug with explicit mapping to match Header navigation
-    let modelSlug = model.name.toLowerCase().replace(/\s+/g, '-');
-    // Ensure "blackstar" becomes "black-star" to match the Header navigation
-    if (modelSlug === 'blackstar') {
-      modelSlug = 'black-star';
-    }
-
-    return (
-      <div
-        key={index}
-        className="min-w-full snap-center px-4 md:px-0"
-      >
-        <div className="flex flex-col md:flex-row gap-6 md:gap-[48px]">
-          {/* Model Image */}
-          <div className="w-full md:w-[642px] h-[400px] md:h-[522px] overflow-hidden rounded-[8px] bg-gray-900">
-            {modelImage ? (
-              <OptimizedImage
-                src={modelImage.url}
-                alt={model.name}
-                className="w-full h-full object-cover"
-                blurColor="#1a1a1a"
-                loading="lazy"
-              />
-            ) : (
-              <div className="w-full h-full bg-gray-800" />
-            )}
+  // ── Compact card (used in the >2 scroll layout) ──
+  const CompactCard = ({ card }: { card: Card }) => (
+    <div
+      data-card
+      className="snap-start shrink-0 w-[80%] xs:w-[70%] sm:w-[48%] md:w-[33%] lg:w-[360px] relative h-[440px] md:h-[520px] rounded-[10px] overflow-hidden group cursor-pointer"
+      onClick={() => navigate(card.slug)}
+      data-model-slug={card.slug}
+    >
+      <div className="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 pointer-events-none z-0">
+        {card.imageUrl ? (
+          <OptimizedImage src={card.imageUrl} alt={card.name} className="w-full h-full object-cover" loading="lazy" blurColor="#1a1a1a" />
+        ) : (
+          <div className="w-full h-full bg-gray-800" />
+        )}
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/25 pointer-events-none z-10" />
+      <div className="absolute inset-0 flex flex-col items-center justify-between px-5 py-7 md:py-9 pointer-events-none z-20">
+        <h3 className="font-['Poppins:Medium',sans-serif] text-white text-[22px] md:text-[26px] text-center">{card.name}</h3>
+        <div className="flex flex-col gap-3 items-center w-full max-w-[340px]">
+          <div className="font-['Inter:Bold',sans-serif] text-center text-white">
+            <p className="mb-1.5">
+              <span className="text-[16px] md:text-[18px]">{card.size} - </span>
+              <span className="font-['Inter:Regular',sans-serif] font-normal text-[13px] md:text-[14px]">{card.dimensions}</span>
+            </p>
+            <p className="font-['Inter:Regular',sans-serif] font-normal text-[13px] md:text-[14px]">{card.description}</p>
           </div>
-
-          {/* Model Info */}
-          <div className="flex flex-col justify-between flex-1">
-            {/* Model Details */}
-            <div className="space-y-4 md:space-y-[20px]">
-              <h3 className="font-['Poppins:Medium',sans-serif] font-medium text-[32px] md:text-[40px] leading-tight text-white">
-                {model.name}
-              </h3>
-              
-              {/* Size Info */}
-              <div className="flex items-center gap-[12px]">
-                <span className="font-['Poppins:Regular',sans-serif] text-[18px] md:text-[22px] leading-[1.2] text-white/80">
-                  {model.size}
-                </span>
-                <span className="text-white/40">•</span>
-                <span className="font-['Poppins:Regular',sans-serif] text-[14px] md:text-[16px] leading-[1.2] text-white/60">
-                  {model.dimensions}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p className="font-['Inter:Regular',sans-serif] font-normal text-[14px] md:text-[16px]">
-                {model.description}
-              </p>
-            </div>
-
-            {/* Discover Button */}
-            <a 
-              href={`/model/${modelSlug}`}
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'instant' });
-                window.history.pushState({}, '', `/model/${modelSlug}`);
-                window.dispatchEvent(new PopStateEvent('popstate'));
-              }}
-            >
-              <button className="bg-white hover:bg-white/90 text-[#191919] px-6 py-3 md:px-[22px] md:py-[16px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 hover:shadow-lg font-['Poppins:Regular',sans-serif] text-[16px] md:text-[20px]">
-                {model.buttonText || "Discover"}
-              </button>
-            </a>
+          <div className="w-full bg-white text-[#191919] px-5 py-3 rounded-[8px] font-['Poppins:Regular',sans-serif] text-[15px] md:text-[17px] text-center transition-all duration-500 group-hover:shadow-lg">
+            {language === "ro" ? "Descoperă" : "Discover"}
           </div>
         </div>
       </div>
-    );
-  };
+    </div>
+  );
+
+  if (cards.length === 0) return null;
 
   return (
     <section className="bg-[#060606] w-full">
       <div className="flex justify-center px-4 sm:px-6 md:px-8 py-12 md:py-16 lg:py-[77px]">
-        {/* Mobile Slider */}
-        <div className="w-full max-w-[1280px] sm:hidden relative">
-          <div className="overflow-hidden">
+        {isScrollLayout ? (
+          // ── >2 models: horizontal scroll with peek, arrows and dots ──
+          <div className="w-full max-w-[1280px] relative">
             <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              ref={scrollRef}
+              onScroll={updateScrollState}
+              className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-smooth"
             >
-              {models.map((model, index) => (
-                <ModelCard key={index} model={model} index={index} />
+              {cards.map((card) => (
+                <CompactCard key={card.id} card={card} />
+              ))}
+            </div>
+
+            {/* Left arrow */}
+            <button
+              onClick={() => scrollByCards(-1)}
+              className={`hidden sm:flex absolute left-2 top-[220px] md:top-[260px] -translate-y-1/2 items-center justify-center w-12 h-12 rounded-full bg-white/90 hover:bg-white text-black shadow-lg transition-all z-30 ${
+                canScrollLeft ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+              aria-label="Previous models"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            {/* Right arrow — signals hidden cards */}
+            <button
+              onClick={() => scrollByCards(1)}
+              className={`hidden sm:flex absolute right-2 top-[220px] md:top-[260px] -translate-y-1/2 items-center justify-center w-12 h-12 rounded-full bg-white/90 hover:bg-white text-black shadow-lg transition-all z-30 ${
+                canScrollRight ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+              aria-label="Next models"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+
+            {/* Dots */}
+            <div className="flex justify-center items-center gap-2.5 mt-6">
+              {cards.map((card, i) => (
+                <button
+                  key={card.id}
+                  onClick={() => scrollToCard(i)}
+                  aria-label={`Go to ${card.name}`}
+                  className={`rounded-full transition-all duration-300 ${
+                    activeCard === i ? "w-6 h-2 bg-white" : "w-2 h-2 bg-white/30 hover:bg-white/60"
+                  }`}
+                />
               ))}
             </div>
           </div>
-
-          {/* Navigation Arrows - More prominent */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              prevSlide();
-              setIsAutoPlaying(false);
-            }}
-            disabled={currentSlide === 0}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed text-black p-3 rounded-full transition-all z-20 shadow-lg"
-            aria-label="Previous model"
-          >
-            <ChevronLeft className="w-8 h-8" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              nextSlide();
-              setIsAutoPlaying(false);
-            }}
-            disabled={currentSlide === models.length - 1}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed text-black p-3 rounded-full transition-all z-20 shadow-lg"
-            aria-label="Next model"
-          >
-            <ChevronRight className="w-8 h-8" />
-          </button>
-        </div>
-
-        {/* Desktop Side-by-Side */}
-        <div className="hidden sm:flex w-full max-w-[1280px] gap-4 md:gap-5 lg:gap-[20px]">
-          {models.map((model, index) => (
-            <ModelCard key={index} model={model} index={index} />
-          ))}
-        </div>
+        ) : isMobile ? (
+          // ── ≤2 models, mobile slider ──
+          <div className="w-full max-w-[1280px] relative">
+            <div className="overflow-hidden">
+              <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
+                {cards.map((card, index) => (
+                  <BigCard key={card.id} card={card} index={index} />
+                ))}
+              </div>
+            </div>
+            {cards.length > 1 && (
+              <>
+                <button
+                  onClick={() => { prevSlide(); setIsAutoPlaying(false); }}
+                  disabled={currentSlide === 0}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white disabled:opacity-30 text-black p-3 rounded-full transition-all z-20 shadow-lg"
+                  aria-label="Previous model"
+                >
+                  <ChevronLeft className="w-8 h-8" />
+                </button>
+                <button
+                  onClick={() => { nextSlide(); setIsAutoPlaying(false); }}
+                  disabled={currentSlide === cards.length - 1}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white disabled:opacity-30 text-black p-3 rounded-full transition-all z-20 shadow-lg"
+                  aria-label="Next model"
+                >
+                  <ChevronRight className="w-8 h-8" />
+                </button>
+              </>
+            )}
+          </div>
+        ) : (
+          // ── ≤2 models, desktop side-by-side ──
+          <div className="hidden sm:flex w-full max-w-[1280px] gap-4 md:gap-5 lg:gap-[20px]">
+            {cards.map((card, index) => (
+              <BigCard key={card.id} card={card} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

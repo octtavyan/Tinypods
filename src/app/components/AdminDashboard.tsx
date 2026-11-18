@@ -7,6 +7,7 @@ import { API_URL } from "../utils/api-url";
 import { kvGetByPrefix, kvSet, isEdgeFunctionDown } from "../utils/supabase-direct";
 import { AdminNavigation } from "./AdminNavigation";
 import { CacheTestPanel } from "./CacheTestPanel";
+import { ModelsManager } from "./ModelsManager";
 import { toast } from "sonner@2.0.3";
 import { forceClearCache, getAppVersion } from "../utils/cache-version";
 import { forceClearCMSCache } from "../utils/cms-data";
@@ -337,6 +338,9 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
             </table>
           )}
         </div>
+
+        {/* Models Manager — add/edit/reorder/hide models end-to-end */}
+        <ModelsManager onModelsChanged={loadPages} />
 
         {/* Cache Test Panel */}
         <CacheTestPanel />
