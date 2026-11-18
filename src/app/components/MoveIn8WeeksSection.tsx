@@ -71,11 +71,11 @@ const MoveIn8WeeksSectionComponent = () => {
       <div className="flex flex-col items-center">
         <div className="box-border w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-[80px] py-12 md:py-16 lg:py-[100px]">
           {/* Header */}
-          <div className="flex flex-col md:flex-row gap-8 md:gap-[282px] items-start md:items-center mb-12 md:mb-16 lg:mb-[60px]">
-            <h2 className="font-['Poppins:Medium',sans-serif] text-[#14171c] text-[42px] md:text-[57px] lg:text-[77px] leading-tight">
+          <div className="flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-[120px] items-start md:items-center justify-between mb-12 md:mb-16 lg:mb-[60px]">
+            <h2 className="font-['Poppins:Medium',sans-serif] text-[#14171c] text-[42px] md:text-[48px] lg:text-[64px] leading-tight md:flex-1 min-w-0">
               {content.heading}
             </h2>
-            <p className="font-['Poppins:Light',sans-serif] text-[#737579] text-[14px] leading-[23.04px] flex-1 max-w-[480px]">
+            <p className="font-['Poppins:Light',sans-serif] text-[#737579] text-[14px] leading-[23.04px] w-full md:w-[340px] lg:w-[420px] md:shrink-0">
               {content.description}
             </p>
           </div>
