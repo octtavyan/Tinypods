@@ -1070,16 +1070,6 @@ app.put('/pages/:pageId/sections/:sectionName', async (c) => {
       // Return 404 without logging error - sections may not exist yet
       return c.json({ error: "Section not found" }, 404);
     }
-    
-    // Clean up old 'image' fields from Models Section if they exist
-    if (sectionName === "Models Section" || sectionName === "models-section") {
-      if (content.model1?.image) {
-        delete content.model1.image;
-      }
-      if (content.model2?.image) {
-        delete content.model2.image;
-      }
-    }
 
     const updatedSection = {
       ...existingSection,
