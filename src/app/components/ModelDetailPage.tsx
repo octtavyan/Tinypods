@@ -254,8 +254,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     // Only track horizontal swipes (not vertical scrolling)
     if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 10) {
       e.preventDefault();
-      // Dampen the offset for a rubber-band feel
-      setSwipeOffset(dx * 0.4);
+      setSwipeOffset(dx);
     }
   }, []);
 
@@ -349,7 +348,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                   onDoubleClick={() => setShowFullscreenGallery(true)}
                   style={{
                     transform: swipeOffset !== 0 ? `translateX(${swipeOffset}px)` : undefined,
-                    transition: swipeOffset === 0 ? 'transform 0.2s ease-out' : 'none',
+                    transition: swipeOffset === 0 ? 'transform 0.15s ease-out' : 'none',
                   }}
                 />
               ) : (
