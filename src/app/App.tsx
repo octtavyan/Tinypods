@@ -22,6 +22,8 @@ import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
 import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
 import SiteSettingsEditor from "./components/SiteSettingsEditor";
 import { SiteSettingsProvider } from "./contexts/SiteSettingsContext";
+import { PromoModal } from "./components/PromoModal";
+import { ContactFormSwitch } from "./components/ContactFormSwitch";
 
 type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings";
 
@@ -30,6 +32,18 @@ export default function App() {
   const [modelIdFromUrl, setModelIdFromUrl] = useState<string | null>(null);
   const [editingPageId, setEditingPageId] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
+  const [promoConfiguratorOpen, setPromoConfiguratorOpen] = useState(false);
+
+  useEffect(() => {
+    if (view !== "public") return;
+    if (sessionStorage.getItem("promoModalShown") === "1") return;
+    const timer = setTimeout(() => {
+      setPromoOpen(true);
+      sessionStorage.setItem("promoModalShown", "1");
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [view]);
 
   // Wrap setView in startTransition to avoid suspense errors with lazy components
   const changeView = (newView: View) => {
@@ -526,6 +540,18 @@ export default function App() {
               onSignupClick={() => changeView("signup")}
             />
           )}
+          <PromoModal
+            isOpen={promoOpen}
+            onClose={() => setPromoOpen(false)}
+            onPrimary={() => {
+              setPromoOpen(false);
+              setPromoConfiguratorOpen(true);
+            }}
+          />
+          <ContactFormSwitch
+            isOpen={promoConfiguratorOpen}
+            onClose={() => setPromoConfiguratorOpen(false)}
+          />
           <ResourceHints />
         </SiteSettingsProvider>
       </ModelPricesProvider>
