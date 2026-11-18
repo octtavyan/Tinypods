@@ -36,6 +36,8 @@ export function ModelsSection() {
   const [activeCard, setActiveCard] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  // True only when cards overflow the viewport (i.e. some are hidden).
+  const [isOverflowing, setIsOverflowing] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 640);
@@ -89,8 +91,10 @@ export function ModelsSection() {
     const el = scrollRef.current;
     if (!el) return;
     const { scrollLeft, scrollWidth, clientWidth } = el;
+    const overflowing = scrollWidth > clientWidth + 8;
+    setIsOverflowing(overflowing);
     setCanScrollLeft(scrollLeft > 8);
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 8);
+    setCanScrollRight(overflowing && scrollLeft < scrollWidth - clientWidth - 8);
     const firstCard = el.querySelector<HTMLElement>("[data-card]");
     const step = firstCard ? firstCard.offsetWidth + 20 : clientWidth * 0.8;
     setActiveCard(Math.round(scrollLeft / step));
@@ -203,7 +207,9 @@ export function ModelsSection() {
             <div
               ref={scrollRef}
               onScroll={updateScrollState}
-              className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-smooth"
+              className={`flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden scroll-smooth ${
+                isOverflowing ? "justify-start" : "justify-center"
+              }`}
             >
               {cards.map((card) => (
                 <CompactCard key={card.id} card={card} />
@@ -232,19 +238,21 @@ export function ModelsSection() {
               <ChevronRight className="w-6 h-6" />
             </button>
 
-            {/* Dots */}
-            <div className="flex justify-center items-center gap-2.5 mt-6">
-              {cards.map((card, i) => (
-                <button
-                  key={card.id}
-                  onClick={() => scrollToCard(i)}
-                  aria-label={`Go to ${card.name}`}
-                  className={`rounded-full transition-all duration-300 ${
-                    activeCard === i ? "w-6 h-2 bg-white" : "w-2 h-2 bg-white/30 hover:bg-white/60"
-                  }`}
-                />
-              ))}
-            </div>
+            {/* Dots — only when some cards are hidden off-screen */}
+            {isOverflowing && (
+              <div className="flex justify-center items-center gap-2.5 mt-6">
+                {cards.map((card, i) => (
+                  <button
+                    key={card.id}
+                    onClick={() => scrollToCard(i)}
+                    aria-label={`Go to ${card.name}`}
+                    className={`rounded-full transition-all duration-300 ${
+                      activeCard === i ? "w-6 h-2 bg-white" : "w-2 h-2 bg-white/30 hover:bg-white/60"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         ) : isMobile ? (
           // ── ≤2 models, mobile slider ──
