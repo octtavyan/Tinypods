@@ -16,7 +16,7 @@ export function LanguageSwitch() {
     >
       <Globe className="w-4 h-4" />
       <span className="font-['Manrope','Inter',sans-serif] font-medium text-[14px]">
-        <span className="hidden sm:inline">{language === 'en' ? 'Language: ' : 'Limba: '}</span>{language === 'en' ? 'EN' : 'RO'}
+        <span className="hidden sm:inline lg:hidden xl:inline">{language === 'en' ? 'Language: ' : 'Limba: '}</span>{language === 'en' ? 'EN' : 'RO'}
       </span>
     </button>
   );

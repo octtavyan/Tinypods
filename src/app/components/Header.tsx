@@ -5,6 +5,16 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useModels, getModelName } from "../contexts/ModelsContext";
 import { useQuote } from "../contexts/QuoteContext";
+import { MODEL_PROFILES } from "../content/copy";
+import { staticRo } from "../utils/machineTranslate";
+import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
+import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
+
+// Same fallbacks the homepage model cards use when no card image is set in the admin.
+const MENU_FALLBACK_IMAGES: Record<string, string> = {
+  "black-star-detail": defaultModel1Image,
+  "bunky-detail": defaultModel2Image,
+};
 
 interface HeaderProps {
   currentPage?: string;
@@ -23,7 +33,7 @@ header[data-light="true"] .bg-white\\/10,header[data-light="true"] .bg-white\\/5
 header[data-light="true"] .hover\\:bg-white\\/5:hover,header[data-light="true"] .hover\\:bg-white\\/10:hover{background-color:rgba(32,35,33,.07)}
 header[data-light="true"] .border-white\\/10,header[data-light="true"] .border-white\\/20{border-color:rgba(32,35,33,.15)}
 header[data-light="true"] .hover\\:bg-white\\/20:hover{background-color:rgba(32,35,33,.1)}
-header[data-light="true"] [role="menu"]{background-color:rgba(255,255,255,.98);box-shadow:0 20px 40px rgba(32,35,33,.15)}
+header[data-light="true"] .mega-panel{background-color:rgba(255,255,255,.98);border-color:rgba(32,35,33,.12);box-shadow:0 20px 40px rgba(32,35,33,.15)}
 header[data-light="true"] .bg-white.text-\\[\\#202321\\]{background-color:#202321;color:#fff}
 header[data-light="true"] .bg-white.text-\\[\\#202321\\]:hover{background-color:#383c39}
 `;
@@ -127,7 +137,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   return (
     <header data-light={scrolled ? "true" : "false"} className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${scrolled ? "bg-white/90 backdrop-blur-xl shadow-[0_1px_0_rgba(32,35,33,0.08)]" : mobileMenuOpen ? "bg-[#202321]" : "bg-transparent backdrop-blur-sm"}`}>
       <style>{LIGHT_CSS}</style>
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[40px] xl:px-[80px]">
         <div className="flex justify-between items-center py-3">
           {/* Logo */}
           <button
@@ -139,11 +149,11 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-8 [&_a]:whitespace-nowrap [&_button]:whitespace-nowrap" aria-label="Main">
             {/* Models dropdown */}
             <div
               ref={modelsRef}
-              className="relative"
+              className=""
               onMouseEnter={openModels}
               onMouseLeave={scheduleCloseModels}
             >
@@ -167,44 +177,68 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 />
               </button>
 
-              {/* Dropdown panel */}
+              {/* Mega menu panel: wide, centred under the header, one picture card per model */}
               <div
                 role="menu"
-                className={`absolute left-1/2 -translate-x-1/2 top-full mt-2 min-w-[220px] rounded-[12px] border border-white/10 bg-[#0d0d0d]/95 backdrop-blur-md shadow-2xl overflow-hidden transition-all duration-200 origin-top ${
+                aria-label={language === "en" ? "Models" : "Modele"}
+                className={`absolute left-1/2 -translate-x-1/2 top-full w-[min(920px,calc(100vw-48px))] pt-2 transition-all duration-200 origin-top ${
                   modelsOpen
-                    ? "opacity-100 visible translate-y-0 scale-100"
-                    : "opacity-0 invisible -translate-y-1 scale-95 pointer-events-none"
+                    ? "opacity-100 visible translate-y-0"
+                    : "opacity-0 invisible -translate-y-1 pointer-events-none"
                 }`}
               >
-                <div className="py-2">
-                  {enabledModels.length === 0 && (
-                    <div className="px-4 py-3 text-white/40 text-[15px]">
-                      {language === "en" ? "No models yet" : "Niciun model încă"}
+                <div className="mega-panel rounded-[16px] border border-white/10 bg-[#0d0d0d]/95 backdrop-blur-md shadow-2xl overflow-hidden p-5">
+                  {enabledModels.length === 0 ? (
+                    <div className="px-2 py-3 text-white/40 text-[15px]">{language === "en" ? "No models yet" : "Niciun model încă"}</div>
+                  ) : (
+                    <div className={`grid gap-4 ${enabledModels.length >= 3 ? "grid-cols-3" : enabledModels.length === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
+                      {enabledModels.map((m) => {
+                        const active = currentPage === m.slug || currentPage === m.id;
+                        const img = m.cardImageUrl?.trim() || MENU_FALLBACK_IMAGES[m.id] || "";
+                        const layout = MODEL_PROFILES[m.slug]?.layout;
+                        const name = getModelName(m, language);
+                        return (
+                          <button
+                            key={m.id}
+                            role="menuitem"
+                            onClick={() => handleModelClick(m.slug)}
+                            className={`group/card text-left rounded-[12px] overflow-hidden border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] ${
+                              active ? "border-white/40 bg-white/10" : "border-white/10 hover:border-white/30 hover:bg-white/5"
+                            }`}
+                          >
+                            <span className="block aspect-[16/10] w-full overflow-hidden bg-[#2a2d2b]">
+                              {img && (
+                                <img
+                                  src={img}
+                                  alt=""
+                                  loading="lazy"
+                                  decoding="async"
+                                  width={320}
+                                  height={200}
+                                  className="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105 motion-reduce:transition-none"
+                                />
+                              )}
+                            </span>
+                            <span className="block p-3.5">
+                              <span className="block font-['Manrope','Inter',sans-serif] font-semibold text-[18px] text-white">{name}</span>
+                              <span className="block mt-0.5 font-['Inter',sans-serif] text-[13px] text-white/60">
+                                {[m.size?.replace(/\s*external footprint/i, "").replace(/\s*(sqm|mp|m2)\b/i, " m²"), m.dimensions].filter(Boolean).join(" · ")}
+                              </span>
+                              {layout && <span className="block mt-1 font-['Inter',sans-serif] text-[12px] text-white/40">{language === "ro" ? staticRo(layout) ?? layout : layout}</span>}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
                   <button
                     role="menuitem"
                     onClick={() => handleNavigation("models")}
-                    className="w-full text-left px-4 py-2.5 text-[16px] transition-colors text-white/90 hover:bg-white/5 hover:text-white border-b border-white/10 mb-1"
+                    className="mt-4 w-full flex items-center justify-between rounded-[10px] border border-white/10 px-4 py-3 text-white/90 hover:bg-white/5 hover:text-white transition-colors text-[15px] font-['Inter',sans-serif] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
                   >
-                    <span className="font-['Inter',sans-serif] font-normal">{language === "en" ? "All models" : "Toate modelele"}</span>
+                    <span>{language === "en" ? "Compare all models" : "Comparați toate modelele"}</span>
+                    <span aria-hidden>→</span>
                   </button>
-                  {enabledModels.map((m) => {
-                    const active = currentPage === m.slug || currentPage === m.id;
-                    return (
-                      <button
-                        key={m.id}
-                        role="menuitem"
-                        onClick={() => handleModelClick(m.slug)}
-                        className={`w-full text-left px-4 py-2.5 text-[17px] transition-colors flex items-center justify-between gap-3 ${
-                          active ? "bg-white/10 text-white" : "text-white/75 hover:bg-white/5 hover:text-white"
-                        }`}
-                      >
-                        <span className="font-['Inter',sans-serif] font-normal">{getModelName(m, language)}</span>
-                        {m.size && <span className="text-white/40 text-[13px]">{m.size}</span>}
-                      </button>
-                    );
-                  })}
                 </div>
               </div>
             </div>
