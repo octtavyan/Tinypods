@@ -1,3 +1,4 @@
+import { useRo } from "../../utils/autoTranslate";
 import { HOME } from "../../content/copy";
 import { useQuote } from "../../contexts/QuoteContext";
 import { Btn, Eyebrow, H2, P, Reveal, Section, TextLink, display, body } from "./ui";
@@ -5,7 +6,7 @@ import { Btn, Eyebrow, H2, P, Reveal, Section, TextLink, display, body } from ".
 /** Editorial story sections for the homepage, rendered between the models and the existing CMS sections. */
 export function HomeEditorial() {
   const { openQuote } = useQuote();
-  const h = HOME;
+  const h = useRo(HOME);
   return (
     <div className="w-full">
       <Section tone="light" label="Introduction">

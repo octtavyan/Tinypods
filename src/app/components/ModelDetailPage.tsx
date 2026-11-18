@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
+import { ModelMosaic } from "./editorial/ModelMosaic";
 import { ModelEditorial } from "./editorial/ModelEditorial";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -336,127 +337,9 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             </div>
           </div>
 
-          {/* Main Image */}
+          {/* Gallery */}
           <div className="w-full mb-[25px] sm:mb-[35px]">
-            <div
-              className="h-[408px] sm:h-[612px] lg:h-[815px] w-full overflow-hidden rounded-lg relative bg-gray-800 group"
-              onTouchStart={handleMainImageTouchStart}
-              onTouchMove={handleMainImageTouchMove}
-              onTouchEnd={handleMainImageTouchEnd}
-            >
-              {galleryImages.length === 0 ? (
-                <SkeletonImage className="w-full h-full bg-gray-700 rounded-none" />
-              ) : currentImage ? (
-                <img
-                  src={currentImage.url}
-                  alt={content?.name || 'Model'}
-                  className="w-full h-full object-cover cursor-pointer select-none"
-                  loading="eager"
-                  draggable={false}
-                  onDoubleClick={() => setShowFullscreenGallery(true)}
-                  style={{
-                    transform: swipeOffset !== 0 ? `translateX(${swipeOffset}px)` : undefined,
-                    transition: 'none',
-                  }}
-                />
-              ) : (
-                <div className="w-full h-full bg-gray-800 flex items-center justify-center text-white">
-                  <p>Image unavailable</p>
-                </div>
-              )}
-              
-              {/* Navigation Arrows - Only show if there are multiple images */}
-              {galleryImages.length > 1 && (
-                <>
-                  {/* Left Arrow - Always visible */}
-                  <button
-                    onClick={handlePreviousImage}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110"
-                    aria-label="Previous image"
-                  >
-                    <ChevronLeft className="w-6 h-6 text-white" />
-                  </button>
-
-                  {/* Right Arrow - Always visible */}
-                  <button
-                    onClick={handleNextImage}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110"
-                    aria-label="Next image"
-                  >
-                    <ChevronRight className="w-6 h-6 text-white" />
-                  </button>
-
-                  {/* Image Counter */}
-                  <div className="absolute bottom-4 right-4 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm text-white text-sm font-['Poppins:Regular',sans-serif]">
-                    {currentImageIndex + 1} / {galleryImages.length}
-                  </div>
-                </>
-              )}
-
-              {/* Expand / Fullscreen Button - always visible */}
-              {galleryImages.length > 0 && (
-                <button
-                  onClick={() => setShowFullscreenGallery(true)}
-                  className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110"
-                  aria-label="Open fullscreen gallery"
-                >
-                  <Expand className="w-5 h-5 text-white" />
-                </button>
-              )}
-            </div>
-
-            {/* Gallery Thumbnails */}
-            {galleryImages.length > 1 && (
-              <div className="relative mt-4">
-                <div 
-                  id="thumbnail-scroll"
-                  className="flex gap-[5px] overflow-x-auto pb-2 scroll-smooth"
-                  style={{
-                    scrollbarWidth: 'thin',
-                    scrollbarColor: '#666 transparent'
-                  }}
-                >
-                  <style>
-                    {`
-                      #thumbnail-scroll::-webkit-scrollbar {
-                        height: 4px;
-                      }
-                      #thumbnail-scroll::-webkit-scrollbar-track {
-                        background: transparent;
-                      }
-                      #thumbnail-scroll::-webkit-scrollbar-thumb {
-                        background: #666;
-                        border-radius: 2px;
-                      }
-                      #thumbnail-scroll::-webkit-scrollbar-thumb:hover {
-                        background: #888;
-                      }
-                    `}
-                  </style>
-                  {galleryImages.map((image, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleThumbnailClick(index)}
-                      className={`flex-shrink-0 h-[100px] sm:h-[151px] w-[140px] sm:w-[213px] rounded overflow-hidden transition-all ${
-                        currentImageIndex === index
-                          ? "ring-4 ring-white scale-105"
-                          : "opacity-60 hover:opacity-100"
-                      }`}
-                    >
-                      <ImageWithFallback
-                        src={image.url}
-                        alt={`${content.name} ${index + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-                {/* Swipe hint */}
-                <p className="text-center text-[#9d9d9d] font-['Poppins:Regular',sans-serif] text-[13px] mt-3">
-                  {language === 'ro' ? '← Glisează pentru mai multe imagini →' : '← Swipe for more images →'}
-                </p>
-              </div>
-            )}
+            <ModelMosaic images={galleryImages} alt={content.name} />
           </div>
 
           {/* Configure Yours CTA Button */}

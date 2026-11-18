@@ -1,3 +1,5 @@
+import { useRo } from "../../utils/autoTranslate";
+import { UI } from "../../content/copy";
 import { Header } from "../Header";
 import { Footer } from "../Footer";
 import { HOW_IT_WORKS } from "../../content/copy";
@@ -6,14 +8,16 @@ import { Btn, Eyebrow, H2, P, Reveal, Section, display } from "./ui";
 
 export function HowItWorksPage() {
   const { openQuote } = useQuote();
-  const h = HOW_IT_WORKS;
+  const T = useRo({ h: HOW_IT_WORKS, ui: UI });
+  const h = T.h;
+  const ui = T.ui;
   return (
     <div className="min-h-screen bg-[#F5F4EF]">
       <Header currentPage="how-it-works" />
       <main>
         <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-            <Eyebrow light>How it works</Eyebrow>
+            <Eyebrow light>{ui.howItWorks}</Eyebrow>
             <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{h.headline}</h1>
             <P light className="mt-8 max-w-2xl">{h.intro}</P>
           </div>
@@ -35,8 +39,8 @@ export function HowItWorksPage() {
           <Reveal className="max-w-3xl">
             <H2 light>{h.cta}</H2>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Btn variant="light" onClick={() => openQuote()}>Request a quote</Btn>
-              <Btn variant="ghost-light" href="/models">Explore the models</Btn>
+              <Btn variant="light" onClick={() => openQuote()}>{ui.requestQuote}</Btn>
+              <Btn variant="ghost-light" href="/models">{ui.exploreModels}</Btn>
             </div>
           </Reveal>
         </Section>

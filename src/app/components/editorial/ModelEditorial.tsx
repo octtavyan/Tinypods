@@ -1,6 +1,8 @@
 import { Check } from "lucide-react";
 import { MODEL_PROFILES, SHARED_TECHNICAL, genericProfile, fill } from "../../content/copy";
 import { useQuote } from "../../contexts/QuoteContext";
+import { useRo, deepMap } from "../../utils/autoTranslate";
+import { UI } from "../../content/copy";
 import { Accordion, Btn, Eyebrow, H2, P, Reveal, Section, formatArea, display, body } from "./ui";
 
 interface Props { slug: string; name: string; size?: string; dimensions?: string; description?: string }
@@ -12,9 +14,11 @@ export function profileFor(slug: string, description = "") {
 /** Editorial content sections shown on every model page (copy lives in content/copy.ts). */
 export function ModelEditorial({ slug, name, size, dimensions, description }: Props) {
   const { openQuote } = useQuote();
-  const p = profileFor(slug, description);
   const area = formatArea(size);
-  const f = (t: string) => fill(t, { name, area });
+  const T = useRo({ p: deepMap(profileFor(slug, description), (t) => fill(t, { name, area })), shared: SHARED_TECHNICAL, ui: UI });
+  const p = T.p;
+  const ui = T.ui;
+  const f = (t: string) => t;
 
   return (
     <div className="w-full">
@@ -29,7 +33,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
             {p.heroDescription.map((t, i) => <P key={`h${i}`}>{f(t)}</P>)}
             {p.overview.map((t, i) => <P key={i}>{f(t)}</P>)}
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-[#202321]/12">
-              {[["Floor area", area], ["Dimensions", dimensions], ["Intended use", p.intendedUse], ["Capacity", p.capacity]]
+              {[[ui.floorArea, area], [ui.dimensions, dimensions], [ui.intendedUse, p.intendedUse], [ui.capacity, p.capacity]]
                 .filter(([, v]) => v)
                 .map(([k, v]) => (
                   <div key={k}>
@@ -44,7 +48,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
 
       {p.bestUses.length > 0 && (
         <Section tone="white" label="Best uses">
-          <Reveal><Eyebrow>Ways to use it</Eyebrow></Reveal>
+          <Reveal><Eyebrow>{ui.waysToUse}</Eyebrow></Reveal>
           <div className="grid md:grid-cols-3 gap-px bg-[#202321]/10 border border-[#202321]/10">
             {p.bestUses.map((u, i) => (
               <Reveal key={u.title} delay={i * 80} className="bg-white p-8 lg:p-10">
@@ -60,7 +64,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
       <Section tone="light" label="Space planning">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
           <Reveal>
-            <Eyebrow>Space planning</Eyebrow>
+            <Eyebrow>{ui.spacePlanning}</Eyebrow>
             <H2>{f(p.spaceHeadline)}</H2>
           </Reveal>
           <Reveal delay={100} className="space-y-5">
@@ -73,20 +77,20 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
       <Section tone="dark" label="Construction">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <Eyebrow light>Construction and comfort</Eyebrow>
+            <Eyebrow light>{ui.constructionComfort}</Eyebrow>
             <H2 light>{f(p.constructionHeadline)}</H2>
             {p.construction.map((t, i) => <P key={i} light className="mt-6">{f(t)}</P>)}
           </Reveal>
           <Reveal className="lg:col-span-7" delay={100}>
             <ul className="divide-y divide-white/15 border-y border-white/15">
-              {SHARED_TECHNICAL.map((t) => (
+              {T.shared.map((t) => (
                 <li key={t} className={`${body} flex gap-4 py-4 text-[15px] text-white/80`}>
                   <Check className="w-5 h-5 shrink-0 text-[#A8B2A0] mt-0.5" aria-hidden />{t}
                 </li>
               ))}
             </ul>
-            <p className={`${body} mt-4 text-[13px] text-white/50`}>Insulation values are material properties, not a whole-building energy rating.</p>
-            <div className="mt-6"><Btn variant="ghost-light" href="/construction">Construction and materials</Btn></div>
+            <p className={`${body} mt-4 text-[13px] text-white/50`}>{ui.insulationNote}</p>
+            <div className="mt-6"><Btn variant="ghost-light" href="/construction">{ui.constructionLink}</Btn></div>
           </Reveal>
         </div>
       </Section>
@@ -94,7 +98,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
       <Section tone="white" label="Configuration">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
           <Reveal>
-            <Eyebrow>Configuration</Eyebrow>
+            <Eyebrow>{ui.configuration}</Eyebrow>
             <H2>{f(p.configHeadline)}</H2>
             <P className="mt-6">{f(p.configText)}</P>
           </Reveal>
@@ -110,7 +114,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
 
       <Section tone="light" label={`${name} FAQ`}>
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-          <Reveal className="lg:col-span-4"><Eyebrow>Questions</Eyebrow><H2>About {name}</H2></Reveal>
+          <Reveal className="lg:col-span-4"><Eyebrow>{ui.questions}</Eyebrow><H2>{ui.about} {name}</H2></Reveal>
           <Reveal className="lg:col-span-8" delay={100}>
             <Accordion items={p.faqs.map((q) => ({ q: f(q.q), a: f(q.a) }))} />
           </Reveal>
@@ -123,7 +127,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
           <P className="mt-5">{f(p.finalBody)}</P>
           <div className="mt-8 flex flex-wrap gap-3">
             <Btn onClick={() => openQuote(name)}>{f(p.quoteLabel)}</Btn>
-            <Btn variant="secondary" href="/models">Compare all models</Btn>
+            <Btn variant="secondary" href="/models">{ui.compareAll}</Btn>
           </div>
         </Reveal>
       </Section>

@@ -448,3 +448,16 @@ export function fill(text: string, vars: { name: string; area?: string }): strin
     .replace(/\{name\}/g, vars.name)
     .replace(/\{area\}/g, area || "compact");
 }
+
+/** Interface strings used by the redesigned pages (translated automatically for RO). */
+export const UI = {
+  floorArea: "Floor area", dimensions: "Dimensions", intendedUse: "Intended use", capacity: "Capacity",
+  waysToUse: "Ways to use it", spacePlanning: "Space planning", constructionComfort: "Construction and comfort",
+  insulationNote: "Insulation values are material properties, not a whole-building energy rating.",
+  constructionLink: "Construction and materials", configuration: "Configuration", questions: "Questions",
+  about: "About", compareAll: "Compare all models", explore: "Explore", quote: "Quote", models: "Models",
+  compareRange: "Compare the range", bestFor: "Best for", confirmedInQuote: "Confirmed in quotation",
+  gallery: "Gallery", photos: "photos", viewAll: "View all photos", noPhotos: "Photos coming soon",
+  howItWorks: "How it works", requestQuote: "Request a quote", exploreModels: "Explore the models",
+  sectionsNav: "Sections", feature: "Feature", floorPlan: "Floor plan", photoOf: "Photo",
+};

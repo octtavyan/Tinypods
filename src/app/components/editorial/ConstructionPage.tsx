@@ -1,3 +1,5 @@
+import { useRo } from "../../utils/autoTranslate";
+import { UI } from "../../content/copy";
 import { Header } from "../Header";
 import { Footer } from "../Footer";
 import { CONSTRUCTION } from "../../content/copy";
@@ -6,7 +8,9 @@ import { Btn, Eyebrow, H2, P, Reveal, Section, display, body } from "./ui";
 
 export function ConstructionPage() {
   const { openQuote } = useQuote();
-  const c = CONSTRUCTION;
+  const T = useRo({ c: CONSTRUCTION, ui: UI });
+  const c = T.c;
+  const ui = T.ui;
   return (
     <div className="min-h-screen bg-[#F5F4EF]">
       <Header currentPage="construction" />
@@ -16,7 +20,7 @@ export function ConstructionPage() {
             <Eyebrow light>{c.eyebrow}</Eyebrow>
             <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{c.headline}</h1>
             <div className="mt-8 max-w-2xl space-y-4">{c.intro.map((t, i) => <P key={i} light>{t}</P>)}</div>
-            <nav aria-label="Sections" className="mt-12 flex flex-wrap gap-2">
+            <nav aria-label={ui.sectionsNav} className="mt-12 flex flex-wrap gap-2">
               {c.sections.map((s) => (
                 <a key={s.id} href={`#${s.id}`} className={`${body} px-4 py-2 rounded-full border border-white/30 text-white/80 text-[14px] hover:bg-white/10 hover:text-white transition-colors`}>{s.label}</a>
               ))}
