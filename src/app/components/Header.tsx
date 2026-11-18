@@ -108,7 +108,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className={`relative font-['Inter:Regular',sans-serif] text-[17px] hover:text-white transition-colors pb-1 ${
+                className={`relative font-['Inter:Regular',sans-serif] text-[19px] hover:text-white transition-colors pb-1 ${
                   currentPage === item.id ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/70"
                 } group`}
               >
