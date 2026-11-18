@@ -97,26 +97,50 @@ export function PromoModal({ isOpen, onClose, onPrimary }: PromoModalProps) {
           {t.body && (
             <p
               style={{ fontSize: "clamp(13.5px, 3.2vw, 15px)", lineHeight: 1.55 }}
-              className="mt-3 sm:mt-5 text-black/70"
+              className="mt-3 sm:mt-4 text-black/70"
             >
               {t.body}
             </p>
           )}
 
-          <div className="w-full mt-5 sm:mt-7 flex flex-col gap-2.5 sm:gap-3">
+          {(promo?.imageOneUrl || promo?.imageTwoUrl) && (
+            <div className="w-full mt-4 sm:mt-5 grid grid-cols-2 gap-2.5 sm:gap-3">
+              {[promo?.imageOneUrl, promo?.imageTwoUrl].map((url, i) =>
+                url ? (
+                  <div
+                    key={i}
+                    className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#f1f1f0] select-none"
+                  >
+                    <img
+                      src={url}
+                      alt=""
+                      aria-hidden="true"
+                      draggable={false}
+                      loading="lazy"
+                      className="w-full h-full object-cover pointer-events-none"
+                    />
+                  </div>
+                ) : (
+                  <div key={i} />
+                )
+              )}
+            </div>
+          )}
+
+          <div className="w-full mt-4 sm:mt-5 flex flex-col gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={onPrimary}
-              style={{ fontWeight: 700 }}
-              className="w-full min-h-[50px] sm:min-h-[54px] rounded-[12px] bg-[#2f8f6f] hover:bg-[#267559] text-white transition-colors px-5"
+              style={{ fontWeight: 700, fontSize: "clamp(13px, 3vw, 14px)" }}
+              className="w-full min-h-[42px] sm:min-h-[44px] rounded-[10px] bg-[#2f8f6f] hover:bg-[#267559] text-white transition-colors px-5"
             >
               {t.primary}
             </button>
             <button
               type="button"
               onClick={onClose}
-              style={{ fontWeight: 500 }}
-              className="w-full min-h-[50px] sm:min-h-[54px] rounded-[12px] bg-[#f1f1f0] hover:bg-[#e6e6e4] text-black/80 transition-colors px-5"
+              style={{ fontWeight: 500, fontSize: "clamp(13px, 3vw, 14px)" }}
+              className="w-full min-h-[42px] sm:min-h-[44px] rounded-[10px] bg-[#f1f1f0] hover:bg-[#e6e6e4] text-black/80 transition-colors px-5"
             >
               {t.secondary}
             </button>

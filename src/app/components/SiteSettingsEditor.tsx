@@ -10,6 +10,7 @@ import { kvSet, kvGet, kvGetByPrefix, isEdgeFunctionDown } from "../utils/supaba
 import { API_URL } from "../utils/api-url";
 import { projectId } from "../utils/supabase/info";
 import { replaceSupabaseUrls, extractPublicId } from "../utils/cloudinary";
+import { getSection, getLocalizedContent } from "../utils/cms-data";
 
 interface SiteSettingsEditorProps {
   onBack: () => void;
@@ -556,6 +557,7 @@ export default function SiteSettingsEditor({
                                 </div>
                               ))}
                               </div>
+                              <PromoImagePicker promo={p} updatePromo={updatePromo} />
                               <PromoPreviewCard promo={p} />
                             </div>
                           )}
@@ -1355,6 +1357,178 @@ function CloudinaryCDNSection({
   );
 }
 
+// ──────────────────────────────────────────────────────────────────────────────
+// Promo image picker — choose two stock-model images from BlackStar / Bunkie galleries
+// ──────────────────────────────────────────────────────────────────────────────
+
+interface GalleryImage {
+  id: string;
+  url: string;
+}
+
+const MODEL_GALLERIES = [
+  { key: "black-star", label: "BlackStar", pageId: "black-star-detail" },
+  { key: "bunky", label: "Bunkie", pageId: "bunky-detail" },
+] as const;
+
+function PromoImagePicker({
+  promo,
+  updatePromo,
+}: {
+  promo: PromoItem;
+  updatePromo: (id: string, patch: Partial<PromoItem>) => void;
+}) {
+  const [activeModel, setActiveModel] = useState<string>(MODEL_GALLERIES[0].key);
+  const [galleries, setGalleries] = useState<Record<string, GalleryImage[]>>({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      setLoading(true);
+      const result: Record<string, GalleryImage[]> = {};
+      for (const m of MODEL_GALLERIES) {
+        try {
+          const section = await getSection(m.pageId, "Model Details");
+          // Pull gallery images regardless of language (URLs are language-agnostic)
+          const en = getLocalizedContent(section, "en");
+          const imgs: any[] = en?.galleryImages || [];
+          result[m.key] = imgs
+            .filter((x) => x && x.url)
+            .map((x, i) => ({ id: x.id || `${m.key}-${i}`, url: x.url }));
+        } catch {
+          result[m.key] = [];
+        }
+      }
+      if (mounted) {
+        setGalleries(result);
+        setLoading(false);
+      }
+    };
+    load();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const assign = (slot: 1 | 2, url: string) => {
+    updatePromo(promo.id, slot === 1 ? { imageOneUrl: url } : { imageTwoUrl: url });
+  };
+
+  const images = galleries[activeModel] || [];
+
+  return (
+    <div className="mt-4 pt-4 border-t border-[#2a3142] space-y-3">
+      <div>
+        <p className="text-white/80 text-xs uppercase tracking-wider">Modal Images (optional)</p>
+        <p className="text-white/40 text-[11px] mt-0.5">
+          Pick up to two stock-model photos to show side-by-side in the popup. Display only — no links.
+        </p>
+      </div>
+
+      {/* Selected slots */}
+      <div className="grid grid-cols-2 gap-3">
+        {([1, 2] as const).map((slot) => {
+          const url = slot === 1 ? promo.imageOneUrl : promo.imageTwoUrl;
+          return (
+            <div key={slot} className="space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-white/50 uppercase tracking-wider">Image {slot}</span>
+                {url && (
+                  <button
+                    type="button"
+                    onClick={() => assign(slot, "")}
+                    className="text-[10px] text-red-400 hover:text-red-300"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <div className="aspect-[4/3] rounded-lg overflow-hidden bg-[#0f1421] border border-[#2a3142] flex items-center justify-center">
+                {url ? (
+                  <img src={url} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <span className="text-white/25 text-[11px]">Empty</span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Model tabs */}
+      <div className="flex gap-2">
+        {MODEL_GALLERIES.map((m) => (
+          <button
+            key={m.key}
+            type="button"
+            onClick={() => setActiveModel(m.key)}
+            className={`px-3 py-1.5 rounded-md text-xs transition-colors ${
+              activeModel === m.key
+                ? "bg-[#4f46e5] text-white"
+                : "bg-[#0f1421] text-white/50 hover:text-white border border-[#2a3142]"
+            }`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Gallery grid */}
+      {loading ? (
+        <div className="flex items-center gap-2 text-white/40 text-xs py-4">
+          <Loader2 className="w-4 h-4 animate-spin" /> Loading galleries…
+        </div>
+      ) : images.length === 0 ? (
+        <p className="text-white/40 text-xs py-4">No images found in this gallery.</p>
+      ) : (
+        <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 max-h-56 overflow-y-auto p-1">
+          {images.map((img) => {
+            const inSlot1 = promo.imageOneUrl === img.url;
+            const inSlot2 = promo.imageTwoUrl === img.url;
+            return (
+              <div
+                key={img.id}
+                className={`relative group rounded-md overflow-hidden border ${
+                  inSlot1 || inSlot2 ? "border-[#4f46e5]" : "border-[#2a3142]"
+                }`}
+              >
+                <div className="aspect-square bg-[#0f1421]">
+                  <img src={img.url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                {(inSlot1 || inSlot2) && (
+                  <span className="absolute top-1 left-1 text-[9px] bg-[#4f46e5] text-white rounded px-1 py-0.5">
+                    {inSlot1 ? "1" : "2"}
+                  </span>
+                )}
+                {/* Hover assign buttons */}
+                <div className="absolute inset-x-0 bottom-0 flex opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button
+                    type="button"
+                    onClick={() => assign(1, img.url)}
+                    className="flex-1 bg-black/70 hover:bg-[#4f46e5] text-white text-[10px] py-1"
+                    title="Set as Image 1"
+                  >
+                    1
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => assign(2, img.url)}
+                    className="flex-1 bg-black/70 hover:bg-[#4f46e5] text-white text-[10px] py-1 border-l border-white/10"
+                    title="Set as Image 2"
+                  >
+                    2
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PromoPreviewCard({ promo }: { promo: PromoItem }) {
   const [lang, setLang] = useState<'en' | 'ro'>('en');
   const ro = lang === 'ro';
@@ -1413,16 +1587,29 @@ function PromoPreviewCard({ promo }: { promo: PromoItem }) {
                 {body}
               </p>
             )}
+            {(promo.imageOneUrl || promo.imageTwoUrl) && (
+              <div className="w-full mt-3 grid grid-cols-2 gap-2">
+                {[promo.imageOneUrl, promo.imageTwoUrl].map((url, i) =>
+                  url ? (
+                    <div key={i} className="aspect-[4/3] overflow-hidden rounded-[10px] bg-[#f1f1f0]">
+                      <img src={url} alt="" className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div key={i} />
+                  )
+                )}
+              </div>
+            )}
             <div className="w-full mt-4 flex flex-col gap-2">
               <div
                 className="w-full rounded-[10px] bg-[#2f8f6f] text-white text-center"
-                style={{ fontSize: 13, fontWeight: 700, padding: '12px 16px' }}
+                style={{ fontSize: 13, fontWeight: 700, padding: '9px 16px' }}
               >
                 {primary || 'Primary Button'}
               </div>
               <div
                 className="w-full rounded-[10px] bg-[#f1f1f0] text-black/80 text-center"
-                style={{ fontSize: 13, padding: '12px 16px' }}
+                style={{ fontSize: 13, padding: '9px 16px' }}
               >
                 {secondary || 'Secondary Button'}
               </div>

@@ -20,6 +20,9 @@ export interface PromoItem {
   secondaryRo: string;
   footerEn: string;
   footerRo: string;
+  // Optional stock-model images shown side-by-side in the modal (display only).
+  imageOneUrl?: string;
+  imageTwoUrl?: string;
 }
 
 export interface SiteSettings {
@@ -117,6 +120,8 @@ export function makeEmptyPromo(): PromoItem {
     secondaryRo: "Nu, mulțumesc",
     footerEn: "",
     footerRo: "",
+    imageOneUrl: "",
+    imageTwoUrl: "",
   };
 }
 
@@ -143,6 +148,8 @@ export function promoFromLegacy(s: SiteSettings): PromoItem {
     secondaryRo: s.promoSecondaryRo,
     footerEn: s.promoFooterEn,
     footerRo: s.promoFooterRo,
+    imageOneUrl: "",
+    imageTwoUrl: "",
   };
 }
 
