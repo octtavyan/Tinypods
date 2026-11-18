@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { ChevronLeft, ChevronRight, Check, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ContactModal } from "./ContactModal";
@@ -9,6 +9,7 @@ import svgPaths from "../imports/svg-8jsx2fn4su";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Skeleton, SkeletonText, SkeletonHeading, SkeletonImage } from "./ui/skeleton";
+import { FullscreenGallery } from "./FullscreenGallery";
 
 interface MediaItem {
   id: string;
@@ -51,6 +52,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const [showContactModal, setShowContactModal] = useState(false);
   // Removed isLoading state - content displays immediately as it loads
   const [showConfigButton, setShowConfigButton] = useState(false);
+  const [showFullscreenGallery, setShowFullscreenGallery] = useState(false);
   
   // Determine which menu item should be highlighted based on modelId
   // modelId can be "black-star-detail", "black-star", "blackstar", "bunky-detail", "bunky", "bunkie"
@@ -274,7 +276,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
           {/* Main Image */}
           <div className="w-full mb-[25px] sm:mb-[35px]">
-            <div className="h-[340px] sm:h-[510px] lg:h-[679px] w-full overflow-hidden rounded-lg relative bg-gray-800 group">
+            <div className="h-[408px] sm:h-[612px] lg:h-[815px] w-full overflow-hidden rounded-lg relative bg-gray-800 group">
               {galleryImages.length === 0 ? (
                 <SkeletonImage className="w-full h-full bg-gray-700 rounded-none" />
               ) : currentImage ? (
@@ -316,6 +318,17 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                     {currentImageIndex + 1} / {galleryImages.length}
                   </div>
                 </>
+              )}
+
+              {/* Expand / Fullscreen Button */}
+              {galleryImages.length > 0 && (
+                <button
+                  onClick={() => setShowFullscreenGallery(true)}
+                  className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110 opacity-0 group-hover:opacity-100"
+                  aria-label="Open fullscreen gallery"
+                >
+                  <Expand className="w-5 h-5 text-white" />
+                </button>
               )}
             </div>
 
@@ -579,6 +592,14 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         onClose={() => setShowContactModal(false)}
         preselectedModel={content?.name || 'Bunky'}
         preselectedConfig={undefined}
+      />
+
+      {/* Fullscreen Gallery Lightbox */}
+      <FullscreenGallery
+        images={galleryImages}
+        initialIndex={currentImageIndex}
+        isOpen={showFullscreenGallery}
+        onClose={() => setShowFullscreenGallery(false)}
       />
     </div>
   );
