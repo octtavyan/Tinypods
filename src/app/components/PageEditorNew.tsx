@@ -71,7 +71,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
       const effective = modelEntry.cardImageUrl || BUILTIN_CARD_IMAGES[modelEntry.id] || "";
       setCardImageMedia(
         effective
-          ? [{ id: "card-image", url: effective, filename: "card-image", type: "image" }]
+          ? [{ id: "card-image", url: effective, filename: "card-image", type: "image/*" }]
           : []
       );
     } else {
