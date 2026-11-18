@@ -83,18 +83,46 @@ export async function notifyLeadWhatsApp(
     `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(number)}` +
     `&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(apiKey)}`;
 
-  try {
-    console.log("[WhatsApp] Sending lead notification to", number);
-    const resp = await fetch(url, { method: "GET" });
-    const body = await resp.text();
-    if (!resp.ok) {
-      console.error("[WhatsApp] CallMeBot error:", resp.status, body);
-      return { sent: false, error: `CallMeBot ${resp.status}: ${body}` };
+  // CallMeBot's free tier rate-limits (~1 msg/min) and answers bursts with a
+  // 503 "Too many requests". Retry a few times with growing backoff so a lead
+  // notification isn't lost just because two arrived close together.
+  const MAX_ATTEMPTS = 3;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  let lastError = "";
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      console.log(`[WhatsApp] Sending lead notification to ${number} (attempt ${attempt}/${MAX_ATTEMPTS})`);
+      const resp = await fetch(url, { method: "GET" });
+      const body = await resp.text();
+
+      // CallMeBot returns 503 for rate limiting and sometimes wraps a queued/
+      // throttled response in a 200 body containing "Too many requests".
+      const rateLimited = resp.status === 503 || resp.status === 429 || /too many requests/i.test(body);
+
+      if (resp.ok && !rateLimited) {
+        console.log("[WhatsApp] Notification sent:", body.slice(0, 200));
+        return { sent: true };
+      }
+
+      lastError = `CallMeBot ${resp.status}: ${body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180)}`;
+      console.error(`[WhatsApp] ${rateLimited ? "Rate limited" : "Error"} (attempt ${attempt}):`, lastError);
+
+      if (rateLimited && attempt < MAX_ATTEMPTS) {
+        await sleep(attempt * 8000); // 8s, then 16s — CallMeBot needs ~1 min spacing
+        continue;
+      }
+      return { sent: false, error: lastError };
+    } catch (err: any) {
+      lastError = err?.message || String(err);
+      console.error(`[WhatsApp] Request failed (attempt ${attempt}):`, lastError);
+      if (attempt < MAX_ATTEMPTS) {
+        await sleep(attempt * 3000);
+        continue;
+      }
+      return { sent: false, error: lastError };
     }
-    console.log("[WhatsApp] Notification sent:", body.slice(0, 200));
-    return { sent: true };
-  } catch (err: any) {
-    console.error("[WhatsApp] Request failed:", err?.message || String(err));
-    return { sent: false, error: err?.message || String(err) };
   }
+
+  return { sent: false, error: lastError || "unknown error" };
 }
