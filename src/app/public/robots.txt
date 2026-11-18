@@ -25,3 +25,6 @@ User-agent: Bingbot
 Allow: /
 Disallow: /admin
 Disallow: /test-connection
+
+# AI / LLM summary
+# https://www.tinypods.ro/llms.txt

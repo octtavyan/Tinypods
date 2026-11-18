@@ -81,21 +81,21 @@ export default function App() {
 
     const seoMap: Record<string, { title: string; description: string; keywords?: string }> = {
       public: {
-        title: 'TINYPODS - Premium Modular Tiny Homes in Romania | Transportable Passive Houses',
-        description: 'TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, triple-glazed windows, and passive house standards. Ready to move in within 8 weeks. Transportable to your location. Blackstar & Bunkie models available.',
+        title: 'TINYPODS - Premium Modular Tiny Homes in Romania | Transportable Prefabricated Pods',
+        description: 'TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, high-performance insulated windows and efficient systems. Ready to move in within 8 weeks. Transportable to your location. Bunkie 19.2 m² and Blackstar 24 m² models available.',
       },
       modelDetail: {
         title: modelIdFromUrl?.includes('black') 
-          ? 'TINYPODS Blackstar - Premium Modular Tiny Home | Specifications & Gallery'
+          ? 'Blackstar 24 m² Loft Tiny House | TinyPods Romania | Specifications & Gallery'
           : modelIdFromUrl?.includes('bunk')
-          ? 'TINYPODS Bunkie - Compact Modular Tiny Home | Specifications & Gallery'
+          ? 'Bunkie 19.2 m² Modular Guest House & Garden Office | TinyPods | Specifications & Gallery'
           : 'TINYPODS Model Details - Modular Tiny Home Specifications & Features',
         description: modelIdFromUrl?.includes('black')
-          ? 'Explore the TINYPODS Blackstar modular tiny home. Premium insulation, triple-glazed windows, passive house standards. View gallery, floor plans, and request a quote. Transportable to your location.'
+          ? 'Explore the TINYPODS Blackstar modular tiny home. Closed-cell insulation, insulated Salamander windows, kitchen and bathroom. View gallery, floor plans, and request a quote. Transportable to your location.'
           : modelIdFromUrl?.includes('bunk')
           ? 'Discover the TINYPODS Bunkie compact modular tiny home. Energy-efficient, modern design with premium insulation. View gallery, specs, and get pricing. Delivered ready to move in.'
           : 'Explore TINYPODS modular tiny home specifications, floor plans, and features. High-performance insulation, energy-efficient windows, turnkey delivery.',
-        keywords: 'TINYPODS, modular tiny home, passive house, floor plan, specifications, gallery, transportable home, Romania',
+        keywords: 'TINYPODS, modular tiny home, floor plan, specifications, gallery, transportable home, Romania',
       },
       contact: {
         title: 'Contact TINYPODS - Get a Free Quote for Your Modular Tiny Home',
@@ -109,8 +109,8 @@ export default function App() {
       },
       about: {
         title: 'About TINYPODS - Romanian Modular Tiny Home Builder',
-        description: 'TINYPODS is a Romanian modular tiny home builder specializing in premium passive houses with exceptional insulation, energy efficiency, and modern design. Delivered ready to move in.',
-        keywords: 'about TINYPODS, Romanian home builder, modular construction, passive house builder, eco-friendly homes',
+        description: 'TINYPODS is a Romanian modular tiny home builder specializing in prefabricated compact homes with exceptional insulation, energy efficiency, and modern design. Delivered ready to move in.',
+        keywords: 'about TINYPODS, Romanian home builder, modular construction, eco-friendly homes',
       },
       terms: {
         title: 'Terms & Conditions - TINYPODS Modular Homes',

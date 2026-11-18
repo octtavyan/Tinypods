@@ -277,8 +277,8 @@ function Frame40() {
     <div className="content-stretch flex flex-col gap-[24px] items-center justify-end relative shrink-0 w-full">
       <div className="font-['Inter:Bold',sans-serif] font-bold leading-[1.41] not-italic relative shrink-0 text-[0px] text-center text-white w-full">
         <p className="mb-0">
-          <span className="text-[20px]">{`32 sqm - `}</span>
-          <span className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[16px]">3.2m by 10m by 3.2m in height</span>
+          <span className="text-[20px]">{`24 m² external footprint - `}</span>
+          <span className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[16px]">3.2 × 7.5 m</span>
         </p>
         <p className="font-['Inter:Regular',sans-serif] font-normal text-[16px]">specifically build for your Garden Office/Air Bnb/Tiny Living</p>
       </div>
@@ -491,8 +491,8 @@ function Frame41() {
     <div className="content-stretch flex flex-col gap-[24px] items-center justify-end relative shrink-0 w-full">
       <div className="font-['Inter:Bold',sans-serif] font-bold leading-[1.41] not-italic relative shrink-0 text-[0px] text-center text-white w-full">
         <p className="mb-0">
-          <span className="text-[20px]">{`18 sqm - `}</span>
-          <span className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[16px]">3.2m by 5m by 3.2m in height</span>
+          <span className="text-[20px]">{`19.2 m² external footprint - `}</span>
+          <span className="font-['Inter:Regular',sans-serif] font-normal not-italic text-[16px]">3.2 × 6 m</span>
         </p>
         <p className="font-['Inter:Regular',sans-serif] font-normal text-[16px]">specifically build for your Garden Office/Air Bnb/Tiny Living</p>
       </div>
@@ -651,7 +651,7 @@ function Frame54() {
         <p className="mb-0">{`Radical `}</p>
         <p>efficiency</p>
       </div>
-      <p className="basis-0 font-['Poppins:Light',sans-serif] grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#9d9d9d] text-[14px]">Your comfort is guaranteed by using insulating close cell foam with a coefficient of 0.021W/(m.K)0.021 higher than stone wool that is normally used in construction and of course with superb humidity protection since it forms a complete film with no gaps and is water resistant by default</p>
+      <p className="basis-0 font-['Poppins:Light',sans-serif] grow leading-[23.04px] min-h-px min-w-px relative shrink-0 text-[#9d9d9d] text-[14px]">A compact building envelope helps reduce the space that needs to be heated and cooled. TinyPods combines continuous insulation, high-performance glazing and efficient heating, cooling and ventilation to create comfortable compact spaces for year-round use.</p>
     </div>
   );
 }
@@ -674,7 +674,7 @@ function Frame5() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
       <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Closed Cell Foam insulation</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`The  strictest German efficiency standard for  your home.`}</p>
+      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Closed-cell sprayed polyurethane foam (supplier reference λ ≈ 0.021 W/(m·K)) follows the shape of the structure, limiting gaps in the insulation layer.`}</p>
     </div>
   );
 }
@@ -698,8 +698,8 @@ function Frame6() {
 function Frame7() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
-      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Energy Independent</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Energy demand  of just 15 kWh/sqm/year vs. the 350  kWh/sqm/year EU average.`}</p>
+      <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Compact by design</p>
+      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Smaller internal volumes can require less energy to condition than much larger buildings; actual consumption depends on climate, orientation, occupancy and equipment.`}</p>
     </div>
   );
 }
@@ -808,7 +808,7 @@ function Frame21() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
       <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">98% natural materials</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Healthier air  for your family, lasting quality.`}</p>
+      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Sheathing, membranes and durable facade finishes protect against weather.`}</p>
     </div>
   );
 }
@@ -817,7 +817,7 @@ function Frame22() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
       <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-black w-full">EPD Certificate</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Built to thrive  according to Europe's strictest  sustainability calculation.`}</p>
+      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Insulated windows and doors provide daylight while limiting heat transfer and air leakage.`}</p>
     </div>
   );
 }
@@ -871,7 +871,7 @@ function Frame26() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
       <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Continuous air filtration</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Modular  eliminates 99% of dust and allergens.`}</p>
+      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Ventilation helps keep indoor air fresh.`}</p>
     </div>
   );
 }
@@ -884,7 +884,7 @@ function Frame27() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start leading-[21.504px] not-italic relative shrink-0 text-center w-[295px]">
       <p className="font-['Poppins:Medium',sans-serif] relative shrink-0 text-[18px] text-white w-full">Optimal oxygen level</p>
-      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Increases  productivity by up to 70%.`}</p>
+      <p className="font-['Poppins:Regular',sans-serif] relative shrink-0 text-[#888888] text-[14px] w-full whitespace-pre-wrap">{`Large glazed openings connect the interior with its surroundings.`}</p>
     </div>
   );
 }

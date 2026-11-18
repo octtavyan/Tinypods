@@ -1,0 +1,20 @@
+# TinyPods
+
+> TinyPods is a Romanian manufacturer of prefabricated compact homes, built off site on an independent steel chassis and transported to the customer's site.
+
+All TinyPods models are 3.2 m wide. Areas below are rectangular external footprints (width x length), not net usable area.
+
+## Models
+- [Bunkie](https://www.tinypods.ro/model/bunky): 3.2 x 6.0 m, 19.2 m2 external footprint, single level, kitchen and bathroom. Garden office, guest accommodation, compact Airbnb.
+- [Blackstar](https://www.tinypods.ro/model/black-star): 3.2 x 7.5 m, 24 m2 external footprint, main level plus sleeping loft, kitchen and bathroom. Holiday home, rental, guest house.
+- Nova: 3.2 x 10.0 m, 32 m2 external footprint, single level with dedicated sleeping area. (Model page not yet published.)
+
+## Construction
+- Closed-cell sprayed polyurethane foam insulation, supplier reference lambda approx. 0.021 W/(m.K).
+- Salamander greenEvolution 76 MD Premium PVC windows with insulated glazing and Roto NX hardware.
+
+## Pages
+- [Home](https://www.tinypods.ro/)
+- [FAQ](https://www.tinypods.ro/faq)
+- [About](https://www.tinypods.ro/about)
+- [Contact](https://www.tinypods.ro/contact)

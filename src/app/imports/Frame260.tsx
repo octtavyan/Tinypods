@@ -107,7 +107,7 @@ function Frame1() {
 function Frame10() {
   return (
     <div className="content-stretch flex flex-col gap-[15px] items-start leading-[21.504px] min-w-[350px] relative self-stretch shrink-0 text-[#888888] text-[14px] w-[350px]">
-      <p className="font-['Poppins:Regular',sans-serif] not-italic relative shrink-0 w-full whitespace-pre-wrap">{`26 sqm - 3.5m by 7.5m by 3.5m in height wide and  tall enough to feel spacious`}</p>
+      <p className="font-['Poppins:Regular',sans-serif] not-italic relative shrink-0 w-full whitespace-pre-wrap">{`24 m² external footprint - 3.2 × 7.5 m, main level + loft. Wide and tall enough to feel spacious`}</p>
       <p className="font-['Poppins:Regular',sans-serif] not-italic relative shrink-0 w-full">Steel Frame - 1.4 mm zinc plated for anticorrosion , strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof</p>
       <p className="font-['Poppins:Regular','Noto_Sans:Regular',sans-serif] relative shrink-0 w-full" style={{ fontVariationSettings: "'CTGR' 0, 'wdth' 100, 'wght' 400" }}>
         9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)

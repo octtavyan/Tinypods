@@ -549,8 +549,8 @@ app.get("/pages/:pageId/sections", async (c) => {
           content: {
             model1: {
               name: "Black Star",
-              size: "32 sqm",
-              dimensions: "3.2m by 10m by 3.2m in height",
+              size: "24 m² external footprint",
+              dimensions: "3.2 × 7.5 m",
               description: "specifically build for your Garden Office/Air Bnb/Tiny Living",
               image: [{
                 id: "default-model1",
@@ -561,8 +561,8 @@ app.get("/pages/:pageId/sections", async (c) => {
             },
             model2: {
               name: "Bunky",
-              size: "18 sqm",
-              dimensions: "3.2m by 5m by 3.2m in height",
+              size: "19.2 m² external footprint",
+              dimensions: "3.2 × 6 m",
               description: "specifically build for your Garden Office/Air Bnb/Tiny Living",
               image: [{
                 id: "default-model2",
@@ -597,8 +597,8 @@ app.get("/pages/:pageId/sections", async (c) => {
           key: "radical-efficiency-section",
           sectionName: "Radical Efficiency Section",
           content: {
-            heading: "Radical \nefficiency",
-            description: "Your comfort is guaranteed by using insulating close cell foam with a coefficient of 0.021W/(m.K)0.021 higher than stone wool that is normally used in construction and of course with superb humidity protection since it forms a complete film with no gaps and is water resistant by default",
+            heading: "Designed for\nefficient living",
+            description: "A compact building envelope helps reduce the space that needs to be heated and cooled. TinyPods combines continuous insulation, high-performance glazing and efficient heating, cooling and ventilation to create comfortable compact spaces for year-round use.",
             image: [{
               id: "default-efficiency",
               url: "figma:asset/30ccf489e774cb01263548e4a8f8ca43c321ecda.png",
@@ -606,16 +606,16 @@ app.get("/pages/:pageId/sections", async (c) => {
               type: "image/png"
             }],
             feature1: {
-              title: "Closed Cell Foam insulation",
-              description: "The  strictest German efficiency standard for  your home."
+              title: "Continuous insulation",
+              description: "Closed-cell sprayed polyurethane foam (supplier reference λ ≈ 0.021 W/(m·K)) follows the shape of the structure, limiting gaps in the insulation layer."
             },
             feature2: {
-              title: "Consumption reduced up to 95%",
-              description: "On heating and cooling energy, through ultra-efficient design."
+              title: "High-performance windows",
+              description: "Insulated Salamander window systems combine multi-chamber profiles, multiple seals and insulated glazing."
             },
             feature3: {
-              title: "Energy Independent",
-              description: "Energy demand  of just 15 kWh/sqm/year vs. the 350  kWh/sqm/year EU average."
+              title: "Compact by design",
+              description: "Smaller internal volumes can require less energy to condition than much larger buildings; actual consumption depends on climate, orientation, occupancy and equipment."
             }
           }
         },
@@ -624,7 +624,7 @@ app.get("/pages/:pageId/sections", async (c) => {
           sectionName: "Clean Modern Perfect Section",
           content: {
             heading: "Clean Modern\nPerfect",
-            description: "We spend over 80% of our lives indoors. You deserve a healthy environment, and Modular actively protects you from 98% organic materials to smart-filtered ventilation. Discover why it matters.",
+            description: "We spend over 80% of our lives indoors. You deserve a healthy environment, and a well-designed interior with controlled ventilation helps create a comfortable, healthy environment. Discover why it matters.",
             image: [{
               id: "default-clean",
               url: "figma:asset/b99569c5cd72123fe4a6a1e6b5ae4ea81860f6ce.png",
@@ -638,7 +638,7 @@ app.get("/pages/:pageId/sections", async (c) => {
           sectionName: "Metal Structure Section",
           content: {
             heading: "Metal structure\nwith chasis",
-            description: "Choose your family's safety. Modular uses organic materials to reduce CO₂ and create a natural environment for your loved ones. Breathe better. Live better.",
+            description: "Every TinyPod starts with an independent steel base chassis and a lightweight metal structure designed for off-site production and transportation.",
             image: [{
               id: "default-metal",
               url: "figma:asset/1671aef4a8058ff3ae359c1dc7921e83b0b03ff8.png",
@@ -646,16 +646,16 @@ app.get("/pages/:pageId/sections", async (c) => {
               type: "image/png"
             }],
             feature1: {
-              title: "337T CO2 saved per house",
-              description: "Choose sustainably for the future of your family and the planet."
+              title: "Steel structure",
+              description: "Independent chassis designed for off-site production and transport."
             },
             feature2: {
-              title: "98% natural materials",
-              description: "Healthier air  for your family, lasting quality."
+              title: "Protected envelope",
+              description: "Sheathing, membranes and durable facade finishes protect against weather."
             },
             feature3: {
-              title: "EPD Certificate",
-              description: "Built to thrive  according to Europe's strictest  sustainability calculation."
+              title: "High-performance openings",
+              description: "Insulated windows and doors provide daylight while limiting heat transfer and air leakage."
             }
           }
         },
@@ -670,16 +670,16 @@ app.get("/pages/:pageId/sections", async (c) => {
               type: "image/png"
             }],
             feature1: {
-              title: "Continuous air filtration",
-              description: "Modular  eliminates 99% of dust and allergens."
+              title: "Controlled ventilation",
+              description: "Ventilation helps keep indoor air fresh."
             },
             feature2: {
-              title: "Optimal oxygen level",
-              description: "Increases  productivity by up to 70%."
+              title: "Daylight",
+              description: "Large glazed openings connect the interior with its surroundings."
             },
             feature3: {
-              title: "Recharge",
-              description: "Air quality improves sleep by up to 70%."
+              title: "Comfort",
+              description: "Insulation and fresh air support restful, comfortable stays."
             }
           }
         },
@@ -856,7 +856,7 @@ app.get("/pages/:pageId/sections", async (c) => {
             baseStructurePriceVat: "€20,000",
             turnkeyPrice: "€24,793",
             turnkeyPriceVat: "€30,000",
-            specs: `26 sqm - 3.5m by 7.5m by 3.5m in height wide and tall enough to feel spacious\n\nSteel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`,
+            specs: `24 m² external footprint - 3.2 × 7.5 m, main level + loft. Wide and tall enough to feel spacious\n\nSteel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`,
             details: `18.000 BTU Ac inverter VIVAX - hidden in the wall with 360 degrees air draft with individual controls, works from -20 to +50 heat and cool wifi ready for smart home, night mode\n\n6 chambers Salamander profiles - Salamanader GreenEvolution 76 MD PREMIUM (3 gaskets), profiles made in Germany`,
             baseStructureTitle: "Base structure",
             baseStructureItems: [
@@ -924,7 +924,7 @@ app.get("/pages/:pageId/sections", async (c) => {
             baseStructurePriceVat: "€14,520",
             turnkeyPrice: "€18,000",
             turnkeyPriceVat: "€21,780",
-            specs: `18 sqm - 3.2m by 5m by 3.2m in height compact and efficient\n\nSteel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`,
+            specs: `19.2 m² external footprint - 3.2 × 6 m, single level. Compact and efficient\n\nSteel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`,
             details: `12.000 BTU Ac inverter VIVAX - hidden in the wall with 360 degrees air draft with individual controls, works from -20 to +50 heat and cool wifi ready for smart home, night mode\n\n6 chambers Salamander profiles - Salamanader GreenEvolution 76 MD PREMIUM (3 gaskets), profiles made in Germany`,
             baseStructureTitle: "Base structure",
             baseStructureItems: [

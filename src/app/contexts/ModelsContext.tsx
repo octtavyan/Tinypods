@@ -13,8 +13,8 @@ export interface ModelEntry {
   nameRo: string;
   enabled: boolean;      // show in menu + landing
   order: number;         // sort order (ascending)
-  size: string;          // e.g. "32 sqm"
-  dimensions: string;    // e.g. "3.2m by 10m by 3.2m in height"
+  size: string;          // e.g. "24 m² external footprint"
+  dimensions: string;    // e.g. "3.2 × 7.5 m"
   descriptionEn: string;
   descriptionRo: string;
   cardImageUrl: string;  // landing card background image (empty => builtin default / gray)
@@ -32,8 +32,8 @@ export const SEED_MODELS: ModelEntry[] = [
     nameRo: "Black Star",
     enabled: true,
     order: 0,
-    size: "32 sqm",
-    dimensions: "3.2m by 10m by 3.2m in height",
+    size: "24 m² external footprint",
+    dimensions: "3.2 × 7.5 m",
     descriptionEn: "specifically build for your Garden Office/Air Bnb/Tiny Living",
     descriptionRo: "construită special pentru Biroul de Grădină/Air Bnb/Tiny Living",
     cardImageUrl: "",
@@ -46,8 +46,8 @@ export const SEED_MODELS: ModelEntry[] = [
     nameRo: "Bunkie",
     enabled: true,
     order: 1,
-    size: "18 sqm",
-    dimensions: "3.2m by 5m by 3.2m in height",
+    size: "19.2 m² external footprint",
+    dimensions: "3.2 × 6 m",
     descriptionEn: "specifically build for your Garden Office/Air Bnb/Tiny Living",
     descriptionRo: "construită special pentru Biroul de Grădină/Air Bnb/Tiny Living",
     cardImageUrl: "",

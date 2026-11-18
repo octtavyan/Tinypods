@@ -71,12 +71,12 @@ export const translations = {
     secureTitle: "Secure & Intelligent",
     secureDescription: "TINYPODS puts your wellness first. Wide windows link you with the outdoors, innovative lighting and blinds cater to your requirements and is defining the place to call your home",
     
-    blackstarSize: "32 sqm",
-    blackstarDimensions: "3.2m by 10m by 3.2m in height",
+    blackstarSize: "24 m² external footprint",
+    blackstarDimensions: "3.2 × 7.5 m",
     blackstarDescription: "specifically build for your Garden Office/Air Bnb/Tiny Living",
     
-    bunkySize: "18 sqm",
-    bunkyDimensions: "3.2m by 5m by 3.2m in height",
+    bunkySize: "19.2 m² external footprint",
+    bunkyDimensions: "3.2 × 6 m",
     bunkyDescription: "specifically build for your Garden Office/Air Bnb/Tiny Living",
   },
   ro: {

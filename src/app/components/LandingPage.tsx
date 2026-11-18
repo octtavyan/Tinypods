@@ -342,20 +342,20 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       <FeatureSection 
         sectionName="Radical Efficiency Section"
         defaultContent={{
-          heading: "Radical \nefficiency",
-          description: "Your comfort is guaranteed by using insulating close cell foam with a coefficient of 0.021W/(m.K)0.021 higher than stone wool that is normally used in construction and of course with superb humidity protection since it forms a complete film with no gaps and is water resistant by default",
+          heading: "Designed for\nefficient living",
+          description: "A compact building envelope helps reduce the space that needs to be heated and cooled. TinyPods combines continuous insulation, high-performance glazing and efficient heating, cooling and ventilation to create comfortable compact spaces for year-round use.",
           image: [],
           feature1: {
-            title: "Closed Cell Foam insulation",
-            description: "The  strictest German efficiency standard for  your home."
+            title: "Continuous insulation",
+            description: "Closed-cell sprayed polyurethane foam (supplier reference λ ≈ 0.021 W/(m·K)) follows the shape of the structure, limiting gaps in the insulation layer."
           },
           feature2: {
-            title: "Consumption reduced up to 95%",
-            description: "On heating and cooling energy, through ultra-efficient design."
+            title: "High-performance windows",
+            description: "Insulated Salamander window systems combine multi-chamber profiles, multiple seals and insulated glazing."
           },
           feature3: {
-            title: "Energy Independent",
-            description: "Energy demand  of just 15 kWh/sqm/year vs. the 350  kWh/sqm/year EU average."
+            title: "Compact by design",
+            description: "Smaller internal volumes can require less energy to condition than much larger buildings; actual consumption depends on climate, orientation, occupancy and equipment."
           },
           backgroundColor: "#060606",
           textColor: "white"
@@ -368,7 +368,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
         priority={true}
         defaultContent={{
           heading: "Clean Modern\nPerfect",
-          description: "We spend over 80% of our lives indoors. You deserve a healthy environment, and Modular actively protects you from 98% organic materials to smart-filtered ventilation. Discover why it matters.",
+          description: "We spend over 80% of our lives indoors. You deserve a healthy environment, and a well-designed interior with controlled ventilation helps create a comfortable, healthy environment. Discover why it matters.",
           image: []
         }}
       />
@@ -378,19 +378,19 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
         sectionName="Metal Structure Section"
         defaultContent={{
           heading: "Metal structure\nwith independent chasis",
-          description: "Choose your family's safety. Modular uses organic materials to reduce CO₂ and create a natural environment for your loved ones. Breathe better. Live better.",
+          description: "Every TinyPod starts with an independent steel base chassis and a lightweight metal structure designed for off-site production and transportation.",
           image: [],
           feature1: {
-            title: "337T CO2 saved per house",
-            description: "Choose sustainably for the future of your family and the planet."
+            title: "Steel structure",
+            description: "Independent chassis designed for off-site production and transport."
           },
           feature2: {
-            title: "98% natural materials",
-            description: "Healthier air  for your family, lasting quality."
+            title: "Protected envelope",
+            description: "Sheathing, membranes and durable facade finishes protect against weather."
           },
           feature3: {
-            title: "EPD Certificate",
-            description: "Built to thrive  according to Europe's strictest  sustainability calculation."
+            title: "High-performance openings",
+            description: "Insulated windows and doors provide daylight while limiting heat transfer and air leakage."
           },
           backgroundColor: "#f1f1f1",
           textColor: "#14171c"
@@ -404,16 +404,16 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
         defaultContent={{
           image: [],
           feature1: {
-            title: "Continuous air filtration",
-            description: "Modular  eliminates 99% of dust and allergens."
+            title: "Controlled ventilation",
+            description: "Ventilation helps keep indoor air fresh."
           },
           feature2: {
-            title: "Optimal oxygen level",
-            description: "Increases  productivity by up to 70%."
+            title: "Daylight",
+            description: "Large glazed openings connect the interior with its surroundings."
           },
           feature3: {
-            title: "Recharge",
-            description: "Air quality improves sleep by up to 70%."
+            title: "Comfort",
+            description: "Insulation and fresh air support restful, comfortable stays."
           }
         }}
       />

@@ -219,9 +219,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
   // SEO
   siteUrl: "https://www.tinypods.ro",
-  defaultMetaDescriptionEn: "TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, triple-glazed windows, and passive house standards. Ready to move in within 8 weeks.",
+  defaultMetaDescriptionEn: "TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, high-performance insulated windows and efficient systems. Ready to move in within 8 weeks.",
   defaultMetaDescriptionRo: "TINYPODS construiește case modulare premium în România cu izolație excepțională, ferestre cu triplu vitraj și standarde de casă pasivă. Gata de mutat în 8 săptămâni.",
-  defaultKeywords: "tiny homes Romania, modular homes, passive house, transportable homes, prefab homes Romania, case modulare, case mici, case pasive, TINYPODS",
+  defaultKeywords: "tiny homes Romania, modular homes, transportable homes, prefab homes Romania, case modulare, case mici, case pasive, TINYPODS",
 
   // Forms
   activeFormType: "form1",
