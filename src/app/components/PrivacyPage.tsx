@@ -13,8 +13,6 @@ interface PrivacyContent {
 
 export function PrivacyPage() {
   const { language } = useLanguage();
-  const [content, setContent] = useState<PrivacyContent | null>(null);
-  const [loading, setLoading] = useState(true);
   const [showContactModal, setShowContactModal] = useState(false);
 
   // Default fallback content
@@ -171,24 +169,21 @@ Putem actualiza această Politică de Confidențialitate din când în când. Or
 Pentru orice întrebări despre această Politică de Confidențialitate, vă rugăm să ne contactați la hello@tinypods.ro.`
   };
 
+  // Initialize with defaults — renders INSTANTLY, CMS data upgrades in background
+  const [content, setContent] = useState<PrivacyContent>(defaultContent);
+
   useEffect(() => {
     const loadContent = async () => {
       try {
-        // Only load Privacy section - model prices loaded by shared context
         const sectionData = await getSection("privacy-page", "Privacy Section");
         
         if (sectionData) {
           const localizedContent = getLocalizedContent(sectionData, language);
           setContent(localizedContent as PrivacyContent);
-        } else {
-          // Use defaults when no CMS data
-          setContent(defaultContent);
         }
+        // If no CMS data, defaults are already showing
       } catch (err) {
-        console.error("Error loading privacy:", err);
-        setContent(defaultContent);
-      } finally {
-        setLoading(false);
+        // Defaults are already showing
       }
     };
     
@@ -201,62 +196,17 @@ Pentru orice întrebări despre această Politică de Confidențialitate, vă ru
       
       <main className="flex-1 bg-[#060606] pt-[100px] pb-16">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 md:px-8">
-          {loading ? (
-            // Skeleton loading state
-            <>
-              <div className="mb-12">
-                <SkeletonHeading className="h-14 w-2/3 mb-4 bg-white/20" />
-              </div>
-              <div className="space-y-4">
-                <SkeletonText className="bg-white/10" />
-                <SkeletonText className="bg-white/10" />
-                <SkeletonText className="w-5/6 bg-white/10" />
-                <SkeletonText className="bg-white/10" />
-                <SkeletonText className="w-4/5 bg-white/10" />
-              </div>
-            </>
-          ) : !content?.intro ? (
-            // No content placeholder
-            <div className="text-center py-20">
-              <div className="mb-6">
-                <svg
-                  className="w-20 h-20 mx-auto text-white/20"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                </svg>
-              </div>
-              <h1 className="font-['Poppins:SemiBold',sans-serif] text-[32px] text-white mb-4">
-                {language === 'en' ? 'Privacy Policy' : 'Politica de Confidențialitate'}
-              </h1>
-              <p className="font-['Inter:Regular',sans-serif] text-[16px] text-white/60 mb-8">
-                {language === 'en' 
-                  ? 'Content has not been added yet. Please contact the administrator to add privacy policy.'
-                  : 'Conținutul nu a fost încă adăugat. Vă rugăm să contactați administratorul pentru a adăuga politica de confidențialitate.'}
-              </p>
-            </div>
-          ) : (
-            <>
-              {/* Header */}
-              <div className="mb-12">
-                <h1 className="font-['Poppins:SemiBold',sans-serif] text-[40px] md:text-[56px] text-white mb-4">
-                  {content.title || (language === 'en' ? 'Privacy Policy' : 'Politica de Confidențialitate')}
-                </h1>
-              </div>
+          {/* Header */}
+          <div className="mb-12">
+            <h1 className="font-['Poppins:SemiBold',sans-serif] text-[40px] md:text-[56px] text-white mb-4">
+              {content.title || (language === 'en' ? 'Privacy Policy' : 'Politica de Confidențialitate')}
+            </h1>
+          </div>
 
-              {/* Content with preserved formatting */}
-              <div className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-white/80 leading-[1.8] whitespace-pre-wrap">
-                {content.intro}
-              </div>
-            </>
-          )}
+          {/* Content with preserved formatting */}
+          <div className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-white/80 leading-[1.8] whitespace-pre-wrap">
+            {content.intro}
+          </div>
         </div>
       </main>
 

@@ -38,7 +38,6 @@ export function ContactPage() {
     email: ""
   });
   const [showContactModal, setShowContactModal] = useState(false);
-  const [content, setContent] = useState<ContactContent | null>(null);
 
   // Default fallback content
   const defaultContent: ContactContent = {
@@ -54,6 +53,9 @@ export function ContactPage() {
     mapLongitude: "26.4769"
   };
 
+  // Initialize with defaults — CMS data upgrades seamlessly in the background
+  const [content, setContent] = useState<ContactContent>(defaultContent);
+
   // Load CMS content
   useEffect(() => {
     const loadContent = async () => {
@@ -62,12 +64,10 @@ export function ContactPage() {
         if (sectionData) {
           const localizedContent = getLocalizedContent(sectionData, language);
           setContent({ ...defaultContent, ...localizedContent });
-        } else {
-          setContent(defaultContent);
         }
+        // If no CMS data, defaults are already showing
       } catch (err) {
-        console.error('Error loading Contact page:', err);
-        setContent(defaultContent);
+        // Defaults are already showing
       }
     };
     loadContent();

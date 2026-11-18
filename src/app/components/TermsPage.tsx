@@ -13,8 +13,6 @@ interface TermsContent {
 
 export function TermsPage() {
   const { language } = useLanguage();
-  const [content, setContent] = useState<TermsContent | null>(null);
-  const [loading, setLoading] = useState(true);
   const [showContactModal, setShowContactModal] = useState(false);
 
   // Default fallback content
@@ -115,24 +113,21 @@ Acești Termeni și Condiții sunt guvernați de legislația română. Orice dis
 Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să ne contactați la hello@tinypods.ro.`
   };
 
+  // Initialize with defaults — renders INSTANTLY, CMS data upgrades in background
+  const [content, setContent] = useState<TermsContent>(defaultContent);
+
   useEffect(() => {
     const loadContent = async () => {
       try {
-        // Only load Terms section - model prices loaded by shared context
         const sectionData = await getSection("terms-page", "Terms Section");
         
         if (sectionData) {
           const localizedContent = getLocalizedContent(sectionData, language);
           setContent(localizedContent as TermsContent);
-        } else {
-          // Use defaults when no CMS data
-          setContent(defaultContent);
         }
+        // If no CMS data, defaults are already showing
       } catch (err) {
-        console.error("Error loading terms:", err);
-        setContent(defaultContent);
-      } finally {
-        setLoading(false);
+        // Defaults are already showing
       }
     };
     
@@ -145,62 +140,17 @@ Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să n
       
       <main className="flex-1 bg-[#060606] pt-[100px] pb-16">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 md:px-8">
-          {loading ? (
-            // Skeleton loading state
-            <>
-              <div className="mb-12">
-                <SkeletonHeading className="h-14 w-2/3 mb-4 bg-white/20" />
-              </div>
-              <div className="space-y-4">
-                <SkeletonText className="bg-white/10" />
-                <SkeletonText className="bg-white/10" />
-                <SkeletonText className="w-5/6 bg-white/10" />
-                <SkeletonText className="bg-white/10" />
-                <SkeletonText className="w-4/5 bg-white/10" />
-              </div>
-            </>
-          ) : !content?.intro ? (
-            // No content placeholder
-            <div className="text-center py-20">
-              <div className="mb-6">
-                <svg
-                  className="w-20 h-20 mx-auto text-white/20"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
-              </div>
-              <h1 className="font-['Poppins:SemiBold',sans-serif] text-[32px] text-white mb-4">
-                {language === 'en' ? 'Terms & Conditions' : 'Termeni și Condiții'}
-              </h1>
-              <p className="font-['Inter:Regular',sans-serif] text-[16px] text-white/60 mb-8">
-                {language === 'en' 
-                  ? 'Content has not been added yet. Please contact the administrator to add terms and conditions.'
-                  : 'Conținutul nu a fost încă adăugat. Vă rugăm să contactați administratorul pentru a adăuga termeni și condiții.'}
-              </p>
-            </div>
-          ) : (
-            <>
-              {/* Header */}
-              <div className="mb-12">
-                <h1 className="font-['Poppins:SemiBold',sans-serif] text-[40px] md:text-[56px] text-white mb-4">
-                  {content.title || (language === 'en' ? 'Terms & Conditions' : 'Termeni și Condiții')}
-                </h1>
-              </div>
+          {/* Header */}
+          <div className="mb-12">
+            <h1 className="font-['Poppins:SemiBold',sans-serif] text-[40px] md:text-[56px] text-white mb-4">
+              {content.title || (language === 'en' ? 'Terms & Conditions' : 'Termeni și Condiții')}
+            </h1>
+          </div>
 
-              {/* Content with preserved formatting */}
-              <div className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-white/80 leading-[1.8] whitespace-pre-wrap">
-                {content.intro}
-              </div>
-            </>
-          )}
+          {/* Content with preserved formatting */}
+          <div className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-white/80 leading-[1.8] whitespace-pre-wrap">
+            {content.intro}
+          </div>
         </div>
       </main>
 

@@ -170,40 +170,6 @@ export function AboutPage() {
     setCurrentSlide(index);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#060606]">
-        <Header currentPage="about" />
-        <section className="pt-[140px] pb-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
-          <div className="mb-12">
-            <SkeletonText className="w-32 mb-4" />
-            <SkeletonHeading className="max-w-2xl mb-6" />
-            <SkeletonText className="max-w-2xl" lines={2} />
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <SkeletonImage className="aspect-[4/3] rounded-xl" />
-            <SkeletonImage className="aspect-[4/3] rounded-xl" />
-          </div>
-        </section>
-        <Footer />
-      </div>
-    );
-  }
-
-  if (!content) {
-    return (
-      <div className="min-h-screen bg-[#060606]">
-        <Header currentPage="about" />
-        <div className="pt-[140px] pb-20 flex items-center justify-center min-h-[60vh]">
-          <p className="text-[#888888] font-['Poppins:Regular',sans-serif]">
-            {language === 'en' ? 'Content not available' : 'Conținut indisponibil'}
-          </p>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-[#060606]">
       <Header currentPage="about" />

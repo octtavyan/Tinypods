@@ -21,8 +21,6 @@ interface FAQContent {
 export function FAQPage() {
   const { language } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [content, setContent] = useState<FAQContent | null>(null);
-  const [loading, setLoading] = useState(true);
   const [showContactModal, setShowContactModal] = useState(false);
 
   // Default fallback FAQ content
@@ -56,28 +54,24 @@ export function FAQPage() {
     ]
   };
 
+  // Initialize with defaults — renders INSTANTLY, CMS data upgrades in background
+  const [content, setContent] = useState<FAQContent>(defaultContent);
+
   useEffect(() => {
     loadContent();
   }, [language]);
 
   const loadContent = async () => {
-    setLoading(true);
     try {
-      // Only load FAQ section - model prices loaded by shared context
       const sectionData = await getSection("faq-page", "FAQ Section");
       
       if (sectionData) {
         const localizedContent = getLocalizedContent(sectionData, language);
         setContent(localizedContent);
-      } else {
-        // Use defaults when no CMS data
-        setContent(defaultContent);
       }
+      // If no CMS data, defaults are already showing
     } catch (err) {
-      console.error('Error loading FAQ page:', err);
-      setContent(defaultContent);
-    } finally {
-      setLoading(false);
+      // Defaults are already showing
     }
   };
 
@@ -85,45 +79,7 @@ export function FAQPage() {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#060606] flex flex-col">
-        <Header currentPage="faq" />
-        <main className="flex-1 bg-[#060606] pt-[100px] pb-16">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
-            <div className="mb-12 md:mb-16">
-              <SkeletonHeading className="h-16 w-3/4 max-w-2xl mb-4" />
-              <SkeletonText className="w-1/2 max-w-xl" />
-            </div>
-            <div className="space-y-4">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <div key={index} className="border border-white/10 rounded-lg p-6">
-                  <SkeletonText className="w-3/4 mb-2" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
-  if (!content || !content.faqs || content.faqs.length === 0) {
-    return (
-      <div className="min-h-screen bg-[#060606] flex flex-col">
-        <Header currentPage="faq" />
-        <main className="flex-1 bg-[#060606] pt-[100px] pb-16">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px] flex items-center justify-center min-h-[60vh]">
-            <p className="text-[#888888] font-['Poppins:Regular',sans-serif]">
-              {language === 'en' ? 'Content not available' : 'Conținut indisponibil'}
-            </p>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  // No loading skeleton or null guard needed — defaults are always available
 
   return (
     <div className="min-h-screen bg-[#060606] flex flex-col">
