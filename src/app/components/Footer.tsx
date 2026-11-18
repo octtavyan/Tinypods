@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { getSection } from "../utils/cms-data";
 import svgPaths from "../imports/svg-sk9fwd17qf";
 import { useLanguage } from "../contexts/LanguageContext";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 interface FooterLink {
   label: string;
@@ -29,6 +30,7 @@ interface FooterContent {
 
 export function Footer() {
   const { t } = useLanguage();
+  const { settings } = useSiteSettings();
   const [content, setContent] = useState<FooterContent>({
     companyName: "TINYPODS",
     email: "hello@tinypods.ro",
@@ -185,11 +187,11 @@ export function Footer() {
 
             {/* Contact Info Column */}
             <div className="flex flex-col gap-2">
-              <a href={`mailto:${content.email}`} className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
-                {content.email}
+              <a href={`mailto:${settings.email || content.email}`} className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
+                {settings.email || content.email}
               </a>
-              <a href={`tel:${content.phone.replace(/\s/g, '')}`} className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
-                {content.phone}
+              <a href={`tel:${(settings.phone || content.phone).replace(/\s/g, '')}`} className="font-['Poppins:Regular',sans-serif] text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
+                {settings.phone || content.phone}
               </a>
             </div>
           </div>
@@ -198,10 +200,10 @@ export function Footer() {
           <div className="border-t border-[#333333] pt-6 md:pt-8">
             <div className="flex flex-wrap items-end gap-4 md:gap-[19px] font-['Poppins:Light',sans-serif] text-[14px] leading-[23.04px]">
               <p className="text-[#737579]">
-                {content.legalInfo}
+                {settings.legalName ? `${settings.legalName} ; VAT${settings.vatNumber} ; (EUID): ${settings.euid}` : content.legalInfo}
               </p>
               <p className="text-[#737579]">
-                {content.copyrightText}
+                {`© ${settings.copyrightYear || '2025'} All rights reserved.`}
               </p>
               <a 
                 href="/admin" 

@@ -9,6 +9,8 @@ import { sendContactMessage } from "../utils/send-email";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
+import { ContactFormSwitch } from "./ContactFormSwitch";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 interface ContactContent {
   title?: string;
@@ -23,6 +25,7 @@ interface ContactContent {
 
 export function ContactPage() {
   const { t, language } = useLanguage();
+  const { settings } = useSiteSettings();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -73,13 +76,13 @@ export function ContactPage() {
     loadContent();
   }, [language]);
 
-  // Use content or defaults
+  // Use site settings as primary source, fall back to CMS content, then defaults
   const contactInfo = {
-    address: content?.address || defaultContent.address!,
-    phone: content?.phone || defaultContent.phone!,
-    email: content?.email || defaultContent.email!,
-    mapLatitude: content?.mapLatitude || defaultContent.mapLatitude!,
-    mapLongitude: content?.mapLongitude || defaultContent.mapLongitude!
+    address: settings.address || content?.address || defaultContent.address!,
+    phone: settings.phone || content?.phone || defaultContent.phone!,
+    email: settings.email || content?.email || defaultContent.email!,
+    mapLatitude: settings.mapLatitude || content?.mapLatitude || defaultContent.mapLatitude!,
+    mapLongitude: settings.mapLongitude || content?.mapLongitude || defaultContent.mapLongitude!,
   };
 
   // Reset search query when dropdown closes
@@ -471,7 +474,7 @@ export function ContactPage() {
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>
 
-      <ContactModal
+      <ContactFormSwitch
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
       />

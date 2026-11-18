@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { ContactModal } from "./ContactModal";
+import { ContactFormSwitch } from "./ContactFormSwitch";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -154,7 +154,7 @@ export function FAQPage() {
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>
       
-      <ContactModal 
+      <ContactFormSwitch 
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
       />

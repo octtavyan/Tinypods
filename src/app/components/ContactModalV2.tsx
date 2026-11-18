@@ -146,12 +146,12 @@ export function ContactModalV2({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-white rounded-2xl w-full max-w-[600px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-white rounded-2xl w-full max-w-[700px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
           <div>
             <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] text-gray-900">
-              {t(language, "Configure Your Pod", "Configureaza-ti Pod-ul")}
+              {t(language, "Configure your Tinypod", "Configureaza-ti tinypodul")}
             </h3>
             {/* Step indicator */}
             <div className="flex items-center gap-2 mt-2">
@@ -238,6 +238,7 @@ export function ContactModalV2({
 
               <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Base Structure */}
               <button
                 type="button"
@@ -298,6 +299,7 @@ export function ContactModalV2({
                   ))}
                 </ul>
               </button>
+              </div>
             </div>
           )}
 

@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { ContactModal } from "./ContactModal";
+import { ContactFormSwitch } from "./ContactFormSwitch";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
 import { OptimizedImage } from "./OptimizedImage";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ChevronLeft, ChevronRight, Facebook, Instagram } from "lucide-react";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 interface MediaItem {
   id: string;
@@ -61,6 +62,7 @@ interface AboutContent {
 
 export function AboutPage() {
   const { language } = useLanguage();
+  const { settings } = useSiteSettings();
 
   // Default fallback content — defined first so we can use it as initial state
   const defaultContent: AboutContent = {
@@ -362,8 +364,9 @@ export function AboutPage() {
                     {language === 'en' ? 'Follow us on social media' : 'Urmărește-ne pe social media'}
                   </p>
                   <div className="flex gap-4">
+                    {(settings.facebookUrl || "https://www.facebook.com/profile.php?id=61579009795373") && (
                     <a
-                      href="https://www.facebook.com/profile.php?id=61579009795373"
+                      href={settings.facebookUrl || "https://www.facebook.com/profile.php?id=61579009795373"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 font-['Poppins:Medium',sans-serif] text-[14px] px-6 py-3 bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
@@ -371,8 +374,10 @@ export function AboutPage() {
                       <Facebook className="w-5 h-5" />
                       Facebook
                     </a>
+                    )}
+                    {(settings.instagramUrl || "https://www.instagram.com/tinypodsoffice") && (
                     <a
-                      href="https://www.instagram.com/tinypodsoffice?igsh=bmJwbXdwazI2cnNk&utm_source=qr"
+                      href={settings.instagramUrl || "https://www.instagram.com/tinypodsoffice"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 font-['Poppins:Medium',sans-serif] text-[14px] px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
@@ -380,6 +385,7 @@ export function AboutPage() {
                       <Instagram className="w-5 h-5" />
                       Instagram
                     </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -592,7 +598,7 @@ export function AboutPage() {
         {language === 'ro' ? 'Configurează' : 'Configure'}
       </button>
       
-      <ContactModal 
+      <ContactFormSwitch 
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
       />
