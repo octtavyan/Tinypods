@@ -400,28 +400,6 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             {/* Gallery Thumbnails */}
             {galleryImages.length > 1 && (
               <div className="relative mt-4">
-                {/* Mobile scroll arrows */}
-                <button
-                  onClick={() => {
-                    const container = document.getElementById('thumbnail-scroll');
-                    if (container) container.scrollBy({ left: -200, behavior: 'smooth' });
-                  }}
-                  className="sm:hidden absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-black/60 hover:bg-black/80 text-white p-1.5 rounded-full transition-all"
-                  aria-label="Scroll left"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => {
-                    const container = document.getElementById('thumbnail-scroll');
-                    if (container) container.scrollBy({ left: 200, behavior: 'smooth' });
-                  }}
-                  className="sm:hidden absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-black/60 hover:bg-black/80 text-white p-1.5 rounded-full transition-all"
-                  aria-label="Scroll right"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-                
                 <div 
                   id="thumbnail-scroll"
                   className="flex gap-[5px] overflow-x-auto pb-2 scroll-smooth"
@@ -465,6 +443,10 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                     </button>
                   ))}
                 </div>
+                {/* Swipe hint */}
+                <p className="text-center text-[#9d9d9d] font-['Poppins:Regular',sans-serif] text-[13px] mt-3">
+                  {language === 'ro' ? '← Glisează pentru mai multe imagini →' : '← Swipe for more images →'}
+                </p>
               </div>
             )}
           </div>
