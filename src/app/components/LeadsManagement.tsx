@@ -29,7 +29,7 @@ interface Lead {
   configuration: string; // Format: "ConfigName - Price (VAT included)"
   submittedAt: string;
   emailSent: boolean;
-  status: 'new' | 'contacted' | 'win' | 'lost';
+  status: 'new' | 'contacted' | 'maybe' | 'win' | 'lost';
   notes?: string;
   notesUpdatedAt?: string;
   optedOut?: boolean;
@@ -410,6 +410,8 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
         return 'bg-blue-600 text-white border-none';
       case 'contacted':
         return 'bg-yellow-600 text-white border-none';
+      case 'maybe':
+        return 'bg-orange-500 text-white border-none';
       case 'win':
         return 'bg-green-600 text-white border-none';
       case 'lost':
@@ -722,6 +724,7 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                             <SelectContent>
                               <SelectItem value="new">New</SelectItem>
                               <SelectItem value="contacted">Contacted</SelectItem>
+                              <SelectItem value="maybe">Maybe</SelectItem>
                               <SelectItem value="win">Win</SelectItem>
                               <SelectItem value="lost">Lost</SelectItem>
                             </SelectContent>
