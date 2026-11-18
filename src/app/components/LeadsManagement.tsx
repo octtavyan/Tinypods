@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Trash2, Mail, ChevronDown, ChevronUp, CheckCircle, XCircle, Activity, Send, RefreshCw, StickyNote, Save } from 'lucide-react';
+import { Trash2, Mail, ChevronDown, ChevronUp, CheckCircle, XCircle, Activity, Send, RefreshCw, StickyNote, Save, MessageSquare } from 'lucide-react';
 import { Button } from './ui/button';
 import {
   Select,
@@ -304,13 +304,14 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
   const handleToggleOptOutAll = async (next: boolean) => {
     const targets = leads.filter(l => !!l.optedOut !== next);
     if (targets.length === 0) return;
-    if (!window.confirm(
-      next
-        ? `Mark all ${targets.length} lead${targets.length === 1 ? '' : 's'} as opted-out from broadcasts?`
-        : `Opt all ${targets.length} lead${targets.length === 1 ? '' : 's'} back in to broadcasts?`
-    )) return;
 
     const optedOutAt = next ? new Date().toISOString() : undefined;
+
+    // Optimistic update so the master checkbox flips immediately
+    const targetIds = new Set(targets.map(t => t.id));
+    setLeads(prev => prev.map(l =>
+      targetIds.has(l.id) ? { ...l, optedOut: next, optedOutAt } : l
+    ));
     let failed = 0;
     const updatedIds = new Set<string>();
 
@@ -326,16 +327,14 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
       }
     }
 
-    setLeads(prev => prev.map(l =>
-      updatedIds.has(l.id) ? { ...l, optedOut: next, optedOutAt } : l
-    ));
-
-    if (failed === 0) {
-      toast.success(next ? `Opted out ${updatedIds.size} lead${updatedIds.size === 1 ? '' : 's'}` : `Opted in ${updatedIds.size} lead${updatedIds.size === 1 ? '' : 's'}`);
-    } else if (updatedIds.size === 0) {
-      toast.error(`Failed to update ${failed} lead${failed === 1 ? '' : 's'}`);
-    } else {
-      toast.warning(`Updated ${updatedIds.size}, failed ${failed}`);
+    if (failed > 0) {
+      // Roll back failed ones
+      const failedIds = new Set([...targetIds].filter(id => !updatedIds.has(id)));
+      setLeads(prev => prev.map(l =>
+        failedIds.has(l.id) ? { ...l, optedOut: !next, optedOutAt: l.optedOutAt } : l
+      ));
+      if (updatedIds.size === 0) toast.error(`Failed to update ${failed} lead${failed === 1 ? '' : 's'}`);
+      else toast.warning(`Updated ${updatedIds.size}, failed ${failed}`);
     }
   };
 
@@ -353,7 +352,6 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
         setLeads(leads.map(l =>
           l.id === id ? { ...l, optedOut: next, optedOutAt } : l
         ));
-        toast.success(next ? 'Lead opted out of broadcasts' : 'Lead opted back in');
       } else {
         toast.error('Failed to update opt-out status');
       }
@@ -671,14 +669,19 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                         <td className="px-6 py-4 text-white">
                           <div className="flex items-center gap-2">
                             <span>{lead.name}</span>
-                            {lead.notes && lead.notes.trim() && (
-                              <span
-                                title="Has note"
-                                className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-yellow-600/20 text-yellow-400"
-                              >
-                                <StickyNote className="w-3 h-3" />
-                              </span>
-                            )}
+                            <InfoPopover
+                              icon="message"
+                              label="Message"
+                              content={lead.additionalInfo}
+                              emptyText="No message provided"
+                            />
+                            <InfoPopover
+                              icon="note"
+                              label="Internal Note"
+                              content={lead.notes}
+                              emptyText="No internal note yet"
+                              meta={lead.notesUpdatedAt ? `Updated ${formatDate(lead.notesUpdatedAt)}` : undefined}
+                            />
                           </div>
                         </td>
                         <td className="px-6 py-4">
@@ -934,6 +937,58 @@ function DiagStep({ step, label, sublabel, ok, detail }: {
         <div className={`text-xs mt-1 ${ok ? 'text-green-400' : 'text-red-400'}`}>{detail}</div>
       </div>
     </div>
+  );
+}
+
+function InfoPopover({
+  icon,
+  label,
+  content,
+  emptyText,
+  meta,
+}: {
+  icon: 'message' | 'note';
+  label: string;
+  content?: string;
+  emptyText: string;
+  meta?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const hasContent = !!(content && content.trim());
+  const Icon = icon === 'message' ? MessageSquare : StickyNote;
+  const tone = icon === 'message'
+    ? (hasContent ? 'bg-blue-600/20 text-blue-300 hover:bg-blue-600/30' : 'bg-gray-800 text-gray-600 hover:bg-gray-700')
+    : (hasContent ? 'bg-yellow-600/20 text-yellow-400 hover:bg-yellow-600/30' : 'bg-gray-800 text-gray-600 hover:bg-gray-700');
+
+  return (
+    <span
+      className="relative inline-block"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); setOpen(o => !o); }}
+        title={label}
+        className={`inline-flex items-center justify-center w-6 h-6 rounded-full transition-colors ${tone}`}
+      >
+        <Icon className="w-3.5 h-3.5" />
+      </button>
+      {open && (
+        <div
+          role="tooltip"
+          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-50 w-[320px] max-w-[80vw] bg-[#1a1a1a] border border-gray-700 rounded-lg shadow-xl p-3 text-left"
+        >
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[10px] uppercase tracking-wider text-gray-400">{label}</span>
+            {meta && <span className="text-[10px] text-gray-500">{meta}</span>}
+          </div>
+          <div className={`text-xs whitespace-pre-wrap break-words ${hasContent ? 'text-white' : 'text-gray-500 italic'}`}>
+            {hasContent ? content : emptyText}
+          </div>
+        </div>
+      )}
+    </span>
   );
 }
 
