@@ -19,7 +19,7 @@ export function ModelMosaic({ images, alt, className = "", tall = true }: { imag
 
   const height = tall ? "h-[320px] sm:h-[460px] lg:h-[600px]" : "h-[260px] sm:h-[360px] lg:h-[440px]";
   if (images.length === 0) {
-    return <div className={`${height} w-full rounded-[20px] bg-white/5 border border-white/10 flex items-center justify-center text-white/40 text-sm ${className}`}>{ui.noPhotos}</div>;
+    return <div className={`${height} w-full rounded-[20px] bg-[#D8D4CA] flex items-center justify-center text-[#73766F] text-sm ${className}`}>{ui.noPhotos}</div>;
   }
   const [a, b, c] = images;
   const tile = "relative overflow-hidden bg-[#2a2d2b] group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9784E]";

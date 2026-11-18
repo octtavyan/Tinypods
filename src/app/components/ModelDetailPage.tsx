@@ -1,7 +1,9 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
+import { SpecList, QuickFact, FACT_ICONS, STEP_ICONS } from "./editorial/SpecBlocks";
+import { formatArea } from "./editorial/ui";
 import { ModelMosaic } from "./editorial/ModelMosaic";
-import { ModelEditorial } from "./editorial/ModelEditorial";
+import { ModelEditorial, profileFor } from "./editorial/ModelEditorial";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ContactFormSwitch } from "./ContactFormSwitch";
@@ -303,201 +305,100 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       {/* Header */}
       <Header currentPage={currentPage} />
       
-      {/* Hero Section */}
-      <div className="bg-[#060606] pt-[120px] pb-[60px] sm:pb-[100px]">{/* Added pt for header spacing */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
-          {/* Title and Price */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between w-full mb-[25px] sm:mb-[35px] gap-4">
-            <div className="flex items-center gap-4">
-              {/* Back Arrow - Removed since header handles navigation */}
-              {content ? (
-                <h1 className="font-['Poppins:Medium',sans-serif] text-[48px] sm:text-[77px] leading-tight text-white">
-                  {content.name}
-                </h1>
-              ) : (
-                <SkeletonHeading className="h-[60px] sm:h-[77px] w-[300px] bg-white/20" />
-              )}
-            </div>
-            <div className="text-left sm:text-right">
-              {content ? (
-                <>
-                  <p className="font-['Poppins:Light',sans-serif] text-[28px] sm:text-[34.104px] leading-tight text-white">
-                    {content.baseStructurePriceVat}
-                  </p>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[23.04px] text-[#9d9d9d]">
-                    Base structure (VAT included)
-                  </p>
-                </>
-              ) : (
-                <div className="space-y-2">
-                  <Skeleton className="h-[34px] w-[150px] bg-white/20" />
-                  <Skeleton className="h-[20px] w-[200px] bg-white/10" />
-                </div>
-              )}
-            </div>
+      {/* Title band (dark so the transparent header stays legible) */}
+      <div className="bg-[#202321] pt-[120px] pb-24 sm:pb-32">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-4 text-white/60">TINYPODS</p>
+            <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-white">{content.name}</h1>
           </div>
-
-          {/* Gallery */}
-          <div className="w-full mb-[25px] sm:mb-[35px]">
-            <ModelMosaic images={galleryImages} alt={content.name} />
-          </div>
-
-          {/* Configure Yours CTA Button */}
-          <div className="w-full flex justify-center mt-8 mb-12">
-            <button
-              onClick={() => setShowContactModal(true)}
-              className="bg-white hover:bg-gray-100 text-[#060606] font-['Poppins:Medium',sans-serif] px-12 py-4 rounded-md text-[16px] transition-all duration-200 hover:scale-105 shadow-lg"
-            >
-              {language === 'en' ? 'Configure Yours' : 'Configurează'}
-            </button>
-          </div>
-
-          {/* Specs Section - 3 Columns */}
-          <div className="w-full max-w-[1206px] mx-auto">
-            <div className="mb-6">
-              <h2 className="font-['Poppins:Medium',sans-serif] text-[18px] leading-[21.504px] text-white">
-                {language === 'en' ? 'Technical Specifications' : 'Specificații Tehnice'}
-              </h2>
-            </div>
-
-            {content ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {/* Column 1: Basic Specs */}
-                <div>
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[16px] leading-[21.504px] text-white mb-4">
-                    {language === 'en' ? 'Dimensions & Structure' : 'Dimensiuni & Structură'}
-                  </h3>
-                  <div className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[21.504px] text-[#888888] space-y-4 whitespace-pre-wrap">
-                    {content.specs}
-                  </div>
-                </div>
-
-                {/* Column 2: Details */}
-                <div>
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[16px] leading-[21.504px] text-white mb-4">
-                    {language === 'en' ? 'Features & Equipment' : 'Caracteristici & Echipamente'}
-                  </h3>
-                  <div className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[21.504px] text-[#888888] space-y-4 whitespace-pre-wrap">
-                    {content.details}
-                  </div>
-                </div>
-
-                {/* Column 3: Configuration Options */}
-                <div>
-                  <h3 className="font-['Poppins:Medium',sans-serif] text-[16px] leading-[21.504px] text-white mb-4">
-                    {language === 'en' ? 'Available Configurations' : 'Configurații Disponibile'}
-                  </h3>
-                  <div className="space-y-4">
-                    {/* Base Structure */}
-                    <div className="border border-white/20 rounded-lg p-4">
-                      <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-white mb-2">
-                        {content.baseStructureTitle}
-                      </p>
-                      <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#888888] mb-1">
-                        {content.baseStructurePriceVat} <span className="text-xs">(VAT included)</span>
-                      </p>
-                    </div>
-
-                    {/* Turnkey */}
-                    <div className="border border-white/20 rounded-lg p-4">
-                      <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-white mb-2">
-                        {content.turnkeyTitle}
-                      </p>
-                      <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#888888] mb-1">
-                        {content.turnkeyPriceVat} <span className="text-xs">(VAT included)</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div className="space-y-4">
-                  <Skeleton className="h-6 w-48 bg-white/20" />
-                  <SkeletonText className="bg-white/10" />
-                  <SkeletonText className="bg-white/10" />
-                  <SkeletonText className="w-5/6 bg-white/10" />
-                </div>
-                <div className="space-y-4">
-                  <Skeleton className="h-6 w-48 bg-white/20" />
-                  <SkeletonText className="bg-white/10" />
-                  <SkeletonText className="bg-white/10" />
-                  <SkeletonText className="w-5/6 bg-white/10" />
-                </div>
-                <div className="space-y-4">
-                  <Skeleton className="h-6 w-48 bg-white/20" />
-                  <Skeleton className="h-32 w-full bg-white/10 rounded-lg" />
-                  <Skeleton className="h-32 w-full bg-white/10 rounded-lg" />
-                </div>
-              </div>
-            )}
+          <div className="sm:text-right">
+            <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-white leading-tight">{content.baseStructurePriceVat}</p>
+            <p className="font-['Inter',sans-serif] text-[14px] text-white/60">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
           </div>
         </div>
       </div>
 
-      {/* Timeline Section */}
-      <div className="bg-white px-4 sm:px-[80px] py-[60px] sm:py-[100px]">
-        <div className="max-w-[1136px] mx-auto">
-          {/* Main Timeline Image */}
-          <div className="bg-black h-[300px] sm:h-[522px] rounded-[5px] overflow-hidden mb-[40px] sm:mb-[60px] relative">
-            {content?.timelineImage && content.timelineImage[0] ? (
-              <ImageWithFallback
-                src={content.timelineImage[0].url}
-                alt="Timeline"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <SkeletonImage className="w-full h-full bg-gray-700 rounded-[5px]" />
-            )}
+      {/* Light details area */}
+      <div className="bg-[#F5F4EF] pb-16 sm:pb-24">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
+          <div className="-mt-16 sm:-mt-24 relative">
+            <ModelMosaic images={galleryImages} alt={content.name} />
           </div>
 
-          {/* Timeline Steps */}
-          {content ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-4">
-              {/* Step 1 - Prefabrication */}
-              <div className="relative">
-                <div className="absolute top-[10px] left-[10px] right-[10px] h-[2px] bg-[#06060b]" />
-                <p className="font-['Poppins:Medium',sans-serif] text-[21px] leading-[27.3px] text-[#06060b] mt-[21px] ml-[10px]">
-                  {content.timelineStep1Title}
-                </p>
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[18.2px] text-[#06060b] mt-[11px] ml-[10px]">
-                  {content.timelineStep1Description}
-                </p>
-              </div>
+          {/* Quick facts */}
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <QuickFact icon={FACT_ICONS.Ruler} label={language === 'en' ? 'Floor area' : 'Suprafață'} value={formatArea(registryModel?.size)} />
+            <QuickFact icon={FACT_ICONS.Move} label={language === 'en' ? 'Dimensions' : 'Dimensiuni'} value={registryModel?.dimensions} />
+            <QuickFact icon={FACT_ICONS.Users} label={language === 'en' ? 'Capacity' : 'Capacitate'} value={profileFor(registryModel?.slug || '').capacity && language === 'en' ? profileFor(registryModel?.slug || '').capacity : undefined} />
+            <div className="flex items-center">
+              <button
+                onClick={() => setShowContactModal(true)}
+                className="w-full min-h-[64px] bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-8 rounded-2xl text-[15px] font-medium transition-colors"
+              >
+                {language === 'en' ? 'Configure Yours' : 'Configurează'}
+              </button>
+            </div>
+          </div>
 
-              {/* Step 2 - Transport */}
-              <div className="relative">
-                <div className="absolute top-[10px] left-[10px] right-[10px] h-px bg-[#999999]" />
-                <p className="font-['Poppins:Medium',sans-serif] text-[21px] leading-[27.3px] text-[#999999] mt-[20px] ml-[10px]">
-                  {content.timelineStep2Title}
-                </p>
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[18.2px] text-[#999999] mt-[12px] ml-[10px]">
-                  {content.timelineStep2Description}
-                </p>
+          {/* Specs */}
+          <div className="mt-16 sm:mt-24">
+            <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-5 text-[#B9784E]">
+              {language === 'en' ? 'Technical specifications' : 'Specificații tehnice'}
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
+              <div>
+                <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Dimensions & structure' : 'Dimensiuni & structură'}</h2>
+                <SpecList text={content.specs} />
               </div>
-
-              {/* Step 3 - Delivery */}
-              <div className="relative">
-                <div className="absolute top-[10px] left-[10px] right-[10px] h-px bg-[#999999]" />
-                <p className="font-['Poppins:Medium',sans-serif] text-[21px] leading-[27.3px] text-[#999999] mt-[20px] ml-[10px]">
-                  {content.timelineStep3Title}
-                </p>
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] leading-[18.2px] text-[#999999] mt-[12px] ml-[10px]">
-                  {content.timelineStep3Description}
-                </p>
+              <div>
+                <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Features & equipment' : 'Caracteristici & echipamente'}</h2>
+                <SpecList text={content.details} />
+              </div>
+              <div>
+                <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Available configurations' : 'Configurații disponibile'}</h2>
+                <div className="space-y-4">
+                  {[[content.baseStructureTitle, content.baseStructurePriceVat, content.baseStructureItems], [content.turnkeyTitle, content.turnkeyPriceVat, content.turnkeyItems]].map(([title, price, items]: any) => (
+                    <div key={title} className="bg-white border border-[#202321]/10 rounded-2xl p-6">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="font-['Manrope','Poppins',sans-serif] text-[19px] font-semibold text-[#202321]">{title}</p>
+                        <p className="font-['Manrope','Poppins',sans-serif] text-[17px] font-medium text-[#B9784E]">{price}</p>
+                      </div>
+                      <p className="font-['Inter',sans-serif] text-[12px] text-[#73766F] mb-3">{language === 'en' ? 'VAT included' : 'TVA inclus'}</p>
+                      <ul className="space-y-1.5">
+                        {(items || []).filter((t: string) => t !== title).slice(0, 12).map((t: string) => (
+                          <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[14px] text-[#4a4d48]"><Check className="w-4 h-4 mt-0.5 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-4">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="space-y-3">
-                  <Skeleton className="h-2 w-full bg-gray-300" />
-                  <Skeleton className="h-7 w-32 bg-gray-300" />
-                  <Skeleton className="h-5 w-48 bg-gray-200" />
-                </div>
-              ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Timeline */}
+      <div className="bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
+          {content.timelineImage && content.timelineImage[0] && (
+            <div className="h-[260px] sm:h-[460px] rounded-[20px] sm:rounded-[28px] overflow-hidden mb-12 sm:mb-16">
+              <ImageWithFallback src={content.timelineImage[0].url} alt="Timeline" className="w-full h-full object-cover" />
             </div>
           )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {[[content.timelineStep1Title, content.timelineStep1Description], [content.timelineStep2Title, content.timelineStep2Description], [content.timelineStep3Title, content.timelineStep3Description]].map(([t, d], i) => {
+              const Icon = STEP_ICONS[i];
+              return (
+                <div key={i} className="border-t border-[#202321]/15 pt-6">
+                  <span className="w-11 h-11 rounded-full bg-[#F5F4EF] text-[#B9784E] flex items-center justify-center mb-4"><Icon className="w-5 h-5" aria-hidden /></span>
+                  <p className="font-['Manrope','Poppins',sans-serif] text-[22px] font-semibold text-[#202321]">{t}</p>
+                  <p className="font-['Inter',sans-serif] text-[16px] leading-[1.7] text-[#4a4d48] mt-2">{d}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
