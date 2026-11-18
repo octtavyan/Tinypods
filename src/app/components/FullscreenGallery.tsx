@@ -24,12 +24,21 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
   const panStart = useRef({ x: 0, y: 0 });
   const imageContainerRef = useRef<HTMLDivElement>(null);
 
+  // Touch gesture refs
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
+  const touchMoveRef = useRef<{ x: number; y: number } | null>(null);
+  const isSwiping = useRef(false);
+  const pinchStartDistance = useRef<number | null>(null);
+  const pinchStartZoom = useRef(1);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+
   // Sync initialIndex when gallery opens
   useEffect(() => {
     if (isOpen) {
       setCurrentIndex(initialIndex);
       setZoom(1);
       setPan({ x: 0, y: 0 });
+      setSwipeOffset(0);
     }
   }, [isOpen, initialIndex]);
 
@@ -37,6 +46,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
   const resetView = useCallback(() => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setSwipeOffset(0);
   }, []);
 
   const goToPrevious = useCallback(() => {
@@ -142,6 +152,136 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
     }
   }, []);
 
+  // --- Touch gesture handlers ---
+  const getTouchDistance = (touches: React.TouchList) => {
+    if (touches.length < 2) return 0;
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  };
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      // Pinch start
+      pinchStartDistance.current = getTouchDistance(e.touches);
+      pinchStartZoom.current = zoom;
+      isSwiping.current = false;
+      return;
+    }
+
+    if (e.touches.length === 1) {
+      const touch = e.touches[0];
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+      touchMoveRef.current = null;
+      isSwiping.current = zoom <= 1; // Only swipe when not zoomed
+
+      if (zoom > 1) {
+        // Pan mode when zoomed
+        setIsDragging(true);
+        dragStart.current = { x: touch.clientX, y: touch.clientY };
+        panStart.current = { ...pan };
+      }
+    }
+  }, [zoom, pan]);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length === 2 && pinchStartDistance.current !== null) {
+      // Pinch zoom
+      e.preventDefault();
+      const currentDistance = getTouchDistance(e.touches);
+      const scale = currentDistance / pinchStartDistance.current;
+      const newZoom = Math.min(Math.max(pinchStartZoom.current * scale, 1), 5);
+      setZoom(newZoom);
+      if (newZoom === 1) setPan({ x: 0, y: 0 });
+      return;
+    }
+
+    if (e.touches.length === 1) {
+      const touch = e.touches[0];
+      touchMoveRef.current = { x: touch.clientX, y: touch.clientY };
+
+      if (zoom > 1 && isDragging) {
+        // Pan when zoomed
+        const dx = touch.clientX - dragStart.current.x;
+        const dy = touch.clientY - dragStart.current.y;
+        setPan({
+          x: panStart.current.x + dx,
+          y: panStart.current.y + dy,
+        });
+      } else if (isSwiping.current && touchStartRef.current && images.length > 1) {
+        // Swipe navigation preview
+        const dx = touch.clientX - touchStartRef.current.x;
+        setSwipeOffset(dx);
+      }
+    }
+  }, [zoom, isDragging, images.length]);
+
+  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    // Reset pinch
+    if (pinchStartDistance.current !== null && e.touches.length < 2) {
+      pinchStartDistance.current = null;
+    }
+
+    setIsDragging(false);
+
+    if (!touchStartRef.current || !isSwiping.current) {
+      touchStartRef.current = null;
+      touchMoveRef.current = null;
+      setSwipeOffset(0);
+      return;
+    }
+
+    const start = touchStartRef.current;
+    const end = touchMoveRef.current;
+    const elapsed = Date.now() - start.time;
+
+    if (end && images.length > 1) {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const absDx = Math.abs(dx);
+      const absDy = Math.abs(dy);
+
+      // Horizontal swipe: enough distance and more horizontal than vertical
+      const SWIPE_THRESHOLD = 50;
+      const isQuickSwipe = elapsed < 300 && absDx > 30;
+      
+      if ((absDx > SWIPE_THRESHOLD || isQuickSwipe) && absDx > absDy * 1.2) {
+        if (dx < 0) {
+          goToNext();
+        } else {
+          goToPrevious();
+        }
+      }
+    }
+
+    // Double-tap to zoom
+    if (!end || (end && Math.abs(end.x - start.x) < 10 && Math.abs(end.y - start.y) < 10)) {
+      // This was a tap, not a swipe — check for double-tap
+      // We'll handle double-tap via a separate mechanism below
+    }
+
+    touchStartRef.current = null;
+    touchMoveRef.current = null;
+    isSwiping.current = false;
+    setSwipeOffset(0);
+  }, [images.length, goToNext, goToPrevious]);
+
+  // Double-tap to zoom
+  const lastTapRef = useRef(0);
+  const handleDoubleTap = useCallback((e: React.TouchEvent) => {
+    const now = Date.now();
+    if (now - lastTapRef.current < 300) {
+      // Double tap detected
+      e.preventDefault();
+      if (zoom > 1) {
+        resetView();
+      } else {
+        setZoom(2.5);
+      }
+    }
+    lastTapRef.current = now;
+  }, [zoom, resetView]);
+
   if (!isOpen || images.length === 0) return null;
 
   const currentImage = images[currentIndex];
@@ -199,38 +339,58 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
       {/* Main Image Area */}
       <div
         ref={imageContainerRef}
-        className="flex-1 relative flex items-center justify-center overflow-hidden select-none"
+        className="flex-1 relative flex items-center justify-center overflow-hidden select-none touch-none"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
         onWheel={handleWheel}
+        onTouchStart={(e) => { handleTouchStart(e); handleDoubleTap(e); }}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
         style={{ cursor: zoom > 1 ? (isDragging ? "grabbing" : "grab") : "default" }}
       >
         <img
           src={currentImage.url}
           alt={currentImage.filename || `Image ${currentIndex + 1}`}
-          className="max-w-full max-h-full object-contain transition-transform duration-200 ease-out"
+          className="max-w-full max-h-full object-contain"
           style={{
-            transform: `scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px)`,
+            transform: `translateX(${swipeOffset}px) scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px)`,
+            transition: swipeOffset === 0 && !isDragging ? "transform 0.2s ease-out" : "none",
             pointerEvents: "none",
           }}
           draggable={false}
         />
 
-        {/* Left/Right Navigation */}
+        {/* Swipe direction hint overlays */}
+        {swipeOffset !== 0 && (
+          <>
+            {swipeOffset > 40 && (
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center transition-opacity">
+                <ChevronLeft className="w-6 h-6 text-white" />
+              </div>
+            )}
+            {swipeOffset < -40 && (
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center transition-opacity">
+                <ChevronRight className="w-6 h-6 text-white" />
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Left/Right Navigation (desktop) */}
         {images.length > 1 && (
           <>
             <button
               onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
-              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110"
+              className="hidden sm:flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm items-center justify-center transition-all hover:scale-110"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); goToNext(); }}
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110"
+              className="hidden sm:flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm items-center justify-center transition-all hover:scale-110"
               aria-label="Next image"
             >
               <ChevronRight className="w-6 h-6 text-white" />

@@ -283,8 +283,9 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                 <img
                   src={currentImage.url}
                   alt={content?.name || 'Model'}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover cursor-pointer"
                   loading="eager"
+                  onDoubleClick={() => setShowFullscreenGallery(true)}
                 />
               ) : (
                 <div className="w-full h-full bg-gray-800 flex items-center justify-center text-white">
