@@ -5,6 +5,8 @@ import { toast } from "sonner@2.0.3";
 import { sendConfigureRequest } from "../utils/send-email";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { OptimizedImage } from "./OptimizedImage";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
 import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
 import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
 
@@ -38,6 +40,27 @@ export function ContactModalV2({
   const [selectedConfig, setSelectedConfig] = useState(preselectedConfig || "");
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({ name: false, email: false, phone: false });
+  const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
+  const [phoneError, setPhoneError] = useState<string>("");
+
+  // Real-time phone validation
+  useEffect(() => {
+    const country = getCountryByCode(selectedCountryCode);
+    if (!country || !formData.phone.trim()) {
+      setPhoneError("");
+      return;
+    }
+    const digits = formData.phone.replace(/\D/g, "");
+    if (digits.length > 0 && digits.length !== country.mobileDigits) {
+      setPhoneError(
+        language === "en"
+          ? `${country.name} requires exactly ${country.mobileDigits} digits (currently ${digits.length})`
+          : `${country.nameRo} necesită exact ${country.mobileDigits} cifre (acum ${digits.length})`
+      );
+    } else {
+      setPhoneError("");
+    }
+  }, [formData.phone, selectedCountryCode, language]);
 
   // Gallery images from CMS
   const [blackstarImage, setBlackstarImage] = useState<string>(defaultModel1Image);
@@ -99,8 +122,16 @@ export function ContactModalV2({
       email: !formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email),
       phone: !formData.phone.trim(),
     };
-    if (newErrors.name || newErrors.email || newErrors.phone) {
+    if (newErrors.name || newErrors.email || newErrors.phone || phoneError) {
       setErrors(newErrors);
+      return;
+    }
+
+    // Additional phone digit validation on submit
+    const country = getCountryByCode(selectedCountryCode);
+    const phoneDigits = formData.phone.replace(/\D/g, "");
+    if (country && phoneDigits.length !== country.mobileDigits) {
+      setErrors({ ...newErrors, phone: true });
       return;
     }
 
@@ -110,10 +141,12 @@ export function ContactModalV2({
         ? t(language, "Base Structure", "Structura de baza")
         : t(language, "Turnkey", "La cheie");
 
+      const fullPhone = country ? `${country.dialCode} ${formData.phone}` : formData.phone;
+
       const result = await sendConfigureRequest({
         name: formData.name,
         email: formData.email,
-        phone: formData.phone,
+        phone: fullPhone,
         location: "Not specified",
         type: "Not specified",
         message: formData.message || "No message provided",
@@ -346,14 +379,46 @@ export function ContactModalV2({
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">{t(language, "Phone", "Telefon")} *</label>
-                  <input
-                    type="text"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
-                    placeholder={t(language, "Your phone number", "Numarul tau de telefon")}
-                  />
-                  {errors.phone && <p className="text-red-500 text-xs mt-1">{t(language, "Required", "Obligatoriu")}</p>}
+                  <div className="flex gap-2">
+                    <Select value={selectedCountryCode} onValueChange={setSelectedCountryCode}>
+                      <SelectTrigger className={`w-[110px] h-[42px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
+                        <SelectValue>
+                          {(() => {
+                            const country = getCountryByCode(selectedCountryCode);
+                            return country ? `${country.flag} ${country.dialCode}` : selectedCountryCode;
+                          })()}
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[300px]">
+                        {COUNTRY_PHONE_CODES.map((country) => (
+                          <SelectItem key={country.code} value={country.code}>
+                            <span className="flex items-center gap-2">
+                              <span>{country.flag}</span>
+                              <span>{country.dialCode}</span>
+                              <span className="text-xs text-gray-500">
+                                {language === "en" ? country.name : country.nameRo}
+                              </span>
+                            </span>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => {
+                        const value = e.target.value.replace(/[^\d\s]/g, "");
+                        setFormData({ ...formData, phone: value });
+                      }}
+                      className={`flex-1 px-4 py-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                      placeholder={(() => {
+                        const country = getCountryByCode(selectedCountryCode);
+                        return country ? `${country.mobileDigits} ${t(language, "digits", "cifre")}` : t(language, "Your phone number", "Numarul tau de telefon");
+                      })()}
+                    />
+                  </div>
+                  {errors.phone && !phoneError && <p className="text-red-500 text-xs mt-1">{t(language, "Required", "Obligatoriu")}</p>}
+                  {phoneError && <p className="text-red-500 text-xs mt-1">{phoneError}</p>}
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">{t(language, "Additional Message", "Mesaj suplimentar")}</label>
@@ -404,9 +469,9 @@ export function ContactModalV2({
           ) : (
             <button
               type="button"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !!phoneError}
               onClick={handleSubmit}
-              className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-300 text-white rounded-xl text-sm transition-all"
+              className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-300 disabled:text-gray-400 text-white rounded-xl text-sm transition-all"
             >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">
