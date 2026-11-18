@@ -238,7 +238,7 @@ export function ContactModalV2({
 
               <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Base Structure */}
               <button
                 type="button"
