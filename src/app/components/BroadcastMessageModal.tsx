@@ -17,7 +17,6 @@ type Template = "blank" | "promo";
 type Lang = "en" | "ro";
 
 const SITE_URL = "https://www.tinypods.ro";
-const LOGO_URL = "https://www.tinypods.ro/favicon.svg";
 const UNSUB_LABEL = { en: "Unsubscribe", ro: "Dezabonare" } as const;
 const UNSUB_NOTE = {
   en: "You received this email because you contacted TINYPODS. If you no longer wish to receive updates, click below.",
@@ -50,11 +49,11 @@ function buildBlankHtml(subject: string, body: string, email: string, lang: Lang
   const safeBody = escapeHtml(body).replace(/\n/g, "<br/>");
   return `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#ffffff;">
-      <div style="background:#060606;color:#ffffff;padding:20px;border-radius:8px 8px 0 0;text-align:center;">
-        <a href="${SITE_URL}" style="display:inline-block;text-decoration:none;margin-bottom:8px;">
-          <img src="${LOGO_URL}" alt="TINYPODS" height="36" style="display:block;height:36px;width:auto;border:0;outline:none;" />
+      <div style="background:#060606;color:#ffffff;padding:24px 20px;border-radius:8px 8px 0 0;text-align:center;">
+        <a href="${SITE_URL}" style="display:inline-block;text-decoration:none;color:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:22px;font-weight:800;letter-spacing:4px;line-height:1;">
+          TINYPODS
         </a>
-        <h2 style="margin:8px 0 0 0;color:#FE4747;font-size:18px;font-weight:600;">${escapeHtml(subject)}</h2>
+        <h2 style="margin:14px 0 0 0;color:#FE4747;font-size:18px;font-weight:600;font-family:'Helvetica Neue',Arial,sans-serif;">${escapeHtml(subject)}</h2>
       </div>
       <div style="background:#f9f9f9;padding:24px;border:1px solid #e0e0e0;border-radius:0 0 8px 8px;color:#333;line-height:1.6;font-size:15px;">
         ${safeBody}
@@ -79,9 +78,9 @@ function buildPromoHtml(opts: {
   return `
     <div style="background:#f3f4f6;padding:32px 16px;font-family:'Helvetica Neue',Arial,sans-serif;">
       <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:20px;box-shadow:0 20px 60px -15px rgba(0,0,0,0.15);overflow:hidden;">
-        <div style="background:#060606;padding:24px;text-align:center;">
-          <a href="${SITE_URL}" style="display:inline-block;text-decoration:none;">
-            <img src="${LOGO_URL}" alt="TINYPODS" height="44" style="display:block;height:44px;width:auto;border:0;outline:none;text-decoration:none;" />
+        <div style="background:#060606;padding:28px 24px;text-align:center;">
+          <a href="${SITE_URL}" style="display:inline-block;text-decoration:none;color:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:26px;font-weight:800;letter-spacing:5px;line-height:1;">
+            TINYPODS
           </a>
         </div>
         <div style="padding:8px 36px 12px 36px;text-align:center;">
