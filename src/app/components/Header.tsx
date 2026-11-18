@@ -108,11 +108,18 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className={`font-['Inter:Regular',sans-serif] text-[15px] hover:text-white transition-colors ${
+                className={`relative font-['Inter:Regular',sans-serif] text-[17px] hover:text-white transition-colors pb-1 ${
                   currentPage === item.id ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/70"
-                }`}
+                } group`}
               >
                 {language === "en" ? item.labelEn : item.labelRo}
+                {/* Active / hover underline */}
+                <span
+                  className={`absolute left-0 right-0 bottom-0 h-[2px] bg-white rounded-full transition-all duration-300 ${
+                    currentPage === item.id ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-70 group-hover:scale-x-100"
+                  }`}
+                  style={{ transformOrigin: "center" }}
+                />
               </button>
             ))}
             <LanguageSwitch />
