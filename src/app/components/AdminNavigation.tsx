@@ -1,5 +1,4 @@
-import { Button } from "./ui/button";
-import { LogOut, RefreshCw, Mail, Home, Flame } from "lucide-react";
+import { LogOut, RefreshCw, Mail, Home, Flame, Settings } from "lucide-react";
 import { getAppVersion } from "../utils/cache-version";
 import svgPaths from "../imports/svg-8jsx2fn4su";
 
@@ -36,6 +35,7 @@ interface AdminNavigationProps {
   onViewWebsite: () => void;
   onViewDashboard: () => void;
   onViewLeads: () => void;
+  onViewSettings?: () => void;
   onRefresh: () => void;
   onLogout: () => void;
   onClearCache?: () => void;
@@ -48,6 +48,7 @@ export function AdminNavigation({
   onViewWebsite,
   onViewDashboard,
   onViewLeads,
+  onViewSettings,
   onRefresh,
   onLogout,
   onClearCache,
@@ -89,6 +90,17 @@ export function AdminNavigation({
             </span>
           )}
         </Button>
+        {onViewSettings && (
+          <Button 
+            onClick={onViewSettings} 
+            variant="outline" 
+            size="icon" 
+            title="Site Settings"
+            className={activeView === 'settings' ? 'border-[#FE4747] border-2 bg-[#FE4747]/10' : ''}
+          >
+            <Settings className={`size-4 ${activeView === 'settings' ? 'text-[#FE4747]' : ''}`} />
+          </Button>
+        )}
         <Button 
           onClick={onRefresh} 
           variant="outline" 

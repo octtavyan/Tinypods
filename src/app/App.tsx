@@ -20,8 +20,10 @@ import { SignupPage } from "./components/SignupPage";
 import { AdminDashboard } from "./components/AdminDashboard";
 import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
 import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
+import SiteSettingsEditor from "./components/SiteSettingsEditor";
+import { SiteSettingsProvider } from "./contexts/SiteSettingsContext";
 
-type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest";
+type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings";
 
 export default function App() {
   const [view, setView] = useState<View>("public");
@@ -437,77 +439,95 @@ export default function App() {
   return (
     <LanguageProvider>
       <ModelPricesProvider>
-        <Toaster />
-        
-        {/* WhatsApp Button - Show on public pages only */}
-        {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
+        <SiteSettingsProvider>
+          <Toaster />
+          
+          {/* WhatsApp Button - Show on public pages only */}
+          {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
-        {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
-        {view === "faq" && <FAQPage />}
-        {view === "about" && <AboutPage />}
-        {view === "terms" && <TermsPage />}
-        {view === "privacy" && <PrivacyPage />}
-        {view === "login" && (
-          <LoginPage 
-            onLoginSuccess={handleLoginSuccess} 
-            onSignupClick={() => changeView("signup")}
-          />
-        )}
-        {view === "signup" && (
-          <SignupPage 
-            onSignupSuccess={() => changeView("login")}
-            onBackToLogin={() => changeView("login")}
-          />
-        )}
-        {/* Protected Routes - Only render if authenticated */}
-        {view === "dashboard" && isAuthenticated && (
-          <AdminDashboard 
-            onLogout={handleLogout} 
-            onEditPage={handleEditPage}
-            onViewWebsite={handleViewWebsite}
-            onViewLeads={() => changeView("leads")}
-          />
-        )}
-        {view === "dashboard" && !isAuthenticated && (
-          <LoginPage 
-            onLoginSuccess={handleLoginSuccess} 
-            onSignupClick={() => changeView("signup")}
-          />
-        )}
-        {view === "editor" && editingPageId && isAuthenticated && (
-          <PageEditor 
-            pageId={editingPageId} 
-            onBack={handleBackToDashboard}
-            onViewWebsite={handleViewWebsite}
-          />
-        )}
-        {view === "editor" && !isAuthenticated && (
-          <LoginPage 
-            onLoginSuccess={handleLoginSuccess} 
-            onSignupClick={() => changeView("signup")}
-          />
-        )}
-        {view === "modelDetail" && modelIdFromUrl && (
-          <ModelDetailPage modelId={modelIdFromUrl} />
-        )}
-        {view === "leads" && isAuthenticated && (
-          <LeadsManagement 
-            onBack={handleBackToDashboard}
-            onViewWebsite={handleViewWebsite}
-            onLogout={handleLogout}
-          />
-        )}
-        {view === "leads" && !isAuthenticated && (
-          <LoginPage 
-            onLoginSuccess={handleLoginSuccess} 
-            onSignupClick={() => changeView("signup")}
-          />
-        )}
-        {view === "contact" && <ContactPage />}
-        {view === "connectionTest" && (
-          <SupabaseConnectionTest />
-        )}
-        <ResourceHints />
+          {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
+          {view === "faq" && <FAQPage />}
+          {view === "about" && <AboutPage />}
+          {view === "terms" && <TermsPage />}
+          {view === "privacy" && <PrivacyPage />}
+          {view === "login" && (
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => changeView("signup")}
+            />
+          )}
+          {view === "signup" && (
+            <SignupPage 
+              onSignupSuccess={() => changeView("login")}
+              onBackToLogin={() => changeView("login")}
+            />
+          )}
+          {/* Protected Routes - Only render if authenticated */}
+          {view === "dashboard" && isAuthenticated && (
+            <AdminDashboard 
+              onLogout={handleLogout} 
+              onEditPage={handleEditPage}
+              onViewWebsite={handleViewWebsite}
+              onViewLeads={() => changeView("leads")}
+              onViewSettings={() => changeView("settings")}
+            />
+          )}
+          {view === "dashboard" && !isAuthenticated && (
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => changeView("signup")}
+            />
+          )}
+          {view === "editor" && editingPageId && isAuthenticated && (
+            <PageEditor 
+              pageId={editingPageId} 
+              onBack={handleBackToDashboard}
+              onViewWebsite={handleViewWebsite}
+            />
+          )}
+          {view === "editor" && !isAuthenticated && (
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => changeView("signup")}
+            />
+          )}
+          {view === "modelDetail" && modelIdFromUrl && (
+            <ModelDetailPage modelId={modelIdFromUrl} />
+          )}
+          {view === "leads" && isAuthenticated && (
+            <LeadsManagement 
+              onBack={handleBackToDashboard}
+              onViewWebsite={handleViewWebsite}
+              onLogout={handleLogout}
+            />
+          )}
+          {view === "leads" && !isAuthenticated && (
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => changeView("signup")}
+            />
+          )}
+          {view === "contact" && <ContactPage />}
+          {view === "connectionTest" && (
+            <SupabaseConnectionTest />
+          )}
+          {view === "settings" && isAuthenticated && (
+            <SiteSettingsEditor 
+              onBack={handleBackToDashboard}
+              onViewWebsite={handleViewWebsite}
+              onLogout={handleLogout}
+              onViewDashboard={handleBackToDashboard}
+              onViewLeads={() => changeView("leads")}
+            />
+          )}
+          {view === "settings" && !isAuthenticated && (
+            <LoginPage 
+              onLoginSuccess={handleLoginSuccess} 
+              onSignupClick={() => changeView("signup")}
+            />
+          )}
+          <ResourceHints />
+        </SiteSettingsProvider>
       </ModelPricesProvider>
     </LanguageProvider>
   );

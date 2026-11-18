@@ -18,9 +18,10 @@ interface AdminDashboardProps {
   onEditPage: (pageId: string) => void;
   onViewWebsite?: () => void;
   onViewLeads?: () => void;
+  onViewSettings?: () => void;
 }
 
-export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLeads }: AdminDashboardProps) {
+export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLeads, onViewSettings }: AdminDashboardProps) {
   const [pages, setPages] = useState<Page[]>([]);
   const [loading, setLoading] = useState(true);
   const [newLeadsCount, setNewLeadsCount] = useState(0);
@@ -268,6 +269,7 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
           onViewWebsite={onViewWebsite || (() => {})}
           onViewDashboard={() => {}} // Already on dashboard
           onViewLeads={onViewLeads || (() => {})}
+          onViewSettings={onViewSettings || (() => {})}
           onRefresh={loadPages}
           onLogout={handleLogout}
           onClearCache={forceCacheClear}
