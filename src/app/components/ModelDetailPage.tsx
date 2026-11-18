@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -232,6 +232,61 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     setCurrentImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
   };
 
+  // Touch swipe support for main image
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
+  const touchMoveRef = useRef<{ x: number; y: number } | null>(null);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+
+  const handleMainImageTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+    touchMoveRef.current = null;
+    setSwipeOffset(0);
+  }, []);
+
+  const handleMainImageTouchMove = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length !== 1 || !touchStartRef.current) return;
+    const touch = e.touches[0];
+    touchMoveRef.current = { x: touch.clientX, y: touch.clientY };
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+    // Only track horizontal swipes (not vertical scrolling)
+    if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 10) {
+      e.preventDefault();
+      // Dampen the offset for a rubber-band feel
+      setSwipeOffset(dx * 0.4);
+    }
+  }, []);
+
+  const handleMainImageTouchEnd = useCallback(() => {
+    const start = touchStartRef.current;
+    const end = touchMoveRef.current;
+    
+    if (start && end && galleryImages.length > 1) {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const elapsed = Date.now() - start.time;
+      const absDx = Math.abs(dx);
+      const absDy = Math.abs(dy);
+      
+      const SWIPE_THRESHOLD = 50;
+      const isQuickSwipe = elapsed < 300 && absDx > 30;
+      
+      if ((absDx > SWIPE_THRESHOLD || isQuickSwipe) && absDx > absDy * 1.2) {
+        if (dx < 0) {
+          handleNextImage();
+        } else {
+          handlePreviousImage();
+        }
+      }
+    }
+    
+    touchStartRef.current = null;
+    touchMoveRef.current = null;
+    setSwipeOffset(0);
+  }, [galleryImages.length, handleNextImage, handlePreviousImage]);
+
   // Removed dead code: toggleConfig, handleAskForInfo, handleFormSubmit
   // ContactModal now handles all form logic internally
 
@@ -276,16 +331,26 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
           {/* Main Image */}
           <div className="w-full mb-[25px] sm:mb-[35px]">
-            <div className="h-[408px] sm:h-[612px] lg:h-[815px] w-full overflow-hidden rounded-lg relative bg-gray-800 group">
+            <div
+              className="h-[408px] sm:h-[612px] lg:h-[815px] w-full overflow-hidden rounded-lg relative bg-gray-800 group"
+              onTouchStart={handleMainImageTouchStart}
+              onTouchMove={handleMainImageTouchMove}
+              onTouchEnd={handleMainImageTouchEnd}
+            >
               {galleryImages.length === 0 ? (
                 <SkeletonImage className="w-full h-full bg-gray-700 rounded-none" />
               ) : currentImage ? (
                 <img
                   src={currentImage.url}
                   alt={content?.name || 'Model'}
-                  className="w-full h-full object-cover cursor-pointer"
+                  className="w-full h-full object-cover cursor-pointer select-none"
                   loading="eager"
+                  draggable={false}
                   onDoubleClick={() => setShowFullscreenGallery(true)}
+                  style={{
+                    transform: swipeOffset !== 0 ? `translateX(${swipeOffset}px)` : undefined,
+                    transition: swipeOffset === 0 ? 'transform 0.2s ease-out' : 'none',
+                  }}
                 />
               ) : (
                 <div className="w-full h-full bg-gray-800 flex items-center justify-center text-white">
@@ -321,11 +386,11 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                 </>
               )}
 
-              {/* Expand / Fullscreen Button */}
+              {/* Expand / Fullscreen Button - always visible */}
               {galleryImages.length > 0 && (
                 <button
                   onClick={() => setShowFullscreenGallery(true)}
-                  className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110 opacity-0 group-hover:opacity-100"
+                  className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110"
                   aria-label="Open fullscreen gallery"
                 >
                   <Expand className="w-5 h-5 text-white" />
