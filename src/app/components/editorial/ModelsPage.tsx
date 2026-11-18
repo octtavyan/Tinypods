@@ -43,12 +43,14 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
   return (
     <Reveal>
       <article className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-        {images.length > 0 && (
-          <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-            <ModelMosaic images={images} alt={`Tinypods ${name} modular tiny home${m.dimensions ? `, ${m.dimensions} footprint` : ""}`} tall={false} />
-          </div>
-        )}
-        <div className={`${images.length > 0 ? "lg:col-span-5" : "lg:col-span-12 max-w-2xl"} ${flip && images.length > 0 ? "lg:order-1" : ""}`}>
+        <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+          {images.length > 0 ? (
+            <ModelMosaic images={images} alt={`Tinypods ${name} modular tiny home${m.dimensions ? `, ${m.dimensions} footprint` : ""}`} tall={false} priority={index === 0} />
+          ) : (
+            <div className="h-[260px] sm:h-[360px] lg:h-[440px] rounded-[20px] sm:rounded-[28px] bg-[#D8D4CA] flex items-center justify-center text-[#73766F] font-['Inter',sans-serif] text-[15px]">{ui.photoSoon}</div>
+          )}
+        </div>
+        <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
           <Eyebrow>{String(index + 1).padStart(2, "0")}</Eyebrow>
           <h2 className={`${display} text-[36px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.05] text-[#202321]`}>{name}</h2>
           <p className={`${display} mt-3 text-[19px] text-[#202321]/70`}>{tagline}</p>
@@ -130,6 +132,10 @@ export function ModelsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <p className={`${body} text-[16px] text-[#202321]`}>{page.tableCta}</p>
+            <Btn onClick={() => openQuote()}>{ui.requestQuote}</Btn>
           </div>
         </Section>
 

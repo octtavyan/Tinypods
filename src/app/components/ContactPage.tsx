@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { MapPin, Phone, Mail, Send } from "lucide-react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -12,6 +12,8 @@ import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { ContactFormSwitch } from "./ContactFormSwitch";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import { useModels, getModelName } from "../contexts/ModelsContext";
+import { useRo } from "../utils/autoTranslate";
+import { track } from "../utils/analytics";
 
 interface ContactContent {
   title?: string;
@@ -23,6 +25,23 @@ interface ContactContent {
   mapLatitude?: string;
   mapLongitude?: string;
 }
+
+/** Exact approved contact copy (Tinypods third audit). */
+const CONTACT_COPY = {
+  title: "Let's talk about your Tinypod.",
+  intro: "Tell us a little about your project. Share the model you are interested in, where you plan to place it and how you intend to use it. Our team will use these details to prepare the next steps.",
+  name: "Name", email: "Email address", phone: "Phone number", model: "Preferred model", location: "Delivery location", message: "Tell us about your project",
+  notSure: "Not sure yet",
+  consentBefore: "I agree that Tinypods may use my details to reply to this enquiry, as described in the ",
+  privacy: "Privacy Policy",
+  submit: "Send enquiry",
+  sending: "Sending...",
+  success: "Thank you. Your enquiry has been sent. The Tinypods team will review your project details and get back to you.",
+  error: "We could not send your enquiry. Please check the required fields and try again, or contact us by phone or email.",
+  microcopy: "Your details are used to respond to this enquiry in accordance with the Privacy Policy.",
+  required: "required",
+  nameErr: "Please enter your name.", emailErr: "Please enter a valid email address.", phoneErr: "Please enter a valid phone number (6 to 15 digits).", consentErr: "Please confirm the privacy consent to send your enquiry.", messageErr: "Please tell us about your project.",
+};
 
 export function ContactPage() {
   const { t, language } = useLanguage();
@@ -39,6 +58,9 @@ export function ContactPage() {
   const [consent, setConsent] = useState(false);
   const [sent, setSent] = useState(false);
   const [formError, setFormError] = useState("");
+  const ct = useRo(CONTACT_COPY);
+  const started = useRef(false);
+  const [fieldErrors, setFieldErrors] = useState<{ phone?: string; consent?: string; message?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [countrySearchQuery, setCountrySearchQuery] = useState<string>("");
@@ -122,38 +144,25 @@ export function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validate form fields
-    const errors = {
-      name: "",
-      email: ""
-    };
-    if (!formData.name) {
-      errors.name = language === 'en' ? "Please enter your name" : "Vă rugăm să introduceți numele";
-    }
-    if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = language === 'en' ? "Please enter a valid email" : "Vă rugăm să introduceți un email valid";
-    }
+    // Validate form fields (international numbers accepted: 6-15 digits; country code is chosen separately)
+    const errors = { name: "", email: "" };
+    if (!formData.name.trim()) errors.name = ct.nameErr;
+    if (!formData.email || !/^\S+@\S+\.\S+$/.test(formData.email)) errors.email = ct.emailErr;
+    const phoneDigits = formData.phone.replace(/\D/g, "");
+    const fe: { phone?: string; consent?: string; message?: string } = {};
+    if (phoneDigits.length < 6 || phoneDigits.length > 15) fe.phone = ct.phoneErr;
+    if (!formData.message.trim()) fe.message = ct.messageErr;
+    if (!consent) fe.consent = ct.consentErr;
     setValidationErrors(errors);
-    if (errors.name || errors.email) {
-      return;
-    }
-    if (!consent) {
-      setFormError(language === 'en' ? "Please accept the privacy policy to send your message." : "Vă rugăm să acceptați politica de confidențialitate pentru a trimite mesajul.");
+    setFieldErrors(fe);
+    setSent(false);
+    if (errors.name || errors.email || fe.phone || fe.message || fe.consent) {
+      track("contact_form_validation_error", { fields: [errors.name && "name", errors.email && "email", fe.phone && "phone", fe.message && "message", fe.consent && "consent"].filter(Boolean).join(",") });
+      setFormError(ct.error);
       return;
     }
     setFormError("");
-
-    // Validate phone format based on selected country - EXACT digit match
     const selectedCountry = getCountryByCode(selectedCountryCode);
-    const phoneDigits = formData.phone.replace(/\D/g, ''); // Remove all non-digit characters
-    if (selectedCountry && phoneDigits.length !== selectedCountry.mobileDigits) {
-      toast.error(
-        language === 'en' 
-          ? `Please enter exactly ${selectedCountry.mobileDigits} digits for ${selectedCountry.name}` 
-          : `Vă rugăm introduceți exact ${selectedCountry.mobileDigits} cifre pentru ${selectedCountry.nameRo}`
-      );
-      return;
-    }
 
     setIsSubmitting(true);
 
@@ -174,14 +183,13 @@ export function ContactPage() {
         throw new Error("Failed to send message");
       }
 
-      toast.success(language === 'en' ? "Message sent successfully!" : "Mesaj trimis cu succes!");
+      track("contact_form_success", { model: preferredModel || "none" });
       setFormData({ name: "", email: "", phone: "", message: "" });
       setPreferredModel(""); setLocation(""); setConsent(false); setSent(true);
     } catch (error) {
       // Error sending contact form - notify user
       setSent(false);
-      setFormError(language === 'en' ? "Failed to send message. Please try again, or contact us by phone or email." : "Eroare la trimiterea mesajului. Încercați din nou sau contactați-ne telefonic ori prin email.");
-      toast.error(language === 'en' ? "Failed to send message. Please try again." : "Eroare la trimiterea mesajului. Încercați din nou.");
+      setFormError(ct.error);
     } finally {
       setIsSubmitting(false);
     }
@@ -203,10 +211,10 @@ export function ContactPage() {
           {/* Page Title */}
           <div className="mb-12">
             <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[42px] sm:text-[52px] md:text-[62px] mb-4">
-              {content?.title || defaultContent.title}
+              {ct.title}
             </h1>
             <p className="font-['Inter',sans-serif] font-normal text-[16px] md:text-[18px] text-white/70">
-              {content?.subtitle || defaultContent.subtitle}
+              {ct.intro}
             </p>
           </div>
 
@@ -239,6 +247,7 @@ export function ContactPage() {
                   </h3>
                   <a 
                     href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
+                    onClick={() => track("phone_click", { page: "contact" })}
                     className="font-['Inter',sans-serif] font-normal text-white/70 hover:text-white transition-colors"
                   >
                     {contactInfo.phone}
@@ -257,6 +266,7 @@ export function ContactPage() {
                   </h3>
                   <a 
                     href={`mailto:${contactInfo.email}`}
+                    onClick={() => track("email_click", { page: "contact" })}
                     className="font-['Inter',sans-serif] font-normal text-white/70 hover:text-white transition-colors"
                   >
                     {contactInfo.email}
@@ -314,11 +324,11 @@ export function ContactPage() {
                 {content?.formTitle || defaultContent.formTitle}
               </h2>
               
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} noValidate onFocusCapture={() => { if (!started.current) { started.current = true; track("contact_form_start"); } }} className="space-y-6">
                 {/* Name */}
                 <div>
                   <label htmlFor="contact-name" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {language === 'en' ? 'Name' : 'Nume'} <span className="text-red-400">*</span>
+                    {ct.name} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <input
                     id="contact-name"
@@ -341,7 +351,7 @@ export function ContactPage() {
                 {/* Email */}
                 <div>
                   <label htmlFor="contact-email" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    Email <span className="text-red-400">*</span>
+                    {ct.email} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <input
                     id="contact-email"
@@ -363,8 +373,8 @@ export function ContactPage() {
 
                 {/* Phone */}
                 <div>
-                  <label className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {language === 'en' ? 'Phone' : 'Telefon'} <span className="text-red-400">*</span>
+                  <label htmlFor="contact-phone" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
+                    {ct.phone} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <div className="flex gap-2">
                     <Select
@@ -404,7 +414,14 @@ export function ContactPage() {
                       </SelectContent>
                     </Select>
                     <input
+                      id="contact-phone"
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      required
+                      aria-required="true"
+                      aria-invalid={!!fieldErrors.phone}
+                      aria-describedby={fieldErrors.phone ? "contact-phone-err" : undefined}
                       value={formData.phone}
                       onChange={(e) => {
                         // Only allow digits and spaces
@@ -420,37 +437,23 @@ export function ContactPage() {
                         }
                         return "123 456 789";
                       })()}
-                      required
-                      autoComplete="tel"
                     />
                   </div>
-                  {(() => {
-                    const country = getCountryByCode(selectedCountryCode);
-                    if (country) {
-                      return (
-                        <p className="text-xs text-white/50 mt-1">
-                          {language === 'en' 
-                            ? `${country.mobileDigits} digits required` 
-                            : `${country.mobileDigits} cifre necesare`}
-                        </p>
-                      );
-                    }
-                    return null;
-                  })()}
+                  {fieldErrors.phone && <p id="contact-phone-err" className="text-red-400 text-xs mt-1">{fieldErrors.phone}</p>}
                 </div>
 
                 {/* Preferred model + delivery location */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-model" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{language === 'en' ? 'Preferred model' : 'Model preferat'}</label>
+                    <label htmlFor="contact-model" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{ct.model}</label>
                     <select id="contact-model" value={preferredModel} onChange={(e) => setPreferredModel(e.target.value)}
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif] [&>option]:text-black">
-                      <option value="">{language === 'en' ? 'Not sure yet' : 'Încă nu sunt sigur'}</option>
+                      <option value="">{ct.notSure}</option>
                       {enabledModels.map((m) => <option key={m.id} value={getModelName(m, 'en')}>{getModelName(m, language)}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="contact-location" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{language === 'en' ? 'Delivery location' : 'Locația de livrare'}</label>
+                    <label htmlFor="contact-location" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{ct.location}</label>
                     <input id="contact-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} autoComplete="address-level2"
                       placeholder={language === 'en' ? 'Town or region' : 'Localitate sau regiune'}
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif]" />
@@ -460,10 +463,12 @@ export function ContactPage() {
                 {/* Message */}
                 <div>
                   <label htmlFor="contact-message" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {language === 'en' ? 'Message' : 'Mesaj'} <span className="text-red-400">*</span>
+                    {ct.message} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <textarea
                     id="contact-message"
+                    aria-required="true"
+                    aria-invalid={!!fieldErrors.message}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
@@ -471,37 +476,42 @@ export function ContactPage() {
                     placeholder={language === 'en' ? 'Tell us about your project...' : 'Spuneți-ne despre proiectul dumneavoastră...'}
                     required
                   />
+                  {fieldErrors.message && <p className="text-red-400 text-xs mt-1">{fieldErrors.message}</p>}
                 </div>
 
                 {/* Consent */}
-                <div className="flex items-start gap-3">
-                  <input id="contact-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 w-4 h-4 accent-white" />
-                  <label htmlFor="contact-consent" className="font-['Inter',sans-serif] text-[14px] text-white/80">
-                    {language === 'en' ? 'I agree that Tinypods may use my details to reply to this enquiry, as described in the ' : 'Sunt de acord ca Tinypods să folosească datele mele pentru a răspunde acestei solicitări, conform '}
-                    <a href="/privacy" className="underline underline-offset-4">{language === 'en' ? 'privacy policy' : 'politicii de confidențialitate'}</a>.
-                  </label>
+                <div>
+                  <div className="flex items-start gap-3">
+                    <input id="contact-consent" type="checkbox" required aria-required="true" aria-invalid={!!fieldErrors.consent} aria-describedby={fieldErrors.consent ? "contact-consent-err" : undefined} checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 w-5 h-5 accent-white" />
+                    <label htmlFor="contact-consent" className="font-['Inter',sans-serif] text-[14px] text-white/80">
+                      {ct.consentBefore}<a href="/privacy" className="underline underline-offset-4">{ct.privacy}</a>.<span className="text-red-400" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  {fieldErrors.consent && <p id="contact-consent-err" className="text-red-400 text-xs mt-1">{fieldErrors.consent}</p>}
                 </div>
 
-                <div aria-live="polite" role="status">
+                <div aria-live="polite" role="status" className="min-h-[1px]">
+                  {sent && <p className="text-green-400 text-sm">{ct.success}</p>}
+                </div>
+                <div role="alert">
                   {formError && <p className="text-red-400 text-sm">{formError}</p>}
-                  {sent && <p className="text-green-400 text-sm">{language === 'en' ? 'Thank you. Your message has been sent and we will reply as soon as possible.' : 'Mulțumim. Mesajul a fost trimis și vă vom răspunde cât mai curând.'}</p>}
                 </div>
 
                 {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-white text-[#060606] py-4 rounded-lg font-['Manrope','Inter',sans-serif] font-medium text-[18px] hover:bg-white/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  aria-busy={isSubmitting}
+                  className="w-full bg-white text-[#060606] py-4 rounded-lg font-['Manrope','Inter',sans-serif] font-medium text-[18px] hover:bg-white/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  {isSubmitting ? (
-                    language === 'en' ? 'Sending...' : 'Se trimite...'
-                  ) : (
+                  {isSubmitting ? ct.sending : (
                     <>
-                      <Send className="w-5 h-5" />
-                      {language === 'en' ? 'Send Message' : 'Trimite Mesaj'}
+                      <Send className="w-5 h-5" aria-hidden />
+                      {ct.submit}
                     </>
                   )}
                 </button>
+                <p className="font-['Inter',sans-serif] text-[12px] text-white/50">{ct.microcopy}</p>
               </form>
             </div>
           </div>

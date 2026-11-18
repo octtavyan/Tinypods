@@ -1,3 +1,4 @@
+import { resolveOffers } from "../utils/offers";
 import { useEffect, useMemo, useState } from "react";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "./LanguageContext";
@@ -55,7 +56,7 @@ export function useModelCatalog(): CatalogModel[] {
             const section = await getSection(m.id, "Model Details");
             const c: any = section ? getLocalizedContent(section, language) : null;
             const g = c?.galleryImages?.[0]?.url || c?.mainImage?.[0]?.url || "";
-            return [m.id, { gallery: g, base: c?.baseStructurePriceVat || "", turnkey: c?.turnkeyPriceVat || "" }];
+            return [m.id, { gallery: g, base: resolveOffers(c).base?.price || "", turnkey: resolveOffers(c).turnkey?.price || "" }];
           } catch {
             return [m.id, { gallery: "", base: "", turnkey: "" }];
           }
@@ -86,7 +87,6 @@ export function useModelCatalog(): CatalogModel[] {
           d?.gallery ||
           BUILTIN_IMAGE[m.id] ||
           "";
-        const fallback = BUILTIN_PRICES[m.id];
         return {
           id: m.id,
           slug: m.slug,
@@ -95,8 +95,8 @@ export function useModelCatalog(): CatalogModel[] {
           nameRo: m.nameRo || m.nameEn || m.slug,
           size: m.size,
           image,
-          basePrice: d?.base || fallback?.base || "",
-          turnkeyPrice: d?.turnkey || fallback?.turnkey || "",
+          basePrice: d?.base || "",
+          turnkeyPrice: d?.turnkey || "",
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -805,6 +805,9 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
   const renderSection = (section: Section) => {
     const contentEN = editedContent[section.id] || {};
     const contentRO = editedContentRo[section.id] || {};
+    // Plain language labels for the bespoke landing-page editors below (the AI-enabled headers live in renderField).
+    const enHeader = <span className="text-xs text-blue-400">EN</span>;
+    const roHeader = <span className="text-xs text-green-400">RO</span>;
 
     // Special editors for FAQ, Terms, Privacy, About
     if (section.sectionName === "FAQ Section" || pageId === "faq-page") {
@@ -1028,23 +1031,54 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
     return (
       <div className="space-y-6">
         {/* Publication approval for detailed spec, prices and inclusions */}
-        {(contentEN.baseStructurePriceVat !== undefined || contentEN.specs !== undefined) && (
-          <label className="flex items-start gap-3 bg-[#3b2f12]/30 border border-[#f59e0b]/40 rounded-lg p-4 cursor-pointer">
-            <input
-              type="checkbox"
-              className="mt-1 w-4 h-4"
-              checked={!!contentEN.specApproved}
-              onChange={(e) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], specApproved: e.target.checked } }))}
-            />
-            <span>
-              <span className="block text-sm text-white">Publish detailed specification, prices and inclusions</span>
-              <span className="block text-xs text-white/50 mt-1">
-                Leave unticked until the technical specification, prices, VAT treatment and inclusions below are approved. While unticked the public page shows
-                only the verified dimensions and "Request a quote". Statements about warranty periods, wood comparisons and fire/pest/moisture resistance are never published.
-              </span>
-            </span>
-          </label>
-        )}
+        {(contentEN.baseStructurePriceVat !== undefined || contentEN.specs !== undefined) && (() => {
+          const setF = (f: string, v: any) => setEditedContent(prev => ({ ...prev, [section.id]: { ...prev[section.id], [f]: v } }));
+          const inputCls = "w-full bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568]";
+          const itemsToText = (v: any) => (Array.isArray(v) ? v.join("\n") : "");
+          const textToItems = (t: string) => t.split("\n");
+          return (
+            <div className="bg-[#3b2f12]/30 border border-[#f59e0b]/40 rounded-lg p-4 space-y-4">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" className="mt-1 w-4 h-4" checked={!!contentEN.specApproved} onChange={(e) => setF("specApproved", e.target.checked)} />
+                <span>
+                  <span className="block text-sm text-white">Publish detailed specification, prices and inclusions (master switch)</span>
+                  <span className="block text-xs text-white/50 mt-1">
+                    While off, the whole public page shows only verified dimensions and "Request a quote": no technical detail text, equipment, prices, VAT notes or inclusion lists anywhere.
+                    Statements about warranty periods, wood comparisons and fire/pest/moisture resistance are never published.
+                  </span>
+                </span>
+              </label>
+
+              <div className={`space-y-4 ${contentEN.specApproved ? "" : "opacity-50"}`}>
+                <div className="space-y-1">
+                  <label className="text-[10px] text-white/50 uppercase tracking-wider">VAT treatment of the prices below (required)</label>
+                  <select className={inputCls} value={contentEN.vatTreatment || ""} onChange={(e) => setF("vatTreatment", e.target.value)}>
+                    <option value="">Not approved (prices will not be shown)</option>
+                    <option value="included">VAT included</option>
+                    <option value="excluded">VAT excluded</option>
+                  </select>
+                </div>
+                {([["base", "Base structure", "baseStructurePriceVat", "baseStructureItems", "basePriceApproved"], ["turnkey", "Turnkey", "turnkeyPriceVat", "turnkeyItems", "turnkeyPriceApproved"]] as const).map(([k, label, priceKey, itemsKey, flagKey]) => (
+                  <div key={k} className="border border-white/10 rounded-lg p-3 space-y-2">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" className="w-4 h-4" checked={!!contentEN[flagKey]} onChange={(e) => setF(flagKey, e.target.checked)} />
+                      <span className="text-sm text-white">{label}: price and inclusions approved for publication</span>
+                    </label>
+                    <p className="text-xs text-white/40">Shown only if the price (Pricing Configuration below), the VAT treatment and at least one included item are all filled in. Otherwise this configuration shows "Request a quote".</p>
+                    <div className="space-y-1">
+                      <label className="text-[10px] text-white/50 uppercase tracking-wider">{label} included items (one per line)</label>
+                      <textarea rows={5} className={inputCls} value={itemsToText(contentEN[itemsKey])} onChange={(e) => setF(itemsKey, textToItems(e.target.value))} />
+                    </div>
+                  </div>
+                ))}
+                <div className="space-y-1">
+                  <label className="text-[10px] text-white/50 uppercase tracking-wider">Transport, crane/placement, site works and utility connections statement (optional, only if approved)</label>
+                  <textarea rows={3} className={inputCls} value={contentEN.scopeNote || ""} onChange={(e) => setF("scopeNote", e.target.value)} />
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Price Fields Section - Highlighted */}
         {(contentEN.baseStructurePriceVat !== undefined || contentEN.turnkeyPriceVat !== undefined) && (
@@ -1076,7 +1110,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               return null;
             }
 
-            if (key === 'specApproved') return null;
+            if (['specApproved','vatTreatment','basePriceApproved','turnkeyPriceApproved','scopeNote'].includes(key)) return null;
 
             // Skip mainImage (deprecated - gallery images are used instead)
             if (key === 'mainImage') {

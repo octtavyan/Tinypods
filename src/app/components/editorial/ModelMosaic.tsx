@@ -11,7 +11,7 @@ export interface MosaicImage { id: string; url: string; filename: string; type: 
  * rounded corners and a photo-count badge. Any tile opens the fullscreen viewer
  * at that image. Adapts to 1 or 2 images and collapses to a single image on mobile.
  */
-export function ModelMosaic({ images, alt, className = "", tall = true }: { images: MosaicImage[]; alt: string; className?: string; tall?: boolean }) {
+export function ModelMosaic({ images, alt, className = "", tall = true, priority = true }: { images: MosaicImage[]; alt: string; className?: string; tall?: boolean; priority?: boolean }) {
   const ui = useRo(UI);
   const [open, setOpen] = useState(false);
   const [start, setStart] = useState(0);
@@ -28,16 +28,16 @@ export function ModelMosaic({ images, alt, className = "", tall = true }: { imag
     <div className={`${className}`}>
       <div className={`grid gap-1.5 sm:gap-2 rounded-[20px] sm:rounded-[28px] overflow-hidden ${height} ${b ? "grid-cols-1 md:grid-cols-[1.55fr_1fr]" : "grid-cols-1"}`}>
         <button type="button" className={`${tile} min-h-0`} onClick={() => show(0)} aria-label={`${ui.viewAll} (${images.length})`}>
-          <img src={a.url} alt={alt} className={img} loading="eager" />
+          <img src={a.url} alt={alt} className={img} loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority ? "high" : "auto"} />
         </button>
         {b && (
           <div className={`hidden md:grid gap-1.5 sm:gap-2 min-h-0 ${c ? "grid-rows-2" : "grid-rows-1"}`}>
             <button type="button" className={`${tile} min-h-0`} onClick={() => show(1)} aria-label={`${ui.photoOf} 2`}>
-              <img src={b.url} alt={`${alt} 2`} className={img} loading="lazy" />
+              <img src={b.url} alt={`${alt} 2`} className={img} loading="lazy" decoding="async" />
             </button>
             {c && (
               <button type="button" className={`${tile} min-h-0`} onClick={() => show(2)} aria-label={`${ui.photoOf} 3`}>
-                <img src={c.url} alt={`${alt} 3`} className={img} loading="lazy" />
+                <img src={c.url} alt={`${alt} 3`} className={img} loading="lazy" decoding="async" />
               </button>
             )}
           </div>

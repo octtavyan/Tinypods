@@ -3,6 +3,7 @@ import { getLocalizedContent, warmupEdgeFunction, getPageSections } from "../uti
 import svgPaths from "../imports/svg-sk9fwd17qf";
 import { ModelsSection } from "./ModelsSection";
 import { useRo } from "../utils/autoTranslate";
+import { HOME } from "../content/copy";
 import { useQuote } from "../contexts/QuoteContext";
 import { goTo } from "./editorial/ui";
 import { FeatureSection } from "./FeatureSection";
@@ -66,12 +67,7 @@ function Container() {
   return <div className="bg-gradient-to-t from-[#000000] h-full to-[rgba(0,0,0,0)] w-full" data-name="Container" />;
 }
 
-const HERO_COPY = {
-  heading: "Modular tiny homes, designed and built in Romania.",
-  subheading: "Explore compact modular buildings for garden offices, guest accommodation and everyday living. Choose from Black Star, Bunkie and Nova, then define the finishes, equipment and delivery requirements around your project.",
-  primary: "Explore the models",
-  secondary: "Request a quote",
-};
+const HERO_COPY = { heading: HOME.hero.headline, subheading: HOME.hero.text, primary: HOME.hero.primary, secondary: HOME.hero.secondary };
 
 function Frame51(_props: { heading: string; subheading: string; onConfigureClick: () => void }) {
   const t = useRo(HERO_COPY);

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
-import { SpecList, QuickFact, FACT_ICONS, STEP_ICONS } from "./editorial/SpecBlocks";
+import { SpecList, QuickFact, FACT_ICONS } from "./editorial/SpecBlocks";
 import { formatArea } from "./editorial/ui";
 import { buildDefaultModelDetailsContent, buildDefaultModelDetailsContentRo } from "../utils/model-defaults";
 import { ModelMosaic } from "./editorial/ModelMosaic";
@@ -16,7 +16,9 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { useModels, getModelName } from "../contexts/ModelsContext";
 import { Breadcrumbs } from "./editorial/Breadcrumbs";
 import { useSeo, breadcrumbLd } from "../utils/seo";
-import { fill } from "../content/copy";
+import { fill, UI } from "../content/copy";
+import { useRo } from "../utils/autoTranslate";
+import { resolveOffers, parsePrice } from "../utils/offers";
 import { Skeleton, SkeletonText, SkeletonHeading, SkeletonImage } from "./ui/skeleton";
 import { FullscreenGallery } from "./FullscreenGallery";
 
@@ -44,6 +46,11 @@ interface ModelDetailContent {
   askForInfoButton: string;
   /** Set in the admin once the detailed specification, prices and inclusions are approved for publication. */
   specApproved?: boolean;
+  vatTreatment?: "included" | "excluded" | "";
+  basePriceApproved?: boolean;
+  turnkeyPriceApproved?: boolean;
+  scopeNote?: string;
+  floorPlanImages?: MediaItem[];
   timelineStep1Title: string;
   timelineStep1Description: string;
   timelineStep2Title: string;
@@ -128,7 +135,13 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     : buildDefaultModelDetailsContent({ nameEn: '', size: registryModel?.size || '', dimensions: registryModel?.dimensions || '' } as any);
   const specsText = approved ? scrubClaims(content.specs) : safeDefaults.specs;
   const detailsText = approved ? scrubClaims(content.details) : safeDefaults.details;
-  const showPrices = approved;
+  const offers = resolveOffers(content);
+  const modelProfile0 = profileFor(slugForModel, registryModel?.descriptionEn || "");
+  const T = useRo({ ui: UI, profile: { tagline: modelProfile0.tagline, layout: modelProfile0.layout, capacity: modelProfile0.capacity || "" } });
+  const ui = T.ui;
+  const modelProfile = { ...modelProfile0, ...T.profile, capacity: T.profile.capacity || undefined };
+  const shortDescription = modelProfile.tagline;
+  const floorPlans: MediaItem[] = Array.isArray((content as any).floorPlanImages) ? (content as any).floorPlanImages : [];
   const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const seoName = registryModel?.nameEn || content.name;
   const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
@@ -137,7 +150,20 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     description: fill(seoProfile.seoDescription, seoVars),
     path: `/model/${slugForModel}`,
     image: galleryImages[0]?.url,
-    jsonLd: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "Models", path: "/models" }, { name: seoName }])],
+    jsonLd: [
+      breadcrumbLd([{ name: "Home", path: "/" }, { name: "Models", path: "/models" }, { name: seoName }]),
+      // Product/Offer markup only for a complete, approved, publicly visible price (never assumed availability or reviews).
+      ...(offers.base && parsePrice(offers.base.price)
+        ? [{
+            "@type": "Product",
+            name: `${seoName} (${offers.base.title})`,
+            description: fill(seoProfile.seoDescription, seoVars),
+            brand: { "@type": "Brand", name: "Tinypods" },
+            ...(galleryImages[0]?.url ? { image: [galleryImages[0].url] } : {}),
+            offers: { "@type": "Offer", url: `https://www.tinypods.ro/model/${slugForModel}`, priceCurrency: parsePrice(offers.base.price)!.currency, price: parsePrice(offers.base.price)!.value },
+          }]
+        : []),
+    ],
   });
   // The registry (admin Models) is the source of truth for the visible name; CMS legacy names (Bunky/Blackstar) are ignored.
   const displayName = registryModel ? getModelName(registryModel, language) : content.name;
@@ -311,115 +337,132 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       {/* Charcoal strip behind the transparent header only */}
       <div className="bg-[#202321] h-[84px]" aria-hidden />
 
-      {/* Light details area */}
-      <div className="bg-[#F5F4EF] pb-16 sm:pb-24">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-          <div className="pt-10 sm:pt-14 pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div>
-              <Breadcrumbs items={[{ label: language === 'en' ? 'Home' : 'Acasă', href: '/' }, { label: language === 'en' ? 'Models' : 'Modele', href: '/models' }, { label: displayName }]} />
-              <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
-            </div>
-            <div className="sm:text-right">
-              {showPrices && content.baseStructurePriceVat ? (
-                <>
-                  <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#202321] leading-tight">{content.baseStructurePriceVat}</p>
-                  <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
-                </>
-              ) : (
-                <button onClick={() => setShowContactModal(true)} className="font-['Inter',sans-serif] text-[15px] font-medium text-[#202321] underline underline-offset-4">{language === 'en' ? 'Request a quote for pricing' : 'Solicită ofertă pentru preț'}</button>
-              )}
-            </div>
+      <main className="bg-[#F5F4EF]">
+        {/* 1-3. Name, positioning, external footprint / dimensions / layout */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] pt-10 sm:pt-14">
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Models', href: '/models' }, { label: displayName }]} />
+          <h1 className="font-['Manrope','Inter',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
+          <p className="font-['Inter',sans-serif] mt-4 max-w-2xl text-[17px] sm:text-[19px] leading-[1.6] text-[#4a4d48]">{shortDescription}</p>
+
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <QuickFact icon={FACT_ICONS.Ruler} label={ui.floorArea} value={formatArea(registryModel?.size)} />
+            <QuickFact icon={FACT_ICONS.Move} label={ui.dimensions} value={registryModel?.dimensions} />
+            <QuickFact icon={FACT_ICONS.Home} label={ui.layout} value={modelProfile.layout} />
+            <QuickFact icon={FACT_ICONS.Users} label={ui.capacity} value={modelProfile.capacity} />
           </div>
+          <p className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.footprintNote}</p>
 
-          <div className={galleryImages.length ? "relative" : "hidden"}>
-            <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ""}`} />
-          </div>
-
-          {/* Quick facts */}
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <QuickFact icon={FACT_ICONS.Ruler} label={language === 'en' ? 'External footprint' : 'Amprentă exterioară'} value={formatArea(registryModel?.size)} />
-            <QuickFact icon={FACT_ICONS.Move} label={language === 'en' ? 'Dimensions' : 'Dimensiuni'} value={registryModel?.dimensions} />
-            <QuickFact icon={FACT_ICONS.Users} label={language === 'en' ? 'Capacity' : 'Capacitate'} value={profileFor(registryModel?.slug || '').capacity && language === 'en' ? profileFor(registryModel?.slug || '').capacity : undefined} />
-            <div className="flex items-center">
-              <button
-                onClick={() => setShowContactModal(true)}
-                className="w-full min-h-[64px] bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-8 rounded-2xl text-[15px] font-medium transition-colors"
-              >
-                {language === 'en' ? 'Configure Yours' : 'Configurează'}
-              </button>
-            </div>
-          </div>
-
-          <p className="mt-4 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{language === 'en' ? "Area is calculated from the building's external dimensions. It is not the net usable interior floor area." : 'Suprafața este calculată din dimensiunile exterioare ale clădirii. Nu reprezintă suprafața utilă interioară netă.'}</p>
-
-          {/* Specs */}
-          <div className="mt-16 sm:mt-24">
-            <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-5 text-[#B9784E]">
-              {language === 'en' ? 'Technical specifications' : 'Specificații tehnice'}
-            </p>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
+          {/* 4-5. Price / request-a-quote block and primary CTA */}
+          <section aria-label={ui.requestQuoteBlock} className="mt-8 rounded-2xl bg-white border border-[#202321]/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            {offers.base || offers.turnkey ? (
+              <div className="flex flex-wrap gap-x-10 gap-y-4">
+                {[offers.base, offers.turnkey].filter(Boolean).map((o) => (
+                  <div key={o!.key}>
+                    <p className="font-['Inter',sans-serif] text-[12px] uppercase tracking-[0.14em] text-[#73766F]">{o!.title}</p>
+                    <p className="font-['Manrope','Inter',sans-serif] text-[30px] font-semibold text-[#202321] leading-tight">{o!.price}</p>
+                    <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{o!.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
+                  </div>
+                ))}
+                {!(offers.base && offers.turnkey) && <p className="self-end font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{ui.askOtherConfigs}</p>}
+              </div>
+            ) : (
               <div>
-                <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Dimensions & structure' : 'Dimensiuni & structură'}</h2>
+                <p className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321]">{ui.requestQuoteBlock}</p>
+                <p className="font-['Inter',sans-serif] mt-1 max-w-xl text-[15px] leading-[1.6] text-[#4a4d48]">{ui.quoteBlockText}</p>
+              </div>
+            )}
+            <button
+              onClick={() => setShowContactModal(true)}
+              className="shrink-0 min-h-[52px] bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-8 rounded-xl text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
+            >
+              {ui.requestQuoteBlock}
+            </button>
+          </section>
+
+          {/* 6. Gallery and approved floor plan */}
+          <div className="mt-8">
+            {galleryImages.length > 0 ? (
+              <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ''}`} />
+            ) : (
+              <div className="rounded-[20px] sm:rounded-[28px] bg-[#D8D4CA] aspect-[16/7] flex items-center justify-center text-[#73766F] font-['Inter',sans-serif] text-[15px]">{ui.photoSoon}</div>
+            )}
+          </div>
+          <figure className="mt-6 rounded-2xl bg-white border border-[#202321]/10 p-5 sm:p-8">
+            <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.floorPlanTitle}</h2>
+            {floorPlans.length > 0 ? (
+              <>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {floorPlans.map((f, i) => (
+                    <img key={f.id || i} src={f.url} alt={`${displayName} ${ui.floorPlanTitle.toLowerCase()}`} loading="lazy" decoding="async" className="w-full h-auto rounded-lg bg-[#F5F4EF]" />
+                  ))}
+                </div>
+                <figcaption className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.floorPlanIllustrative}</figcaption>
+              </>
+            ) : (
+              <div className="rounded-xl border border-dashed border-[#202321]/25 bg-[#F5F4EF] py-12 px-6 text-center font-['Inter',sans-serif] text-[15px] text-[#73766F]">{ui.floorPlanSoon}</div>
+            )}
+          </figure>
+        </div>
+
+        {/* 7-9. Overview, ways to use, space planning */}
+        <ModelEditorial part="intro" slug={slugForModel} name={displayName} size={registryModel?.size} dimensions={registryModel?.dimensions} description={registryModel?.descriptionEn} />
+
+        {/* 9. Key technical specifications */}
+        <section aria-label={ui.keySpecs} className="bg-white">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
+            <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-5 text-[#B9784E]">{ui.keySpecs}</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+              <div>
+                <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.dimensions}</h2>
                 <SpecList text={specsText} hideInsulationThickness={slugForModel === "bunky"} />
               </div>
               <div>
-                <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Features & equipment' : 'Caracteristici & echipamente'}</h2>
+                <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.configuration}</h2>
                 <SpecList text={detailsText} />
               </div>
-              <div>
-                <h2 className="font-['Manrope','Poppins',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{language === 'en' ? 'Available configurations' : 'Configurații disponibile'}</h2>
-                <div className="space-y-4">
-                  {[[content.baseStructureTitle, showPrices ? content.baseStructurePriceVat : "", approved ? content.baseStructureItems : []], [content.turnkeyTitle, showPrices ? content.turnkeyPriceVat : "", approved ? content.turnkeyItems : []]].map(([title, price, items]: any) => (
-                    <div key={title} className="bg-white border border-[#202321]/10 rounded-2xl p-6">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <p className="font-['Manrope','Poppins',sans-serif] text-[19px] font-semibold text-[#202321]">{title}</p>
-                        <p className="font-['Manrope','Poppins',sans-serif] text-[17px] font-medium text-[#B9784E]">{price || (language === 'en' ? 'Request a quote' : 'Cere ofertă')}</p>
-                      </div>
-                      <p className="font-['Inter',sans-serif] text-[12px] text-[#73766F] mb-3">{price ? (language === 'en' ? 'VAT included. Transport, placement and site works are quoted separately unless stated in your quotation.' : 'TVA inclus. Transportul, amplasarea și lucrările pe amplasament se ofertează separat, dacă nu este specificat altfel în ofertă.') : (language === 'en' ? 'Inclusions and price are confirmed in your quotation.' : 'Elementele incluse și prețul sunt confirmate în ofertă.')}</p>
-                      <ul className="space-y-1.5">
-                        {(items || []).filter((t: string) => t !== title).slice(0, 12).map((t: string) => (
-                          <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[14px] text-[#4a4d48]"><Check className="w-4 h-4 mt-0.5 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
+            </div>
+          </div>
+        </section>
+
+        {/* 10. Configuration options and inclusions (only complete, approved offers) */}
+        <section aria-label={ui.configInclusions} className="bg-[#F5F4EF]">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
+            <h2 className="font-['Manrope','Inter',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#202321] mb-8">{ui.configInclusions}</h2>
+            {offers.base || offers.turnkey ? (
+              <>
+                <div className={`grid gap-5 ${offers.base && offers.turnkey ? 'md:grid-cols-2' : 'max-w-xl'}`}>
+                  {[offers.base, offers.turnkey].filter(Boolean).map((o) => (
+                    <article key={o!.key} className="bg-white border border-[#202321]/10 rounded-2xl p-6 sm:p-8">
+                      <h3 className="font-['Manrope','Inter',sans-serif] text-[22px] font-semibold text-[#202321]">{o!.title}</h3>
+                      <p className="mt-1 font-['Manrope','Inter',sans-serif] text-[28px] font-semibold text-[#B9784E]">{o!.price} <span className="font-['Inter',sans-serif] text-[14px] font-normal text-[#73766F]">{o!.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</span></p>
+                      <ul className="mt-5 space-y-2">
+                        {o!.items.map((t) => (
+                          <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[15px] text-[#4a4d48]"><Check className="w-4 h-4 mt-1 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
                         ))}
                       </ul>
-                    </div>
+                    </article>
                   ))}
                 </div>
-              </div>
-            </div>
+                {!(offers.base && offers.turnkey) && <p className="mt-4 font-['Inter',sans-serif] text-[15px] text-[#4a4d48]">{ui.askOtherConfigs}</p>}
+                {offers.scopeNote && <p className="mt-4 max-w-3xl font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{offers.scopeNote}</p>}
+              </>
+            ) : (
+              <p className="max-w-3xl font-['Inter',sans-serif] text-[16px] leading-[1.7] text-[#4a4d48]">{ui.quoteBlockText}</p>
+            )}
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* Timeline */}
-      <div className="bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
-          {content.timelineImage && content.timelineImage[0] && (
-            <div className="h-[260px] sm:h-[460px] rounded-[20px] sm:rounded-[28px] overflow-hidden mb-12 sm:mb-16">
-              <ImageWithFallback src={content.timelineImage[0].url} alt="Timeline" className="w-full h-full object-cover" />
-            </div>
-          )}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {[[content.timelineStep1Title, content.timelineStep1Description], [content.timelineStep2Title, content.timelineStep2Description], [content.timelineStep3Title, content.timelineStep3Description]].map(([t, d], i) => {
-              const Icon = STEP_ICONS[i];
-              return (
-                <div key={i} className="border-t border-[#202321]/15 pt-6">
-                  <span className="w-11 h-11 rounded-full bg-[#F5F4EF] text-[#B9784E] flex items-center justify-center mb-4"><Icon className="w-5 h-5" aria-hidden /></span>
-                  <p className="font-['Manrope','Poppins',sans-serif] text-[22px] font-semibold text-[#202321]">{t}</p>
-                  <p className="font-['Inter',sans-serif] text-[16px] leading-[1.7] text-[#4a4d48] mt-2">{d}</p>
-                </div>
-              );
-            })}
+        {/* 11. Delivery / site planning note */}
+        <section aria-label={ui.deliveryTitle} className="bg-white">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-14 sm:py-20 grid lg:grid-cols-2 gap-8">
+            <h2 className="font-['Manrope','Inter',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#202321]">{ui.deliveryTitle}</h2>
+            <p className="font-['Inter',sans-serif] text-[16px] sm:text-[17px] leading-[1.7] text-[#4a4d48]">{ui.deliveryNote}</p>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <ModelEditorial
-        slug={slugForModel}
-        name={displayName}
-        size={registryModel?.size}
-        dimensions={registryModel?.dimensions}
-        description={registryModel?.descriptionEn}
-      />
+        {/* 12-14. Construction, model FAQ, related models, final CTA */}
+        <ModelEditorial part="outro" slug={slugForModel} name={displayName} size={registryModel?.size} dimensions={registryModel?.dimensions} description={registryModel?.descriptionEn} />
+      </main>
 
       {/* Footer */}
       <Footer />

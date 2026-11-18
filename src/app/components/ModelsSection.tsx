@@ -3,6 +3,9 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { useModels, getModelName, getModelDescription, type ModelEntry } from "../contexts/ModelsContext";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { OptimizedImage } from "./OptimizedImage";
+import { MODEL_PROFILES, HOME } from "../content/copy";
+import { useRo } from "../utils/autoTranslate";
+import { track } from "../utils/analytics";
 import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
 import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
 
@@ -26,6 +29,11 @@ const BUILTIN_IMAGES: Record<string, string> = {
 export function ModelsSection() {
   const { language } = useLanguage();
   const { enabledModels } = useModels();
+  const cardCopy = useRo({
+    explore: HOME.cards.explore,
+    note: HOME.cards.areaNote,
+    desc: Object.fromEntries(Object.entries(MODEL_PROFILES).map(([k, v]) => [k, v.cardDescription])) as Record<string, string>,
+  });
   const [hoveredModel, setHoveredModel] = useState<number | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
@@ -55,7 +63,7 @@ export function ModelsSection() {
     name: getModelName(m, language),
     size: m.size,
     dimensions: m.dimensions,
-    description: getModelDescription(m, language),
+    description: cardCopy.desc[m.slug] || getModelDescription(m, language),
     imageUrl: resolveImage(m),
   }));
 
@@ -127,7 +135,11 @@ export function ModelsSection() {
       style={{ width: isMobile ? "100%" : getModelWidth(index) }}
       onMouseEnter={() => !isMobile && setHoveredModel(index)}
       onMouseLeave={() => !isMobile && setHoveredModel(null)}
-      onClick={() => navigate(card.slug)}
+      onClick={() => { track("model_card_click", { model: card.slug }); navigate(card.slug); }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); track("model_card_click", { model: card.slug }); navigate(card.slug); } }}
+      role="link"
+      tabIndex={0}
+      aria-label={`${cardCopy.explore} ${card.name}`}
       data-model-slug={card.slug}
     >
       <div className="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 pointer-events-none z-0">
@@ -149,13 +161,13 @@ export function ModelsSection() {
         <div className="flex flex-col gap-4 md:gap-6 items-center w-full max-w-[408px] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]">
           <div className="font-['Inter',sans-serif] font-semibold text-center text-white">
             <p className="mb-2">
-              <span className="text-[18px] md:text-[20px]">{card.size} - </span>
+              <span className="text-[18px] md:text-[20px]">{card.size} · </span>
               <span className="font-['Inter',sans-serif] font-normal font-normal text-[14px] md:text-[16px]">{card.dimensions}</span>
             </p>
             <p className="font-['Inter',sans-serif] font-normal font-normal text-[14px] md:text-[16px]">{card.description}</p>
           </div>
           <div className="w-full bg-white text-[#191919] px-6 py-3 md:px-[22px] md:py-[16px] rounded-[8px] font-['Inter',sans-serif] font-normal text-[16px] md:text-[20px] text-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:shadow-lg">
-            {language === "ro" ? "Descoperă" : "Discover"}
+            {cardCopy.explore} {card.name}
           </div>
         </div>
       </div>
@@ -167,7 +179,11 @@ export function ModelsSection() {
     <div
       data-card
       className="snap-start shrink-0 w-[80%] xs:w-[70%] sm:w-[48%] md:w-[33%] lg:w-[360px] relative h-[440px] md:h-[520px] rounded-[10px] overflow-hidden group cursor-pointer"
-      onClick={() => navigate(card.slug)}
+      onClick={() => { track("model_card_click", { model: card.slug }); navigate(card.slug); }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); track("model_card_click", { model: card.slug }); navigate(card.slug); } }}
+      role="link"
+      tabIndex={0}
+      aria-label={`${cardCopy.explore} ${card.name}`}
       data-model-slug={card.slug}
     >
       <div className="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 pointer-events-none z-0">
@@ -183,13 +199,13 @@ export function ModelsSection() {
         <div className="flex flex-col gap-3 items-center w-full max-w-[340px]">
           <div className="font-['Inter',sans-serif] font-semibold text-center text-white">
             <p className="mb-1.5">
-              <span className="text-[16px] md:text-[18px]">{card.size} - </span>
+              <span className="text-[16px] md:text-[18px]">{card.size} · </span>
               <span className="font-['Inter',sans-serif] font-normal font-normal text-[13px] md:text-[14px]">{card.dimensions}</span>
             </p>
             <p className="font-['Inter',sans-serif] font-normal font-normal text-[13px] md:text-[14px]">{card.description}</p>
           </div>
           <div className="w-full bg-white text-[#191919] px-5 py-3 rounded-[8px] font-['Inter',sans-serif] font-normal text-[15px] md:text-[17px] text-center transition-all duration-500 group-hover:shadow-lg">
-            {language === "ro" ? "Descoperă" : "Discover"}
+            {cardCopy.explore} {card.name}
           </div>
         </div>
       </div>
@@ -294,6 +310,7 @@ export function ModelsSection() {
           </div>
         )}
       </div>
+      <p className="font-['Inter',sans-serif] text-center text-[13px] text-white/60 px-6 pb-10 max-w-3xl mx-auto">{cardCopy.note}</p>
     </section>
   );
 }
