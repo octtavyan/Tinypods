@@ -38,7 +38,8 @@ export function DiscoverSection({ sectionName, defaultContent }: DiscoverSection
       const sectionData = await getSection("landing-page", sectionName);
       if (sectionData) {
         const localizedContent = getLocalizedContent(sectionData, language);
-        setContent(localizedContent as DiscoverContent);
+        // Text is fixed in code (no stale CMS slogans/"DOWNLOAD" label); only the background image is CMS-managed.
+        setContent({ ...(localizedContent as DiscoverContent), heading: defaultContent.heading, subheading: defaultContent.subheading, description: defaultContent.description });
       }
     } catch (err) {
       // Silently use defaults

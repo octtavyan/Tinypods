@@ -2,7 +2,9 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { getLocalizedContent, warmupEdgeFunction, getPageSections } from "../utils/cms-data";
 import svgPaths from "../imports/svg-sk9fwd17qf";
 import { ModelsSection } from "./ModelsSection";
-import { MoveIn8WeeksSection } from "./MoveIn8WeeksSection";
+import { useRo } from "../utils/autoTranslate";
+import { useQuote } from "../contexts/QuoteContext";
+import { goTo } from "./editorial/ui";
 import { FeatureSection } from "./FeatureSection";
 import { ImageTextSection } from "./ImageTextSection";
 import { ImageOnlySection } from "./ImageOnlySection";
@@ -64,35 +66,25 @@ function Container() {
   return <div className="bg-gradient-to-t from-[#000000] h-full to-[rgba(0,0,0,0)] w-full" data-name="Container" />;
 }
 
-function Frame51({ heading, subheading, onConfigureClick }: { heading: string; subheading: string; onConfigureClick: () => void }) {
-  const { language } = useLanguage();
-  
+const HERO_COPY = {
+  heading: "Modular tiny homes, designed and built in Romania.",
+  subheading: "Explore compact modular buildings for garden offices, guest accommodation and everyday living. Choose from Black Star, Bunkie and Nova, then define the finishes, equipment and delivery requirements around your project.",
+  primary: "Explore the models",
+  secondary: "Request a quote",
+};
+
+function Frame51(_props: { heading: string; subheading: string; onConfigureClick: () => void }) {
+  const t = useRo(HERO_COPY);
+  const { openQuote } = useQuote();
   return (
-    <div className="absolute left-0 right-0 top-[40%] sm:top-[40%] md:top-[40.7%] flex justify-center px-4 sm:px-6 md:px-8">
-      <div className="w-full max-w-[1280px] flex flex-col items-start font-['Manrope','Inter',sans-serif] font-medium not-italic text-white">
-        {heading ? (
-          <p className="relative shrink-0 text-[42px] sm:text-[52px] md:text-[62px] lg:text-[77px] leading-tight sm:leading-tight md:leading-[1.1] max-w-full break-words">{heading}</p>
-        ) : (
-          <Skeleton className="h-[60px] sm:h-[70px] md:h-[80px] lg:h-[90px] w-full max-w-[800px] bg-white/20" />
-        )}
-        
-        {subheading ? (
-          <p className="relative shrink-0 text-[16px] sm:text-[18px] md:text-[20px] lg:text-[23px] leading-normal max-w-full break-words mt-2">{subheading}</p>
-        ) : (
-          <Skeleton className="h-[24px] sm:h-[26px] md:h-[28px] lg:h-[30px] w-full max-w-[600px] mt-2 bg-white/20" />
-        )}
-        
-        {/* Configure Yours Button - Show skeleton if no content yet */}
-        {heading || subheading ? (
-          <button
-            onClick={onConfigureClick}
-            className="mt-6 sm:mt-8 bg-white hover:bg-gray-100 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium px-8 sm:px-12 py-3 sm:py-4 rounded-md text-[14px] sm:text-[16px] transition-all duration-200 hover:scale-105 shadow-lg"
-          >
-            {language === 'en' ? 'Configure Yours' : 'Configurează'}
-          </button>
-        ) : (
-          <Skeleton className="mt-6 sm:mt-8 h-[50px] w-[200px] bg-white/20 rounded-md" />
-        )}
+    <div className="absolute left-0 right-0 top-[30%] sm:top-[32%] md:top-[33%] flex justify-center px-4 sm:px-6 md:px-8">
+      <div className="w-full max-w-[1280px] flex flex-col items-start not-italic text-white">
+        <h1 className="font-['Manrope','Inter',sans-serif] font-semibold tracking-[-0.025em] text-[36px] sm:text-[48px] md:text-[60px] lg:text-[72px] leading-[1.05] max-w-[960px] break-words">{t.heading}</h1>
+        <p className="font-['Inter',sans-serif] mt-5 text-[16px] sm:text-[18px] md:text-[19px] leading-[1.6] max-w-[720px] text-white/85">{t.subheading}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="/models" onClick={(e) => { e.preventDefault(); goTo("/models"); }} className="font-['Inter',sans-serif] inline-flex items-center justify-center min-h-[48px] rounded-[8px] bg-white text-[#202321] hover:bg-[#F5F4EF] px-7 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{t.primary}</a>
+          <button type="button" onClick={() => openQuote()} className="font-['Inter',sans-serif] inline-flex items-center justify-center min-h-[48px] rounded-[8px] border border-white/60 text-white hover:bg-white/10 px-7 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{t.secondary}</button>
+        </div>
       </div>
     </div>
   );
@@ -337,150 +329,15 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
         onConfigureClick={() => setShowContactModal(true)}
       />
       <ModelsSection />
-      <MoveIn8WeeksSection />
       <HomeEditorial />
-      
-      {/* Radical Efficiency Section */}
-      <FeatureSection 
-        sectionName="Radical Efficiency Section"
-        defaultContent={{
-          heading: "Designed for\nefficient living",
-          description: "A compact building envelope helps reduce the space that needs to be heated and cooled. TinyPods combines continuous insulation, high-performance glazing and efficient heating, cooling and ventilation to create comfortable compact spaces for year-round use.",
-          image: [],
-          feature1: {
-            title: "Continuous insulation",
-            description: "Closed-cell sprayed polyurethane foam (supplier reference λ ≈ 0.021 W/(m·K)) follows the shape of the structure, limiting gaps in the insulation layer."
-          },
-          feature2: {
-            title: "High-performance windows",
-            description: "Insulated Salamander window systems combine multi-chamber profiles, multiple seals and insulated glazing."
-          },
-          feature3: {
-            title: "Compact by design",
-            description: "Smaller internal volumes can require less energy to condition than much larger buildings; actual consumption depends on climate, orientation, occupancy and equipment."
-          },
-          backgroundColor: "#060606",
-          textColor: "white"
-        }}
-      />
-
-      {/* Clean Modern Perfect Section */}
-      <ImageTextSection 
-        sectionName="Clean Modern Perfect Section"
-        priority={true}
-        defaultContent={{
-          heading: "Clean Modern\nPerfect",
-          description: "We spend over 80% of our lives indoors. You deserve a healthy environment, and a well-designed interior with controlled ventilation helps create a comfortable, healthy environment. Discover why it matters.",
-          image: []
-        }}
-      />
-
-      {/* Metal Structure Section */}
-      <FeatureSection 
-        sectionName="Metal Structure Section"
-        defaultContent={{
-          heading: "Metal structure\nwith independent chasis",
-          description: "Every TinyPod starts with an independent steel base chassis and a lightweight metal structure designed for off-site production and transportation.",
-          image: [],
-          feature1: {
-            title: "Steel structure",
-            description: "Independent chassis designed for off-site production and transport."
-          },
-          feature2: {
-            title: "Protected envelope",
-            description: "Sheathing, membranes and durable facade finishes protect against weather."
-          },
-          feature3: {
-            title: "High-performance openings",
-            description: "Insulated windows and doors provide daylight while limiting heat transfer and air leakage."
-          },
-          backgroundColor: "#f1f1f1",
-          textColor: "#14171c"
-        }}
-      />
-
-      {/* Air Quality Section - Image only with features at bottom */}
-      <ImageOnlySection 
-        sectionName="Air Quality Section"
-        showFeatures={true}
-        defaultContent={{
-          image: [],
-          feature1: {
-            title: "Controlled ventilation",
-            description: "Ventilation helps keep indoor air fresh."
-          },
-          feature2: {
-            title: "Daylight",
-            description: "Large glazed openings connect the interior with its surroundings."
-          },
-          feature3: {
-            title: "Comfort",
-            description: "Insulation and fresh air support restful, comfortable stays."
-          }
-        }}
-      />
-
-      {/* Secure & Intelligent Section */}
-      <ImageTextSection 
-        sectionName="Secure & Intelligent Section"
-        defaultContent={{
-          heading: "Secure & Intelligent",
-          description: "TINYPODS puts your wellness first. Wide windows link you with the outdoors, innovative lighting and blinds cater to your requirements and is defining the place to call your home",
-          image: []
-        }}
-      />
-
-      {/* Sound Insulation Section - Image with features at bottom */}
-      <ImageOnlySection 
-        sectionName="Sound Insulation Section"
-        showFeatures={true}
-        defaultContent={{
-          image: [],
-          feature1: {
-            title: "Amazing sound insulation",
-            description: "By design the insulation and top quality windows create complete  tranquillity."
-          },
-          feature2: {
-            title: "AI automations",
-            description: "Velux system, AC and smart locks included in turnkey models"
-          },
-          feature3: {
-            title: "Heat recovery ventilation",
-            description: "For a healthy environment in wich you do not need to open the windows"
-          }
-        }}
-      />
-
-      {/* Architecture Section */}
-      <ArchitectureSection 
-        sectionName="Architecture Section"
-        defaultContent={{
-          heading: "Architecture",
-          description: "Complete architectural project with detailed construction structures/installations  for every approval needed by the authorities",
-          image1: [],
-          image2: [],
-          feature1: {
-            title: "No classic foundation  needed",
-            description: "Our models  can be placed on ground screws. It's faster,  cheaper & reliable"
-          },
-          feature2: {
-            title: "Easily expandable ",
-            description: "Different configurations that can be extended in the future"
-          },
-          feature3: {
-            title: "Relocation",
-            description: "You need to move someplace else? Why not take your home with you?"
-          }
-        }}
-      />
 
       {/* Discover Section */}
       <DiscoverSection 
         sectionName="Discover Section"
         defaultContent={{
-          heading: "Discover the\nmodels",
-          subheading: "DOWNLOAD",
-          description: "We have transparent prices and configuration right here",
+          heading: "Explore the\nmodels",
+          subheading: "MODELS",
+          description: "Compare external footprints, layouts and configurations, then request a quote for your project.",
           buttonText: "Discover",
           image: []
         }}

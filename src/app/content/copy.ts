@@ -35,11 +35,13 @@ export interface ModelProfile {
   seoDescription: string;
   /** Row values for the comparison table. */
   bestFor: string;
+  /** Levels / layout, shown in the comparison. */
+  layout: string;
 }
 
 const SHARED_TECH = [
   "Galvanized steel frame, 1.4 mm, according to the current Tinypods specification.",
-  "9 cm closed-cell rigid polyurethane foam insulation.",
+  "Closed-cell rigid polyurethane foam insulation. Thickness for walls, roof and floor is confirmed per model in the project specification.",
   "Approximate insulation density: 30–40 kg/m³.",
   "Approximate thermal conductivity: 0.021 W/(m·K).",
   "Novatik METAL CLICK / CLICK S Mat cladding specification available for the exterior system, subject to selected finish.",
@@ -51,11 +53,11 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
   "black-star": {
     tagline: "A compact space with room for more.",
     heroDescription: [
-      "{name} is a versatile {area} modular space designed to adapt to different ways of living and working. Use it as a garden office, a welcoming Airbnb or a compact place to slow down and enjoy a simpler routine.",
+      "{name} is a {dims} modular tiny home with a {area} external footprint and a dedicated sleeping loft. Its two-level arrangement makes it a compact option for guest accommodation, a private retreat or selected compact-living projects. The final equipment and interior configuration are confirmed in your quotation.",
       "The design brings together a considered footprint, contemporary architecture and a construction system focused on insulation, durability and practical everyday use.",
     ],
-    uses: ["Garden office", "Airbnb", "Compact living"],
-    intendedUse: "Garden office / Airbnb / Compact living",
+    uses: ["Guest accommodation", "Private retreat", "Compact living"],
+    intendedUse: "Guest accommodation / Private retreat / Compact living",
     overviewHeadline: "Small footprint. Multiple possibilities.",
     overview: [
       "{name} is designed for people who want to make better use of the space they already have. It can become a separate work environment, a guest space that adds value to a property or a compact retreat away from the main house.",
@@ -92,18 +94,19 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
     finalHeadline: "Could {name} work for your plans?",
     finalBody: "Tell us how you want to use your {area} space.",
     quoteLabel: "Request a {name} quote",
-    seoTitle: "{name} {area} Modular Home | Tinypods",
-    seoDescription: "Explore {name} by Tinypods, a versatile {area} modular space for a garden office, Airbnb or compact living.",
-    bestFor: "Garden office, Airbnb, compact living",
+    seoTitle: "{name} {area} Modular Tiny Home with Sleeping Loft | Tinypods",
+    seoDescription: "Explore the Tinypods {name}, a {dims} modular tiny home with a {area} external footprint and dedicated sleeping loft. View layouts, specifications and configurations.",
+    bestFor: "Guest accommodation, private retreat, compact living",
+    layout: "Main level + sleeping loft",
   },
   bunky: {
     tagline: "A little space. A lot of possibility.",
     heroDescription: [
-      "At {area}, {name} is the most compact model in the Tinypods range. It is designed for projects where a smaller footprint makes sense: a garden office, a guest space or a simple place to step away from the everyday.",
+      "{name} is a single-level modular building measuring {dims}, with a {area} external footprint. Its compact layout is designed for projects such as a garden office, guest accommodation or a small holiday retreat. The approved configuration determines the interior equipment, insulation build-up and utility scope.",
       "Its purpose is straightforward: make a limited area feel considered, useful and comfortable.",
     ],
-    uses: ["Garden office", "Airbnb", "Compact living"],
-    intendedUse: "Garden office / Airbnb / Compact living",
+    uses: ["Garden office", "Guest accommodation", "Holiday retreat"],
+    intendedUse: "Garden office / Guest accommodation / Holiday retreat",
     overviewHeadline: "The essentials, thoughtfully arranged.",
     overview: [
       "Not every project needs a large footprint. Sometimes the right solution is a separate room for focused work, a compact place for guests or a small retreat that gives you a little more freedom.",
@@ -139,18 +142,19 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
     finalHeadline: "Need a smaller space that works harder?",
     finalBody: "Let's explore what {name} can become.",
     quoteLabel: "Request a {name} quote",
-    seoTitle: "{name} {area} Compact Modular Space | Tinypods",
-    seoDescription: "Meet {name}, the compact {area} Tinypods model designed for garden offices, guest stays and efficient small-space living.",
-    bestFor: "Garden office, Airbnb, compact living",
+    seoTitle: "{name} {area} Single-Level Modular Tiny Home | Tinypods",
+    seoDescription: "Discover {name} by Tinypods: a single-level modular building measuring {dims}, with a {area} external footprint. Explore its layout and available configurations.",
+    bestFor: "Garden office, guest accommodation, holiday retreat",
+    layout: "Single level",
   },
   nova: {
     tagline: "More room for everyday living.",
     heroDescription: [
-      "{name} is the largest model in the current Tinypods range, with {area} designed for more complete stays and everyday use. It is positioned for all-year-round living and family Airbnb accommodation, with capacity for up to four people.",
+      "{name} is a single-level modular building measuring {dims}, with a {area} external footprint. It is the largest model in the current range and is positioned for longer stays and family accommodation, with capacity for up to four people in the approved configuration.",
       "A considered footprint, contemporary design and an insulated construction system come together in a space designed to welcome more of life.",
     ],
-    uses: ["All-year living", "Family stays", "Airbnb"],
-    intendedUse: "All-year living / Family Airbnb",
+    uses: ["Longer stays", "Family accommodation"],
+    intendedUse: "Longer stays / Family accommodation",
     capacity: "Up to 4 people",
     overviewHeadline: "A compact home with space to share.",
     overview: [
@@ -158,7 +162,7 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
       "Use it as a compact living space, a base for longer stays or a family-oriented Airbnb. The final layout, sleeping arrangement, kitchen and bathroom specification should be selected to suit the people who will use it and the way the property will operate.",
     ],
     bestUses: [
-      { title: "All-year-round living", text: "A compact place to call home, planned around daily routines and the equipment needed for comfortable use throughout the year. Confirm the full thermal, ventilation and heating/cooling specification for the location." },
+      { title: "Longer stays and compact living", text: "A compact place planned around daily routines and the equipment needed for comfortable use. Year-round suitability depends on the full thermal, ventilation and heating/cooling specification for the location, confirmed in your quotation." },
       { title: "Family Airbnb", text: "Create a welcoming base for up to four guests. The approved layout and sleeping configuration should be shown clearly so guests understand the available space." },
       { title: "A flexible second home", text: "Make room for longer weekends, seasonal stays or a separate place to spend time. Select the equipment and finishes around the way you expect to use {name}." },
     ],
@@ -187,9 +191,10 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
     finalHeadline: "Make room for more.",
     finalBody: "Let's plan your {name}.",
     quoteLabel: "Request a {name} quote",
-    seoTitle: "{name} {area} Modular Home | Tinypods",
-    seoDescription: "Discover {name}, the {area} Tinypods model designed for all-year living and family Airbnb accommodation for up to four people.",
-    bestFor: "All-year living, family Airbnb",
+    seoTitle: "{name} {area} Modular Tiny Home | Tinypods",
+    seoDescription: "Explore {name} by Tinypods, a {dims} single-level modular home with a {area} external footprint, designed for longer stays and family accommodation.",
+    bestFor: "Longer stays, family accommodation",
+    layout: "Single level",
   },
 };
 
@@ -208,6 +213,7 @@ export function genericProfile(description: string): ModelProfile {
     overview: ["{name} uses the Tinypods construction approach. The final interior arrangement and equipment should be selected around the way you intend to use it."],
     bestUses: [],
     bestFor: "Discuss with the team",
+    layout: "",
     finalHeadline: "Could {name} work for your plans?",
     finalBody: "Tell us how you want to use the space.",
     seoTitle: "{name} Modular Home | Tinypods",
@@ -248,7 +254,7 @@ export const HOME = {
     intro: "A compact building has to work hard. That is why the construction system matters as much as the architecture. Tinypods combines a galvanized steel structure, closed-cell insulation and a durable metal cladding system to create a building envelope designed for everyday use.",
     features: [
       { title: "Galvanized steel structure", text: "The structural frame uses galvanized steel profiles, selected for dimensional stability and protection against corrosion. The system is designed to provide a dependable framework for the building." },
-      { title: "Closed-cell insulation", text: "A 9 cm layer of rigid closed-cell polyurethane foam forms a continuous insulation layer. Its low thermal conductivity helps reduce heat transfer through the building envelope, while its closed-cell structure helps limit moisture absorption." },
+      { title: "Closed-cell insulation", text: "A layer of rigid closed-cell polyurethane foam forms a continuous insulation layer; thickness is confirmed per model and building element. Its low thermal conductivity helps reduce heat transfer through the building envelope, while its closed-cell structure helps limit moisture absorption." },
       { title: "Durable exterior finish", text: "The exterior can use the Novatik METAL CLICK / CLICK S Mat steel cladding system, combining a protective ZnMg layer with a coated finish designed for long-term exterior use." },
       { title: "A modular approach", text: "A factory-led construction process allows key building elements to be prepared in a controlled environment before delivery. The final configuration, transport and placement are planned around the site and selected model." },
     ],
@@ -313,7 +319,7 @@ export const HOME = {
 
 export const MODELS_PAGE = {
   title: "Find the space that fits your plans.",
-  intro: "Every Tinypod starts with a simple question: what do you need this space to do? Choose a compact place to work, a welcoming guest space or a more complete setting for everyday living. Explore the models and compare their footprints and intended uses.",
+  intro: "Compare the Tinypods modular home range. Black Star combines a main living level with a sleeping loft, Bunkie is a compact single-level model, and Nova offers a longer 32 m² layout. All areas below are external footprints.",
   helpTitle: "Not sure where to start?",
   helpBody: "Tell us how you plan to use your space. We can help you compare the models and understand which configuration makes sense for your site and budget.",
   helpCta: "Get model advice",
@@ -323,7 +329,7 @@ export const MODELS_PAGE = {
 
 export const CONSTRUCTION = {
   seoTitle: "Tinypods Construction & Insulation | Steel Frame Modular Homes",
-  seoDescription: "Learn about Tinypods construction, including galvanized steel framing, 9 cm closed-cell polyurethane insulation and durable metal cladding.",
+  seoDescription: "Learn about Tinypods construction, including galvanized steel framing, closed-cell polyurethane insulation and durable metal cladding.",
   eyebrow: "THE TINYPODS SYSTEM",
   headline: "Good design starts with what you cannot see.",
   intro: [
@@ -343,11 +349,11 @@ export const CONSTRUCTION = {
     {
       id: "insulation", label: "Insulation", headline: "A continuous layer of closed-cell insulation.",
       body: [
-        "Tinypods uses 9 cm of closed-cell rigid polyurethane foam insulation. The material is applied as part of the building envelope to create an insulating layer with a low thermal conductivity.",
+        "Tinypods uses closed-cell rigid polyurethane foam insulation. The thickness of wall, roof and floor insulation can differ between models and is confirmed in the technical documentation for your selected unit. The material is applied as part of the building envelope to create an insulating layer with a low thermal conductivity.",
         "Closed-cell foam can help limit moisture absorption within the insulation material and reduce unwanted heat transfer. Actual building performance depends on the complete assembly, including joints, windows, doors, roof, floor, ventilation and installation quality.",
       ],
-      specs: [["Thickness", "9 cm"], ["Approximate density", "30–40 kg/m³"], ["Approximate thermal conductivity", "0.021 W/(m·K)"]],
-      note: "Thermal conductivity is a material property, not a whole-building energy rating.",
+      specs: [["Thickness", "Confirmed per model and per element (wall, roof, floor)"], ["Approximate density", "30–40 kg/m³"], ["Approximate thermal conductivity", "0.021 W/(m·K)"]],
+      note: "Thermal conductivity is a material property, not a U-value or a whole-building energy rating. Specifications can vary by model: your quotation and technical documentation identify the exact insulation thickness, window package, cladding finish, equipment and support requirements for the selected unit.",
     },
     {
       id: "cladding", label: "Exterior", headline: "A durable metal finish.",
@@ -402,7 +408,7 @@ export const FAQ_MASTER: FaqGroup[] = [
   ]},
   { group: "Construction and comfort", items: [
     { q: "What is the structure made from?", a: "Tinypods uses a galvanized steel structural frame. The detailed structural specification is confirmed for the selected model." },
-    { q: "What insulation is used?", a: "The current stated insulation specification is 9 cm of closed-cell rigid polyurethane foam, with approximate thermal conductivity of 0.021 W/(m·K)." },
+    { q: "What insulation is used?", a: "Tinypods uses closed-cell rigid polyurethane foam, with approximate thermal conductivity of 0.021 W/(m·K) as a material value. Installed thickness can differ by model and by building element (wall, roof, floor), so it is confirmed in the project specification for your selected unit." },
     { q: "Is a Tinypod suitable for winter?", a: "The insulated construction is designed to support thermal comfort. Year-round suitability depends on the complete specification, including windows, ventilation, heating and cooling equipment, site conditions and local climate. Ask us to confirm the right configuration for your location." },
     { q: "What exterior finish is available?", a: "The specified cladding system includes Novatik METAL CLICK / CLICK S Mat. Available colours and finishes are confirmed for the selected model." },
     { q: "Are windows included?", a: "Window arrangements are part of the selected model and configuration. Exact profiles, glazing and opening types should be confirmed in the technical specification." },
@@ -442,16 +448,21 @@ export const META: Record<string, { title: string; description: string }> = {
 };
 
 /** Replace {name} / {area} tokens. A missing area degrades to a neutral word. */
-export function fill(text: string, vars: { name: string; area?: string }): string {
+export function fill(text: string, vars: { name: string; area?: string; dims?: string }): string {
   const area = vars.area?.trim();
+  const dims = vars.dims?.trim();
   return text
     .replace(/\{name\}/g, vars.name)
-    .replace(/\{area\}/g, area || "compact");
+    .replace(/\{area\}/g, area || "compact")
+    .replace(/\{dims\}/g, dims || "its stated external dimensions");
 }
 
 /** Interface strings used by the redesigned pages (translated automatically for RO). */
 export const UI = {
-  floorArea: "Floor area", dimensions: "Dimensions", intendedUse: "Intended use", capacity: "Capacity",
+  floorArea: "External footprint", layout: "Layout",
+  footprintNote: "Area is calculated from the building's external dimensions. It is not the net usable interior floor area.",
+  help: "Help me choose", mobileScroll: "Scroll the table sideways to compare",
+  dimensions: "Dimensions", intendedUse: "Intended use", capacity: "Capacity",
   waysToUse: "Ways to use it", spacePlanning: "Space planning", constructionComfort: "Construction and comfort",
   insulationNote: "Insulation values are material properties, not a whole-building energy rating.",
   constructionLink: "Construction and materials", configuration: "Configuration", questions: "Questions",

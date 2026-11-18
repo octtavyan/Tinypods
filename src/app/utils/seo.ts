@@ -1,0 +1,72 @@
+import { useEffect } from "react";
+
+export const SITE_URL = "https://www.tinypods.ro";
+
+export interface SeoOptions {
+  title: string;
+  description: string;
+  /** Canonical path, e.g. "/model/black-star". */
+  path: string;
+  noindex?: boolean;
+  image?: string;
+  /** Extra page-specific JSON-LD nodes (BreadcrumbList etc.). */
+  jsonLd?: object[];
+}
+
+function setMeta(attr: "name" | "property", key: string, content: string) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+  el.setAttribute("content", content);
+}
+
+/** Verified entity facts only (taken from the site's own Contact/Footer content). */
+const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Tinypods",
+  url: `${SITE_URL}/`,
+  telephone: "+40 752 109 002",
+  email: "hello@tinypods.ro",
+  address: { "@type": "PostalAddress", streetAddress: "Str. Bisericii nr. 5", addressLocality: "Movilita", addressCountry: "RO" },
+  sameAs: ["https://www.facebook.com/profile.php?id=61579009795373", "https://www.instagram.com/tinypodsoffice"],
+};
+const WEBSITE = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Tinypods", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#organization` } };
+
+export function breadcrumbLd(items: { name: string; path?: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem", position: i + 1, name: it.name,
+      ...(it.path ? { item: `${SITE_URL}${it.path}` } : {}),
+    })),
+  };
+}
+
+export function applySeo(o: SeoOptions) {
+  const url = `${SITE_URL}${o.path === "/" ? "/" : o.path}`;
+  document.title = o.title;
+  setMeta("name", "description", o.description);
+  setMeta("name", "robots", o.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1");
+  let canon = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+  canon.href = url;
+  setMeta("property", "og:type", "website");
+  setMeta("property", "og:site_name", "Tinypods");
+  setMeta("property", "og:title", o.title);
+  setMeta("property", "og:description", o.description);
+  setMeta("property", "og:url", url);
+  if (o.image) { setMeta("property", "og:image", o.image); setMeta("name", "twitter:image", o.image); }
+  setMeta("name", "twitter:card", "summary_large_image");
+  setMeta("name", "twitter:title", o.title);
+  setMeta("name", "twitter:description", o.description);
+
+  let ld = document.getElementById("tp-jsonld") as HTMLScriptElement | null;
+  if (o.noindex) { ld?.remove(); return; }
+  if (!ld) { ld = document.createElement("script"); ld.id = "tp-jsonld"; ld.type = "application/ld+json"; document.head.appendChild(ld); }
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [ORGANIZATION, WEBSITE, ...(o.jsonLd ?? [])] });
+}
+
+export function useSeo(o: SeoOptions | null) {
+  const key = o ? JSON.stringify(o) : "";
+  useEffect(() => { if (o) applySeo(o); }, [key]);
+}

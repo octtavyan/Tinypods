@@ -37,20 +37,22 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
   const tp = useRo(profileFor(m.slug, getModelDescription(m, "en")) as any) as ReturnType<typeof profileFor>;
   const tagline = tp.tagline;
   const flip = index % 2 === 1;
-  const specs = [[ui.floorArea, formatArea(m.size)], [ui.dimensions, m.dimensions], [ui.capacity, tp.capacity]].filter(([, v]) => v);
+  const specs = [[ui.floorArea, formatArea(m.size)], [ui.dimensions, m.dimensions], [ui.layout, tp.layout], [ui.capacity, tp.capacity]].filter(([, v]) => v);
 
   return (
     <Reveal>
       <article className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-        <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-          <ModelMosaic images={images} alt={name} tall={false} />
-        </div>
-        <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+        {images.length > 0 && (
+          <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+            <ModelMosaic images={images} alt={`Tinypods ${name} modular tiny home${m.dimensions ? `, ${m.dimensions} footprint` : ""}`} tall={false} />
+          </div>
+        )}
+        <div className={`${images.length > 0 ? "lg:col-span-5" : "lg:col-span-12 max-w-2xl"} ${flip && images.length > 0 ? "lg:order-1" : ""}`}>
           <Eyebrow>{String(index + 1).padStart(2, "0")}</Eyebrow>
           <h2 className={`${display} text-[36px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.05] text-[#202321]`}>{name}</h2>
           <p className={`${display} mt-3 text-[19px] text-[#202321]/70`}>{tagline}</p>
           {tp.uses.length > 0 && <p className={`${body} mt-5 text-[12px] uppercase tracking-[0.14em] text-[#73766F]`}>{tp.uses.join("  ·  ")}</p>}
-          <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-[#202321]/12 pt-6">
+          <dl className="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-[#202321]/12 pt-6">
             {specs.map(([k, v]) => (
               <div key={k as string}>
                 <dt className={`${body} text-[11px] uppercase tracking-[0.12em] text-[#73766F]`}>{k}</dt>
@@ -78,11 +80,14 @@ export function ModelsPage() {
     best: Object.fromEntries(enabledModels.map((m) => [m.id, profileFor(m.slug, getModelDescription(m, "en")).bestFor])),
   });
   const { page, ui } = T;
+  const profiles = Object.fromEntries(enabledModels.map((m) => [m.id, profileFor(m.slug, getModelDescription(m, "en"))]));
+  const hasCapacity = enabledModels.some((m) => profiles[m.id].capacity);
   const rows: [string, (m: ModelEntry) => string | undefined][] = [
     [ui.floorArea, (m) => formatArea(m.size)],
     [ui.dimensions, (m) => m.dimensions],
+    [ui.layout, (m) => profiles[m.id].layout],
     [ui.bestFor, (m) => T.best[m.id]],
-    [ui.capacity, (m) => profileFor(m.slug).capacity ?? ui.confirmedInQuote],
+    ...(hasCapacity ? [[ui.capacity, (m: ModelEntry) => profiles[m.id].capacity] as [string, (m: ModelEntry) => string | undefined]] : []),
   ];
 
   return (
@@ -105,7 +110,9 @@ export function ModelsPage() {
 
         <Section tone="white" label={ui.compareRange}>
           <Reveal><H2>{ui.compareRange}</H2></Reveal>
-          <div className="mt-10 overflow-x-auto">
+          <p className={`${body} mt-4 text-[14px] text-[#73766F]`}>{ui.footprintNote}</p>
+          <p className={`${body} mt-1 text-[13px] text-[#73766F] md:hidden`}>{ui.mobileScroll} →</p>
+          <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={ui.compareRange}>
             <table className="w-full min-w-[560px] text-left">
               <thead>
                 <tr className="border-b border-[#202321]/20">
@@ -129,7 +136,7 @@ export function ModelsPage() {
           <Reveal className="max-w-3xl">
             <H2 light>{page.helpTitle}</H2>
             <P light className="mt-5">{page.helpBody}</P>
-            <div className="mt-8"><Btn variant="light" onClick={() => openQuote()}>{page.helpCta}</Btn></div>
+            <div className="mt-8"><Btn variant="light" onClick={() => openQuote()}>{ui.help}</Btn></div>
           </Reveal>
         </Section>
       </main>

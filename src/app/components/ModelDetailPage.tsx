@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { SpecList, QuickFact, FACT_ICONS, STEP_ICONS } from "./editorial/SpecBlocks";
 import { formatArea } from "./editorial/ui";
+import { buildDefaultModelDetailsContent, buildDefaultModelDetailsContentRo } from "../utils/model-defaults";
 import { ModelMosaic } from "./editorial/ModelMosaic";
 import { ModelEditorial, profileFor } from "./editorial/ModelEditorial";
 import { Header } from "./Header";
@@ -12,7 +13,10 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import svgPaths from "../imports/svg-8jsx2fn4su";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useModels } from "../contexts/ModelsContext";
+import { useModels, getModelName } from "../contexts/ModelsContext";
+import { Breadcrumbs } from "./editorial/Breadcrumbs";
+import { useSeo, breadcrumbLd } from "../utils/seo";
+import { fill } from "../content/copy";
 import { Skeleton, SkeletonText, SkeletonHeading, SkeletonImage } from "./ui/skeleton";
 import { FullscreenGallery } from "./FullscreenGallery";
 
@@ -83,61 +87,31 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   };
   
   const currentPage = getCurrentPage();
+  const slugForModel = registryModel?.slug || (modelId.toLowerCase().includes('bunk') ? 'bunky' : 'black-star');
 
   // Default fallback content function - must be defined before use
   const getDefaultContent = (modelId: string, currentLanguage: string = 'en'): ModelDetailContent => {
-    const isBlackstar = modelId === 'black-star';
-    return {
-      name: isBlackstar ? 'Blackstar' : 'Bunky',
-      baseStructurePrice: isBlackstar ? '€16,529' : '€12,000',
-      baseStructurePriceVat: isBlackstar ? '€20,000' : '€14,520',
-      turnkeyPrice: isBlackstar ? '€24,793' : '€18,000',
-      turnkeyPriceVat: isBlackstar ? '€30,000' : '€21,780',
-      specs: isBlackstar 
-        ? `24 m² external footprint - 3.2 × 7.5 m, main level + loft. Wide and tall enough to feel spacious\n\nSteel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`
-        : `19.2 m² external footprint - 3.2 × 6 m, single level. Compact and efficient\n\nSteel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`,
-      details: isBlackstar
-        ? `18.000 BTU Ac inverter VIVAX - hidden in the wall with 360 degrees air draft with individual controls, works from -20 to +50 heat and cool wifi ready for smart home, night mode\n\n6 chambers Salamander profiles - Salamanader GreenEvolution 76 MD PREMIUM (3 gaskets), profiles made in Germany`
-        : `12.000 BTU Ac inverter VIVAX - hidden in the wall with 360 degrees air draft with individual controls, works from -20 to +50 heat and cool wifi ready for smart home, night mode\n\n6 chambers Salamander profiles - Salamanader GreenEvolution 76 MD PREMIUM (3 gaskets), profiles made in Germany`,
-      baseStructureTitle: 'Base structure',
-      baseStructureItems: [
-        'Metal chassis and walls',
-        'Close cell foam insulation',
-        'Electrical and plumbing',
-        'Salamander tri-panel anti-reflective windows',
-        'OSB interior finish'
-      ],
-      turnkeyTitle: 'Turnkey',
-      turnkeyItems: [
-        'Turnkey',
-        'Metal chassis and walls',
-        'Close cell foam insulation',
-        'Electrical and plumbing',
-        'Salamander tri-panel anti-reflective windows',
-        'OSB interior finish',
-        'Fully equipped bathroom',
-        'MDF walls',
-        'AC/Boiler with wifi',
-        'Interior/exterior lights and outlets',
-        'Laminated Floors',
-        'Additional Velux windows are available'
-      ],
-      askForInfoButton: currentLanguage === 'en' ? 'Ask for more info' : 'Solicită mai multe informații',
-      timelineStep1Title: currentLanguage === 'en' ? 'Prefabrication' : 'Prefabricare',
-      timelineStep1Description: currentLanguage === 'en' ? 'Built with precision in 60 days' : 'Construit cu precizie în 60 de zile',
-      timelineStep2Title: currentLanguage === 'en' ? 'Transport' : 'Transport',
-      timelineStep2Description: currentLanguage === 'en' ? 'Delivered to you in 2 days.' : 'Livrat în 2 zile.',
-      timelineStep3Title: currentLanguage === 'en' ? 'Delivery' : 'Livrare',
-      timelineStep3Description: currentLanguage === 'en' ? 'Ready to move-in in 3 days.' : 'Gata de mutare în 3 zile.',
-      galleryImages: [],
-      mainImage: [],
-      timelineImage: []
-    };
+    // Unverified specs/prices are never hard-coded: defaults are neutral until the CMS record loads.
+    const entry = registryModel || ({ nameEn: modelId.includes('bunk') ? 'Bunkie' : 'Black Star', size: '', dimensions: '' } as any);
+    const base: any = currentLanguage === 'ro' ? buildDefaultModelDetailsContentRo(entry) : buildDefaultModelDetailsContent(entry);
+    return base as ModelDetailContent;
   };
 
   // Initialize with defaults so the page renders INSTANTLY — CMS data upgrades in background
   const [content, setContent] = useState<ModelDetailContent>(getDefaultContent(modelId, language));
   const [galleryImages, setGalleryImages] = useState<MediaItem[]>([]);
+  const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
+  const seoName = registryModel?.nameEn || content.name;
+  const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
+  useSeo({
+    title: fill(seoProfile.seoTitle, seoVars),
+    description: fill(seoProfile.seoDescription, seoVars),
+    path: `/model/${slugForModel}`,
+    image: galleryImages[0]?.url,
+    jsonLd: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "Models", path: "/models" }, { name: seoName }])],
+  });
+  // The registry (admin Models) is the source of truth for the visible name; CMS legacy names (Bunky/Blackstar) are ignored.
+  const displayName = registryModel ? getModelName(registryModel, language) : content.name;
   
   // Load model content from Supabase on mount and language change
   useEffect(() => {
@@ -313,22 +287,28 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
           <div className="pt-10 sm:pt-14 pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-4 text-[#B9784E]">TINYPODS</p>
-              <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{content.name}</h1>
+              <Breadcrumbs items={[{ label: language === 'en' ? 'Home' : 'Acasă', href: '/' }, { label: language === 'en' ? 'Models' : 'Modele', href: '/models' }, { label: displayName }]} />
+              <h1 className="font-['Manrope','Poppins',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
             </div>
             <div className="sm:text-right">
-              <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#202321] leading-tight">{content.baseStructurePriceVat}</p>
-              <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
+              {content.baseStructurePriceVat ? (
+                <>
+                  <p className="font-['Manrope','Poppins',sans-serif] text-[28px] sm:text-[34px] font-semibold text-[#202321] leading-tight">{content.baseStructurePriceVat}</p>
+                  <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{language === 'en' ? 'Base structure (VAT included)' : 'Structură de bază (TVA inclus)'}</p>
+                </>
+              ) : (
+                <button onClick={() => setShowContactModal(true)} className="font-['Inter',sans-serif] text-[15px] font-medium text-[#202321] underline underline-offset-4">{language === 'en' ? 'Request a quote for pricing' : 'Solicită ofertă pentru preț'}</button>
+              )}
             </div>
           </div>
 
-          <div className="relative">
-            <ModelMosaic images={galleryImages} alt={content.name} />
+          <div className={galleryImages.length ? "relative" : "hidden"}>
+            <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ""}`} />
           </div>
 
           {/* Quick facts */}
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <QuickFact icon={FACT_ICONS.Ruler} label={language === 'en' ? 'Floor area' : 'Suprafață'} value={formatArea(registryModel?.size)} />
+            <QuickFact icon={FACT_ICONS.Ruler} label={language === 'en' ? 'External footprint' : 'Amprentă exterioară'} value={formatArea(registryModel?.size)} />
             <QuickFact icon={FACT_ICONS.Move} label={language === 'en' ? 'Dimensions' : 'Dimensiuni'} value={registryModel?.dimensions} />
             <QuickFact icon={FACT_ICONS.Users} label={language === 'en' ? 'Capacity' : 'Capacitate'} value={profileFor(registryModel?.slug || '').capacity && language === 'en' ? profileFor(registryModel?.slug || '').capacity : undefined} />
             <div className="flex items-center">
@@ -340,6 +320,8 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
               </button>
             </div>
           </div>
+
+          <p className="mt-4 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{language === 'en' ? "Area is calculated from the building's external dimensions. It is not the net usable interior floor area." : 'Suprafața este calculată din dimensiunile exterioare ale clădirii. Nu reprezintă suprafața utilă interioară netă.'}</p>
 
           {/* Specs */}
           <div className="mt-16 sm:mt-24">
@@ -362,9 +344,9 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                     <div key={title} className="bg-white border border-[#202321]/10 rounded-2xl p-6">
                       <div className="flex items-baseline justify-between gap-3">
                         <p className="font-['Manrope','Poppins',sans-serif] text-[19px] font-semibold text-[#202321]">{title}</p>
-                        <p className="font-['Manrope','Poppins',sans-serif] text-[17px] font-medium text-[#B9784E]">{price}</p>
+                        <p className="font-['Manrope','Poppins',sans-serif] text-[17px] font-medium text-[#B9784E]">{price || (language === 'en' ? 'Request a quote' : 'Cere ofertă')}</p>
                       </div>
-                      <p className="font-['Inter',sans-serif] text-[12px] text-[#73766F] mb-3">{language === 'en' ? 'VAT included' : 'TVA inclus'}</p>
+                      <p className="font-['Inter',sans-serif] text-[12px] text-[#73766F] mb-3">{price ? (language === 'en' ? 'VAT included. Transport, placement and site works are quoted separately unless stated in your quotation.' : 'TVA inclus. Transportul, amplasarea și lucrările pe amplasament se ofertează separat, dacă nu este specificat altfel în ofertă.') : (language === 'en' ? 'Inclusions and price are confirmed in your quotation.' : 'Elementele incluse și prețul sunt confirmate în ofertă.')}</p>
                       <ul className="space-y-1.5">
                         {(items || []).filter((t: string) => t !== title).slice(0, 12).map((t: string) => (
                           <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[14px] text-[#4a4d48]"><Check className="w-4 h-4 mt-0.5 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
@@ -403,8 +385,8 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       </div>
 
       <ModelEditorial
-        slug={registryModel?.slug || (modelId.toLowerCase().includes("bunk") ? "bunky" : "black-star")}
-        name={content.name}
+        slug={slugForModel}
+        name={displayName}
         size={registryModel?.size}
         dimensions={registryModel?.dimensions}
         description={registryModel?.descriptionEn}
@@ -437,7 +419,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       <ContactFormSwitch 
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
-        preselectedModel={content?.name || 'Bunky'}
+        preselectedModel={registryModel?.nameEn || displayName}
         preselectedConfig={undefined}
       />
 

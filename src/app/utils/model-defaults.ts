@@ -1,7 +1,7 @@
 import type { ModelEntry } from "../contexts/ModelsContext";
 
 // The full content shape of a model detail page's "Model Details" section.
-// Mirrors the seeded Black Star / Bunky sections so a NEW model gets a complete,
+// Mirrors the seeded Black Star / Bunkie sections so a NEW model gets a complete,
 // editable page (prices, specs, details, inclusions, timeline, galleries).
 export function buildDefaultModelDetailsContent(model: ModelEntry) {
   const sizeLine = [model.size, model.dimensions].filter(Boolean).join(" - ");
@@ -12,39 +12,20 @@ export function buildDefaultModelDetailsContent(model: ModelEntry) {
     turnkeyPrice: "",
     turnkeyPriceVat: "",
     specs:
-      (sizeLine ? `${sizeLine}\n\n` : "") +
-      `Steel Frame - 1.4 mm zinc plated for anticorrosion, strong durability, weight-bearing steel fabrication is 30% to 50% lighter than a wooden equivalent, highly resistant to fire, pest resistance and moisture proof\n\n9 cm Polyurethane Insulation (closed cell) - rigid foam, with a high density of approximately 30-40 kg/m3 and presents an excellent thermal conductivity coefficient, located around the value of λ~0.021 W/(m.K)`,
-    details: `18.000 BTU Ac inverter VIVAX - hidden in the wall with 360 degrees air draft with individual controls, works from -20 to +50 heat and cool wifi ready for smart home, night mode\n\n6 chambers Salamander profiles - Salamanader GreenEvolution 76 MD PREMIUM (3 gaskets), profiles made in Germany`,
+      (sizeLine ? `${sizeLine}\n\nArea is calculated from the building's external dimensions. It is not the net usable interior floor area.\n\n` : "") +
+      `Steel frame - Galvanized steel structural frame (1.4 mm, according to the current Tinypods specification). Final structural details are confirmed in the project specification.\n\nClosed-cell polyurethane insulation - Rigid closed-cell foam, approximate density 30-40 kg/m3 and thermal conductivity of about 0.021 W/(m.K) (material value, not a whole-building rating). Thickness for walls, roof and floor is confirmed per model in the project specification.`,
+    details: `Equipment and finishes - Windows, heating and cooling, ventilation, kitchen, bathroom and interior finishes depend on the selected configuration. Standard and optional items are listed in your quotation.`,
     baseStructureTitle: "Base structure",
-    baseStructureItems: [
-      "Metal chassis and walls",
-      "Close cell foam insulation",
-      "Electrical and plumbing",
-      "Salamander tri-panel anti-reflective windows",
-      "OSB interior finish",
-    ],
+    baseStructureItems: [] as string[],
     turnkeyTitle: "Turnkey",
-    turnkeyItems: [
-      "Turnkey",
-      "Metal chassis and walls",
-      "Close cell foam insulation",
-      "Electrical and plumbing",
-      "Salamander tri-panel anti-reflective windows",
-      "OSB interior finish",
-      "Fully equipped bathroom",
-      "MDF walls",
-      "AC/Boiler with wifi",
-      "Interior/exterior lights and outlets",
-      "Laminated Floors",
-      "Additional Velux windows are available",
-    ],
+    turnkeyItems: [] as string[],
     askForInfoButton: "Ask for more info",
-    timelineStep1Title: "Prefabrication",
-    timelineStep1Description: "Built with precision in 60 days",
+    timelineStep1Title: "Production",
+    timelineStep1Description: "Built to the agreed specification.",
     timelineStep2Title: "Transport",
-    timelineStep2Description: "Delivered to you in 2 days.",
-    timelineStep3Title: "Delivery",
-    timelineStep3Description: "Ready to move-in in 3 days.",
+    timelineStep2Description: "Planned around the route and site access.",
+    timelineStep3Title: "Placement",
+    timelineStep3Description: "Timing is confirmed in your proposal.",
     galleryImages: [],
     mainImage: [],
     timelineImage: [],
@@ -57,12 +38,12 @@ export function buildDefaultModelDetailsContentRo(model: ModelEntry) {
   return {
     ...en,
     askForInfoButton: "Solicită mai multe informații",
-    timelineStep1Title: "Prefabricare",
-    timelineStep1Description: "Construit cu precizie în 60 de zile",
+    timelineStep1Title: "Producție",
+    timelineStep1Description: "Construit conform specificației agreate.",
     timelineStep2Title: "Transport",
-    timelineStep2Description: "Livrat în 2 zile.",
-    timelineStep3Title: "Livrare",
-    timelineStep3Description: "Gata de mutare în 3 zile.",
+    timelineStep2Description: "Planificat în funcție de traseu și accesul pe amplasament.",
+    timelineStep3Title: "Amplasare",
+    timelineStep3Description: "Termenul este confirmat în oferta dumneavoastră.",
   };
 }
 

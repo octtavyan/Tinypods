@@ -15,7 +15,7 @@ export function profileFor(slug: string, description = "") {
 export function ModelEditorial({ slug, name, size, dimensions, description }: Props) {
   const { openQuote } = useQuote();
   const area = formatArea(size);
-  const T = useRo({ p: deepMap(profileFor(slug, description), (t) => fill(t, { name, area })), shared: SHARED_TECHNICAL, ui: UI });
+  const T = useRo({ p: deepMap(profileFor(slug, description), (t) => fill(t, { name, area, dims: dimensions })), shared: SHARED_TECHNICAL, ui: UI });
   const p = T.p;
   const ui = T.ui;
   const f = (t: string) => t;
@@ -32,8 +32,8 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
           <Reveal className="lg:col-span-7 space-y-5" delay={100}>
             {p.heroDescription.map((t, i) => <P key={`h${i}`}>{f(t)}</P>)}
             {p.overview.map((t, i) => <P key={i}>{f(t)}</P>)}
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-[#202321]/12">
-              {[[ui.floorArea, area], [ui.dimensions, dimensions], [ui.intendedUse, p.intendedUse], [ui.capacity, p.capacity]]
+            <dl className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-[#202321]/12">
+              {[[ui.floorArea, area], [ui.dimensions, dimensions], [ui.layout, p.layout], [ui.intendedUse, p.intendedUse], [ui.capacity, p.capacity]]
                 .filter(([, v]) => v)
                 .map(([k, v]) => (
                   <div key={k}>
@@ -42,6 +42,7 @@ export function ModelEditorial({ slug, name, size, dimensions, description }: Pr
                   </div>
                 ))}
             </dl>
+            <p className={`${body} text-[13px] text-[#73766F]`}>{ui.footprintNote}</p>
           </Reveal>
         </div>
       </Section>

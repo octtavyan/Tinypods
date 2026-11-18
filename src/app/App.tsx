@@ -32,9 +32,10 @@ import { ModelsPage } from "./components/editorial/ModelsPage";
 import { ConstructionPage } from "./components/editorial/ConstructionPage";
 import { HowItWorksPage } from "./components/editorial/HowItWorksPage";
 import { QuoteProvider } from "./contexts/QuoteContext";
-import { META } from "./content/copy";
+import { applySeo, breadcrumbLd } from "./utils/seo";
+import { NotFoundPage } from "./components/editorial/NotFoundPage";
 
-type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks";
+type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks" | "notFound";
 
 export default function App() {
   const [view, setView] = useState<View>("public");
@@ -69,125 +70,31 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  // Dynamic SEO meta tags per page
+  // Per-route SEO (title, description, canonical, robots, OG, JSON-LD). Model pages set their own via useSeo.
   useEffect(() => {
-    const SITE_URL = 'https://www.tinypods.ro';
-    
-    // Map view to URL path for canonical
-    const pathMap: Record<string, string> = {
-      public: '/',
-      contact: '/contact',
-      models: '/models',
-      construction: '/construction',
-      howItWorks: '/how-it-works',
-      faq: '/faq',
-      about: '/about',
-      terms: '/terms',
-      privacy: '/privacy',
-      modelDetail: modelIdFromUrl ? `/model/${modelIdFromUrl}` : '/',
+    if (view === "modelDetail") return;
+    const pages: Record<string, { title: string; description: string; path: string }> = {
+      public: { title: "Tinypods | Modular Tiny Homes Designed in Romania", description: "Explore Tinypods modular tiny homes: Black Star, Bunkie and Nova. Compare compact spaces for work, guest accommodation and living, built with a steel structure and insulated envelope.", path: "/" },
+      models: { title: "Compare Modular Tiny Homes | Black Star, Bunkie & Nova | Tinypods", description: "Compare Tinypods modular models by external footprint, dimensions, layout and configuration. Find a compact space for a garden office, guests or longer stays.", path: "/models" },
+      construction: { title: "Modular Home Construction & Insulation | Tinypods Romania", description: "Learn how Tinypods modular buildings are constructed, including galvanized steel framing, closed-cell polyurethane insulation, exterior cladding, windows and chassis.", path: "/construction" },
+      howItWorks: { title: "How Tinypods Modular Homes Are Configured and Delivered", description: "Understand the Tinypods process, from model selection and specification to site preparation, off-site production, delivery and placement.", path: "/how-it-works" },
+      about: { title: "About Tinypods | Romanian Modular Home Manufacturer", description: "Meet Tinypods, a Romanian company designing and manufacturing compact modular buildings for work, guest accommodation and modern living.", path: "/about" },
+      faq: { title: "Modular Tiny Home FAQs | Construction, Prices & Delivery | Tinypods", description: "Find answers about Tinypods model dimensions, insulation, equipment, pricing, delivery, site preparation, warranties and modular home placement.", path: "/faq" },
+      contact: { title: "Contact Tinypods | Request a Modular Home Quote", description: "Contact Tinypods in Movilita, Romania to discuss Black Star, Bunkie or Nova, request pricing and plan delivery to your location.", path: "/contact" },
+      terms: { title: "Terms & Conditions | Tinypods", description: "Tinypods terms and conditions for modular building purchases, delivery and warranty.", path: "/terms" },
+      privacy: { title: "Privacy Policy | Tinypods", description: "How Tinypods handles personal data and protects your information.", path: "/privacy" },
     };
-
-    const seoMap: Record<string, { title: string; description: string; keywords?: string }> = {
-      public: {
-        title: 'TINYPODS - Premium Modular Tiny Homes in Romania | Transportable Prefabricated Pods',
-        description: 'TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, high-performance insulated windows and efficient systems. Ready to move in within 8 weeks. Transportable to your location. Bunkie 19.2 m² and Blackstar 24 m² models available.',
-      },
-      modelDetail: {
-        title: modelIdFromUrl?.includes('black') 
-          ? 'Blackstar 24 m² Loft Tiny House | TinyPods Romania | Specifications & Gallery'
-          : modelIdFromUrl?.includes('bunk')
-          ? 'Bunkie 19.2 m² Modular Guest House & Garden Office | TinyPods | Specifications & Gallery'
-          : 'TINYPODS Model Details - Modular Tiny Home Specifications & Features',
-        description: modelIdFromUrl?.includes('black')
-          ? 'Explore the TINYPODS Blackstar modular tiny home. Closed-cell insulation, insulated Salamander windows, kitchen and bathroom. View gallery, floor plans, and request a quote. Transportable to your location.'
-          : modelIdFromUrl?.includes('bunk')
-          ? 'Discover the TINYPODS Bunkie compact modular tiny home. Energy-efficient, modern design with premium insulation. View gallery, specs, and get pricing. Delivered ready to move in.'
-          : 'Explore TINYPODS modular tiny home specifications, floor plans, and features. High-performance insulation, energy-efficient windows, turnkey delivery.',
-        keywords: 'TINYPODS, modular tiny home, floor plan, specifications, gallery, transportable home, Romania',
-      },
-      models: META.models,
-      construction: META.construction,
-      howItWorks: META.how,
-      contact: {
-        title: 'Contact TINYPODS - Get a Free Quote for Your Modular Tiny Home',
-        description: 'Contact TINYPODS for a free consultation on our modular tiny homes. Request pricing, delivery options, and customization details for Blackstar and Bunkie models. Phone: +40 752 109 002.',
-        keywords: 'contact TINYPODS, tiny home quote, modular home pricing, free consultation, Romania',
-      },
-      faq: {
-        title: 'TINYPODS FAQ - Modular Tiny Homes Questions & Answers',
-        description: 'Frequently asked questions about TINYPODS modular tiny homes. Learn about construction, insulation, transport, installation timeline, warranties, and pricing.',
-        keywords: 'TINYPODS FAQ, tiny home questions, modular home construction, insulation, transport, warranty',
-      },
-      about: {
-        title: 'About TINYPODS - Romanian Modular Tiny Home Builder',
-        description: 'TINYPODS is a Romanian modular tiny home builder specializing in prefabricated compact homes with exceptional insulation, energy efficiency, and modern design. Delivered ready to move in.',
-        keywords: 'about TINYPODS, Romanian home builder, modular construction, eco-friendly homes',
-      },
-      terms: {
-        title: 'Terms & Conditions - TINYPODS Modular Homes',
-        description: 'TINYPODS terms and conditions for modular tiny home purchases, delivery, and warranty.',
-      },
-      privacy: {
-        title: 'Privacy Policy - TINYPODS Modular Homes',
-        description: 'TINYPODS privacy policy detailing how we handle personal data and protect your information.',
-      },
+    const crumbs: Record<string, { name: string; path?: string }[]> = {
+      models: [{ name: "Home", path: "/" }, { name: "Models" }],
     };
-
-    const seo = seoMap[view] || seoMap.public;
-    const pagePath = pathMap[view] || '/';
-    const pageUrl = `${SITE_URL}${pagePath}`;
-    
-    document.title = seo.title;
-
-    // Update meta description
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', seo.description);
-
-    // Update keywords if page-specific ones exist
-    if (seo.keywords) {
-      let metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (metaKeywords) metaKeywords.setAttribute('content', seo.keywords);
+    const noindexViews = ["login", "signup", "dashboard", "editor", "leads", "connectionTest", "settings", "unsubscribe", "notFound"];
+    if (noindexViews.includes(view)) {
+      applySeo({ title: view === "notFound" ? "Page not found | Tinypods" : "Tinypods", description: "", path: window.location.pathname, noindex: true });
+      return;
     }
-
-    // Update canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (canonical) canonical.href = pageUrl;
-
-    // Update Open Graph tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', seo.title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', seo.description);
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', pageUrl);
-
-    // Update Twitter tags
-    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
-    if (twitterTitle) twitterTitle.setAttribute('content', seo.title);
-
-    const twitterDesc = document.querySelector('meta[property="twitter:description"]');
-    if (twitterDesc) twitterDesc.setAttribute('content', seo.description);
-
-    const twitterUrl = document.querySelector('meta[property="twitter:url"]');
-    if (twitterUrl) twitterUrl.setAttribute('content', pageUrl);
-
-    // Update hreflang tags  
-    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
-      (link as HTMLLinkElement).href = pageUrl;
-    });
-
-    // Noindex admin/internal pages
-    const metaRobots = document.querySelector('meta[name="robots"]');
-    if (metaRobots) {
-      const isAdminPage = ['login', 'signup', 'dashboard', 'editor', 'leads', 'connectionTest'].includes(view);
-      metaRobots.setAttribute('content', isAdminPage 
-        ? 'noindex, nofollow' 
-        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-      );
-    }
-  }, [view, modelIdFromUrl]);
+    const p = pages[view] || pages.public;
+    applySeo({ ...p, jsonLd: crumbs[view] ? [breadcrumbLd(crumbs[view])] : [] });
+  }, [view]);
 
   // Suppress Meta Pixel console warnings
   useEffect(() => {
@@ -326,21 +233,27 @@ export default function App() {
       // Check for model detail pages (both /model/X and direct /X formats)
       if (path.startsWith("/model/")) {
         changeView("modelDetail");
-        // Extract modelId from /model/something
-        setModelIdFromUrl(path.split("/model/")[1]);
+        // Extract modelId from /model/something ("bunkie" is an alias of the canonical "bunky" route)
+        let rawSlug = path.split("/model/")[1].replace(/\/$/, "");
+        if (rawSlug === "bunkie") { rawSlug = "bunky"; window.history.replaceState({}, "", "/model/bunky"); }
+        setModelIdFromUrl(rawSlug);
         return;
       }
       
-      // Check for direct model pages (bunkie, bunky, black-star-detail, etc.)
-      // This handles URLs like /bunkie or /black-star-detail directly
-      const directModelPaths = ['bunkie', 'bunky', 'bunky-detail', 'black-star', 'black-star-detail', 'blackstar'];
-      const pathSegment = path.replace(/^\//, ''); // Remove leading slash
-      if (directModelPaths.some(modelPath => pathSegment.includes(modelPath))) {
+      // Legacy/alternate model URLs are redirected to the canonical /model/<slug> route (no duplicate indexable copies).
+      const legacy: Record<string, string> = {
+        bunkie: "bunky", bunky: "bunky", "bunky-detail": "bunky",
+        "black-star": "black-star", "black-star-detail": "black-star", blackstar: "black-star",
+        nova: "nova", "nova-detail": "nova",
+      };
+      const seg = path.replace(/^\//, "").replace(/\/$/, "");
+      if (legacy[seg]) {
+        window.history.replaceState({}, "", `/model/${legacy[seg]}`);
         changeView("modelDetail");
-        setModelIdFromUrl(pathSegment);
+        setModelIdFromUrl(legacy[seg]);
         return;
       }
-      
+
       if (path === "/models") { changeView("models"); return; }
       if (path === "/construction") { changeView("construction"); return; }
       if (path === "/how-it-works") { changeView("howItWorks"); return; }
@@ -380,9 +293,11 @@ export default function App() {
         return;
       }
       
-      // Default to public view
+      // Default to public view; unknown URLs get a real "not found" page (noindex) instead of duplicating the homepage.
       if (path === "/") {
         changeView("public");
+      } else {
+        changeView("notFound");
       }
     };
 
@@ -489,6 +404,7 @@ export default function App() {
           {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
           {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
+          {view === "notFound" && <NotFoundPage />}
           {view === "models" && <ModelsPage />}
           {view === "construction" && <ConstructionPage />}
           {view === "howItWorks" && <HowItWorksPage />}
