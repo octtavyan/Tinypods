@@ -7,6 +7,7 @@ import { API_URL } from "../utils/api-url";
 import { kvGetByPrefix, kvSet, isEdgeFunctionDown } from "../utils/supabase-direct";
 import { AdminNavigation } from "./AdminNavigation";
 import { ModelsManager } from "./ModelsManager";
+import { LandingContentEditor } from "./LandingContentEditor";
 import { useModels } from "../contexts/ModelsContext";
 import { toast } from "sonner@2.0.3";
 import { forceClearCMSCache } from "../utils/cms-data";
@@ -195,6 +196,40 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
           </p>
         </div>
 
+        {/* Leads summary — top of the dashboard: quick pulse + jump to management */}
+        <button
+          onClick={() => (onViewLeads || (() => {}))()}
+          className="w-full text-left bg-[#1a1a1a] rounded-lg border border-gray-800 hover:border-[#FE4747]/40 p-6 mb-8 transition-colors group"
+        >
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <div className="w-11 h-11 rounded-lg bg-[#FE4747]/10 flex items-center justify-center">
+                  <Mail className="w-5 h-5 text-[#FE4747]" />
+                </div>
+                {newLeadsCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] rounded-full min-w-5 h-5 px-1 flex items-center justify-center">
+                    {newLeadsCount}
+                  </span>
+                )}
+              </div>
+              <div>
+                <h2 className="text-white">Leads</h2>
+                <p className="text-[#888888] text-sm">
+                  {totalLeadsCount} total
+                  {newLeadsCount > 0
+                    ? ` · ${newLeadsCount} new & unread`
+                    : " · all caught up"}
+                </p>
+              </div>
+            </div>
+            <span className="flex items-center gap-2 text-sm text-white/60 group-hover:text-white transition-colors">
+              Manage leads
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </div>
+        </button>
+
         {/* Models Manager — folder grouping all model pages (open by default) */}
         <ModelsManager onEditPage={onEditPage} onModelsChanged={loadPages} />
 
@@ -245,39 +280,8 @@ export function AdminDashboard({ onLogout, onEditPage, onViewWebsite, onViewLead
           )}
         </div>
 
-        {/* Leads summary — quick pulse + jump into full leads management */}
-        <button
-          onClick={() => (onViewLeads || (() => {}))()}
-          className="w-full text-left bg-[#1a1a1a] rounded-lg border border-gray-800 hover:border-[#FE4747]/40 p-6 mb-8 transition-colors group"
-        >
-          <div className="flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="w-11 h-11 rounded-lg bg-[#FE4747]/10 flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-[#FE4747]" />
-                </div>
-                {newLeadsCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] rounded-full min-w-5 h-5 px-1 flex items-center justify-center">
-                    {newLeadsCount}
-                  </span>
-                )}
-              </div>
-              <div>
-                <h2 className="text-white">Leads</h2>
-                <p className="text-[#888888] text-sm">
-                  {totalLeadsCount} total
-                  {newLeadsCount > 0
-                    ? ` · ${newLeadsCount} new & unread`
-                    : " · all caught up"}
-                </p>
-              </div>
-            </div>
-            <span className="flex items-center gap-2 text-sm text-white/60 group-hover:text-white transition-colors">
-              Manage leads
-              <ArrowRight className="w-4 h-4" />
-            </span>
-          </div>
-        </button>
+        {/* Landing content tools — Forms + Promo Modal (grouped, they depend on each other) */}
+        <LandingContentEditor />
       </div>
     </div>
   );

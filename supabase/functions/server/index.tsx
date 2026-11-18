@@ -5,7 +5,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import * as kv from './kv_store.tsx';
 import { sendEmail } from './email.tsx';
 import { translateText } from './translate.tsx';
-import { hasAIKey, aiTranslate, aiGenerateModel } from './ai.tsx';
+import { hasAIKey, aiTranslate, aiGenerateModel, aiGenerateField } from './ai.tsx';
 import { notifyLeadWhatsApp } from './whatsapp.tsx';
 
 const FUNCTION_NAME = 'make-server-c6f59878';
@@ -1397,6 +1397,24 @@ app.post("/ai/generate-model", async (c) => {
     return c.json({ result });
   } catch (err) {
     console.error("[AI] generate-model error:", err);
+    return c.json({ error: String(err?.message || err) }, 500);
+  }
+});
+
+app.post("/ai/generate-field", async (c) => {
+  try {
+    if (!hasAIKey()) return c.json({ error: "AI key not configured" }, 400);
+    const body = await c.req.json();
+    if (!body?.label) return c.json({ error: "label is required" }, 400);
+    const text = await aiGenerateField({
+      label: body.label,
+      context: body.context,
+      current: body.current,
+      multiline: !!body.multiline,
+    });
+    return c.json({ text });
+  } catch (err) {
+    console.error("[AI] generate-field error:", err);
     return c.json({ error: String(err?.message || err) }, 500);
   }
 });

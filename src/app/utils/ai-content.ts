@@ -35,6 +35,30 @@ export async function aiTranslate<T = any>(content: T, targetLang: "ro" | "en" =
   return data.translated as T;
 }
 
+/** Generate English text for a single content field, given some context. */
+export async function aiGenerateField(input: {
+  label: string;
+  context?: string;
+  current?: string;
+  multiline?: boolean;
+}): Promise<string> {
+  const res = await fetch(`${API_URL}/ai/generate-field`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(await authHeader()) },
+    body: JSON.stringify(input),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.error || `Generate failed (${res.status})`);
+  return (data.text as string) || "";
+}
+
+/** Translate a single string to the target language (defaults to Romanian). */
+export async function aiTranslateText(text: string, targetLang: "ro" | "en" = "ro"): Promise<string> {
+  if (!text?.trim()) return "";
+  const out = await aiTranslate({ v: text }, targetLang);
+  return (out as any)?.v || "";
+}
+
 export interface GeneratedModel {
   card: { size: string; dimensions: string; descriptionEn: string; descriptionRo: string };
   en: Record<string, any>;

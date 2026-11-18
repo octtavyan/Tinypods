@@ -7,7 +7,7 @@ import { uploadFiles } from "../utils/storage-upload";
 import { toast } from "sonner@2.0.3";
 import { ArrowLeft, Save, Info, RefreshCw, Languages, Sparkles } from "lucide-react";
 import { getSection } from "../utils/cms-data";
-import { aiStatus, aiTranslate, aiGenerateModel } from "../utils/ai-content";
+import { aiStatus, aiTranslate, aiGenerateModel, aiGenerateField, aiTranslateText } from "../utils/ai-content";
 import { SimpleGallery } from "./SimpleGallery";
 import { FAQEditor } from "./editors/FAQEditor";
 import { TermsEditor } from "./editors/TermsEditor";
@@ -137,6 +137,61 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
         [section.id]: mergePreserveMedia(en, ro),
       }));
       toast.success(`Translated "${section.sectionName}" EN → RO. Review & Save.`, { duration: 4000 });
+    } catch (e: any) {
+      toast.error(`Translation failed: ${e?.message || e}`);
+    } finally {
+      setAiBusy(null);
+    }
+  };
+
+  // Build a short context string for single-field generation from the section's
+  // other text values (so generated copy stays consistent with the page).
+  const buildFieldContext = (section: Section, exceptKey: string): string => {
+    const en = editedContent[section.id] || {};
+    const parts: string[] = [`Page: ${pageTitle}`, `Section: ${section.sectionName}`];
+    if (modelEntry) parts.push(`Model: ${modelEntry.nameEn} (${[modelEntry.size, modelEntry.dimensions].filter(Boolean).join(", ")})`);
+    for (const [k, v] of Object.entries(en)) {
+      if (k === exceptKey || typeof v !== "string" || !v.trim()) continue;
+      parts.push(`${k}: ${v.slice(0, 240)}`);
+    }
+    return parts.join("\n");
+  };
+
+  // Generate English content for ONE field, then auto-translate it into Romanian.
+  const handleGenerateField = async (section: Section, fieldKey: string, label: string, multiline: boolean) => {
+    const busyKey = `gen:${section.id}:${fieldKey}`;
+    setAiBusy(busyKey);
+    try {
+      const current = (editedContent[section.id]?.[fieldKey] as string) || "";
+      const text = await aiGenerateField({
+        label,
+        context: buildFieldContext(section, fieldKey),
+        current,
+        multiline,
+      });
+      setEditedContent((prev) => ({ ...prev, [section.id]: { ...prev[section.id], [fieldKey]: text } }));
+      // Auto-fill the Romanian side from the freshly generated English.
+      try {
+        const ro = await aiTranslateText(text, "ro");
+        setEditedContentRo((prev) => ({ ...prev, [section.id]: { ...prev[section.id], [fieldKey]: ro } }));
+      } catch { /* translation is best-effort */ }
+      toast.success(`Generated "${label}" (EN + RO). Review & Save.`, { duration: 4000 });
+    } catch (e: any) {
+      toast.error(`Generate failed: ${e?.message || e}`);
+    } finally {
+      setAiBusy(null);
+    }
+  };
+
+  // Translate ONE field's English value into Romanian.
+  const handleTranslateField = async (section: Section, fieldKey: string) => {
+    const busyKey = `tr:${section.id}:${fieldKey}`;
+    setAiBusy(busyKey);
+    try {
+      const en = (editedContent[section.id]?.[fieldKey] as string) || "";
+      const ro = await aiTranslateText(en, "ro");
+      setEditedContentRo((prev) => ({ ...prev, [section.id]: { ...prev[section.id], [fieldKey]: ro } }));
+      toast.success("Translated to Romanian. Review & Save.", { duration: 3000 });
     } catch (e: any) {
       toast.error(`Translation failed: ${e?.message || e}`);
     } finally {
@@ -558,6 +613,42 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
 
     const displayLabel = getFriendlyLabel(fieldKey);
 
+    // ── Per-field AI: generate English, auto-translate to Romanian ──
+    const isMultiline = type === 'textarea';
+    const genBusy = aiBusy === `gen:${section.id}:${fieldKey}`;
+    const trBusy = aiBusy === `tr:${section.id}:${fieldKey}`;
+    const aiHint = aiAvailable ? undefined : "Requires ANTHROPIC_API_KEY — add the key and redeploy the edge function";
+    const enHeader = (
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-blue-400">EN</span>
+        <button
+          type="button"
+          onClick={() => handleGenerateField(section, fieldKey, displayLabel, isMultiline)}
+          disabled={aiBusy !== null}
+          title={aiHint || "Generate this field in English, then auto-translate to Romanian"}
+          className="flex items-center gap-1 px-2 py-0.5 bg-[#4f46e5]/20 hover:bg-[#4f46e5]/40 disabled:opacity-40 rounded text-[#a5b4fc] text-[11px] transition-colors"
+        >
+          <Sparkles className="w-3 h-3" />
+          {genBusy ? "Generating…" : "AI generate"}
+        </button>
+      </div>
+    );
+    const roHeader = (
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-green-400">RO</span>
+        <button
+          type="button"
+          onClick={() => handleTranslateField(section, fieldKey)}
+          disabled={aiBusy !== null}
+          title={aiHint || "Translate the English value into Romanian"}
+          className="flex items-center gap-1 px-2 py-0.5 bg-white/10 hover:bg-white/20 disabled:opacity-40 rounded text-white/80 text-[11px] transition-colors"
+        >
+          <Languages className="w-3 h-3" />
+          {trBusy ? "Translating…" : "Translate"}
+        </button>
+      </div>
+    );
+
     // Price fields - single input for both languages
     if (type === 'price') {
       return (
@@ -619,7 +710,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
           <div className="grid grid-cols-2 gap-4">
             {/* EN Field */}
             <div className="space-y-2">
-              <div className="text-xs text-blue-400">EN</div>
+              {enHeader}
               <textarea
                 value={valueEN}
                 onChange={(e) => {
@@ -645,7 +736,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
             </div>
             {/* RO Field */}
             <div className="space-y-2">
-              <div className="text-xs text-green-400">RO</div>
+              {roHeader}
               <textarea
                 value={valueRO}
                 onChange={(e) => {
@@ -774,11 +865,11 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
             <label className="text-xs text-white/60 uppercase tracking-wider">Heading</label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <div className="text-xs text-blue-400">EN</div>
+                {enHeader}
                 <input type="text" value={contentEN.heading || ""} onChange={(e) => updateEN("heading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
               </div>
               <div className="space-y-1">
-                <div className="text-xs text-green-400">RO</div>
+                {roHeader}
                 <input type="text" value={contentRO.heading || ""} onChange={(e) => updateRO("heading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
               </div>
             </div>
@@ -788,11 +879,11 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
             <label className="text-xs text-white/60 uppercase tracking-wider">Subheading</label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <div className="text-xs text-blue-400">EN</div>
+                {enHeader}
                 <input type="text" value={contentEN.subheading || ""} onChange={(e) => updateEN("subheading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
               </div>
               <div className="space-y-1">
-                <div className="text-xs text-green-400">RO</div>
+                {roHeader}
                 <input type="text" value={contentRO.subheading || ""} onChange={(e) => updateRO("subheading", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors" />
               </div>
             </div>
@@ -853,11 +944,11 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               <label className="text-xs text-white/60 uppercase tracking-wider">Name</label>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <div className="text-xs text-blue-400">EN</div>
+                  {enHeader}
                   <input type="text" value={modelEN.name || ""} onChange={(e) => updateNestedEN(modelKey, "name", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs text-green-400">RO</div>
+                  {roHeader}
                   <input type="text" value={modelRO.name || ""} onChange={(e) => updateNestedRO(modelKey, "name", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                 </div>
               </div>
@@ -867,11 +958,11 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               <label className="text-xs text-white/60 uppercase tracking-wider">Size</label>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <div className="text-xs text-blue-400">EN</div>
+                  {enHeader}
                   <input type="text" value={modelEN.size || ""} onChange={(e) => updateNestedEN(modelKey, "size", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs text-green-400">RO</div>
+                  {roHeader}
                   <input type="text" value={modelRO.size || ""} onChange={(e) => updateNestedRO(modelKey, "size", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                 </div>
               </div>
@@ -881,11 +972,11 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               <label className="text-xs text-white/60 uppercase tracking-wider">Dimensions</label>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <div className="text-xs text-blue-400">EN</div>
+                  {enHeader}
                   <input type="text" value={modelEN.dimensions || ""} onChange={(e) => updateNestedEN(modelKey, "dimensions", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs text-green-400">RO</div>
+                  {roHeader}
                   <input type="text" value={modelRO.dimensions || ""} onChange={(e) => updateNestedRO(modelKey, "dimensions", e.target.value)} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568]" />
                 </div>
               </div>
@@ -895,11 +986,11 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               <label className="text-xs text-white/60 uppercase tracking-wider">Description</label>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <div className="text-xs text-blue-400">EN</div>
+                  {enHeader}
                   <textarea value={modelEN.description || ""} onChange={(e) => updateNestedEN(modelKey, "description", e.target.value)} rows={3} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] resize-none" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs text-green-400">RO</div>
+                  {roHeader}
                   <textarea value={modelRO.description || ""} onChange={(e) => updateNestedRO(modelKey, "description", e.target.value)} rows={3} className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] resize-none" />
                 </div>
               </div>
