@@ -4,6 +4,7 @@ import { Logo } from "./Logo";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useModels, getModelName } from "../contexts/ModelsContext";
+import { useQuote } from "../contexts/QuoteContext";
 
 interface HeaderProps {
   currentPage?: string;
@@ -18,6 +19,16 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   const [mobileModelsOpen, setMobileModelsOpen] = useState(false); // mobile accordion
   const modelsRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { openQuote } = useQuote();
+  const [scrolled, setScrolled] = useState(false);
+
+  // Transparent over the hero, solid once the page scrolls
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close the desktop dropdown on outside click
   useEffect(() => {
@@ -37,6 +48,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
     enabledModels.some((m) => currentPage === m.slug || currentPage === m.id);
 
   const staticItems = [
+    { id: "construction", labelEn: "Construction", labelRo: "Construcție" },
+    { id: "how-it-works", labelEn: "How it works", labelRo: "Cum funcționează" },
     { id: "about", labelEn: "About Us", labelRo: "Despre Noi" },
     { id: "faq", labelEn: "FAQ", labelRo: "FAQ" },
     { id: "contact", labelEn: "Contact", labelRo: "Contact" },
@@ -55,6 +68,9 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
 
     if (page === "home") goTo("/");
     else if (page === "about") goTo("/about");
+    else if (page === "construction") goTo("/construction");
+    else if (page === "how-it-works") goTo("/how-it-works");
+    else if (page === "models") goTo("/models");
     else if (page === "faq") goTo("/faq");
     else if (page === "contact") goTo("/contact");
 
@@ -79,7 +95,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || mobileMenuOpen ? "bg-[#202321]/95 backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.08)]" : "bg-transparent backdrop-blur-sm"}`}>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
         <div className="flex justify-between items-center py-3">
           {/* Logo */}
@@ -92,7 +108,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
             {/* Models dropdown */}
             <div
               ref={modelsRef}
@@ -104,7 +120,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 onClick={() => setModelsOpen((v) => !v)}
                 aria-haspopup="menu"
                 aria-expanded={modelsOpen}
-                className={`relative flex items-center gap-1.5 font-['Inter:Regular',sans-serif] text-[19px] hover:text-white transition-colors pb-1 group ${
+                className={`relative flex items-center gap-1.5 font-['Inter:Regular',sans-serif] text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 group ${
                   isModelActive ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/70"
                 }`}
               >
@@ -135,6 +151,13 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                       {language === "en" ? "No models yet" : "Niciun model încă"}
                     </div>
                   )}
+                  <button
+                    role="menuitem"
+                    onClick={() => handleNavigation("models")}
+                    className="w-full text-left px-4 py-2.5 text-[16px] transition-colors text-white/90 hover:bg-white/5 hover:text-white border-b border-white/10 mb-1"
+                  >
+                    <span className="font-['Inter:Regular',sans-serif]">{language === "en" ? "All models" : "Toate modelele"}</span>
+                  </button>
                   {enabledModels.map((m) => {
                     const active = currentPage === m.slug || currentPage === m.id;
                     return (
@@ -160,7 +183,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className={`relative font-['Inter:Regular',sans-serif] text-[19px] hover:text-white transition-colors pb-1 ${
+                className={`relative font-['Inter:Regular',sans-serif] text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 ${
                   currentPage === item.id ? "text-white font-['Inter:Medium',sans-serif]" : "text-white/70"
                 } group`}
               >
@@ -174,15 +197,27 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               </button>
             ))}
             <LanguageSwitch />
+            <button
+              onClick={() => openQuote()}
+              className="font-['Inter:Medium',sans-serif] text-[15px] bg-white text-[#202321] hover:bg-[#F5F4EF] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
+            >
+              {language === "en" ? "Request a quote" : "Cere o ofertă"}
+            </button>
           </nav>
 
           {/* Mobile Menu Button */}
           <div className="flex lg:hidden items-center gap-3">
+            <button
+              onClick={() => openQuote()}
+              className="font-['Inter:Medium',sans-serif] text-[13px] bg-white text-[#202321] rounded-[8px] px-3 py-2 min-h-[40px]"
+            >
+              {language === "en" ? "Quote" : "Ofertă"}
+            </button>
             <LanguageSwitch />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
-              aria-label="Toggle menu"
+              aria-label="Toggle menu" aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -206,6 +241,12 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               </button>
               {mobileModelsOpen && (
                 <div className="flex flex-col pl-3 border-l border-white/10 ml-3">
+                  <button
+                    onClick={() => handleNavigation("models")}
+                    className="font-['Inter:Regular',sans-serif] text-[18px] text-white/90 text-left py-2.5 px-3 rounded-lg hover:bg-white/5"
+                  >
+                    {language === "en" ? "All models" : "Toate modelele"}
+                  </button>
                   {enabledModels.map((m) => {
                     const active = currentPage === m.slug || currentPage === m.id;
                     return (
