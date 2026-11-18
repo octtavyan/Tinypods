@@ -22,6 +22,7 @@ import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
 import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
 import SiteSettingsEditor from "./components/SiteSettingsEditor";
 import { SiteSettingsProvider, useSiteSettings, getActivePromo } from "./contexts/SiteSettingsContext";
+import { setCloudinaryConfig } from "./utils/cloudinary";
 import { PromoModal } from "./components/PromoModal";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
 import { UnsubscribePage } from "./components/UnsubscribePage";
@@ -537,6 +538,7 @@ export default function App() {
             />
           )}
           {(view === "public" || view === "modelDetail" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <PromoHost />}
+          <CloudinaryBridge />
           <ResourceHints />
         </SiteSettingsProvider>
       </ModelPricesProvider>
@@ -572,3 +574,23 @@ function PromoHost() {
   );
 }
 
+/** Syncs Cloudinary config from SiteSettings context into the cloudinary util module. */
+function CloudinaryBridge() {
+  const { settings } = useSiteSettings();
+  useEffect(() => {
+    setCloudinaryConfig({
+      enabled: !!settings.cloudinaryEnabled,
+      cloudName: settings.cloudinaryCloudName || "",
+      uploadPreset: settings.cloudinaryUploadPreset || "",
+      apiKey: settings.cloudinaryApiKey || "",
+      apiSecret: settings.cloudinaryApiSecret || "",
+    });
+  }, [
+    settings.cloudinaryEnabled,
+    settings.cloudinaryCloudName,
+    settings.cloudinaryUploadPreset,
+    settings.cloudinaryApiKey,
+    settings.cloudinaryApiSecret,
+  ]);
+  return null;
+}

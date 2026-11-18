@@ -89,6 +89,13 @@ export interface SiteSettings {
   // Multi-promo list (preferred). Legacy promo* fields above are kept
   // for backward-compat and used as a fallback when this list is empty.
   promos: PromoItem[];
+
+  // Cloudinary CDN
+  cloudinaryEnabled: boolean;
+  cloudinaryCloudName: string;
+  cloudinaryUploadPreset: string;
+  cloudinaryApiKey: string;
+  cloudinaryApiSecret: string;
 }
 
 export function makeEmptyPromo(): PromoItem {
@@ -218,6 +225,13 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   promoFooterRo: "Stoc limitat • Oferta se încheie curând",
 
   promos: [],
+
+  // Cloudinary CDN
+  cloudinaryEnabled: false,
+  cloudinaryCloudName: "driv1havv",
+  cloudinaryUploadPreset: "bluehand",
+  cloudinaryApiKey: "896974791334947",
+  cloudinaryApiSecret: "",
 };
 
 const KV_KEY = "site:settings";

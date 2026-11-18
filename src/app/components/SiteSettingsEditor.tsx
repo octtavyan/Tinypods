@@ -1,13 +1,15 @@
-import { useState, useEffect } from "react";
-import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText, Megaphone, Cloud, CheckCircle2, XCircle, Loader2, RefreshCw } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { AdminNavigation } from "./AdminNavigation";
 import { useSiteSettings, DEFAULT_SETTINGS, makeEmptyPromo, getAllPromos, type SiteSettings, type PromoItem } from "../contexts/SiteSettingsContext";
 import { Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { supabase } from "../utils/supabase/client";
 import { forceClearCMSCache } from "../utils/cms-data";
-import { kvSet, isEdgeFunctionDown } from "../utils/supabase-direct";
+import { kvSet, kvGet, kvGetByPrefix, isEdgeFunctionDown } from "../utils/supabase-direct";
 import { API_URL } from "../utils/api-url";
+import { projectId } from "../utils/supabase/info";
+import { replaceSupabaseUrls } from "../utils/cloudinary";
 
 interface SiteSettingsEditorProps {
   onBack: () => void;
@@ -130,6 +132,7 @@ export default function SiteSettingsEditor({
     { id: "seo", label: "SEO", icon: Search },
     { id: "forms", label: "Forms", icon: FileText },
     { id: "promo", label: "Promo Modal", icon: Megaphone },
+    { id: "mediacdn", label: "Media CDN", icon: Cloud },
   ];
 
   const renderField = (
@@ -572,6 +575,11 @@ export default function SiteSettingsEditor({
                 </div>
               )}
 
+              {/* ── Media CDN (Cloudinary) ───────────── */}
+              {activeSection === "mediacdn" && (
+                <CloudinaryCDNSection draft={draft} setDraft={setDraft} />
+              )}
+
               {/* ── Forms ─────────────────────────────── */}
               {activeSection === "forms" && (
                 <div className="space-y-6">
@@ -634,6 +642,408 @@ export default function SiteSettingsEditor({
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Cloudinary CDN settings section (with live migration tool)
+// ──────────────────────────────────────────────────────────────────────────────
+
+type MigrationStatus = "idle" | "listing" | "migrating" | "done" | "error";
+
+interface MigrationProgress {
+  total: number;
+  done: number;
+  failed: number;
+  log: string[];
+}
+
+function CloudinaryCDNSection({
+  draft,
+  setDraft,
+}: {
+  draft: SiteSettings;
+  setDraft: React.Dispatch<React.SetStateAction<SiteSettings>>;
+}) {
+  const [testStatus, setTestStatus] = useState<"idle" | "testing" | "ok" | "fail">("idle");
+  const [migStatus, setMigStatus] = useState<MigrationStatus>("idle");
+  const [migProgress, setMigProgress] = useState<MigrationProgress>({ total: 0, done: 0, failed: 0, log: [] });
+  const [urlReplaceStatus, setUrlReplaceStatus] = useState<"idle" | "running" | "done" | "error">("idle");
+  const abortRef = useRef(false);
+
+  const updateField = (field: keyof SiteSettings, value: string | boolean) => {
+    setDraft((prev) => ({ ...prev, [field]: value }));
+  };
+
+  // ── Test connection ──────────────────────────────────────────────
+  const testConnection = async () => {
+    setTestStatus("testing");
+    try {
+      // Try to get account info via unsigned ping: upload a 1×1 transparent PNG
+      const tinyPng = await fetch(
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+      ).then((r) => r.blob());
+      const file = new File([tinyPng], "test.png", { type: "image/png" });
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", draft.cloudinaryUploadPreset);
+      const resp = await fetch(
+        `https://api.cloudinary.com/v1_1/${draft.cloudinaryCloudName}/image/upload`,
+        { method: "POST", body: formData }
+      );
+      if (resp.ok) {
+        setTestStatus("ok");
+      } else {
+        const err = await resp.json().catch(() => ({}));
+        console.error("Cloudinary test failed:", err);
+        setTestStatus("fail");
+      }
+    } catch (e) {
+      console.error("Cloudinary test error:", e);
+      setTestStatus("fail");
+    }
+  };
+
+  // ── Migration ────────────────────────────────────────────────────
+  const startMigration = async () => {
+    if (!draft.cloudinaryCloudName || !draft.cloudinaryUploadPreset) {
+      toast.error("Enter Cloud Name and Upload Preset first.");
+      return;
+    }
+    abortRef.current = false;
+    setMigStatus("listing");
+    setMigProgress({ total: 0, done: 0, failed: 0, log: [] });
+
+    const addLog = (msg: string) =>
+      setMigProgress((p) => ({ ...p, log: [msg, ...p.log].slice(0, 60) }));
+
+    try {
+      // List files in Supabase storage (public media bucket)
+      addLog("Listing files in Supabase storage…");
+      const { data: files, error } = await supabase.storage
+        .from("media")
+        .list("cms", { limit: 1000 });
+
+      if (error) {
+        addLog(`❌ Failed to list files: ${error.message}`);
+        setMigStatus("error");
+        return;
+      }
+      if (!files || files.length === 0) {
+        addLog("No files found in media/cms.");
+        setMigStatus("done");
+        return;
+      }
+
+      // Load existing URL map
+      const existingMap: Record<string, string> =
+        (await kvGet("cloudinary:url-map")) || {};
+
+      const imageFiles = files.filter((f) => f.name && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
+      setMigStatus("migrating");
+      setMigProgress({ total: imageFiles.length, done: 0, failed: 0, log: [] });
+      addLog(`Found ${imageFiles.length} image(s) to migrate.`);
+
+      const urlMap: Record<string, string> = { ...existingMap };
+      let doneCount = 0;
+      let failedCount = 0;
+
+      for (const file of imageFiles) {
+        if (abortRef.current) {
+          addLog("⏹ Migration cancelled.");
+          break;
+        }
+        const supabaseUrl = `https://${projectId}.supabase.co/storage/v1/object/public/media/cms/${file.name}`;
+
+        // Skip already migrated
+        if (urlMap[supabaseUrl]) {
+          doneCount++;
+          setMigProgress((p) => ({ ...p, done: doneCount }));
+          addLog(`⏭ Already migrated: ${file.name}`);
+          continue;
+        }
+
+        try {
+          const formData = new FormData();
+          formData.append("file", supabaseUrl);
+          formData.append("upload_preset", draft.cloudinaryUploadPreset);
+          const resp = await fetch(
+            `https://api.cloudinary.com/v1_1/${draft.cloudinaryCloudName}/image/upload`,
+            { method: "POST", body: formData }
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            urlMap[supabaseUrl] = data.secure_url;
+            doneCount++;
+            setMigProgress((p) => ({ ...p, done: doneCount }));
+            addLog(`✅ ${file.name} → ${data.secure_url}`);
+          } else {
+            const err = await resp.json().catch(() => ({}));
+            failedCount++;
+            doneCount++;
+            setMigProgress((p) => ({ ...p, done: doneCount, failed: failedCount }));
+            addLog(`❌ ${file.name}: ${err?.error?.message ?? "upload failed"}`);
+          }
+        } catch (e: any) {
+          failedCount++;
+          doneCount++;
+          setMigProgress((p) => ({ ...p, done: doneCount, failed: failedCount }));
+          addLog(`❌ ${file.name}: ${e?.message ?? "network error"}`);
+        }
+
+        // Save progress every 5 files
+        if (doneCount % 5 === 0) {
+          await kvSet("cloudinary:url-map", urlMap);
+        }
+      }
+
+      // Final save
+      await kvSet("cloudinary:url-map", urlMap);
+      addLog(`✅ Migration complete. ${doneCount - failedCount} succeeded, ${failedCount} failed.`);
+      setMigStatus("done");
+    } catch (e: any) {
+      setMigProgress((p) => ({ ...p, log: [`Fatal error: ${e?.message}`, ...p.log] }));
+      setMigStatus("error");
+    }
+  };
+
+  // ── Replace URLs in CMS content ──────────────────────────────────
+  const replaceUrlsInContent = async () => {
+    setUrlReplaceStatus("running");
+    try {
+      const urlMap: Record<string, string> = (await kvGet("cloudinary:url-map")) || {};
+      if (Object.keys(urlMap).length === 0) {
+        toast.error("No URL map found. Run migration first.");
+        setUrlReplaceStatus("idle");
+        return;
+      }
+
+      // Scan KV entries by prefix and replace Supabase URLs with Cloudinary URLs
+      const prefixes = ["page:", "section:", "content:", "site:"];
+      let replaced = 0;
+      for (const prefix of prefixes) {
+        const entries = await kvGetByPrefix(prefix).catch(() => [] as { key: string; value: any }[]);
+        for (const { key, value } of entries) {
+          if (!value) continue;
+          const serialized = JSON.stringify(value);
+          const updated = replaceSupabaseUrls(serialized, urlMap);
+          if (updated !== serialized) {
+            await kvSet(key, JSON.parse(updated));
+            replaced++;
+          }
+        }
+      }
+
+      toast.success(`URL replacement complete. Updated ${replaced} content entries.`);
+      setUrlReplaceStatus("done");
+    } catch (e: any) {
+      toast.error(`URL replacement failed: ${e?.message}`);
+      setUrlReplaceStatus("error");
+    }
+  };
+
+  const pct =
+    migProgress.total > 0
+      ? Math.round((migProgress.done / migProgress.total) * 100)
+      : 0;
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center gap-3 mb-2">
+        <Cloud className="w-5 h-5 text-[#818cf8]" />
+        <h2 className="text-white">Media CDN — Cloudinary</h2>
+      </div>
+      <p className="text-white/40 text-sm -mt-4">
+        Route image uploads and delivery through Cloudinary to eliminate Supabase egress costs and
+        get a global CDN with automatic format/quality optimisation.
+      </p>
+
+      {/* Enable toggle */}
+      <div className="flex items-center justify-between p-4 bg-[#1a1f2e] border border-[#2a3142] rounded-lg">
+        <div>
+          <p className="text-white text-sm font-medium">Enable Cloudinary CDN</p>
+          <p className="text-white/40 text-xs mt-0.5">New uploads will go to Cloudinary instead of Supabase.</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => updateField("cloudinaryEnabled", !draft.cloudinaryEnabled)}
+          className={`relative w-11 h-6 rounded-full transition-colors flex-shrink-0 ${draft.cloudinaryEnabled ? "bg-[#2f8f6f]" : "bg-[#2a3142]"}`}
+          aria-pressed={!!draft.cloudinaryEnabled}
+        >
+          <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform ${draft.cloudinaryEnabled ? "translate-x-[26px]" : "translate-x-1"}`} />
+        </button>
+      </div>
+
+      {/* Credentials */}
+      <div className="space-y-4">
+        <h3 className="text-white/70 text-xs uppercase tracking-wider">Credentials</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs text-white/60 uppercase tracking-wider">Cloud Name</label>
+            <input
+              type="text"
+              value={draft.cloudinaryCloudName || ""}
+              onChange={(e) => updateField("cloudinaryCloudName", e.target.value)}
+              placeholder="driv1havv"
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs text-white/60 uppercase tracking-wider">Upload Preset <span className="normal-case text-white/30">(unsigned)</span></label>
+            <input
+              type="text"
+              value={draft.cloudinaryUploadPreset || ""}
+              onChange={(e) => updateField("cloudinaryUploadPreset", e.target.value)}
+              placeholder="bluehand"
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs text-white/60 uppercase tracking-wider">API Key <span className="normal-case text-white/30">(optional for unsigned)</span></label>
+            <input
+              type="text"
+              value={draft.cloudinaryApiKey || ""}
+              onChange={(e) => updateField("cloudinaryApiKey", e.target.value)}
+              placeholder="896974791334947"
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs text-white/60 uppercase tracking-wider">API Secret <span className="normal-case text-white/30">(for signed operations)</span></label>
+            <input
+              type="password"
+              value={draft.cloudinaryApiSecret || ""}
+              onChange={(e) => updateField("cloudinaryApiSecret", e.target.value)}
+              placeholder="••••••••••••••••"
+              className="w-full bg-[#1a1f2e] border border-[#2a3142] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#4a5568] transition-colors"
+            />
+          </div>
+        </div>
+
+        {/* Test connection */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={testConnection}
+            disabled={testStatus === "testing" || !draft.cloudinaryCloudName || !draft.cloudinaryUploadPreset}
+            className="flex items-center gap-2 px-4 py-2 bg-[#4f46e5]/20 hover:bg-[#4f46e5]/30 disabled:opacity-40 border border-[#4f46e5]/40 rounded-lg text-[#818cf8] text-sm transition-colors"
+          >
+            {testStatus === "testing" ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4" />
+            )}
+            Test Connection
+          </button>
+          {testStatus === "ok" && (
+            <span className="flex items-center gap-1.5 text-green-400 text-sm">
+              <CheckCircle2 className="w-4 h-4" /> Connected successfully
+            </span>
+          )}
+          {testStatus === "fail" && (
+            <span className="flex items-center gap-1.5 text-red-400 text-sm">
+              <XCircle className="w-4 h-4" /> Connection failed — check credentials
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Delivery URL preview */}
+      {draft.cloudinaryCloudName && (
+        <div className="p-3 bg-[#0f1421] border border-[#2a3142] rounded-lg text-xs text-white/50 font-mono break-all">
+          <span className="text-white/30">CDN base: </span>
+          <span className="text-[#818cf8]">
+            https://res.cloudinary.com/{draft.cloudinaryCloudName}/image/upload/f_auto,q_auto/
+          </span>
+          <span className="text-white/30">{"<public_id>"}</span>
+        </div>
+      )}
+
+      {/* Divider */}
+      <div className="border-t border-[#2a3142] pt-6">
+        <h3 className="text-white text-sm font-medium mb-1">Migrate Existing Images</h3>
+        <p className="text-white/40 text-xs mb-4">
+          Fetch all images from Supabase Storage and upload them to Cloudinary. A URL map is saved
+          so existing content still resolves. Run this once when Supabase is available, then enable
+          the CDN toggle above and save.
+        </p>
+
+        {migStatus === "idle" || migStatus === "done" || migStatus === "error" ? (
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={startMigration}
+              disabled={!draft.cloudinaryCloudName || !draft.cloudinaryUploadPreset}
+              className="flex items-center gap-2 px-5 py-2.5 bg-[#2f8f6f] hover:bg-[#267559] disabled:opacity-40 rounded-lg text-white text-sm transition-colors"
+            >
+              <RefreshCw className="w-4 h-4" />
+              {migStatus === "done" ? "Re-run Migration" : "Start Migration"}
+            </button>
+            {migStatus === "done" && (
+              <button
+                type="button"
+                onClick={replaceUrlsInContent}
+                disabled={urlReplaceStatus === "running"}
+                className="flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5]/20 hover:bg-[#4f46e5]/30 disabled:opacity-40 border border-[#4f46e5]/40 rounded-lg text-[#818cf8] text-sm transition-colors"
+              >
+                {urlReplaceStatus === "running" ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-4 h-4" />
+                )}
+                Replace URLs in CMS Content
+              </button>
+            )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => { abortRef.current = true; }}
+            className="flex items-center gap-2 px-5 py-2.5 bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 rounded-lg text-red-400 text-sm transition-colors"
+          >
+            Stop Migration
+          </button>
+        )}
+
+        {/* Progress bar */}
+        {(migStatus === "migrating" || migStatus === "listing") && (
+          <div className="mt-4 space-y-2">
+            <div className="flex justify-between text-xs text-white/50">
+              <span>
+                {migStatus === "listing" ? "Listing files…" : `${migProgress.done} / ${migProgress.total} files`}
+              </span>
+              <span>{pct}%</span>
+            </div>
+            <div className="h-2 bg-[#1a1f2e] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#2f8f6f] rounded-full transition-all duration-300"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            {migProgress.failed > 0 && (
+              <p className="text-red-400 text-xs">{migProgress.failed} failed</p>
+            )}
+          </div>
+        )}
+
+        {/* Log output */}
+        {migProgress.log.length > 0 && (
+          <div className="mt-4 bg-[#0a0d14] border border-[#2a3142] rounded-lg p-3 max-h-52 overflow-y-auto">
+            {migProgress.log.map((line, i) => (
+              <p key={i} className="text-xs font-mono text-white/50 leading-5">{line}</p>
+            ))}
+          </div>
+        )}
+
+        {migStatus === "done" && (
+          <div className="mt-3 flex items-center gap-2 text-green-400 text-sm">
+            <CheckCircle2 className="w-4 h-4" />
+            Migration complete! Enable Cloudinary above and save settings.
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { supabase } from "./supabase/client";
 import { projectId, publicAnonKey } from "./supabase/info";
 import { API_URL } from "./api-url";
+import { isCloudinaryConfigured, uploadToCloudinary, getCloudinaryConfig } from "./cloudinary";
 
 const BUCKET_NAME = "media";
 
@@ -211,21 +212,36 @@ export interface UploadResult {
 }
 
 /**
- * Upload a single file directly to Supabase Storage (bypasses Edge Function).
+ * Upload a single file. When Cloudinary is configured and enabled, uploads there.
+ * Falls back to Supabase Storage otherwise.
  * Automatically optimizes images before upload.
  */
 export async function uploadFile(file: File): Promise<UploadResult> {
-  await ensureBucket();
-
-  // Optimize image before upload
+  // Optimize first (shared path for both backends)
   const { blob, type: outputType } = await optimizeImage(file);
+  const optimizedFile = new File([blob], file.name, { type: outputType });
 
+  // ── Cloudinary path ─────────────────────────────────────────────
+  if (isCloudinaryConfigured()) {
+    const config = getCloudinaryConfig()!;
+    const result = await uploadToCloudinary(optimizedFile, config);
+    return {
+      id: result.publicId,
+      url: result.url,
+      filename: file.name,
+      type: outputType,
+      path: result.publicId,
+    };
+  }
+
+  // ── Supabase Storage fallback ────────────────────────────────────
+  await ensureBucket();
   const filePath = generateFilePath(file.name, outputType);
 
   const { data, error } = await supabase.storage
     .from(BUCKET_NAME)
     .upload(filePath, blob, {
-      cacheControl: "31536000", // 1 year cache for immutable uploads
+      cacheControl: "31536000",
       upsert: false,
       contentType: outputType,
     });
@@ -236,7 +252,6 @@ export async function uploadFile(file: File): Promise<UploadResult> {
   }
 
   const url = getPublicUrl(data.path);
-
   return {
     id: data.path,
     url,
