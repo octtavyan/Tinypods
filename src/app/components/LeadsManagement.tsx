@@ -1,3 +1,19 @@
+import { useState, useEffect } from 'react';
+import { Trash2, Mail, ChevronDown, ChevronUp, CheckCircle, XCircle, Activity, Send, RefreshCw } from 'lucide-react';
+import { Button } from './ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { publicAnonKey } from '../utils/supabase/info';
+import { API_URL } from '../utils/api-url';
+import { supabase } from '../utils/supabase/client';
+import { kvGetByPrefix, kvGet, kvSet, kvDelete } from '../utils/supabase-direct';
+import { AdminNavigation } from './AdminNavigation';
+import { forceClearCMSCache } from '../utils/cms-data';
 import { toast } from "sonner@2.0.3";
 import { runEmailDiagnostics, getEmailDiagnosticLogs } from '../utils/send-email';
 
