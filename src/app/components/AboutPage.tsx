@@ -62,12 +62,8 @@ interface AboutContent {
 
 export function AboutPage() {
   const { language } = useLanguage();
-  const [content, setContent] = useState<AboutContent | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [showContactModal, setShowContactModal] = useState(false);
 
-  // Default fallback content
+  // Default fallback content — defined first so we can use it as initial state
   const defaultContent: AboutContent = {
     heroTitle: language === 'en' ? 'About us' : 'Despre noi',
     heroSubtitle: language === 'en' ? 'Building the future\nof living' : 'Construim viitorul\nlocuinței',
@@ -127,12 +123,18 @@ export function AboutPage() {
     galleryImages: [],
   };
 
+  // Initialize with defaults so the page renders INSTANTLY (no loading skeleton)
+  // CMS data will seamlessly upgrade the content in the background
+  const [content, setContent] = useState<AboutContent>(defaultContent);
+  const [loading, setLoading] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [showContactModal, setShowContactModal] = useState(false);
+
   useEffect(() => {
     loadContent();
   }, [language]);
 
   const loadContent = async () => {
-    setLoading(true);
     try {
       // Only load About section - model prices loaded by shared context
       const sectionData = await getSection("about-page", "About Section");
@@ -140,15 +142,11 @@ export function AboutPage() {
       if (sectionData) {
         const localizedContent = getLocalizedContent(sectionData, language);
         setContent(localizedContent);
-      } else {
-        // Use defaults when no CMS data
-        setContent(defaultContent);
       }
+      // If no CMS data, defaults are already showing — no action needed
     } catch (err) {
       console.error('Error loading About page:', err);
-      setContent(defaultContent);
-    } finally {
-      setLoading(false);
+      // Defaults are already showing — no action needed
     }
   };
 

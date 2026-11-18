@@ -510,18 +510,45 @@ export async function getSections(pageId: string): Promise<Section[]> {
   }
 }
 
+// ── Background revalidation tracker ──
+// Prevents duplicate background fetches for the same key
+const _bgRevalidating = new Set<string>();
+
 // Get a single section with smart caching + direct DB fallback
 export async function getSection(pageId: string, sectionName: string): Promise<Section | null> {
   const cacheKey = `section-${pageId}-${sectionName}`;
   const cached = getCached(cacheKey);
   
-  // Always check server content version to detect changes pushed from admin
-  const needsFetch = await checkContentVersion();
-  
-  // If version unchanged and we have cache, return instantly
-  if (!needsFetch && cached) {
+  // ── STALE-WHILE-REVALIDATE ──
+  // If we have cached data, return it IMMEDIATELY and revalidate in the background
+  if (cached) {
+    // Fire background version check + refetch if stale (no await)
+    if (!_bgRevalidating.has(cacheKey)) {
+      _bgRevalidating.add(cacheKey);
+      checkContentVersion().then(async (needsFetch) => {
+        if (needsFetch) {
+          try {
+            const response = await tryEdgeFunction(`/pages/${pageId}/sections/${encodeURIComponent(sectionName)}`);
+            if (response && response.ok) {
+              const data = await response.json();
+              if (data?.section) {
+                setCache(cacheKey, data.section);
+              }
+            } else {
+              const section = await getSectionDirect(pageId, sectionName);
+              if (section) setCache(cacheKey, section);
+            }
+          } catch {}
+        }
+        _bgRevalidating.delete(cacheKey);
+      }).catch(() => _bgRevalidating.delete(cacheKey));
+    }
     return cached;
   }
+  
+  // No cache — must fetch (first visit for this section)
+  // Still check version so we prime the version state
+  await checkContentVersion();
   
   try {
     // Try Edge Function
@@ -551,10 +578,51 @@ export async function getSection(pageId: string, sectionName: string): Promise<S
 export async function getPageSections(pageId: string, sectionNames: string[]): Promise<Map<string, Section>> {
   const results = new Map<string, Section>();
   
-  // Always check server version first to detect admin-pushed changes
+  // ── STALE-WHILE-REVALIDATE for batch loading ──
+  // Check if ALL requested sections are cached
+  let allCached = true;
+  for (const sectionName of sectionNames) {
+    const cached = getCached(`section-${pageId}-${sectionName}`);
+    if (cached) {
+      results.set(sectionName, cached);
+    } else {
+      allCached = false;
+    }
+  }
+  
+  // If everything is cached, return immediately and revalidate in background
+  if (allCached && results.size === sectionNames.length) {
+    // Background revalidation
+    const bgKey = `batch-${pageId}`;
+    if (!_bgRevalidating.has(bgKey)) {
+      _bgRevalidating.add(bgKey);
+      checkContentVersion().then(async (needsFetch) => {
+        if (needsFetch) {
+          // Re-fetch all sections in background
+          for (const sectionName of sectionNames) {
+            try {
+              const response = await tryEdgeFunction(`/pages/${pageId}/sections/${encodeURIComponent(sectionName)}`);
+              if (response && response.ok) {
+                const data = await response.json();
+                if (data?.section) {
+                  setCache(`section-${pageId}-${sectionName}`, data.section);
+                }
+              } else {
+                const section = await getSectionDirect(pageId, sectionName);
+                if (section) setCache(`section-${pageId}-${sectionName}`, section);
+              }
+            } catch {}
+          }
+        }
+        _bgRevalidating.delete(bgKey);
+      }).catch(() => _bgRevalidating.delete(bgKey));
+    }
+    return results;
+  }
+  
+  // Not all cached — need to fetch missing sections
   const needsFetch = await checkContentVersion();
   
-  // Check cache first (only valid if version hasn't changed)
   const uncachedSections: string[] = [];
   for (const sectionName of sectionNames) {
     const cached = !needsFetch ? getCached(`section-${pageId}-${sectionName}`) : null;
@@ -565,7 +633,6 @@ export async function getPageSections(pageId: string, sectionNames: string[]): P
     }
   }
   
-  // If everything is cached, return immediately
   if (uncachedSections.length === 0) {
     return results;
   }

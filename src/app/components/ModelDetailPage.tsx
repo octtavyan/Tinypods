@@ -119,8 +119,8 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     };
   };
 
-  // Default content - will be replaced by CMS data
-  const [content, setContent] = useState<ModelDetailContent | null>(null);
+  // Initialize with defaults so the page renders INSTANTLY — CMS data upgrades in background
+  const [content, setContent] = useState<ModelDetailContent>(getDefaultContent(modelId, language));
   const [galleryImages, setGalleryImages] = useState<MediaItem[]>([]);
   
   // Load model content from Supabase on mount and language change
@@ -152,16 +152,10 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           if (localizedContent.galleryImages) {
             setGalleryImages(localizedContent.galleryImages);
           }
-        } else {
-          // No data found - use default fallback
-          setContent(getDefaultContent(modelId, language));
         }
+        // If no CMS data, defaults are already showing
       } catch (err) {
-        // Error loading model content - using defaults silently
-        // Use default content on error
-        if (isMounted) {
-          setContent(getDefaultContent(modelId, language));
-        }
+        // Defaults are already showing — no action needed
       }
     };
 
