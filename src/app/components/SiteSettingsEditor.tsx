@@ -553,6 +553,7 @@ export default function SiteSettingsEditor({
                                 </div>
                               ))}
                               </div>
+                              <PromoPreviewCard promo={p} />
                             </div>
                           )}
                         </div>
@@ -634,6 +635,93 @@ export default function SiteSettingsEditor({
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function PromoPreviewCard({ promo }: { promo: PromoItem }) {
+  const [lang, setLang] = useState<'en' | 'ro'>('en');
+  const ro = lang === 'ro';
+  const headline = ro ? promo.headlineRo : promo.headlineEn;
+  const sub = ro ? promo.subRo : promo.subEn;
+  const tagline = ro ? promo.taglineRo : promo.taglineEn;
+  const body = ro ? promo.bodyRo : promo.bodyEn;
+  const primary = ro ? promo.primaryRo : promo.primaryEn;
+  const secondary = ro ? promo.secondaryRo : promo.secondaryEn;
+  const footer = ro ? promo.footerRo : promo.footerEn;
+
+  return (
+    <div className="mt-4 pt-4 border-t border-[#2a3142]">
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-[10px] text-white/50 uppercase tracking-wider">Live Preview (as visitors see it)</span>
+        <div className="flex bg-[#0f1421] border border-[#2a3142] rounded overflow-hidden text-[10px]">
+          {(['en', 'ro'] as const).map(l => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => setLang(l)}
+              className={`px-2 py-1 uppercase tracking-wider transition-colors ${lang === l ? 'bg-[#2f8f6f] text-white' : 'text-white/50 hover:text-white'}`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl p-4 flex justify-center">
+        <div className="w-full max-w-[400px] bg-white rounded-[18px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] p-6 text-black relative">
+          <button
+            type="button"
+            disabled
+            className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-black/40"
+            aria-hidden
+          >
+            ✕
+          </button>
+          <div className="flex flex-col items-center text-center">
+            <div className="w-10 h-10 rounded-full bg-[#e8f5f0] flex items-center justify-center mb-3">
+              <span className="text-[#2f8f6f]" style={{ fontSize: 18 }}>☀</span>
+            </div>
+            <h2 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.15, color: '#0a0a0a' }}>
+              {headline || <span className="text-black/30 italic">Headline</span>}
+            </h2>
+            <p className="mt-1.5 text-black/80" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.35 }}>
+              {sub || <span className="text-black/30 italic">Sub-headline</span>}
+            </p>
+            {tagline && (
+              <p className="mt-3 italic text-[#2f8f6f]" style={{ fontSize: 15, lineHeight: 1.35 }}>
+                “{tagline}”
+              </p>
+            )}
+            {body && (
+              <p className="mt-3 text-black/70" style={{ fontSize: 12.5, lineHeight: 1.55 }}>
+                {body}
+              </p>
+            )}
+            <div className="w-full mt-4 flex flex-col gap-2">
+              <div
+                className="w-full rounded-[10px] bg-[#2f8f6f] text-white text-center"
+                style={{ fontSize: 13, fontWeight: 700, padding: '12px 16px' }}
+              >
+                {primary || 'Primary Button'}
+              </div>
+              <div
+                className="w-full rounded-[10px] bg-[#f1f1f0] text-black/80 text-center"
+                style={{ fontSize: 13, padding: '12px 16px' }}
+              >
+                {secondary || 'Secondary Button'}
+              </div>
+            </div>
+            {footer && (
+              <p className="mt-3 uppercase text-black/45" style={{ fontSize: 10, letterSpacing: '0.04em' }}>
+                {footer}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+      <p className="text-[10px] text-white/40 mt-2 text-center">
+        Note: the visitor modal does <strong>not</strong> show a logo. The logo is added automatically only in broadcast emails.
+      </p>
     </div>
   );
 }
