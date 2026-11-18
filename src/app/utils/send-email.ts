@@ -376,8 +376,49 @@ async function sendViaEdgeFunction(
 }
 
 /**
+ * Fire a WhatsApp notification to the site owner for a new lead (best-effort).
+ * Uses the server /notify-whatsapp endpoint (CallMeBot) so the API key stays
+ * server-side. Never throws — the lead is already saved regardless.
+ */
+async function notifyWhatsApp(data: ContactSubmission, source: "configure" | "contact"): Promise<boolean> {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    const response = await fetch(`${API_URL}/notify-whatsapp`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${publicAnonKey}`,
+      },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        phone: data.phone || "",
+        location: data.location || "",
+        modelName: data.modelName || "",
+        configuration: data.configuration || "",
+        message: data.message || "",
+        source,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    const body = await response.json().catch(() => ({}));
+    if (response.ok && body?.sent) {
+      diagLog("info", "WhatsApp lead notification sent");
+      return true;
+    }
+    diagLog("warn", "WhatsApp notification not sent", body);
+    return false;
+  } catch (err: any) {
+    diagLog("warn", "WhatsApp notification failed", err?.message || String(err));
+    return false;
+  }
+}
+
+/**
  * Send a configure/quote request email (from ContactModal)
- * 
+ *
  * Saves lead to DB first (reliable), then attempts Edge Function email delivery.
  */
 export async function sendConfigureRequest(
@@ -392,8 +433,11 @@ export async function sendConfigureRequest(
   // (the function is now confirmed deployed)
   resetEdgeFunctionStatus();
 
-  // Step 3: Attempt email via Edge Function → Resend (best-effort)
-  const emailSent = await sendViaEdgeFunction(data, "configure");
+  // Step 3: Attempt email via Edge Function → Resend + WhatsApp (both best-effort)
+  const [emailSent] = await Promise.all([
+    sendViaEdgeFunction(data, "configure"),
+    notifyWhatsApp(data, "configure"),
+  ]);
 
   // Step 4: Update lead if email was sent
   if (emailSent && dataSaved) {
@@ -425,8 +469,11 @@ export async function sendContactMessage(
   // (the function is now confirmed deployed)
   resetEdgeFunctionStatus();
 
-  // Step 3: Attempt email via Edge Function → Resend (best-effort)
-  const emailSent = await sendViaEdgeFunction(data, "contact");
+  // Step 3: Attempt email via Edge Function → Resend + WhatsApp (both best-effort)
+  const [emailSent] = await Promise.all([
+    sendViaEdgeFunction(data, "contact"),
+    notifyWhatsApp(data, "contact"),
+  ]);
 
   // Step 4: Update lead if email was sent
   if (emailSent && dataSaved) {

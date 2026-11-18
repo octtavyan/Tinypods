@@ -5,6 +5,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import * as kv from './kv_store.tsx';
 import { sendEmail } from './email.tsx';
 import { translateText } from './translate.tsx';
+import { notifyLeadWhatsApp } from './whatsapp.tsx';
 
 const FUNCTION_NAME = 'make-server-c6f59878';
 const app = new Hono();
@@ -1419,11 +1420,28 @@ app.post("/send-email", async (c) => {
     };
     
     await kv.set(leadId, leadData);
-    
+
+    await notifyLeadWhatsApp({ name, email, phone, location, modelName, configuration, message, source: 'send-email' });
+
     return c.json({ success: true, leadId });
   } catch (err) {
     console.error('Email sending error:', err);
     return c.json({ error: `Failed to send email: ${err.message}` }, 500);
+  }
+});
+
+// WhatsApp lead notification endpoint.
+// Body: { name, email, phone, location, modelName, configuration, message, source }
+// Best-effort: always returns 200 with a { sent } flag so lead capture never fails.
+app.post("/notify-whatsapp", async (c) => {
+  try {
+    const lead = await c.req.json().catch(() => ({}));
+    const result = await notifyLeadWhatsApp(lead);
+    return c.json({ success: true, ...result });
+  } catch (err: any) {
+    console.error('[WhatsApp] notify-whatsapp error:', err?.message || err);
+    // Never fail the caller — the lead is already saved elsewhere.
+    return c.json({ success: false, sent: false, error: err?.message || String(err) });
   }
 });
 
@@ -1476,7 +1494,9 @@ app.post("/send-email-v2", async (c) => {
     };
     
     await kv.set(leadId, leadData);
-    
+
+    await notifyLeadWhatsApp({ name, email, phone, location, modelName, configuration, message, source: 'send-email-v2' });
+
     return c.json({ success: true, result, leadId });
   } catch (err) {
     console.error('Email sending error:', err);
@@ -1560,7 +1580,9 @@ app.post("/contact", async (c) => {
     };
     
     await kv.set(leadId, leadData);
-    
+
+    await notifyLeadWhatsApp({ name, email, phone, message, modelName: 'General Inquiry', source: 'contact' });
+
     return c.json({ success: true, result, leadId });
   } catch (err) {
     console.error('Contact form error:', err);

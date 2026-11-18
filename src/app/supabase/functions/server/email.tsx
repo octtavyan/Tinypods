@@ -17,9 +17,15 @@ export async function sendEmail(options: {
     throw new Error('RESEND_API_KEY environment variable is not set. Add it in Supabase Dashboard > Edge Functions > Secrets.');
   }
 
-  // Resend requires a verified domain for the "from" address
-  // Use onboarding@resend.dev for testing (Resend's default test domain)
-  const from = options.from || 'New Tinypods Lead <onboarding@resend.dev>';
+  // Resend requires a verified domain for the "from" address.
+  // IMPORTANT: the default test domain `onboarding@resend.dev` ONLY delivers to
+  // the Resend account owner's own email address — anything else is silently
+  // dropped. To reliably deliver leads to Gmail, verify a domain in Resend and
+  // set the RESEND_FROM secret (e.g. "Tinypods Leads <leads@tinypods.ro>").
+  const from =
+    Deno.env.get('RESEND_FROM')?.trim() ||
+    options.from ||
+    'New Tinypods Lead <onboarding@resend.dev>';
 
   const requestBody = {
     from,
