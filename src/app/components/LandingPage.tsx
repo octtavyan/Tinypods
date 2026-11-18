@@ -11,7 +11,7 @@ import { DiscoverSection } from "./DiscoverSection";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { useLanguage } from "../contexts/LanguageContext";
-import { ContactModal } from "./ContactModal";
+import { ContactFormSwitch } from "./ContactFormSwitch";
 import { Skeleton, SkeletonText, SkeletonHeading } from "./ui/skeleton";
 import { getCachedHeroMedia, syncHeroCache } from "../utils/hero-cache";
 import type { MediaItem } from "../utils/hero-cache";
@@ -508,7 +508,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       </button>
       
       {/* Contact Modal - prices loaded internally via ModelPricesContext */}
-      <ContactModal 
+      <ContactFormSwitch 
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
       />

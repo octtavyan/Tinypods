@@ -1,0 +1,426 @@
+import { useState, useEffect } from "react";
+import { X, Check, ChevronRight, ChevronLeft, ArrowRight, Send } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
+import { toast } from "sonner@2.0.3";
+import { sendConfigureRequest } from "../utils/send-email";
+import { getSection, getLocalizedContent } from "../utils/cms-data";
+import { OptimizedImage } from "./OptimizedImage";
+import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
+import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
+
+interface ContactModalV2Props {
+  isOpen: boolean;
+  onClose: () => void;
+  preselectedModel?: string;
+  preselectedConfig?: string;
+}
+
+interface MediaItem {
+  id: string;
+  url: string;
+  filename: string;
+  type: string;
+}
+
+const t = (lang: string, en: string, ro: string) => (lang === "en" ? en : ro);
+
+export function ContactModalV2({
+  isOpen,
+  onClose,
+  preselectedModel,
+  preselectedConfig,
+}: ContactModalV2Props) {
+  const { language } = useLanguage();
+  const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [selectedModel, setSelectedModel] = useState(preselectedModel || "");
+  const [selectedConfig, setSelectedConfig] = useState(preselectedConfig || "");
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [errors, setErrors] = useState({ name: false, email: false, phone: false });
+
+  // Gallery images from CMS
+  const [blackstarImage, setBlackstarImage] = useState<string>(defaultModel1Image);
+  const [bunkyImage, setBunkyImage] = useState<string>(defaultModel2Image);
+
+  // Load gallery first images from CMS
+  useEffect(() => {
+    const loadImages = async () => {
+      try {
+        const bsSection = await getSection("black-star-detail", "model-detail");
+        if (bsSection) {
+          const bsContent = getLocalizedContent(bsSection, language);
+          const gallery = bsContent?.galleryImages || bsContent?.mainImage;
+          if (gallery && gallery.length > 0) setBlackstarImage(gallery[0].url);
+        }
+      } catch { /* use fallback */ }
+      try {
+        const bkSection = await getSection("bunky-detail", "model-detail");
+        if (bkSection) {
+          const bkContent = getLocalizedContent(bkSection, language);
+          const gallery = bkContent?.galleryImages || bkContent?.mainImage;
+          if (gallery && gallery.length > 0) setBunkyImage(gallery[0].url);
+        }
+      } catch { /* use fallback */ }
+    };
+    if (isOpen) loadImages();
+  }, [isOpen, language]);
+
+  useEffect(() => {
+    if (preselectedModel) setSelectedModel(preselectedModel);
+    if (preselectedConfig) setSelectedConfig(preselectedConfig);
+  }, [preselectedModel, preselectedConfig]);
+
+  // If preselected model, skip to step 2
+  useEffect(() => {
+    if (isOpen && preselectedModel) {
+      setStep(2);
+    } else if (isOpen) {
+      setStep(1);
+    }
+  }, [isOpen, preselectedModel]);
+
+  const modelImage = selectedModel === "Black Star" ? blackstarImage : bunkyImage;
+  const modelSize = selectedModel === "Black Star" ? "32 sqm" : "18 sqm";
+
+  const baseItems = {
+    en: ["Metal chassis & walls", "Foam insulation", "Electrical & plumbing", "Premium windows", "Terrace (optional)"],
+    ro: ["Sasiu metalic si pereti", "Izolatie cu spuma", "Electricitate si canalizare", "Ferestre premium", "Terasa (optional)"],
+  };
+  const turnkeyItems = {
+    en: ["Everything in Base +", "Fully equipped bathroom", "AC/Boiler with WiFi", "Laminated floors & MDF walls", "Interior MDF doors", "Electrical sockets & lights", "Ventilation with heat recovery", "Kitchen (optional)", "Terrace (optional)"],
+    ro: ["Tot din Baza +", "Baie complet echipata", "AC/Boiler cu WiFi", "Podele laminate si pereti MDF", "Usi interioare MDF", "Prize electrice si iluminat", "Ventilatie cu recuperare de caldura", "Bucatarie (optional)", "Terasa (optional)"],
+  };
+
+  const handleSubmit = async () => {
+    setErrors({ name: false, email: false, phone: false });
+    const newErrors = {
+      name: !formData.name.trim(),
+      email: !formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email),
+      phone: !formData.phone.trim(),
+    };
+    if (newErrors.name || newErrors.email || newErrors.phone) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const configName = selectedConfig === "base"
+        ? t(language, "Base Structure", "Structura de baza")
+        : t(language, "Turnkey", "La cheie");
+
+      const result = await sendConfigureRequest({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        location: "Not specified",
+        type: "Not specified",
+        message: formData.message || "No message provided",
+        modelName: selectedModel || "Not specified",
+        configuration: configName || "Not specified",
+      });
+
+      if (!result.success) throw new Error("Failed");
+
+      toast.success(t(language, "Your request has been sent!", "Cererea dumneavoastra a fost trimisa!"));
+      setFormData({ name: "", email: "", phone: "", message: "" });
+      setSelectedModel(preselectedModel || "");
+      setSelectedConfig(preselectedConfig || "");
+      setStep(1);
+      onClose();
+    } catch {
+      toast.error(t(language, "Failed to send. Please try again.", "Eroare la trimitere. Incercati din nou."));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  if (!isOpen) return null;
+
+  const stepLabels = [
+    t(language, "Model", "Model"),
+    t(language, "Configuration", "Configuratie"),
+    t(language, "Contact", "Contact"),
+  ];
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div className="bg-white rounded-2xl w-full max-w-[600px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+          <div>
+            <h3 className="font-['Poppins:Medium',sans-serif] text-[20px] text-gray-900">
+              {t(language, "Configure Your Pod", "Configureaza-ti Pod-ul")}
+            </h3>
+            {/* Step indicator */}
+            <div className="flex items-center gap-2 mt-2">
+              {[1, 2, 3].map((s) => (
+                <div key={s} className="flex items-center gap-2">
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all ${
+                    step > s ? "bg-[#22c55e] text-white" :
+                    step === s ? "bg-[#060606] text-white" :
+                    "bg-gray-200 text-gray-400"
+                  }`}>
+                    {step > s ? <Check className="w-3.5 h-3.5" /> : s}
+                  </div>
+                  <span className={`text-xs hidden sm:block ${step >= s ? "text-gray-700" : "text-gray-400"}`}>
+                    {stepLabels[s - 1]}
+                  </span>
+                  {s < 3 && <ChevronRight className="w-3 h-3 text-gray-300 mx-1" />}
+                </div>
+              ))}
+            </div>
+          </div>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="overflow-y-auto flex-1 p-6">
+          {/* Step 1 - Select Model */}
+          {step === 1 && (
+            <div className="space-y-4">
+              <p className="text-gray-500 text-sm">{t(language, "Choose your model", "Alege modelul tau")}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { name: "Black Star", img: blackstarImage, size: "32 sqm" },
+                  { name: "Bunky", img: bunkyImage, size: "18 sqm" },
+                ].map((model) => (
+                  <button
+                    key={model.name}
+                    type="button"
+                    onClick={() => setSelectedModel(model.name)}
+                    className={`relative rounded-xl overflow-hidden border-2 transition-all duration-200 hover:shadow-lg group ${
+                      selectedModel === model.name
+                        ? "border-[#060606] shadow-md"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
+                  >
+                    <div className="aspect-[4/3] overflow-hidden bg-gray-100">
+                      <OptimizedImage
+                        src={model.img}
+                        alt={model.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-3 flex items-center justify-between">
+                      <div>
+                        <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">{model.name === "Bunky" ? "Bunkie" : model.name}</p>
+                        <p className="text-xs text-gray-400">{model.size}</p>
+                      </div>
+                      {selectedModel === model.name && (
+                        <div className="w-6 h-6 bg-[#060606] rounded-full flex items-center justify-center">
+                          <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 2 - Configuration */}
+          {step === 2 && (
+            <div className="space-y-4">
+              {/* Model thumbnail */}
+              <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                <div className="w-16 h-12 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
+                  <OptimizedImage src={modelImage} alt={selectedModel} className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-900 font-['Poppins:Medium',sans-serif]">{selectedModel === "Bunky" ? "Bunkie" : selectedModel}</p>
+                  <p className="text-xs text-gray-400">{modelSize}</p>
+                </div>
+              </div>
+
+              <p className="text-gray-500 text-sm">{t(language, "Choose your configuration", "Alege configuratia")}</p>
+
+              {/* Base Structure */}
+              <button
+                type="button"
+                onClick={() => setSelectedConfig("base")}
+                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 ${
+                  selectedConfig === "base" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">
+                    {t(language, "Base Structure", "Structura de baza")}
+                  </p>
+                  {selectedConfig === "base" && (
+                    <div className="w-6 h-6 bg-[#060606] rounded-full flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+                    </div>
+                  )}
+                </div>
+                <ul className="text-xs text-gray-500 space-y-1.5">
+                  {(language === "en" ? baseItems.en : baseItems.ro).map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-gray-300 mt-0.5">-</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </button>
+
+              {/* Turnkey */}
+              <button
+                type="button"
+                onClick={() => setSelectedConfig("turnkey")}
+                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 ${
+                  selectedConfig === "turnkey" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <p className="font-['Poppins:Medium',sans-serif] text-[15px] text-gray-900">
+                      {t(language, "Turnkey", "La cheie")}
+                    </p>
+                    <span className="px-2 py-0.5 bg-[#060606] text-white text-[10px] rounded-full">
+                      {t(language, "Popular", "Popular")}
+                    </span>
+                  </div>
+                  {selectedConfig === "turnkey" && (
+                    <div className="w-6 h-6 bg-[#060606] rounded-full flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+                    </div>
+                  )}
+                </div>
+                <ul className="text-xs text-gray-500 space-y-1.5">
+                  {(language === "en" ? turnkeyItems.en : turnkeyItems.ro).map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-gray-300 mt-0.5">-</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </button>
+            </div>
+          )}
+
+          {/* Step 3 - Contact */}
+          {step === 3 && (
+            <div className="space-y-4">
+              {/* Summary */}
+              <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                <div className="w-14 h-10 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
+                  <OptimizedImage src={modelImage} alt={selectedModel} className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-900">{selectedModel === "Bunky" ? "Bunkie" : selectedModel} - {modelSize}</p>
+                  <p className="text-xs text-gray-400">
+                    {selectedConfig === "base" ? t(language, "Base Structure", "Structura de baza") : t(language, "Turnkey", "La cheie")}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-gray-500 text-sm">{t(language, "Your contact details", "Datele tale de contact")}</p>
+
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs text-gray-500 mb-1">{t(language, "Name", "Nume")} *</label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className={`w-full px-4 py-3 rounded-xl border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                    placeholder={t(language, "Your full name", "Numele complet")}
+                  />
+                  {errors.name && <p className="text-red-500 text-xs mt-1">{t(language, "Required", "Obligatoriu")}</p>}
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-500 mb-1">Email *</label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className={`w-full px-4 py-3 rounded-xl border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                    placeholder="email@example.com"
+                  />
+                  {errors.email && <p className="text-red-500 text-xs mt-1">{t(language, "Please enter a valid email", "Email invalid")}</p>}
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-500 mb-1">{t(language, "Phone", "Telefon")} *</label>
+                  <input
+                    type="text"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                    placeholder={t(language, "Your phone number", "Numarul tau de telefon")}
+                  />
+                  {errors.phone && <p className="text-red-500 text-xs mt-1">{t(language, "Required", "Obligatoriu")}</p>}
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-500 mb-1">{t(language, "Additional Message", "Mesaj suplimentar")}</label>
+                  <textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#060606] transition-colors text-sm resize-none"
+                    rows={3}
+                    placeholder={t(language, "Tell us more about your project...", "Spune-ne mai multe despre proiectul tau...")}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between gap-3">
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => setStep(step - 1)}
+              className="flex items-center gap-1.5 px-4 py-2.5 text-gray-500 hover:text-gray-700 text-sm transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              {t(language, "Back", "Inapoi")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 text-gray-500 hover:text-gray-700 text-sm transition-colors"
+            >
+              {t(language, "Cancel", "Anuleaza")}
+            </button>
+          )}
+
+          {step < 3 ? (
+            <button
+              type="button"
+              disabled={(step === 1 && !selectedModel) || (step === 2 && !selectedConfig)}
+              onClick={() => setStep(step + 1)}
+              className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-200 disabled:text-gray-400 text-white rounded-xl text-sm transition-all"
+            >
+              {t(language, "Continue", "Continua")}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={handleSubmit}
+              className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-300 text-white rounded-xl text-sm transition-all"
+            >
+              {isSubmitting ? (
+                <span className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  {t(language, "Sending...", "Se trimite...")}
+                </span>
+              ) : (
+                <>
+                  <Send className="w-4 h-4" />
+                  {t(language, "Send Request", "Trimite Cererea")}
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

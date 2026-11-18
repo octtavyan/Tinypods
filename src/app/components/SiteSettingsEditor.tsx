@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2 } from "lucide-react";
+import { ArrowLeft, Save, Globe, Phone, MapPin, Share2, MessageCircle, BarChart3, Search, Building2, FileText } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { AdminNavigation } from "./AdminNavigation";
 import { useSiteSettings, DEFAULT_SETTINGS, type SiteSettings } from "../contexts/SiteSettingsContext";
@@ -87,6 +87,7 @@ export default function SiteSettingsEditor({
     { id: "whatsapp", label: "WhatsApp", icon: MessageCircle },
     { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "seo", label: "SEO", icon: Search },
+    { id: "forms", label: "Forms", icon: FileText },
   ];
 
   const renderField = (
@@ -370,6 +371,66 @@ export default function SiteSettingsEditor({
                     placeholder: "tiny homes Romania, modular homes, passive house...",
                     help: "Comma-separated keywords. Used in the meta keywords tag.",
                   })}
+                </div>
+              )}
+
+              {/* ── Forms ─────────────────────────────── */}
+              {activeSection === "forms" && (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <FileText className="w-5 h-5 text-[#818cf8]" />
+                    <h2 className="text-white">Contact Form</h2>
+                  </div>
+                  <p className="text-white/40 text-sm -mt-4">
+                    Choose which contact/configure form is displayed to visitors on the website.
+                  </p>
+
+                  <div className="space-y-3">
+                    <label className="text-xs text-white/60 uppercase tracking-wider">Active Form</label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Form 1 - Classic */}
+                      <button
+                        type="button"
+                        onClick={() => setDraft(prev => ({ ...prev, activeFormType: "form1" }))}
+                        className={`relative p-5 rounded-lg border-2 text-left transition-all duration-200 ${
+                          draft.activeFormType === "form1"
+                            ? "border-[#4f46e5] bg-[#4f46e5]/10"
+                            : "border-[#2a3142] hover:border-[#4a5568]"
+                        }`}
+                      >
+                        {draft.activeFormType === "form1" && (
+                          <div className="absolute top-3 right-3 w-5 h-5 bg-[#4f46e5] rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs">✓</span>
+                          </div>
+                        )}
+                        <p className="text-white text-sm mb-1">Form 1 — Classic</p>
+                        <p className="text-white/40 text-xs">
+                          Original form with model selection, configuration with prices, phone country selector, project type, and location fields.
+                        </p>
+                      </button>
+
+                      {/* Form 2 - Modern Stepper */}
+                      <button
+                        type="button"
+                        onClick={() => setDraft(prev => ({ ...prev, activeFormType: "form2" }))}
+                        className={`relative p-5 rounded-lg border-2 text-left transition-all duration-200 ${
+                          draft.activeFormType === "form2"
+                            ? "border-[#4f46e5] bg-[#4f46e5]/10"
+                            : "border-[#2a3142] hover:border-[#4a5568]"
+                        }`}
+                      >
+                        {draft.activeFormType === "form2" && (
+                          <div className="absolute top-3 right-3 w-5 h-5 bg-[#4f46e5] rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs">✓</span>
+                          </div>
+                        )}
+                        <p className="text-white text-sm mb-1">Form 2 — Modern Stepper</p>
+                        <p className="text-white/40 text-xs">
+                          Simplified 3-step form with model thumbnail, configuration details (no prices), and minimal contact fields.
+                        </p>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

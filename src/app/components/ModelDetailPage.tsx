@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { ContactModal } from "./ContactModal";
+import { ContactFormSwitch } from "./ContactFormSwitch";
 import { OptimizedImage } from "./OptimizedImage";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import svgPaths from "../imports/svg-8jsx2fn4su";
@@ -628,7 +628,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       </button>
       
       {/* Contact Modal - prices loaded internally via ModelPricesContext */}
-      <ContactModal 
+      <ContactFormSwitch 
         isOpen={showContactModal}
         onClose={() => setShowContactModal(false)}
         preselectedModel={content?.name || 'Bunky'}

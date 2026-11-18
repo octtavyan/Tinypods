@@ -44,6 +44,9 @@ export interface SiteSettings {
   defaultMetaDescriptionEn: string;
   defaultMetaDescriptionRo: string;
   defaultKeywords: string;
+
+  // Forms
+  activeFormType: string; // "form1" (classic) | "form2" (modern stepper)
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -88,6 +91,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   defaultMetaDescriptionEn: "TINYPODS builds premium modular tiny homes in Romania with exceptional insulation, triple-glazed windows, and passive house standards. Ready to move in within 8 weeks.",
   defaultMetaDescriptionRo: "TINYPODS construiește case modulare premium în România cu izolație excepțională, ferestre cu triplu vitraj și standarde de casă pasivă. Gata de mutat în 8 săptămâni.",
   defaultKeywords: "tiny homes Romania, modular homes, passive house, transportable homes, prefab homes Romania, case modulare, case mici, case pasive, TINYPODS",
+
+  // Forms
+  activeFormType: "form1",
 };
 
 const KV_KEY = "site:settings";
