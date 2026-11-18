@@ -243,7 +243,7 @@ export function ContactModalV2({
               <button
                 type="button"
                 onClick={() => setSelectedConfig("base")}
-                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 ${
+                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 flex flex-col justify-start ${
                   selectedConfig === "base" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
                 }`}
               >
@@ -271,7 +271,7 @@ export function ContactModalV2({
               <button
                 type="button"
                 onClick={() => setSelectedConfig("turnkey")}
-                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 ${
+                className={`w-full text-left rounded-xl border-2 p-4 transition-all duration-200 flex flex-col justify-start ${
                   selectedConfig === "turnkey" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
                 }`}
               >
