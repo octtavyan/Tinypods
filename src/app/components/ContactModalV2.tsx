@@ -315,7 +315,7 @@ export function ContactModalV2({
                     {t(language, "Base Structure", "Structura de baza")}
                   </p>
                 </div>
-                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1 sm:space-y-1.5">
+                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1.5 leading-snug">
                   {baseList.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-gray-300 mt-0.5">-</span>
@@ -355,7 +355,7 @@ export function ContactModalV2({
                     </span>
                   </div>
                 </div>
-                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1 sm:space-y-1.5">
+                <ul className="text-[11px] sm:text-xs text-gray-500 space-y-1.5 leading-snug">
                   {/* Mobile: respect showAllTurnkey; Desktop: always show all */}
                   <span className="contents sm:hidden">
                     {visibleTurnkey.map((item, i) => (
