@@ -28,7 +28,7 @@ export const formatEur = (n: number) => `€${n.toLocaleString("en-US")}`;
 export const ADDON_COPY = {
   en: {
     title: "Optional extras",
-    intro: "Prices below are in addition to the Turnkey price and are the same for every model. Select the extras you want when you request a quote.",
+    intro: "Prices below are in addition to the Turnkey price and are the same for every model. Select the extras you want when you configure yours.",
     subtotal: "Selected extras",
     includes: "Includes",
     legend: "Optional extras (added to the Turnkey price)",
@@ -36,7 +36,7 @@ export const ADDON_COPY = {
   },
   ro: {
     title: "Extra opționale",
-    intro: "Prețurile de mai jos se adaugă la prețul la cheie și sunt aceleași pentru toate modelele. Selectați extra-urile dorite când cereți o ofertă.",
+    intro: "Prețurile de mai jos se adaugă la prețul la cheie și sunt aceleași pentru toate modelele. Selectați extra-urile dorite când vă configurați modelul.",
     subtotal: "Extra selectate",
     includes: "Include",
     legend: "Extra opționale (se adaugă la prețul la cheie)",

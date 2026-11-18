@@ -86,6 +86,8 @@ function safeTimeline(c: ModelDetailContent, lang: string): ModelDetailContent {
   };
 }
 
+let lastViewedModel = ""; // de-duplicates model_view across re-renders / StrictMode double effects
+
 export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const { language } = useLanguage();
   const { models } = useModels();
@@ -132,6 +134,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   // Initialize with defaults so the page renders INSTANTLY — CMS data upgrades in background
   const [content, setContent] = useState<ModelDetailContent>(getDefaultContent(modelId, language));
   const [galleryImages, setGalleryImages] = useState<MediaItem[]>([]);
+  const [cmsLoaded, setCmsLoaded] = useState(false);
   // Detailed specs/prices/inclusions from the CMS are only published once approved (specApproved) and never include unsupported claims.
   const approved = !!content.specApproved;
   const safeDefaults: any = language === 'ro'
@@ -151,7 +154,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const modelProfile = { ...modelProfile0, ...T.profile, capacity: T.profile.capacity || undefined };
   const shortDescription = modelProfile.tagline;
   const floorPlans: MediaItem[] = Array.isArray((content as any).floorPlanImages) ? (content as any).floorPlanImages : [];
-  useEffect(() => { track("model_view", { model: slugForModel }); }, [slugForModel]);
+  useEffect(() => { if (lastViewedModel !== slugForModel) { lastViewedModel = slugForModel; track("model_view", { model: slugForModel }); } }, [slugForModel]);
   const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const seoName = registryModel ? getModelName(registryModel, 'en') : content.name;
   const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
@@ -203,6 +206,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         const currentModelSection = await getSection(pageId, 'Model Details');
         
         if (!isMounted) return;
+        if (registryModel || pageIdMap[modelId]) setCmsLoaded(true); // not final until the registry resolves the real page id
         
         if (currentModelSection) {
           // Get localized content
@@ -217,7 +221,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         }
         // If no CMS data, defaults are already showing
       } catch (err) {
-        // Defaults are already showing — no action needed
+        if (isMounted) setCmsLoaded(true); // Defaults are already showing — no action needed
       }
     };
 
@@ -383,7 +387,10 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
           {/* 6. Gallery and approved floor plan */}
           <div className="mt-8">
-            {galleryImages.length > 0 ? (
+            {!cmsLoaded && galleryImages.length === 0 ? (
+              // Reserve the gallery's space while the CMS content loads to avoid layout shift.
+              <div aria-hidden className="h-[320px] sm:h-[460px] lg:h-[600px] rounded-[20px] sm:rounded-[28px] bg-[#E6E3DA] animate-pulse motion-reduce:animate-none" />
+            ) : galleryImages.length > 0 ? (
               <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ''}`} />
             ) : (
               <div className="rounded-[20px] sm:rounded-[28px] bg-[#D8D4CA] aspect-[16/7] flex items-center justify-center text-[#73766F] font-['Inter',sans-serif] text-[15px]">{ui.photoSoon}</div>
@@ -426,9 +433,11 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         <section aria-label={ui.configInclusions} className="bg-[#F5F4EF]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
             <h2 className="font-['Manrope','Inter',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#202321] mb-8">{ui.configInclusions}</h2>
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+              <div>
             {offers.turnkey ? (
               <>
-                <article className="max-w-xl bg-white border border-[#202321]/10 rounded-2xl p-6 sm:p-8">
+                <article className="bg-white border border-[#202321]/10 rounded-2xl p-6 sm:p-8">
                   <h3 className="font-['Manrope','Inter',sans-serif] text-[22px] font-semibold text-[#202321]">{ui.turnkeyTitle}</h3>
                   <p className="mt-1 font-['Manrope','Inter',sans-serif] text-[28px] font-semibold text-[#B9784E]">{offers.turnkey.price}</p>
                   <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{offers.turnkey.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
@@ -438,17 +447,19 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                     ))}
                   </ul>
                 </article>
-                {offers.scopeNote && <p className="mt-4 max-w-3xl font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{offers.scopeNote}</p>}
+                {offers.scopeNote && <p className="mt-4 font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{offers.scopeNote}</p>}
               </>
             ) : (
-              <p className="max-w-3xl font-['Inter',sans-serif] text-[16px] leading-[1.7] text-[#4a4d48]">{ui.quoteBlockText}</p>
+              <p className="font-['Inter',sans-serif] text-[16px] leading-[1.7] text-[#4a4d48]">{ui.quoteBlockText}</p>
             )}
 
+              </div>
+
             {/* Optional extras: same prices on every model, listed separately from (and never included in) the Turnkey price */}
-            <div className="mt-12" aria-labelledby="extras-title">
+            <div aria-labelledby="extras-title">
               <h3 id="extras-title" className="font-['Manrope','Inter',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#202321]">{addonCopy.title}</h3>
-              <p className="mt-2 max-w-3xl font-['Inter',sans-serif] text-[15px] leading-[1.7] text-[#4a4d48]">{addonCopy.intro}</p>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+              <p className="mt-2 font-['Inter',sans-serif] text-[15px] leading-[1.7] text-[#4a4d48]">{addonCopy.intro}</p>
+              <ul className="mt-6 grid gap-4">
                 {ADDONS.map((a) => (
                   <li key={a.id} className="bg-white border border-[#202321]/10 rounded-2xl p-6">
                     <div className="flex items-baseline justify-between gap-3">
@@ -462,6 +473,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                 ))}
               </ul>
               <button onClick={() => setShowContactModal(true)} className="mt-6 min-h-[48px] rounded-xl bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-7 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{ui.configureYours}</button>
+            </div>
             </div>
           </div>
         </section>

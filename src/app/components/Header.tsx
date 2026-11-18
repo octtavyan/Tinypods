@@ -36,6 +36,19 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   const [mobileModelsOpen, setMobileModelsOpen] = useState(false); // mobile accordion
   const modelsRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the open menu and returns focus to its toggle (no keyboard trap).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (mobileMenuOpen) { setMobileMenuOpen(false); menuButtonRef.current?.focus(); }
+      if (modelsOpen) setModelsOpen(false);
+      if (mobileModelsOpen) setMobileModelsOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen, modelsOpen, mobileModelsOpen]);
   const { openQuote } = useQuote();
   const [scrolled, setScrolled] = useState(false);
 
@@ -122,7 +135,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             className="hover:opacity-80 transition-opacity"
             aria-label="Go to home"
           >
-            <Logo width={140} height={55} dark={scrolled} />
+            <span className="block max-[359px]:[&>div]:!w-[108px] max-[359px]:[&>div]:!h-[42px]"><Logo width={140} height={55} dark={scrolled} /></span>
           </button>
 
           {/* Desktop Navigation */}
@@ -224,10 +237,10 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
           </nav>
 
           {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-3">
+          <div className="flex lg:hidden items-center gap-1.5 min-[360px]:gap-3">
             <button
               onClick={() => openQuote()}
-              className="font-['Inter',sans-serif] font-medium text-[13px] bg-white text-[#202321] rounded-[8px] px-3 py-2 min-h-[40px]"
+              className="font-['Inter',sans-serif] font-medium text-[13px] bg-white text-[#202321] rounded-[8px] px-2 min-[360px]:px-3 py-2 min-h-[40px]"
             >
               {language === "en" ? "Configure" : "Configurează"}
             </button>
@@ -235,6 +248,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
+              ref={menuButtonRef}
               aria-label="Toggle menu" aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

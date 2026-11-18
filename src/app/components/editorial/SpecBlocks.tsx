@@ -47,7 +47,7 @@ export function SpecList({ text, hideInsulationThickness = false }: { text: stri
 export function QuickFact({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value?: string }) {
   if (!value) return null;
   return (
-    <div className="flex items-center gap-4 bg-white border border-[#202321]/10 rounded-2xl px-5 py-4">
+    <div className="flex items-center gap-4 bg-white border border-[#202321]/10 rounded-2xl px-5 py-4 min-h-[92px]">
       <span className="w-11 h-11 rounded-full bg-[#F5F4EF] text-[#B9784E] flex items-center justify-center shrink-0"><Icon className="w-5 h-5" aria-hidden /></span>
       <div>
         <p className={`${body} text-[11px] uppercase tracking-[0.14em] text-[#73766F]`}>{label}</p>
