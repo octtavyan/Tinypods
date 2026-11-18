@@ -29,7 +29,7 @@ export function HomeEditorial() {
             <P className="mt-5">{h.included.body}</P>
             <div className="mt-6"><TextLink href="/models">{h.included.cta}</TextLink></div>
           </Reveal>
-          <div className="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+          <div className="lg:col-span-7 grid gap-4">
             {h.included.items.map((it, i) => (
               <Reveal key={it.title} delay={i * 80} className="border border-[#202321]/10 rounded-2xl p-6 bg-[#F5F4EF]">
                 <h3 className={`${display} text-[19px] font-semibold text-[#202321]`}>{it.title}</h3>

@@ -4,11 +4,12 @@ import { RO_DICT } from "../content/copy.ro";
 
 /**
  * EN -> RO translation pipeline used for text that has no reviewed Romanian yet.
- * Order: reviewed dictionary -> Claude via the edge function (when ANTHROPIC key is configured)
- * -> MyMemory public API (no key, rate limited). Results are cached per browser.
- * All machine output must be reviewed by a Romanian speaker.
+ * Order: reviewed dictionary -> Claude via the edge function (only when an ANTHROPIC key is configured).
+ * No free third-party translation service is used. Untranslated text stays in English.
  */
-const CACHE = "tp:mt:v1:";
+const CACHE = "tp:mt:v2:";
+// Purge cached output from earlier versions (including free-service results).
+try { for (const k of Object.keys(localStorage)) if (k.startsWith("tp:mt:v1:") || k.startsWith("tp:ro:v1:")) localStorage.removeItem(k); } catch {}
 
 export function staticRo(text: string): string | undefined {
   return RO_DICT[text];
@@ -56,38 +57,6 @@ async function viaAi(strings: string[]): Promise<string[] | null> {
   } catch { return null; }
 }
 
-/** Splits long text into <=450 char pieces on sentence boundaries (MyMemory limit is 500). */
-function pieces(text: string): string[] {
-  if (text.length <= 450) return [text];
-  const out: string[] = []; let cur = "";
-  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
-    if ((cur + " " + sentence).length > 450 && cur) { out.push(cur); cur = sentence; }
-    else cur = cur ? `${cur} ${sentence}` : sentence;
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-
-let quotaHit = false;
-async function viaMyMemory(text: string): Promise<string | null> {
-  if (quotaHit) return null;
-  const parts: string[] = [];
-  for (const piece of pieces(text)) {
-    try {
-      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(piece)}&langpair=en|ro`);
-      if (!r.ok) return null;
-      const j = await r.json();
-      const t: string | undefined = j?.responseData?.translatedText;
-      if (j?.responseStatus === 429 || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(t || "")) { quotaHit = true; return null; }
-      if (!t) return null;
-      parts.push(t);
-    } catch { return null; }
-  }
-  return parts.join(" ");
-}
-
-const inflight = new Map<string, Promise<string | null>>();
-
 /** Translates strings; entries that cannot be translated resolve to null (caller keeps English). */
 export async function translateMany(strings: string[]): Promise<(string | null)[]> {
   const result: (string | null)[] = strings.map((s) => staticRo(s) ?? cacheGet(s));
@@ -99,17 +68,6 @@ export async function translateMany(strings: string[]): Promise<(string | null)[
     if (ai) todo.forEach(([s, i], k) => { result[i] = ai[k]; cacheSet(s, ai[k]); });
     return result;
   }
-  // Free API: modest concurrency.
-  let next = 0;
-  const worker = async () => {
-    while (next < todo.length) {
-      const [s, i] = todo[next++];
-      if (!inflight.has(s)) inflight.set(s, viaMyMemory(s));
-      const t = await inflight.get(s)!;
-      inflight.delete(s);
-      if (t) { result[i] = t; cacheSet(s, t); }
-    }
-  };
-  await Promise.all([worker(), worker(), worker()]);
+  // No free translation service: untranslated text stays in English until a reviewed Romanian string exists.
   return result;
 }

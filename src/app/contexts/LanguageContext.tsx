@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { track } from '../utils/analytics';
 import { translations, Language, TranslationKey } from '../utils/translations';
 
 interface LanguageContextType {
@@ -19,6 +20,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => { document.documentElement.lang = language; }, [language]);
 
   const setLanguage = (lang: Language) => {
+    if (lang !== language) track("language_change", { to: lang });
     setLanguageState(lang);
     localStorage.setItem('language', lang);
   };

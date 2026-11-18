@@ -599,7 +599,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
       const labelMap: Record<string, string> = {
         'name': 'Model Name',
         'baseStructurePriceVat': 'Base Structure Price (VAT included)',
-        'turnkeyPriceVat': 'Turnkey Price (VAT included)',
+        'turnkeyPriceVat': 'Turnkey Price (gross, VAT included, e.g. €28,000)',
         'baseStructurePrice': 'Base Structure Price (No VAT)',
         'turnkeyPrice': 'Turnkey Price (No VAT)',
         'specs': 'Specifications',
@@ -1068,19 +1068,24 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
                     <option value="excluded">VAT excluded</option>
                   </select>
                 </div>
-                {([["base", "Base structure", "baseStructurePriceVat", "baseStructureItems", "basePriceApproved"], ["turnkey", "Turnkey", "turnkeyPriceVat", "turnkeyItems", "turnkeyPriceApproved"]] as const).map(([k, label, priceKey, itemsKey, flagKey]) => (
-                  <div key={k} className="border border-white/10 rounded-lg p-3 space-y-2">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" className="w-4 h-4" checked={!!contentEN[flagKey]} onChange={(e) => setF(flagKey, e.target.checked)} />
-                      <span className="text-sm text-white">{label}: price and inclusions approved for publication</span>
-                    </label>
-                    <p className="text-xs text-white/40">Shown only if the price (Pricing Configuration below), the VAT treatment and at least one included item are all filled in. Otherwise this configuration shows "Request a quote".</p>
-                    <div className="space-y-1">
-                      <label className="text-[10px] text-white/50 uppercase tracking-wider">{label} included items (one per line)</label>
-                      <textarea rows={5} className={inputCls} value={itemsToText(contentEN[itemsKey])} onChange={(e) => setF(itemsKey, textToItems(e.target.value))} />
-                    </div>
+                <div className="border border-white/10 rounded-lg p-3 space-y-2">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" className="w-4 h-4" checked={!!contentEN.turnkeyPriceApproved} onChange={(e) => setF("turnkeyPriceApproved", e.target.checked)} />
+                    <span className="text-sm text-white">Turnkey price and inclusions approved for publication</span>
+                  </label>
+                  <p className="text-xs text-white/40">
+                    Turnkey is the only public configuration. Enter the GROSS customer price (VAT included) in "Pricing Configuration" below. It is shown only if the price,
+                    the VAT treatment and at least one included item are all filled in; otherwise the page shows "Request a quote". Base-structure data is never published.
+                  </p>
+                  <div className="space-y-1">
+                    <label className="text-[10px] text-white/50 uppercase tracking-wider">VAT rate % (reference, e.g. 21)</label>
+                    <input type="number" min={0} max={100} step="0.1" className={inputCls} value={contentEN.vatRate ?? ""} onChange={(e) => setF("vatRate", e.target.value === "" ? "" : Math.max(0, Number(e.target.value)))} />
                   </div>
-                ))}
+                  <div className="space-y-1">
+                    <label className="text-[10px] text-white/50 uppercase tracking-wider">Turnkey included items (one per line, owner-confirmed)</label>
+                    <textarea rows={6} className={inputCls} value={itemsToText(contentEN.turnkeyItems)} onChange={(e) => setF("turnkeyItems", textToItems(e.target.value))} />
+                  </div>
+                </div>
                 <div className="space-y-1">
                   <label className="text-[10px] text-white/50 uppercase tracking-wider">Transport, crane/placement, site works and utility connections statement (optional, only if approved)</label>
                   <textarea rows={3} className={inputCls} value={contentEN.scopeNote || ""} onChange={(e) => setF("scopeNote", e.target.value)} />
@@ -1098,7 +1103,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Pricing Configuration</h3>
             </div>
             <div className="space-y-4">
-              {contentEN.baseStructurePriceVat !== undefined && renderField(section, 'baseStructurePriceVat', 'baseStructurePriceVat', 'price')}
+              {/* Base structure is no longer published: only the Turnkey configuration is shown publicly. */}
               {contentEN.turnkeyPriceVat !== undefined && renderField(section, 'turnkeyPriceVat', 'turnkeyPriceVat', 'price')}
             </div>
             <p className="text-xs text-white/40 mt-3 italic">
@@ -1120,7 +1125,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
               return null;
             }
 
-            if (['specApproved','technicalSpecApproved','vatTreatment','basePriceApproved','turnkeyPriceApproved','scopeNote'].includes(key)) return null;
+            if (['specApproved','technicalSpecApproved','vatTreatment','basePriceApproved','turnkeyPriceApproved','vatRate','scopeNote'].includes(key)) return null;
 
             // Skip mainImage (deprecated - gallery images are used instead)
             if (key === 'mainImage') {

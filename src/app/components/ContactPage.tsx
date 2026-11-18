@@ -36,7 +36,7 @@ const CONTACT_COPY = {
   privacy: "Privacy Policy",
   submit: "Send enquiry",
   sending: "Sending...",
-  success: "Thank you. Your enquiry has been sent. The Tinypods team will review your project details and get back to you.",
+  success: "Thank you. Your enquiry has been received and saved. The Tinypods team will review your project details and get back to you.",
   error: "We could not send your enquiry. Please check the required fields and try again, or contact us by phone or email.",
   microcopy: "Your details are used to respond to this enquiry in accordance with the Privacy Policy.",
   required: "required",

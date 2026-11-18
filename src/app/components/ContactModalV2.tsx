@@ -40,7 +40,7 @@ export function ContactModalV2({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [selectedModel, setSelectedModel] = useState(preselectedId);
-  const [selectedConfig, setSelectedConfig] = useState(preselectedConfig || "");
+  const [selectedConfig, setSelectedConfig] = useState("turnkey");
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({ name: false, email: false, phone: false });
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
@@ -68,7 +68,6 @@ export function ContactModalV2({
 
   useEffect(() => {
     if (preselectedId) setSelectedModel(preselectedId);
-    if (preselectedConfig) setSelectedConfig(preselectedConfig);
   }, [preselectedId, preselectedConfig]);
 
   // If preselected model, skip to step 2
@@ -84,15 +83,6 @@ export function ContactModalV2({
   const modelImage = selected?.image || "";
   const modelSize = selected?.size || "";
   const modelLabel = selected?.name || "";
-
-  const baseItems = {
-    en: ["Metal chassis & walls", "Foam insulation", "Electrical & plumbing", "Premium windows", "Terrace (optional)"],
-    ro: ["Sasiu metalic si pereti", "Izolatie cu spuma", "Electricitate si canalizare", "Ferestre premium", "Terasa (optional)"],
-  };
-  const turnkeyItems = {
-    en: ["Everything in Base +", "Fully equipped bathroom", "AC/Boiler with WiFi", "Laminated floors & MDF walls", "Interior MDF doors", "Electrical sockets & lights", "Ventilation with heat recovery", "Kitchen (optional)", "Terrace (optional)"],
-    ro: ["Tot din Baza +", "Baie complet echipata", "AC/Boiler cu WiFi", "Podele laminate si pereti MDF", "Usi interioare MDF", "Prize electrice si iluminat", "Ventilatie cu recuperare de caldura", "Bucatarie (optional)", "Terasa (optional)"],
-  };
 
   const handleSubmit = async () => {
     setErrors({ name: false, email: false, phone: false });
@@ -116,9 +106,7 @@ export function ContactModalV2({
 
     setIsSubmitting(true);
     try {
-      const configName = selectedConfig === "base"
-        ? t(language, "Base Structure", "Structura de baza")
-        : t(language, "Turnkey", "La cheie");
+      const configName = t(language, "Turnkey", "La cheie");
 
       const fullPhone = country ? `${country.dialCode} ${formData.phone}` : formData.phone;
 
@@ -135,10 +123,10 @@ export function ContactModalV2({
 
       if (!result.success) throw new Error("Failed");
 
-      toast.success(t(language, "Your request has been sent!", "Cererea dumneavoastra a fost trimisa!"));
+      toast.success(t(language, "Your request has been received.", "Cererea dumneavoastră a fost primită."));
       setFormData({ name: "", email: "", phone: "", message: "" });
       setSelectedModel(preselectedId);
-      setSelectedConfig(preselectedConfig || "");
+      setSelectedConfig("turnkey");
       setStep(1);
       onClose();
     } catch {
@@ -245,10 +233,6 @@ export function ContactModalV2({
 
           {/* Step 2 - Configuration */}
           {step === 2 && (() => {
-            const turnkeyList = language === "en" ? turnkeyItems.en : turnkeyItems.ro;
-            const baseList = language === "en" ? baseItems.en : baseItems.ro;
-            const visibleTurnkey = showAllTurnkey ? turnkeyList : turnkeyList.slice(0, baseList.length);
-            const hasMoreTurnkey = turnkeyList.length > baseList.length;
             return (
             <div className="space-y-3 sm:space-y-4">
               {/* Model thumbnail */}
@@ -262,122 +246,13 @@ export function ContactModalV2({
                 </div>
               </div>
 
-              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Choose your configuration", "Alege configuratia")}</p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {/* Base Structure */}
-              <button
-                type="button"
-                onClick={() => setSelectedConfig("base")}
-                className={`relative w-full text-left rounded-xl border-2 p-3 sm:p-4 transition-all duration-200 flex flex-col justify-start ${
-                  selectedConfig === "base" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <div
-                  className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                    selectedConfig === "base"
-                      ? "bg-[#16a34a]"
-                      : "bg-white border border-gray-200"
-                  }`}
-                >
-                  <Check
-                    className={`w-3.5 h-3.5 ${selectedConfig === "base" ? "text-white" : "text-gray-300"}`}
-                    strokeWidth={3}
-                  />
-                </div>
-                <div className="mb-2 sm:mb-3 pr-8">
-                  <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">
-                    {t(language, "Base Structure", "Structura de baza")}
-                  </p>
-                </div>
-                <ul className="text-[11px] sm:text-xs text-gray-500 flex flex-col gap-y-1.5 leading-[1.4]">
-                  {baseList.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-gray-300 mt-0.5">-</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </button>
-
-              {/* Turnkey */}
-              <button
-                type="button"
-                onClick={() => setSelectedConfig("turnkey")}
-                className={`relative w-full text-left rounded-xl border-2 p-3 sm:p-4 transition-all duration-200 flex flex-col justify-start ${
-                  selectedConfig === "turnkey" ? "border-[#060606] bg-gray-50" : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <div
-                  className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                    selectedConfig === "turnkey"
-                      ? "bg-[#16a34a]"
-                      : "bg-white border border-gray-200"
-                  }`}
-                >
-                  <Check
-                    className={`w-3.5 h-3.5 ${selectedConfig === "turnkey" ? "text-white" : "text-gray-300"}`}
-                    strokeWidth={3}
-                  />
-                </div>
-                <div className="mb-2 sm:mb-3 pr-8">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">
-                      {t(language, "Turnkey", "La cheie")}
-                    </p>
-                    <span className="px-2 py-0.5 bg-[#060606] text-white text-[10px] rounded-full">
-                      {t(language, "Popular", "Popular")}
-                    </span>
-                  </div>
-                </div>
-                <ul className="text-[11px] sm:text-xs text-gray-500 flex flex-col gap-y-1.5 leading-[1.4]">
-                  {/* Mobile: respect showAllTurnkey; Desktop: always show all */}
-                  <span className="contents sm:hidden">
-                    {visibleTurnkey.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-gray-300 mt-0.5">-</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </span>
-                  <span className="hidden sm:contents">
-                    {turnkeyList.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-gray-300 mt-0.5">-</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </span>
-                </ul>
-                {hasMoreTurnkey && (
-                  <span
-                    role="button"
-                    tabIndex={0}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowAllTurnkey((v) => !v);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setShowAllTurnkey((v) => !v);
-                      }
-                    }}
-                    className="sm:hidden mt-2 text-[11px] text-[#060606] underline self-start cursor-pointer"
-                  >
-                    {showAllTurnkey
-                      ? t(language, "View less", "Vezi mai putin")
-                      : t(language, `View more (+${turnkeyList.length - baseList.length})`, `Vezi mai mult (+${turnkeyList.length - baseList.length})`)}
-                  </span>
-                )}
-              </button>
-              </div>
-              {!selectedConfig && (
-                <p className="text-center text-xs text-gray-400 pt-1">
-                  {t(language, "Select one to proceed", "Selecteaza una pentru a continua")}
+              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Configuration", "Configurație")}</p>
+              <div className="rounded-xl border-2 border-[#060606] bg-gray-50 p-3 sm:p-4">
+                <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">{t(language, "Turnkey", "La cheie")}</p>
+                <p className="text-[12px] sm:text-sm text-gray-500 mt-1">
+                  {t(language, "The exact scope, price and inclusions are confirmed in your itemised quotation.", "Sfera exactă, prețul și elementele incluse sunt confirmate în oferta detaliată.")}
                 </p>
-              )}
+              </div>
             </div>
             );
           })()}
@@ -393,7 +268,7 @@ export function ContactModalV2({
                 <div>
                   <p className="text-sm text-gray-900">{modelLabel} - {modelSize}</p>
                   <p className="text-xs text-gray-400">
-                    {selectedConfig === "base" ? t(language, "Base Structure", "Structura de baza") : t(language, "Turnkey", "La cheie")}
+                    {t(language, "Turnkey", "La cheie")}
                   </p>
                 </div>
               </div>

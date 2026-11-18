@@ -13,6 +13,7 @@ import {
 import { CacheTestPanel } from "./CacheTestPanel";
 import { applyContentUpdate } from "../utils/contentUpdate";
 import { fillMissingRomanian } from "../utils/fillMissingRo";
+import { applyPricingAmendment } from "../utils/pricingAmendment";
 
 /**
  * Maintenance / developer tools: full backup & restore, the hero-image fallback
@@ -44,6 +45,22 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
     } finally {
       setUpdating(false);
     }
+  };
+
+  const [pricing, setPricing] = useState(false);
+  const [pricingReport, setPricingReport] = useState<string>("");
+  const handlePricing = async () => {
+    if (!window.confirm("Apply the owner-approved Turnkey prices (Bunkie EUR 28,000, Black Star EUR 45,000, Nova EUR 49,000, gross, VAT included 21%) to the three model detail records? Base structure is switched off. A backup is saved first and the saved values are read back.")) return;
+    setPricing(true); setPricingReport("");
+    try {
+      const r = await applyPricingAmendment();
+      setPricingReport(JSON.stringify(r, null, 2));
+      if (r.ok) toast.success(`Pricing applied and verified. Backup: ${r.backupKey}${r.blocked.length ? ` (price hidden until inclusions are entered: ${r.blocked.join(", ")})` : ""}`, { duration: 9000 });
+      else toast.error(r.error || "Pricing update failed");
+      onDataChanged?.();
+    } catch (e) {
+      toast.error("Pricing update failed - check console"); console.error(e);
+    } finally { setPricing(false); }
   };
 
   const [filling, setFilling] = useState(false);
@@ -175,11 +192,24 @@ export function MaintenancePanel({ onDataChanged }: { onDataChanged?: () => void
       </div>
 
       <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+        <h3 className="text-white mb-1">Apply Turnkey pricing (owner amendment)</h3>
+        <p className="text-white/40 text-sm mb-5">
+          Sets the single public configuration, Turnkey, for Bunkie (EUR 28,000), Black Star (EUR 45,000) and Nova (EUR 49,000), gross with VAT included at 21%.
+          Base structure is switched off and unpublished. Inclusion lists are never created or changed: a model whose Turnkey list is empty keeps showing "Request a quote".
+          Free-text technical specifications stay unpublished. A backup (backup:pricing-amendment:*) is saved first and every value is read back and verified.
+        </p>
+        <button onClick={handlePricing} disabled={pricing} className="flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-[#4f46e5]/50 rounded-lg text-white text-sm transition-colors">
+          <CheckCircle2 className="w-4 h-4" />
+          {pricing ? "Applying..." : "Apply Turnkey pricing"}
+        </button>
+        {pricingReport && <pre className="mt-4 max-h-64 overflow-auto text-xs text-white/70 bg-black/30 rounded p-3">{pricingReport}</pre>}
+      </div>
+
+      <div className="bg-white/5 border border-white/10 rounded-xl p-6">
         <h3 className="text-white mb-1">Fill missing Romanian</h3>
         <p className="text-white/40 text-sm mb-5">
           Scans every CMS section, the models registry and site settings. Any English text without a Romanian version is
-          translated automatically (reviewed dictionary first, then Claude if an API key is configured, otherwise a free
-          translation service). Existing Romanian is never overwritten. A backup (backup:fill-ro:*) is saved first.
+          translated from the reviewed dictionary, or by Claude if an API key is configured. Existing Romanian is never overwritten. A backup (backup:fill-ro:*) is saved first.
           Review the generated Romanian afterwards.
         </p>
         <button

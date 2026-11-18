@@ -1,47 +1,60 @@
 /**
- * Pricing / configuration resolution for model pages.
+ * Pricing resolution for model pages. Tinypods publishes ONE configuration: Turnkey (Romanian "La cheie").
  *
- * Rules (Tinypods third audit):
- *  - Nothing commercial is shown unless the master switch `specApproved` is on.
- *  - A configuration (base structure / turnkey) is shown as an offer only when ALL are present:
- *    its own approval flag, an amount, an approved VAT treatment and a non-empty inclusion list.
- *    Otherwise that configuration falls back to "Request a quote" (no partial offer is published).
- *  - VAT is never assumed: the label comes from `vatTreatment` ("included" | "excluded").
+ * A Turnkey offer is shown only when ALL of these hold; otherwise the page shows "Request a quote":
+ *  - master switch `specApproved` is on
+ *  - `turnkeyPriceApproved` is on
+ *  - a turnkey amount is present
+ *  - VAT treatment is approved (`vatTreatment` = "included" | "excluded"); VAT is never assumed
+ *  - the owner-maintained turnkey inclusion list is non-empty (guard: inclusions are never invented)
+ * Base-structure data is ignored entirely, even if still stored in the CMS.
  */
 export interface Offer {
-  key: "base" | "turnkey";
   title: string;
   price: string;
   vat: "included" | "excluded";
+  vatRate?: number;
   items: string[];
 }
 
 export interface Resolved {
   approved: boolean;
-  base?: Offer;
   turnkey?: Offer;
-  /** Optional approved statement about transport, crane, placement, site works and utility connections. */
+  /** Why no offer is shown (for diagnostics / admin messaging). */
+  blocked?: "switch-off" | "not-approved" | "no-price" | "no-vat" | "no-inclusions";
   scopeNote: string;
 }
 
-const clean = (items: unknown, title: string): string[] =>
-  (Array.isArray(items) ? items : []).map((t) => String(t).trim()).filter((t) => t && t.toLowerCase() !== title.trim().toLowerCase());
-
-export function resolveOffers(c: any): Resolved {
-  if (!c?.specApproved) return { approved: false, scopeNote: "" };
-  const vat = c.vatTreatment === "included" || c.vatTreatment === "excluded" ? c.vatTreatment : null;
-  const build = (key: "base" | "turnkey"): Offer | undefined => {
-    const flag = key === "base" ? c.basePriceApproved : c.turnkeyPriceApproved;
-    const price = String((key === "base" ? c.baseStructurePriceVat : c.turnkeyPriceVat) ?? "").trim();
-    const title = String((key === "base" ? c.baseStructureTitle : c.turnkeyTitle) || (key === "base" ? "Base structure" : "Turnkey")).trim();
-    const items = clean(key === "base" ? c.baseStructureItems : c.turnkeyItems, title);
-    if (!flag || !price || !vat || items.length === 0) return undefined;
-    return { key, title, price, vat, items };
-  };
-  return { approved: true, base: build("base"), turnkey: build("turnkey"), scopeNote: String(c.scopeNote || "").trim() };
+/** Component brands are not confirmed as standard for a given model, so they are not named in published inclusion lists. */
+export function neutralizeBrands(item: string): string {
+  return item
+    .replace(/\bSalamander\s+(GreenEvolution\s+\d+\s+MD\s+PREMIUM\s+)?/i, "")
+    .replace(/\bVelux\b/gi, "roof")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
-/** "€32,000" -> { value: 32000, currency: "EUR" } (null when it cannot be parsed unambiguously). */
+const clean = (items: unknown, title: string): string[] =>
+  (Array.isArray(items) ? items : [])
+    .map((t) => neutralizeBrands(String(t).trim()))
+    .filter((t) => t && t.toLowerCase() !== title.trim().toLowerCase());
+
+export function resolveOffers(c: any): Resolved {
+  if (!c?.specApproved) return { approved: false, blocked: "switch-off", scopeNote: "" };
+  const scopeNote = String(c.scopeNote || "").trim();
+  if (!c.turnkeyPriceApproved) return { approved: true, blocked: "not-approved", scopeNote };
+  const price = String(c.turnkeyPriceVat ?? "").trim();
+  if (!price || !parsePrice(price)) return { approved: true, blocked: "no-price", scopeNote };
+  const vat = c.vatTreatment === "included" || c.vatTreatment === "excluded" ? c.vatTreatment : null;
+  if (!vat) return { approved: true, blocked: "no-vat", scopeNote };
+  const title = String(c.turnkeyTitle || "Turnkey").trim();
+  const items = clean(c.turnkeyItems, title);
+  if (items.length === 0) return { approved: true, blocked: "no-inclusions", scopeNote };
+  const rate = Number(c.vatRate);
+  return { approved: true, turnkey: { title, price, vat, vatRate: Number.isFinite(rate) && rate > 0 ? rate : undefined, items }, scopeNote };
+}
+
+/** "€28,000" -> { value: 28000, currency: "EUR" } (null when it cannot be parsed unambiguously). */
 export function parsePrice(price: string): { value: number; currency: string } | null {
   const currency = /€|eur/i.test(price) ? "EUR" : /ron|lei/i.test(price) ? "RON" : null;
   const digits = price.replace(/[^\d.,]/g, "");

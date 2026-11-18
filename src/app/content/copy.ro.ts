@@ -596,4 +596,9 @@ export const RO_DICT: Record<string, string> = {
   "Explore the\nmodels": "Descoperiți\nmodelele",
   "MODELS": "MODELE",
   "Compare external footprints, layouts and configurations, then request a quote for your project.": "Comparați amprentele exterioare, planurile și configurațiile, apoi cereți o ofertă pentru proiectul dumneavoastră.",
+  "Turnkey configuration.": "Configurație la cheie.",
+  "The exact scope depends on the selected model and is confirmed in an itemised quotation.": "Sfera exactă depinde de modelul ales și este confirmată într-o ofertă detaliată.",
+  "Turnkey price (VAT included)": "Preț la cheie (TVA inclus)",
+  "Turnkey price (VAT excluded)": "Preț la cheie (TVA exclus)",
+  "Thank you. Your enquiry has been received and saved. The Tinypods team will review your project details and get back to you.": "Mulțumim. Solicitarea dumneavoastră a fost primită și salvată. Echipa Tinypods va analiza detaliile proiectului și vă va răspunde.",
 };

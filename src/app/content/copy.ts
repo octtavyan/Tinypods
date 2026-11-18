@@ -89,7 +89,6 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
       { q: "What is the external footprint of {name}?", a: "{name} measures {dims} externally, giving it a {area} external footprint. This is not the net usable interior floor area." },
       { q: "Does {name} have a sleeping loft?", a: "Yes. {name} has a main level and a dedicated sleeping loft. Refer to the approved floor plan for the layout and dimensions." },
       { q: "Can {name} be used for guest accommodation?", a: "It can be configured for guest use, subject to the selected sleeping arrangement, bathroom and kitchen specification, utility connections and local requirements." },
-      { q: "What is included in the base structure?", a: "The base-structure scope is listed in the approved quotation for your selected model. Ask for an itemised list before confirming your order." },
       { q: "What equipment is included?", a: "Equipment depends on the selected configuration and completion level. Your quotation should list all included equipment and identify optional upgrades separately." },
       { q: "How much does {name} cost?", a: "Pricing depends on the selected completion level, approved equipment, transport and site requirements. Request a quotation for the current price and itemised scope." },
       { q: "What do I need to prepare before delivery?", a: "Site access, ground support, lifting and positioning requirements, and utility connection points need to be assessed for your project. The agreed requirements will be documented before delivery." },
@@ -146,7 +145,6 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
     heroDescription: [],
     uses: ["Longer stays", "Family accommodation"],
     intendedUse: "Longer stays / Family accommodation",
-    capacity: "Up to 4 people",
     overviewHeadline: "Overview",
     overview: [
       "{name} measures {dims} externally and has a {area} external footprint. Its single-level layout is positioned for longer stays and family accommodation. The final sleeping arrangement, kitchen and bathroom specification, equipment and completion level are confirmed in your quotation.",
@@ -168,7 +166,6 @@ export const MODEL_PROFILES: Record<string, ModelProfile> = {
     configHeadline: "", configText: "", configTopics: [],
     faqs: [
       { q: "What is the external footprint of {name}?", a: "{name} measures {dims} externally, giving it a {area} external footprint. This is not the net usable interior floor area." },
-      { q: "How many people can {name} accommodate?", a: "The current approved configuration is designed for up to four people, subject to the sleeping arrangement shown in the approved floor plan. Confirm the selected configuration before ordering." },
       { q: "Is {name} suitable for year-round living?", a: "Year-round suitability depends on the complete building and equipment specification, local climate, site conditions and utility provision. Ask the team to confirm the specification for your location." },
       { q: "Can {name} be used for family Airbnb accommodation?", a: "{name} may suit family accommodation, subject to the approved sleeping arrangement, kitchen and bathroom specification, utility provision and local accommodation requirements." },
       { q: "What equipment is included?", a: "Equipment depends on the selected configuration and completion level. Your quotation should list all included equipment and identify optional upgrades separately." },
@@ -219,12 +216,10 @@ export const HOME = {
   },
   included: {
     eyebrow: "CONFIGURATION",
-    headline: "Choose the completion level that fits your project.",
-    body: "Start with the building structure and envelope, or discuss a more complete interior configuration. The exact scope depends on the selected model and is confirmed in an itemised quotation.",
+    headline: "Turnkey configuration.",
+    body: "The exact scope depends on the selected model and is confirmed in an itemised quotation.",
     items: [
-      { title: "Base structure", text: "The building structure and envelope, with the exact included components listed in the approved model specification and quotation." },
       { title: "Turnkey configuration", text: "A more complete interior and equipment package. The exact finishes, fixtures and equipment are listed in the approved model specification and quotation." },
-      { title: "Optional upgrades", text: "Additional finishes, equipment or site-related options may be available depending on the model and technical constraints. Availability and pricing are confirmed in your proposal." },
     ],
     cta: "Compare the models",
   },
@@ -385,7 +380,6 @@ export const FAQ_MASTER: FaqGroup[] = [
     { q: "Can I relocate my Tinypod later?", a: "Relocation may be possible depending on the model, chassis, transport configuration, route and site access. It should be assessed for the specific project." },
   ]},
   { group: "Pricing and ordering", items: [
-    { q: "What is the difference between base structure and turnkey?", a: "The options differ in the scope of finishing and equipment supplied. The exact inclusions, exclusions and optional upgrades are listed per model and confirmed in your quotation." },
     { q: "Are transport and placement included in the price?", a: "Your quotation states clearly whether VAT, transport, crane or placement, site preparation and utility connections are included. Do not assume these are covered unless they are listed." },
     { q: "What warranty do I receive?", a: "Warranty scope, duration and exclusions are specified in your contract and technical documentation. Supplier warranties on individual components can differ from the warranty on the building as a whole." },
     { q: "What are the payment terms?", a: "Payment stages and the validity period of a quotation are set out in your quotation and contract." },
@@ -421,7 +415,7 @@ export function fill(text: string, vars: { name: string; area?: string; dims?: s
 
 /** Interface strings used by the redesigned pages (translated automatically for RO). */
 export const UI = {
-  relatedModels: "Other models", viewModel: "View", floorPlanTitle: "Floor plan", floorPlanSoon: "The approved floor plan for this model will be shown here.", floorPlanIllustrative: "Illustrative layout", photoSoon: "Photography coming soon", deliveryTitle: "Delivery and site planning", deliveryNote: "Site access, ground support, lifting and positioning requirements, and utility connection points need to be assessed for your project. The agreed requirements will be documented before delivery.", askOtherConfigs: "Ask us for the other configurations.", requestQuoteBlock: "Request a quote", quoteBlockText: "Pricing depends on the selected completion level, approved equipment, transport and site requirements. Request a quotation for the current price and itemised scope.", vatIncluded: "VAT included", vatExcluded: "VAT excluded", keySpecs: "Key technical specifications", configInclusions: "Configuration and inclusions",
+  relatedModels: "Other models", viewModel: "View", floorPlanTitle: "Floor plan", floorPlanSoon: "The approved floor plan for this model will be shown here.", floorPlanIllustrative: "Illustrative layout", photoSoon: "Photography coming soon", deliveryTitle: "Delivery and site planning", deliveryNote: "Site access, ground support, lifting and positioning requirements, and utility connection points need to be assessed for your project. The agreed requirements will be documented before delivery.", turnkeyPriceIncl: "Turnkey price (VAT included)", turnkeyPriceExcl: "Turnkey price (VAT excluded)", turnkeyTitle: "Turnkey", requestQuoteBlock: "Request a quote", quoteBlockText: "Pricing depends on the selected completion level, approved equipment, transport and site requirements. Request a quotation for the current price and itemised scope.", vatIncluded: "VAT included", vatExcluded: "VAT excluded", keySpecs: "Key technical specifications", configInclusions: "Configuration and inclusions",
   floorArea: "External footprint", layout: "Layout",
   footprintNote: "Area is calculated from the building's external dimensions. It is not the net usable interior floor area.",
   help: "Help me choose", mobileScroll: "Scroll the table sideways to compare",

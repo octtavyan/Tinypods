@@ -1,4 +1,3 @@
-import { resolveOffers } from "../utils/offers";
 import { useEffect, useMemo, useState } from "react";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "./LanguageContext";
@@ -56,7 +55,7 @@ export function useModelCatalog(): CatalogModel[] {
             const section = await getSection(m.id, "Model Details");
             const c: any = section ? getLocalizedContent(section, language) : null;
             const g = c?.galleryImages?.[0]?.url || c?.mainImage?.[0]?.url || "";
-            return [m.id, { gallery: g, base: resolveOffers(c).base?.price || "", turnkey: resolveOffers(c).turnkey?.price || "" }];
+            return [m.id, { gallery: g, base: "", turnkey: "" }];
           } catch {
             return [m.id, { gallery: "", base: "", turnkey: "" }];
           }
@@ -95,8 +94,8 @@ export function useModelCatalog(): CatalogModel[] {
           nameRo: m.nameRo || m.nameEn || m.slug,
           size: m.size,
           image,
-          basePrice: d?.base || "",
-          turnkeyPrice: d?.turnkey || "",
+          basePrice: "", // prices are published only on the model page (single Turnkey configuration)
+          turnkeyPrice: "",
         };
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps

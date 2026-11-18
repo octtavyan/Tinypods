@@ -44,7 +44,7 @@ export function ContactModal({
   const preselectedId = findCatalogModel(models, preselectedModel)?.id || "";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedModel, setSelectedModel] = useState<string>(preselectedId);
-  const [selectedConfig, setSelectedConfig] = useState<string>(preselectedConfig || "");
+  const [selectedConfig, setSelectedConfig] = useState<string>("turnkey");
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [countrySearchQuery, setCountrySearchQuery] = useState<string>("");
   const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState<boolean>(false);
@@ -75,12 +75,12 @@ export function ContactModal({
   
   // Scroll to contact information when configuration is selected
   useEffect(() => {
-    if (selectedConfig && contactSectionRef.current) {
+    if (selectedModel && contactSectionRef.current) {
       setTimeout(() => {
         contactSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 300); // Small delay for better UX
     }
-  }, [selectedConfig]);
+  }, [selectedModel]);
 
   // Reset search query when dropdown closes
   useEffect(() => {
@@ -114,9 +114,7 @@ export function ContactModal({
     if (preselectedId) {
       setSelectedModel(preselectedId);
     }
-    if (preselectedConfig) {
-      setSelectedConfig(preselectedConfig);
-    }
+    setSelectedConfig("turnkey"); // the only public configuration
   }, [preselectedId, preselectedConfig]);
   
   const [formData, setFormData] = useState({
@@ -170,16 +168,8 @@ export function ContactModal({
     setIsSubmitting(true);
 
     try {
-      // Only include model/config in email if they are selected
-      let modelInfo = '';
-      if (selectedModel && selectedConfig) {
-        const configType = selectedConfig as 'base' | 'turnkey';
-        const configPrice = (configType === 'base' ? selected?.basePrice : selected?.turnkeyPrice) || '';
-        const configName = configType === 'base' 
-          ? (language === 'en' ? 'Base Structure' : 'Structură de bază')
-          : (language === 'en' ? 'Turnkey' : 'La cheie');
-        modelInfo = configPrice ? `${configName} - ${configPrice} (VAT included)` : configName;
-      }
+      // Only one public configuration exists (Turnkey). No price is repeated in the enquiry.
+      const modelInfo = selectedModel ? (language === 'en' ? 'Turnkey' : 'La cheie') : '';
 
       // Combine country code and phone number
       const fullPhoneNumber = selectedCountry 
@@ -202,8 +192,8 @@ export function ContactModal({
       }
 
       toast.success(language === 'en' 
-        ? "Your request has been sent!" 
-        : "Cererea dumneavoastră a fost trimisă!"
+        ? "Your request has been received." 
+        : "Cererea dumneavoastră a fost primită."
       );
       
       // Reset form
@@ -216,7 +206,7 @@ export function ContactModal({
         message: "",
       });
       setSelectedModel(preselectedId);
-      setSelectedConfig(preselectedConfig || "");
+      setSelectedConfig("turnkey");
       setValidationErrors({
         name: false,
         email: false,
@@ -299,283 +289,6 @@ export function ContactModal({
                 })}
               </div>
             </div>
-
-            {/* Configuration Selection - MOBILE: Collapsible tiles, DESKTOP: Full tiles */}
-            {selectedModel && (
-              <div className="animate-in fade-in duration-300" ref={configSectionRef}>
-                <label className="block font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-3">
-                  {language === 'en' ? 'Select Configuration' : 'Selectează Configurația'}
-                </label>
-                
-                {/* MOBILE VERSION - Collapsible tiles */}
-                <div className="md:hidden space-y-3">
-                  {/* Base Structure - Mobile */}
-                  <div className={`rounded-lg border-2 overflow-hidden transition-all duration-200 ${
-                    selectedConfig === 'base'
-                      ? 'border-[#FE4747] bg-[#FE4747]/5'
-                      : 'border-gray-200'
-                  }`}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedConfig('base')}
-                      className="w-full p-4 flex items-center justify-between bg-transparent text-left hover:bg-gray-50/50 transition-colors"
-                    >
-                      <div className="flex-1">
-                        <p className="font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-1">
-                          {language === 'en' ? 'Base Structure' : 'Structură de bază'}
-                        </p>
-                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[18px] text-[#060606]">
-                          {selected?.basePrice}
-                          <span className="text-xs text-gray-500 font-normal ml-1">(VAT incl.)</span>
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {selectedConfig === 'base' && (
-                          <div className="w-5 h-5 bg-[#22c55e] rounded-full flex items-center justify-center">
-                            <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                          </div>
-                        )}
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExpandedBaseConfig(!expandedBaseConfig);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setExpandedBaseConfig(!expandedBaseConfig);
-                            }
-                          }}
-                          className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
-                        >
-                          <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${expandedBaseConfig ? 'rotate-180' : ''}`} />
-                        </div>
-                      </div>
-                    </button>
-                    
-                    {/* Expandable Details */}
-                    {expandedBaseConfig && (
-                      <div className="px-4 pb-4 bg-gray-50 border-t border-gray-200">
-                        <ul className="text-sm text-gray-600 space-y-2 mt-3">
-                          <li>• {language === 'en' ? 'Metal chassis & walls' : 'Șasiu metalic și pereți'}</li>
-                          <li>• {language === 'en' ? 'Foam insulation' : 'Izolație cu spumă'}</li>
-                          <li>• {language === 'en' ? 'Electrical & plumbing' : 'Electricitate și canalizare'}</li>
-                          <li>• {language === 'en' ? 'Premium windows' : 'Ferestre premium'}</li>
-                          <li>• {language === 'en' ? 'Terrace (optional, not included in price)' : 'Terasă (opțional, nu este inclusă în preț)'}</li>
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Turnkey - Mobile */}
-                  <div className={`rounded-lg border-2 overflow-hidden transition-all duration-200 ${
-                    selectedConfig === 'turnkey'
-                      ? 'border-[#FE4747] bg-[#FE4747]/5'
-                      : 'border-gray-200'
-                  }`}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedConfig('turnkey')}
-                      className="w-full p-4 flex items-center justify-between bg-transparent text-left hover:bg-gray-50/50 transition-colors"
-                    >
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <p className="font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900">
-                            {language === 'en' ? 'Turnkey' : 'La cheie'}
-                          </p>
-                          <span className="px-2 py-0.5 bg-[#22c55e] text-white text-xs rounded-full font-medium">
-                            {language === 'en' ? 'Popular' : 'Popular'}
-                          </span>
-                        </div>
-                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[18px] text-[#060606]">
-                          {selected?.turnkeyPrice}
-                          <span className="text-xs text-gray-500 font-normal ml-1">(VAT incl.)</span>
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {selectedConfig === 'turnkey' && (
-                          <div className="w-5 h-5 bg-[#22c55e] rounded-full flex items-center justify-center">
-                            <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                          </div>
-                        )}
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExpandedTurnkeyConfig(!expandedTurnkeyConfig);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setExpandedTurnkeyConfig(!expandedTurnkeyConfig);
-                            }
-                          }}
-                          className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
-                        >
-                          <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${expandedTurnkeyConfig ? 'rotate-180' : ''}`} />
-                        </div>
-                      </div>
-                    </button>
-                    
-                    {/* Expandable Details */}
-                    {expandedTurnkeyConfig && (
-                      <div className="px-4 pb-4 bg-gray-50 border-t border-gray-200">
-                        <ul className="text-sm text-gray-600 space-y-2 mt-3">
-                          <li>• {language === 'en' ? 'Everything in Base +' : 'Tot din Bază +'}</li>
-                          <li>• {language === 'en' ? 'Fully equipped bathroom' : 'Baie complet echipată'}</li>
-                          <li>• {language === 'en' ? 'AC/Boiler with WiFi' : 'AC/Boiler cu WiFi'}</li>
-                          <li>• {language === 'en' ? 'Laminated floors and MDF walls' : 'Podele laminate și pereți MDF'}</li>
-                          <li>• {language === 'en' ? 'Interior MDF doors' : 'Uși interioare MDF'}</li>
-                          <li>• {language === 'en' ? 'Electrical sockets/plugs and lights' : 'Prize electrice și iluminat'}</li>
-                          <li>• {language === 'en' ? 'Ventilation with heat recovery system' : 'Ventilație cu recuperare de căldură'}</li>
-                          <li>• {language === 'en' ? 'Fully equipped kitchen (optional, not included in price)' : 'Bucătărie complet echipată (opțional, nu este inclusă în preț)'}</li>
-                          <li>• {language === 'en' ? 'Terrace (optional, not included in price)' : 'Terasă (opțional, nu este inclusă în preț)'}</li>
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* DESKTOP VERSION - Side by side collapsible tiles */}
-                <div className="hidden md:grid grid-cols-2 gap-6">
-                  {/* Base Structure - Desktop */}
-                  <div className={`rounded-lg border-2 overflow-hidden transition-all duration-200 ${
-                    selectedConfig === 'base'
-                      ? 'border-[#FE4747] bg-[#FE4747]/5'
-                      : 'border-gray-200'
-                  }`}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedConfig('base')}
-                      className="w-full p-6 flex items-start justify-between bg-transparent text-left hover:bg-gray-50/50 transition-colors"
-                    >
-                      <div className="flex-1">
-                        <p className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] text-gray-900 mb-2">
-                          {language === 'en' ? 'Base Structure' : 'Structură de bază'}
-                        </p>
-                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[20px] text-[#060606]">
-                          {selected?.basePrice}
-                          <span className="text-sm text-gray-500 font-normal ml-1">(VAT incl.)</span>
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {selectedConfig === 'base' && (
-                          <div className="w-6 h-6 bg-[#22c55e] rounded-full flex items-center justify-center">
-                            <Check className="w-4 h-4 text-white" strokeWidth={3} />
-                          </div>
-                        )}
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExpandedBaseConfig(!expandedBaseConfig);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setExpandedBaseConfig(!expandedBaseConfig);
-                            }
-                          }}
-                          className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
-                        >
-                          <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${expandedBaseConfig ? 'rotate-180' : ''}`} />
-                        </div>
-                      </div>
-                    </button>
-                    
-                    {/* Expandable Details */}
-                    {expandedBaseConfig && (
-                      <div className="px-6 pb-6 bg-gray-50 border-t border-gray-200">
-                        <ul className="text-sm text-gray-600 space-y-2 mt-4">
-                          <li>• {language === 'en' ? 'Metal chassis & walls' : 'Șasiu metalic și pereți'}</li>
-                          <li>• {language === 'en' ? 'Foam insulation' : 'Izolație cu spumă'}</li>
-                          <li>• {language === 'en' ? 'Electrical & plumbing' : 'Electricitate și canalizare'}</li>
-                          <li>• {language === 'en' ? 'Premium windows' : 'Ferestre premium'}</li>
-                          <li>• {language === 'en' ? 'Terrace (optional, not included in price)' : 'Terasă (opțional, nu este inclusă în preț)'}</li>
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Turnkey - Desktop */}
-                  <div className={`rounded-lg border-2 overflow-hidden transition-all duration-200 ${
-                    selectedConfig === 'turnkey'
-                      ? 'border-[#FE4747] bg-[#FE4747]/5'
-                      : 'border-gray-200'
-                  }`}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedConfig('turnkey')}
-                      className="w-full p-6 flex items-start justify-between bg-transparent text-left hover:bg-gray-50/50 transition-colors"
-                    >
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <p className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] text-gray-900">
-                            {language === 'en' ? 'Turnkey' : 'La cheie'}
-                          </p>
-                          <span className="px-2 py-0.5 bg-[#22c55e] text-white text-xs rounded-full font-medium">
-                            {language === 'en' ? 'Popular' : 'Popular'}
-                          </span>
-                        </div>
-                        <p className="font-['Manrope','Inter',sans-serif] font-semibold text-[20px] text-[#060606]">
-                          {selected?.turnkeyPrice}
-                          <span className="text-sm text-gray-500 font-normal ml-1">(VAT incl.)</span>
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {selectedConfig === 'turnkey' && (
-                          <div className="w-6 h-6 bg-[#22c55e] rounded-full flex items-center justify-center">
-                            <Check className="w-4 h-4 text-white" strokeWidth={3} />
-                          </div>
-                        )}
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExpandedTurnkeyConfig(!expandedTurnkeyConfig);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setExpandedTurnkeyConfig(!expandedTurnkeyConfig);
-                            }
-                          }}
-                          className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
-                        >
-                          <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${expandedTurnkeyConfig ? 'rotate-180' : ''}`} />
-                        </div>
-                      </div>
-                    </button>
-                    
-                    {/* Expandable Details */}
-                    {expandedTurnkeyConfig && (
-                      <div className="px-6 pb-6 bg-gray-50 border-t border-gray-200">
-                        <ul className="text-sm text-gray-600 space-y-2 mt-4">
-                          <li>• {language === 'en' ? 'Everything in Base +' : 'Tot din Bază +'}</li>
-                          <li>• {language === 'en' ? 'Fully equipped bathroom' : 'Baie complet echipată'}</li>
-                          <li>• {language === 'en' ? 'AC/Boiler with WiFi' : 'AC/Boiler cu WiFi'}</li>
-                          <li>• {language === 'en' ? 'Laminated floors and MDF walls' : 'Podele laminate și pereți MDF'}</li>
-                          <li>• {language === 'en' ? 'Interior MDF doors' : 'Uși interioare MDF'}</li>
-                          <li>• {language === 'en' ? 'Electrical sockets/plugs and lights' : 'Prize electrice și iluminat'}</li>
-                          <li>• {language === 'en' ? 'Ventilation with heat recovery system' : 'Ventilație cu recuperare de căldură'}</li>
-                          <li>• {language === 'en' ? 'Fully equipped kitchen (optional, not included in price)' : 'Bucătărie complet echipată (opțional, nu este inclusă în preț)'}</li>
-                          <li>• {language === 'en' ? 'Terrace (optional, not included in price)' : 'Terasă (opțional, nu este inclusă în preț)'}</li>
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
 
             {/* Divider */}
             <div className="border-t border-gray-200 my-6" />

@@ -36,6 +36,19 @@ import { applySeo, breadcrumbLd } from "./utils/seo";
 import { FAQ_MASTER } from "./content/copy";
 import { NotFoundPage } from "./components/editorial/NotFoundPage";
 
+let lastTrackedPath = "";
+/** One PageView per distinct public path (route changes and language switches do not duplicate it; admin/test routes are never tracked). */
+function trackPageView(path: string) {
+  if (path === lastTrackedPath || path.startsWith("/admin") || path.startsWith("/test-connection")) return;
+  lastTrackedPath = path;
+  try {
+    const w = window as any;
+    if (typeof w.fbq === "function") w.fbq("track", "PageView");
+  } catch {
+    // Silently ignore Meta Pixel errors
+  }
+}
+
 type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks" | "notFound";
 
 export default function App() {
@@ -158,7 +171,7 @@ export default function App() {
     // Initialize pixel and track page view with error handling
     try {
       window.fbq('init', '1080502560385030');
-      window.fbq('track', 'PageView');
+      // PageView is sent once per route by trackPageView() below (no duplicates).
     } catch (error) {
       // Meta Pixel initialization failed - silent fail
     }
@@ -193,35 +206,12 @@ export default function App() {
     })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
   }, []);
 
-  // Track initial page load
-  useEffect(() => {
-    const path = window.location.pathname;
-    
-    // Track initial page load with Meta Pixel (only on public pages)
-    if (!path.startsWith('/admin') && !path.startsWith('/test-connection')) {
-      if (typeof window.fbq !== 'undefined') {
-        try {
-          window.fbq('track', 'PageView');
-        } catch (error) {
-          // Silently ignore Meta Pixel errors
-        }
-      }
-    }
-  }, []);
-
   // Handle URL routing
   useEffect(() => {
     const handleRoute = () => {
       const path = window.location.pathname;
       
-      // Track page view with Meta Pixel on route change
-      if (typeof window.fbq !== 'undefined') {
-        try {
-          window.fbq('track', 'PageView');
-        } catch (error) {
-          // Silently ignore Meta Pixel errors
-        }
-      }
+      trackPageView(path);
       
       // Check for unsubscribe page
       if (path === "/unsubscribe") {

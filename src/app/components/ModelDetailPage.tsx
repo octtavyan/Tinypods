@@ -17,6 +17,7 @@ import { useModels, getModelName } from "../contexts/ModelsContext";
 import { Breadcrumbs } from "./editorial/Breadcrumbs";
 import { useSeo, breadcrumbLd } from "../utils/seo";
 import { fill, UI } from "../content/copy";
+import { track } from "../utils/analytics";
 import { useRo } from "../utils/autoTranslate";
 import { resolveOffers, parsePrice } from "../utils/offers";
 import { Skeleton, SkeletonText, SkeletonHeading, SkeletonImage } from "./ui/skeleton";
@@ -147,6 +148,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const modelProfile = { ...modelProfile0, ...T.profile, capacity: T.profile.capacity || undefined };
   const shortDescription = modelProfile.tagline;
   const floorPlans: MediaItem[] = Array.isArray((content as any).floorPlanImages) ? (content as any).floorPlanImages : [];
+  useEffect(() => { track("model_view", { model: slugForModel }); }, [slugForModel]);
   const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const seoName = registryModel ? getModelName(registryModel, 'en') : content.name;
   const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
@@ -158,14 +160,20 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     jsonLd: [
       breadcrumbLd([{ name: "Home", path: "/" }, { name: "Models", path: "/models" }, { name: seoName }]),
       // Product/Offer markup only for a complete, approved, publicly visible price (never assumed availability or reviews).
-      ...(offers.base && parsePrice(offers.base.price)
+      ...(offers.turnkey && parsePrice(offers.turnkey.price)
         ? [{
             "@type": "Product",
-            name: `${seoName} (${offers.base.title})`,
+            name: `${seoName} (${offers.turnkey.title})`,
             description: fill(seoProfile.seoDescription, seoVars),
             brand: { "@type": "Brand", name: "Tinypods" },
             ...(galleryImages[0]?.url ? { image: [galleryImages[0].url] } : {}),
-            offers: { "@type": "Offer", url: `https://www.tinypods.ro/model/${slugForModel}`, priceCurrency: parsePrice(offers.base.price)!.currency, price: parsePrice(offers.base.price)!.value },
+            offers: {
+              "@type": "Offer",
+              url: `https://www.tinypods.ro/model/${slugForModel}`,
+              priceCurrency: parsePrice(offers.turnkey.price)!.currency,
+              price: parsePrice(offers.turnkey.price)!.value,
+              priceSpecification: { "@type": "PriceSpecification", price: parsePrice(offers.turnkey.price)!.value, priceCurrency: parsePrice(offers.turnkey.price)!.currency, valueAddedTaxIncluded: offers.turnkey.vat === "included" },
+            },
           }]
         : []),
     ],
@@ -359,16 +367,10 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
           {/* 4-5. Price / request-a-quote block and primary CTA */}
           <section aria-label={ui.requestQuoteBlock} className="mt-8 rounded-2xl bg-white border border-[#202321]/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            {offers.base || offers.turnkey ? (
-              <div className="flex flex-wrap gap-x-10 gap-y-4">
-                {[offers.base, offers.turnkey].filter(Boolean).map((o) => (
-                  <div key={o!.key}>
-                    <p className="font-['Inter',sans-serif] text-[12px] uppercase tracking-[0.14em] text-[#73766F]">{o!.title}</p>
-                    <p className="font-['Manrope','Inter',sans-serif] text-[30px] font-semibold text-[#202321] leading-tight">{o!.price}</p>
-                    <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{o!.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
-                  </div>
-                ))}
-                {!(offers.base && offers.turnkey) && <p className="self-end font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{ui.askOtherConfigs}</p>}
+            {offers.turnkey ? (
+              <div>
+                <p className="font-['Inter',sans-serif] text-[12px] uppercase tracking-[0.14em] text-[#73766F]">{offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl}</p>
+                <p className="font-['Manrope','Inter',sans-serif] text-[34px] font-semibold text-[#202321] leading-tight">{offers.turnkey.price}</p>
               </div>
             ) : (
               <div>
@@ -392,21 +394,17 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
               <div className="rounded-[20px] sm:rounded-[28px] bg-[#D8D4CA] aspect-[16/7] flex items-center justify-center text-[#73766F] font-['Inter',sans-serif] text-[15px]">{ui.photoSoon}</div>
             )}
           </div>
-          <figure className="mt-6 rounded-2xl bg-white border border-[#202321]/10 p-5 sm:p-8">
-            <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.floorPlanTitle}</h2>
-            {floorPlans.length > 0 ? (
-              <>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {floorPlans.map((f, i) => (
-                    <img key={f.id || i} src={f.url} alt={`${displayName} ${ui.floorPlanTitle.toLowerCase()}`} loading="lazy" decoding="async" className="w-full h-auto rounded-lg bg-[#F5F4EF]" />
-                  ))}
-                </div>
-                <figcaption className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.floorPlanIllustrative}</figcaption>
-              </>
-            ) : (
-              <div className="rounded-xl border border-dashed border-[#202321]/25 bg-[#F5F4EF] py-12 px-6 text-center font-['Inter',sans-serif] text-[15px] text-[#73766F]">{ui.floorPlanSoon}</div>
-            )}
-          </figure>
+          {floorPlans.length > 0 && (
+            <figure className="mt-6 rounded-2xl bg-white border border-[#202321]/10 p-5 sm:p-8">
+              <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.floorPlanTitle}</h2>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {floorPlans.map((f, i) => (
+                  <img key={f.id || i} src={f.url} alt={`${displayName} ${ui.floorPlanTitle.toLowerCase()}`} loading="lazy" decoding="async" className="w-full h-auto rounded-lg bg-[#F5F4EF]" />
+                ))}
+              </div>
+              <figcaption className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.floorPlanIllustrative}</figcaption>
+            </figure>
+          )}
         </div>
 
         {/* 7-9. Overview, ways to use, space planning */}
@@ -433,22 +431,18 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         <section aria-label={ui.configInclusions} className="bg-[#F5F4EF]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
             <h2 className="font-['Manrope','Inter',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#202321] mb-8">{ui.configInclusions}</h2>
-            {offers.base || offers.turnkey ? (
+            {offers.turnkey ? (
               <>
-                <div className={`grid gap-5 ${offers.base && offers.turnkey ? 'md:grid-cols-2' : 'max-w-xl'}`}>
-                  {[offers.base, offers.turnkey].filter(Boolean).map((o) => (
-                    <article key={o!.key} className="bg-white border border-[#202321]/10 rounded-2xl p-6 sm:p-8">
-                      <h3 className="font-['Manrope','Inter',sans-serif] text-[22px] font-semibold text-[#202321]">{o!.title}</h3>
-                      <p className="mt-1 font-['Manrope','Inter',sans-serif] text-[28px] font-semibold text-[#B9784E]">{o!.price} <span className="font-['Inter',sans-serif] text-[14px] font-normal text-[#73766F]">{o!.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</span></p>
-                      <ul className="mt-5 space-y-2">
-                        {o!.items.map((t) => (
-                          <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[15px] text-[#4a4d48]"><Check className="w-4 h-4 mt-1 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
-                </div>
-                {!(offers.base && offers.turnkey) && <p className="mt-4 font-['Inter',sans-serif] text-[15px] text-[#4a4d48]">{ui.askOtherConfigs}</p>}
+                <article className="max-w-xl bg-white border border-[#202321]/10 rounded-2xl p-6 sm:p-8">
+                  <h3 className="font-['Manrope','Inter',sans-serif] text-[22px] font-semibold text-[#202321]">{ui.turnkeyTitle}</h3>
+                  <p className="mt-1 font-['Manrope','Inter',sans-serif] text-[28px] font-semibold text-[#B9784E]">{offers.turnkey.price}</p>
+                  <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{offers.turnkey.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
+                  <ul className="mt-5 space-y-2">
+                    {offers.turnkey.items.map((t) => (
+                      <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[15px] text-[#4a4d48]"><Check className="w-4 h-4 mt-1 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
+                    ))}
+                  </ul>
+                </article>
                 {offers.scopeNote && <p className="mt-4 max-w-3xl font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{offers.scopeNote}</p>}
               </>
             ) : (
