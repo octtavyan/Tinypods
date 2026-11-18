@@ -14,6 +14,7 @@ import { AboutEditor } from "./editors/AboutEditor";
 import { ContactEditor } from "./editors/ContactEditor";
 import { forceClearCMSCache } from "../utils/cms-data";
 import { useModels, type ModelEntry } from "../contexts/ModelsContext";
+import { buildDefaultModelSection } from "../utils/model-defaults";
 
 interface Section {
   id: string;
@@ -49,7 +50,8 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
 
   useEffect(() => {
     loadSections();
-  }, [pageId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageId, modelEntry?.id]);
 
   // Seed the landing-card draft when the model for this page becomes available.
   useEffect(() => {
@@ -138,6 +140,14 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
           content_en: s.content_en,
           content_ro: s.content_ro,
         }));
+      }
+
+      // Model pages must always expose the full "Model Details" section. If it's
+      // missing (e.g. a freshly created model), inject a complete default so the
+      // whole editor renders; Save then persists it to the database.
+      if (modelEntry && !loadedSections.some((s) => s.sectionName === "Model Details")) {
+        const { record } = buildDefaultModelSection(modelEntry);
+        loadedSections.push(record as Section);
       }
 
       if (loadedSections.length === 0) {
@@ -802,7 +812,7 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
     return (
       <div className="space-y-6">
         {/* Price Fields Section - Highlighted */}
-        {(contentEN.baseStructurePriceVat || contentEN.turnkeyPriceVat) && (
+        {(contentEN.baseStructurePriceVat !== undefined || contentEN.turnkeyPriceVat !== undefined) && (
           <div className="bg-[#1e3a5f]/20 border border-[#2563eb]/40 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-1 h-6 bg-[#4f46e5] rounded-full"></div>

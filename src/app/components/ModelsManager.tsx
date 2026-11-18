@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useModels, type ModelEntry } from "../contexts/ModelsContext";
 import { kvSet } from "../utils/supabase-direct";
+import { buildDefaultModelSection } from "../utils/model-defaults";
 import { toast } from "sonner@2.0.3";
 import {
   Boxes,
@@ -88,6 +89,10 @@ export function ModelsManager({ onEditPage, onModelsChanged }: ModelsManagerProp
     setBusy(true);
     try {
       await ensureModelPage(id, slug, nameEn);
+      // Seed a complete "Model Details" section so the page editor shows every
+      // section the built-in models have (prices, specs, gallery, timeline…).
+      const { sectionKey, record } = buildDefaultModelSection(newModel);
+      await kvSet(sectionKey, record);
       const ok = await saveModels([...models, newModel]);
       if (ok) {
         toast.success(`Model "${nameEn}" created. Opening its page to add photos, details & prices…`, { duration: 5000 });
