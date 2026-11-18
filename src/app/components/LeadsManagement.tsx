@@ -956,9 +956,12 @@ function InfoPopover({
   const [open, setOpen] = useState(false);
   const hasContent = !!(content && content.trim());
   const Icon = icon === 'message' ? MessageSquare : StickyNote;
-  const tone = icon === 'message'
-    ? (hasContent ? 'bg-blue-600/20 text-blue-300 hover:bg-blue-600/30' : 'bg-gray-800 text-gray-600 hover:bg-gray-700')
-    : (hasContent ? 'bg-yellow-600/20 text-yellow-400 hover:bg-yellow-600/30' : 'bg-gray-800 text-gray-600 hover:bg-gray-700');
+  const inactive = 'bg-transparent text-gray-700 hover:text-gray-500 opacity-60';
+  const tone = !hasContent
+    ? inactive
+    : icon === 'message'
+      ? 'bg-blue-600/20 text-blue-300 hover:bg-blue-600/30'
+      : 'bg-yellow-600/20 text-yellow-400 hover:bg-yellow-600/30';
 
   return (
     <span
