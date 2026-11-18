@@ -96,7 +96,7 @@ async function tryEdgeFunction(endpoint: string, timeout?: number): Promise<Resp
 }
 
 // Cache version for force clearing old data
-const CMS_CACHE_VERSION = "14.0.0"; // Bumped - fix: getSection now checks content version, debounced version checks
+const CMS_CACHE_VERSION = "15.0.0"; // Bumped - fix: hero cache inconsistency, OptimizedImage URL fix
 
 // Content version from server
 let serverContentVersion: string | null = null;
@@ -117,6 +117,11 @@ try {
   if (savedCacheVersion !== CMS_CACHE_VERSION) {
     localStorage.removeItem('cms-cache');
     localStorage.removeItem('cms-content-version');
+    // Also clear hero cache and edge function status on version bump
+    localStorage.removeItem('tinypods_hero_images');
+    localStorage.removeItem('tinypods_hero_fallback_url');
+    localStorage.removeItem('tinypods_hero_gallery_hash');
+    localStorage.removeItem('cms-edge-function-status');
     localStorage.setItem('cms-cache-version', CMS_CACHE_VERSION);
   } else {
     const savedCache = localStorage.getItem('cms-cache');
@@ -161,8 +166,10 @@ function clearCache(): void {
   cache.clear();
   localStorage.removeItem('cms-cache');
   localStorage.removeItem('cms-content-version');
-  // Also clear hero image cache so fresh CMS images are fetched
+  // Clear ALL hero image cache keys so syncHeroCache will re-populate them
   localStorage.removeItem('tinypods_hero_images');
+  localStorage.removeItem('tinypods_hero_fallback_url');
+  localStorage.removeItem('tinypods_hero_gallery_hash');
   serverContentVersion = null;
   saveCache();
 }

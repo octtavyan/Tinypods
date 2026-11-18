@@ -38,18 +38,9 @@ export function OptimizedImage({
   const optimizeImageUrl = (url: string): string => {
     if (!url) return '';
     
-    // Supabase Storage optimization
-    if (url.includes('supabase.co/storage')) {
-      const urlObj = new URL(url);
-      // Add resize parameters for better performance
-      urlObj.searchParams.set('width', '1920'); // Max width
-      urlObj.searchParams.set('quality', '90'); // Higher quality (90%)
-      urlObj.searchParams.set('format', 'webp'); // Modern format
-      // Add cache control hint (browser will cache aggressively)
-      urlObj.searchParams.set('t', '1'); // Cache buster version
-      return urlObj.toString();
-    }
-    
+    // Return Supabase Storage URLs as-is — image transformation params
+    // only work on the /render/image/ endpoint (Pro plan), not /object/public/
+    // Adding them to /object/public/ URLs can cause unexpected behavior
     return url;
   };
 
