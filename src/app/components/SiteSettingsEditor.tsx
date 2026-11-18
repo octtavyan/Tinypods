@@ -443,35 +443,49 @@ export default function SiteSettingsEditor({
                     {promos.map((p) => {
                       const isOpen = expandedPromos.has(p.id);
                       return (
-                        <div key={p.id} className="bg-[#1a1f2e] border border-[#2a3142] rounded-lg overflow-hidden">
-                          <div className="flex items-center gap-3 px-4 py-3">
+                        <div key={p.id} className={`bg-[#1a1f2e] border rounded-lg overflow-hidden transition-colors ${isOpen ? "border-[#4f46e5]/40" : "border-[#2a3142] hover:border-[#3a4258]"}`}>
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => togglePromoExpanded(p.id)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                togglePromoExpanded(p.id);
+                              }
+                            }}
+                            className="flex items-center gap-3 px-4 py-3 cursor-pointer select-none"
+                          >
                             <button
                               type="button"
-                              onClick={() => updatePromo(p.id, { enabled: !p.enabled })}
+                              onClick={(e) => { e.stopPropagation(); updatePromo(p.id, { enabled: !p.enabled }); }}
                               className={`relative w-10 h-5 rounded-full transition-colors flex-shrink-0 ${p.enabled ? "bg-[#2f8f6f]" : "bg-[#2a3142]"}`}
                               aria-pressed={p.enabled}
-                              title={p.enabled ? "Enabled" : "Disabled"}
+                              title={p.enabled ? "Enabled — visible on site" : "Disabled"}
                             >
                               <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-transform ${p.enabled ? "translate-x-[22px]" : "translate-x-0.5"}`} />
                             </button>
-                            <input
-                              type="text"
-                              value={p.name}
-                              onChange={(e) => updatePromo(p.id, { name: e.target.value })}
-                              placeholder="Promo name (internal label)"
-                              className="flex-1 bg-transparent border-none text-white text-sm focus:outline-none placeholder:text-white/30"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => togglePromoExpanded(p.id)}
-                              className="p-1.5 text-white/60 hover:text-white"
-                              title={isOpen ? "Collapse" : "Expand"}
-                            >
+
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2">
+                                <p className="text-white text-sm truncate">{p.name || "(unnamed promo)"}</p>
+                                {p.enabled && (
+                                  <span className="text-[10px] uppercase tracking-wider text-[#2f8f6f] bg-[#2f8f6f]/15 px-1.5 py-0.5 rounded">Live</span>
+                                )}
+                              </div>
+                              {!isOpen && (p.headlineEn || p.subEn) && (
+                                <p className="text-white/40 text-xs truncate mt-0.5">
+                                  {[p.headlineEn, p.subEn].filter(Boolean).join(" — ")}
+                                </p>
+                              )}
+                            </div>
+
+                            <span className="p-1.5 text-white/60" title={isOpen ? "Collapse" : "Expand"}>
                               {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                            </button>
+                            </span>
                             <button
                               type="button"
-                              onClick={() => removePromo(p.id)}
+                              onClick={(e) => { e.stopPropagation(); removePromo(p.id); }}
                               className="p-1.5 text-red-400 hover:text-red-300"
                               title="Delete"
                             >
@@ -480,7 +494,18 @@ export default function SiteSettingsEditor({
                           </div>
 
                           {isOpen && (
-                            <div className="px-4 pb-4 border-t border-[#2a3142] pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="px-4 pb-4 border-t border-[#2a3142] pt-4 space-y-4">
+                              <div className="space-y-1">
+                                <label className="text-[10px] text-white/50 uppercase tracking-wider">Internal Name</label>
+                                <input
+                                  type="text"
+                                  value={p.name}
+                                  onChange={(e) => updatePromo(p.id, { name: e.target.value })}
+                                  placeholder="e.g. Summer Sale 2025"
+                                  className="w-full bg-[#0f1421] border border-[#2a3142] rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#4a5568]"
+                                />
+                              </div>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               {(["En", "Ro"] as const).map((suffix) => (
                                 <div key={suffix} className="space-y-3">
                                   <h4 className="text-white/80 text-xs uppercase tracking-wider">
@@ -527,6 +552,7 @@ export default function SiteSettingsEditor({
                                   ))}
                                 </div>
                               ))}
+                              </div>
                             </div>
                           )}
                         </div>
