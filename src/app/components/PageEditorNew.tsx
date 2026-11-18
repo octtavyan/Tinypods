@@ -15,6 +15,15 @@ import { ContactEditor } from "./editors/ContactEditor";
 import { forceClearCMSCache } from "../utils/cms-data";
 import { useModels, type ModelEntry } from "../contexts/ModelsContext";
 import { buildDefaultModelSection } from "../utils/model-defaults";
+import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
+import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
+
+// Built-in models fall back to these bundled images on the landing page when no
+// custom card image is set. Show them in the editor so the thumbnail isn't blank.
+const BUILTIN_CARD_IMAGES: Record<string, string> = {
+  "black-star-detail": defaultModel1Image,
+  "bunky-detail": defaultModel2Image,
+};
 
 interface Section {
   id: string;
@@ -57,9 +66,12 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
   useEffect(() => {
     if (modelEntry) {
       setCardDraft({ ...modelEntry });
+      // Show the effective landing thumbnail: custom image if set, otherwise the
+      // built-in bundled fallback (so the field isn't blank for Black Star/Bunky).
+      const effective = modelEntry.cardImageUrl || BUILTIN_CARD_IMAGES[modelEntry.id] || "";
       setCardImageMedia(
-        modelEntry.cardImageUrl
-          ? [{ id: "card-image", url: modelEntry.cardImageUrl, filename: "card-image", type: "image" }]
+        effective
+          ? [{ id: "card-image", url: effective, filename: "card-image", type: "image" }]
           : []
       );
     } else {
@@ -359,9 +371,13 @@ export function PageEditorNew({ pageId, onBack, onViewWebsite }: PageEditorProps
       // Persist landing-card settings (model pages only) to the registry.
       if (cardDraft) {
         try {
+          const shownUrl = cardImageMedia[0]?.url || "";
+          // If the shown image is just the built-in fallback, keep cardImageUrl
+          // empty so the fallback behavior is preserved.
+          const isBuiltinFallback = shownUrl === BUILTIN_CARD_IMAGES[cardDraft.id];
           const updated: ModelEntry = {
             ...cardDraft,
-            cardImageUrl: cardImageMedia[0]?.url || "",
+            cardImageUrl: isBuiltinFallback ? "" : shownUrl,
           };
           const ok = await saveModels(models.map((m) => (m.id === updated.id ? updated : m)));
           if (ok) savedCount++;
