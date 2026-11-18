@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { useLanguage } from "./LanguageContext";
-import { useModels, type ModelEntry } from "./ModelsContext";
+import { useModels, getModelName, type ModelEntry } from "./ModelsContext";
 import { useSiteSettings, type PromoItem } from "./SiteSettingsContext";
 import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
 import defaultModel2Image from "figma:asset/e651c5f111798cef874b94da5b87946d161d70a6.png";
@@ -89,9 +89,9 @@ export function useModelCatalog(): CatalogModel[] {
         return {
           id: m.id,
           slug: m.slug,
-          name: (language === "ro" ? m.nameRo : m.nameEn) || m.nameEn || m.nameRo || m.slug,
-          nameEn: m.nameEn || m.nameRo || m.slug,
-          nameRo: m.nameRo || m.nameEn || m.slug,
+          name: getModelName(m, language),
+          nameEn: getModelName(m, "en"),
+          nameRo: getModelName(m, "ro"),
           size: m.size,
           image,
           basePrice: "", // prices are published only on the model page (single Turnkey configuration)

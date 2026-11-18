@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { X, Check, Home, Building2, Search, AlertCircle, ChevronDown, ChevronRight } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { AddonPicker } from "./editorial/AddonPicker";
+import { summarizeAddons } from "../content/addons";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
@@ -45,6 +47,7 @@ export function ContactModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedModel, setSelectedModel] = useState<string>(preselectedId);
   const [selectedConfig, setSelectedConfig] = useState<string>("turnkey");
+  const [addons, setAddons] = useState<string[]>([]);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [countrySearchQuery, setCountrySearchQuery] = useState<string>("");
   const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState<boolean>(false);
@@ -169,7 +172,8 @@ export function ContactModal({
 
     try {
       // Only one public configuration exists (Turnkey). No price is repeated in the enquiry.
-      const modelInfo = selectedModel ? (language === 'en' ? 'Turnkey' : 'La cheie') : '';
+      const extras = summarizeAddons(addons, 'en');
+      const modelInfo = selectedModel ? `Turnkey${extras ? ` + extras: ${extras}` : ''}` : '';
 
       // Combine country code and phone number
       const fullPhoneNumber = selectedCountry 
@@ -197,6 +201,7 @@ export function ContactModal({
       );
       
       // Reset form
+      setAddons([]);
       setFormData({
         name: "",
         email: "",
@@ -289,6 +294,10 @@ export function ContactModal({
                 })}
               </div>
             </div>
+
+            {selectedModel && (
+              <AddonPicker value={addons} onChange={setAddons} className="mt-2" />
+            )}
 
             {/* Divider */}
             <div className="border-t border-gray-200 my-6" />

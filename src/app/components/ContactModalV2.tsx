@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { X, Check, ChevronRight, ChevronLeft, ArrowRight, Send } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { AddonPicker } from "./editorial/AddonPicker";
+import { summarizeAddons } from "../content/addons";
 import { toast } from "sonner@2.0.3";
 import { sendConfigureRequest } from "../utils/send-email";
 import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
@@ -41,6 +43,7 @@ export function ContactModalV2({
 
   const [selectedModel, setSelectedModel] = useState(preselectedId);
   const [selectedConfig, setSelectedConfig] = useState("turnkey");
+  const [addons, setAddons] = useState<string[]>([]);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({ name: false, email: false, phone: false });
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
@@ -106,7 +109,8 @@ export function ContactModalV2({
 
     setIsSubmitting(true);
     try {
-      const configName = t(language, "Turnkey", "La cheie");
+      const extrasText = summarizeAddons(addons, "en");
+      const configName = `Turnkey${extrasText ? ` + extras: ${extrasText}` : ""}`;
 
       const fullPhone = country ? `${country.dialCode} ${formData.phone}` : formData.phone;
 
@@ -127,6 +131,7 @@ export function ContactModalV2({
       setFormData({ name: "", email: "", phone: "", message: "" });
       setSelectedModel(preselectedId);
       setSelectedConfig("turnkey");
+      setAddons([]);
       setStep(1);
       onClose();
     } catch {
@@ -253,6 +258,7 @@ export function ContactModalV2({
                   {t(language, "The exact scope, price and inclusions are confirmed in your itemised quotation.", "Sfera exactă, prețul și elementele incluse sunt confirmate în oferta detaliată.")}
                 </p>
               </div>
+              <AddonPicker value={addons} onChange={setAddons} />
             </div>
             );
           })()}

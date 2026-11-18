@@ -13,6 +13,8 @@ import { ContactFormSwitch } from "./ContactFormSwitch";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import { useModels, getModelName } from "../contexts/ModelsContext";
 import { useRo } from "../utils/autoTranslate";
+import { AddonPicker } from "./editorial/AddonPicker";
+import { summarizeAddons } from "../content/addons";
 import { track } from "../utils/analytics";
 
 interface ContactContent {
@@ -54,6 +56,7 @@ export function ContactPage() {
   });
   const { enabledModels } = useModels();
   const [preferredModel, setPreferredModel] = useState("");
+  const [addons, setAddons] = useState<string[]>([]);
   const [location, setLocation] = useState("");
   const [consent, setConsent] = useState(false);
   const [sent, setSent] = useState(false);
@@ -176,7 +179,7 @@ export function ContactPage() {
         name: formData.name,
         email: formData.email,
         phone: fullPhoneNumber,
-        message: [preferredModel && `Preferred model: ${preferredModel}`, location && `Delivery location: ${location}`, formData.message].filter(Boolean).join("\n\n"),
+        message: [preferredModel && `Preferred model: ${preferredModel}`, addons.length > 0 && `Optional extras (in addition to Turnkey): ${summarizeAddons(addons, "en")}`, location && `Delivery location: ${location}`, formData.message].filter(Boolean).join("\n\n"),
       });
 
       if (!result.success) {
@@ -185,7 +188,7 @@ export function ContactPage() {
 
       track("contact_form_success", { model: preferredModel || "none" });
       setFormData({ name: "", email: "", phone: "", message: "" });
-      setPreferredModel(""); setLocation(""); setConsent(false); setSent(true);
+      setPreferredModel(""); setAddons([]); setLocation(""); setConsent(false); setSent(true);
     } catch (error) {
       // Error sending contact form - notify user
       setSent(false);
@@ -459,6 +462,8 @@ export function ContactPage() {
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif]" />
                   </div>
                 </div>
+
+                <AddonPicker value={addons} onChange={setAddons} tone="dark" />
 
                 {/* Message */}
                 <div>
