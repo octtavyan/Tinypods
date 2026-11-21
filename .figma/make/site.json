@@ -1,5 +1,7 @@
 {
+  "title": "Tinypods",
   "description": "Tiny pods builder that build superb insulated tiny modern homes fully furnished and delivered to your amazing places",
+  "language": "e",
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
