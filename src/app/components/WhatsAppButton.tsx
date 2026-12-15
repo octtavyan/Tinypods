@@ -1,3 +1,4 @@
+import { track } from "../utils/analytics";
 import { MessageCircle } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -5,10 +6,11 @@ export function WhatsAppButton() {
   const { language } = useLanguage();
   
   const handleClick = () => {
+    track("whatsapp_click");
     const phoneNumber = "40752109002"; // Remove + and spaces for URL
     const message = language === 'en' 
-      ? "Hello, I am interested in one of your tinyhomes!"
-      : "Bună ziua, sunt interessat de una dintre casele dumneavoastră modulare!";
+      ? "Hello, I am interested in one of your tiny homes!"
+      : "Bună ziua, sunt interesat de una dintre casele dumneavoastră modulare!";
     
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;

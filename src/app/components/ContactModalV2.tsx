@@ -115,6 +115,7 @@ export function ContactModalV2({
       const fullPhone = country ? `${country.dialCode} ${formData.phone}` : formData.phone;
 
       const result = await sendConfigureRequest({
+        addons, language,
         name: formData.name,
         email: formData.email,
         phone: fullPhone,

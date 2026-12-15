@@ -36,18 +36,8 @@ import { applySeo, breadcrumbLd } from "./utils/seo";
 import { FAQ_MASTER } from "./content/copy";
 import { NotFoundPage } from "./components/editorial/NotFoundPage";
 
-let lastTrackedPath = "";
-/** One PageView per distinct public path (route changes and language switches do not duplicate it; admin/test routes are never tracked). */
-function trackPageView(path: string) {
-  if (path === lastTrackedPath || path.startsWith("/admin") || path.startsWith("/test-connection")) return;
-  lastTrackedPath = path;
-  try {
-    const w = window as any;
-    if (typeof w.fbq === "function") w.fbq("track", "PageView");
-  } catch {
-    // Silently ignore Meta Pixel errors
-  }
-}
+import { MarketingChoice } from "./components/MarketingChoice";
+import { replacePath } from "./utils/adJourney";
 
 type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks" | "notFound";
 
@@ -114,104 +104,12 @@ export default function App() {
     applySeo({ ...p, jsonLd: ld });
   }, [view]);
 
-  // Suppress Meta Pixel console warnings
-  useEffect(() => {
-    const originalConsoleWarn = console.warn;
-    const originalConsoleError = console.error;
-    
-    console.warn = (...args) => {
-      const message = args[0]?.toString() || '';
-      // Ignore Meta Pixel traffic permission warnings
-      if (message.includes('Meta pixel') || message.includes('facebook') || message.includes('fbevents')) {
-        return;
-      }
-      originalConsoleWarn.apply(console, args);
-    };
-    
-    console.error = (...args) => {
-      const message = args[0]?.toString() || '';
-      // Ignore Meta Pixel traffic permission errors
-      if (message.includes('Meta pixel') || message.includes('facebook') || message.includes('fbevents')) {
-        return;
-      }
-      originalConsoleError.apply(console, args);
-    };
-    
-    return () => {
-      console.warn = originalConsoleWarn;
-      console.error = originalConsoleError;
-    };
-  }, []);
-
-  // Initialize Meta Pixel
-  useEffect(() => {
-    // Check if fbq is already loaded
-    if (typeof window.fbq !== 'undefined') {
-      return;
-    }
-
-    // Load Meta Pixel script
-    (function(f: any, b: Document, e: string, v: string, n?: any, t?: HTMLScriptElement, s?: Element) {
-      if (f.fbq) return;
-      n = f.fbq = function() {
-        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-      };
-      if (!f._fbq) f._fbq = n;
-      n.push = n;
-      n.loaded = true;
-      n.version = '2.0';
-      n.queue = [];
-      t = b.createElement(e) as HTMLScriptElement;
-      t.async = true;
-      t.src = v;
-      s = b.getElementsByTagName(e)[0];
-      s?.parentNode?.insertBefore(t, s);
-    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-
-    // Initialize pixel and track page view with error handling
-    try {
-      window.fbq('init', '1080502560385030');
-      // PageView is sent once per route by trackPageView() below (no duplicates).
-    } catch (error) {
-      // Meta Pixel initialization failed - silent fail
-    }
-
-    // Add noscript fallback image
-    const noscript = document.createElement('noscript');
-    const img = document.createElement('img');
-    img.height = 1;
-    img.width = 1;
-    img.style.display = 'none';
-    img.src = 'https://www.facebook.com/tr?id=1080502560385030&ev=PageView&noscript=1';
-    noscript.appendChild(img);
-    document.body.appendChild(noscript);
-  }, []);
-
-  // Initialize Hotjar
-  useEffect(() => {
-    // Check if Hotjar is already loaded
-    if (typeof window.hj !== 'undefined') {
-      return;
-    }
-
-    // Load Hotjar tracking code
-    (function(h: any, o: Document, t: string, j: string, a?: HTMLElement, r?: HTMLScriptElement) {
-      h.hj = h.hj || function() { (h.hj.q = h.hj.q || []).push(arguments); };
-      h._hjSettings = { hjid: 6627620, hjsv: 6 };
-      a = o.getElementsByTagName('head')[0];
-      r = o.createElement('script') as HTMLScriptElement;
-      r.async = true;
-      r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
-      a.appendChild(r);
-    })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
-  }, []);
-
   // Handle URL routing
   useEffect(() => {
     const handleRoute = () => {
       const path = window.location.pathname;
       
-      trackPageView(path);
+
       
       // Check for unsubscribe page
       if (path === "/unsubscribe") {
@@ -230,7 +128,10 @@ export default function App() {
         changeView("modelDetail");
         // Extract modelId from /model/something ("bunkie" is an alias of the canonical "bunky" route)
         let rawSlug = path.split("/model/")[1].replace(/\/$/, "");
-        if (rawSlug === "bunkie") { rawSlug = "bunky"; window.history.replaceState({}, "", "/model/bunky"); }
+        if (rawSlug === "bunkie" || rawSlug === "blackstar") {
+          rawSlug = rawSlug === "bunkie" ? "bunky" : "black-star";
+          replacePath("/model/" + rawSlug);
+        }
         setModelIdFromUrl(rawSlug);
         return;
       }
@@ -242,8 +143,8 @@ export default function App() {
         nova: "nova", "nova-detail": "nova",
       };
       const seg = path.replace(/^\//, "").replace(/\/$/, "");
-      if (legacy[seg]) {
-        window.history.replaceState({}, "", `/model/${legacy[seg]}`);
+      if (Object.prototype.hasOwnProperty.call(legacy,seg)) {
+        replacePath(`/model/${legacy[seg]}`);
         changeView("modelDetail");
         setModelIdFromUrl(legacy[seg]);
         return;
@@ -394,11 +295,12 @@ export default function App() {
         <SiteSettingsProvider>
         <QuoteProvider>
           <Toaster />
+          <MarketingChoice active={["public","modelDetail","models","construction","howItWorks","contact","faq","about","terms","privacy"].includes(view)} />
           
           {/* WhatsApp Button - Show on public pages only */}
           {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
-          {view === "public" && <LandingPage onAdminClick={() => changeView("login")} />}
+          {view === "public" && <LandingPage onAdminClick={() => { if ((window as any)._hjSettings) location.assign("/admin"); else changeView("login"); }} />}
           {view === "notFound" && <NotFoundPage />}
           {view === "models" && <ModelsPage />}
           {view === "construction" && <ConstructionPage />}
@@ -449,7 +351,7 @@ export default function App() {
             />
           )}
           {view === "modelDetail" && modelIdFromUrl && (
-            <ModelDetailPage modelId={modelIdFromUrl} />
+            <ModelDetailPage key={modelIdFromUrl} modelId={modelIdFromUrl} />
           )}
           {view === "leads" && isAuthenticated && (
             <LeadsManagement 

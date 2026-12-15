@@ -176,6 +176,8 @@ export function ContactPage() {
         : formData.phone;
 
       const result = await sendContactMessage({
+        addons, language,
+        modelName: preferredModel || undefined, location: location || undefined,
         name: formData.name,
         email: formData.email,
         phone: fullPhoneNumber,

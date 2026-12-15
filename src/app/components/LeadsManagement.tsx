@@ -55,6 +55,8 @@ function normalizeLead(lead: Lead): Lead {
 }
 
 interface Lead {
+  language?: string;
+  attribution?: {last?: Record<string,unknown>,first?: Record<string,unknown>};
   id: string;
   name: string;
   email: string;
@@ -834,6 +836,13 @@ export function LeadsManagement({ onBack, onViewWebsite, onLogout }: LeadsManage
                           <td colSpan={10} className="px-6 py-4">
                             <div className="pl-10 space-y-4">
                               <div>
+                                {lead.language && <p>Language: {String(lead.language)}</p>}
+                                {(["first","last"] as const).map(key => {
+                                  const touch = lead.attribution?.[key];
+                                  return touch && <p key={key} className="break-words text-sm text-gray-300">
+                                    {key==="first"?"First":"Last"} campaign: {["utm_source","utm_medium","utm_campaign","utm_content"].map(k=>String(touch[k]||"—")).join(" / ")}
+                                  </p>;
+                                })}
                                 <div className="mb-2 text-sm font-medium text-gray-400">Message:</div>
                                 <div className="text-white text-sm bg-[#1a1a1a] border border-gray-700 rounded-lg p-4 whitespace-pre-wrap">
                                   {lead.additionalInfo || 'No message provided'}

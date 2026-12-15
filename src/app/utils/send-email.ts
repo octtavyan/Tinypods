@@ -1,3 +1,5 @@
+import {attribution,canonicalModel} from "./adJourney";
+import {confirmedLead} from "./analytics";
 /**
  * Email sending utility with reliable fallback
  * 
@@ -135,6 +137,8 @@ export async function runEmailDiagnostics(): Promise<{
 }
 
 interface ContactSubmission {
+  language?: string;
+  addons?: string[];
   name: string;
   email: string;
   phone?: string;
@@ -146,6 +150,7 @@ interface ContactSubmission {
 }
 
 interface SendEmailResult {
+  leadId?: string;
   success: boolean;
   emailSent: boolean;
   dataSaved: boolean;
@@ -158,7 +163,7 @@ interface SendEmailResult {
  */
 function generateLeadId(): string {
   const timestamp = Date.now();
-  const random = Math.random().toString(36).substring(2, 8);
+  const random = Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
   return `lead:${timestamp}-${random}`;
 }
 
@@ -176,6 +181,10 @@ function buildLead(
     email: data.email,
     phone: data.phone || "",
     location: data.location || "",
+    modelKey: canonicalModel(data.modelName),
+    language: data.language,
+    addons: data.addons || [],
+    attribution: attribution(),
     additionalInfo: data.message || "",
     modelName: data.modelName || (source === "contact" ? "General Inquiry" : "Not specified"),
     configuration: data.configuration || "N/A",
@@ -205,10 +214,10 @@ async function saveLead(
       
       const { error } = await supabase
         .from(TABLE)
-        .upsert({ key: id, value: lead }, { onConflict: "key" });
+        .upsert({ key: id, value: lead }, { onConflict: "key", ignoreDuplicates: true });
 
       if (error) {
-        diagLog("error", `DB save failed (attempt ${attempt}/${MAX_RETRIES}):`, error.message);
+        diagLog("error", `DB save failed (attempt ${attempt}/${MAX_RETRIES}):`, "Database request failed");
         
         // If this is not the last attempt, wait before retrying
         if (attempt < MAX_RETRIES) {
@@ -244,7 +253,12 @@ async function markEmailSent(id: string, lead: Record<string, any>): Promise<voi
   try {
     await supabase
       .from(TABLE)
-      .upsert({ key: id, value: { ...lead, emailSent: true } }, { onConflict: "key" });
+      .update({value:{...lead,emailSent:true}})
+      .eq("key",id)
+      .eq("value->>status","new")
+      .is("value->>notes",null)
+      .is("value->>notesUpdatedAt",null)
+      .is("value->>optedOut",null);
   } catch {
     // Non-critical, just log
     console.warn("[send-email] Could not mark email as sent for", id);
@@ -354,8 +368,7 @@ async function sendViaEdgeFunction(
     clearTimeout(timeout);
 
     if (!response.ok) {
-      const text = await response.text().catch(() => "");
-      diagLog("error", `Edge Function returned ${response.status}`, text);
+      diagLog("error", `Edge Function returned ${response.status}`, "Email request rejected");
       
       // Mark down on 404 (not deployed) or 500+ (server error)
       if (response.status === 404 || response.status >= 500) {
@@ -408,7 +421,7 @@ async function notifyWhatsApp(data: ContactSubmission, source: "configure" | "co
       diagLog("info", "WhatsApp lead notification sent");
       return true;
     }
-    diagLog("warn", "WhatsApp notification not sent", body);
+    diagLog("warn", "WhatsApp notification not sent");
     return false;
   } catch (err: any) {
     diagLog("warn", "WhatsApp notification failed", err?.message || String(err));
@@ -421,69 +434,44 @@ async function notifyWhatsApp(data: ContactSubmission, source: "configure" | "co
  *
  * Saves lead to DB first (reliable), then attempts Edge Function email delivery.
  */
-export async function sendConfigureRequest(
-  data: ContactSubmission
-): Promise<SendEmailResult> {
-  const { id, lead } = buildLead("configure", data);
+const pending = new Map<string,Promise<SendEmailResult>>();
+const retries = new Map<string,{id:string,expires:number}>();
 
-  // Step 1: Save lead to database (reliable — shows in LeadsManagement)
-  const dataSaved = await saveLead(id, lead);
-
-  // Step 2: Reset Edge Function status so we always try sending email
-  // (the function is now confirmed deployed)
-  resetEdgeFunctionStatus();
-
-  // Step 3: Attempt email via Edge Function → Resend + WhatsApp (both best-effort)
-  const [emailSent] = await Promise.all([
-    sendViaEdgeFunction(data, "configure"),
-    notifyWhatsApp(data, "configure"),
-  ]);
-
-  // Step 4: Update lead if email was sent
-  if (emailSent && dataSaved) {
-    await markEmailSent(id, lead);
-  }
-
-  return {
-    success: dataSaved,
-    emailSent,
-    dataSaved,
-    error: !dataSaved ? "Failed to save submission" : undefined,
+async function submit(source:"contact"|"configure",data:ContactSubmission):Promise<SendEmailResult> {
+  const serialized = JSON.stringify([source,data]);
+  const running=pending.get(serialized);
+  if (running) return running;
+  const attempt = async () => {
+    const key = crypto.subtle
+      ? Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(serialized)))).join("-")
+      : serialized;
+    const {lead}=buildLead(source,data);
+    const retry=retries.get(key);
+    const id:string=retry && retry.expires>Date.now()?retry.id:lead.id;
+    lead.id=id;
+    if (!await saveLead(id,lead)) {
+      const expires=Date.now()+300000;
+      retries.set(key,{id,expires});
+      setTimeout(()=>{if(retries.get(key)?.expires===expires) retries.delete(key);},300000);
+      return {success:false,dataSaved:false,emailSent:false,error:"Failed to save submission"};
+    }
+    retries.delete(key);
+    try { confirmedLead(id,lead.modelKey); } catch { /* never change save outcome */ }
+    let emailSent=false;
+    try {
+      resetEdgeFunctionStatus();
+      const [email] = await Promise.allSettled([
+        sendViaEdgeFunction(data,source),notifyWhatsApp(data,source)
+      ]);
+      emailSent=email.status==="fulfilled" && email.value;
+      if(emailSent) await markEmailSent(id,lead);
+    } catch { /* notification failures are independent of persistence */ }
+    return {success:true,dataSaved:true,emailSent,leadId:id};
   };
+  const task=attempt().finally(()=>pending.delete(serialized));
+  pending.set(serialized,task);
+  return task;
 }
 
-/**
- * Send a general contact form email (from ContactPage)
- * 
- * Saves lead to DB first (reliable), then attempts Edge Function email delivery.
- */
-export async function sendContactMessage(
-  data: ContactSubmission
-): Promise<SendEmailResult> {
-  const { id, lead } = buildLead("contact", data);
-
-  // Step 1: Save lead to database (reliable — shows in LeadsManagement)
-  const dataSaved = await saveLead(id, lead);
-
-  // Step 2: Reset Edge Function status so we always try sending email
-  // (the function is now confirmed deployed)
-  resetEdgeFunctionStatus();
-
-  // Step 3: Attempt email via Edge Function → Resend + WhatsApp (both best-effort)
-  const [emailSent] = await Promise.all([
-    sendViaEdgeFunction(data, "contact"),
-    notifyWhatsApp(data, "contact"),
-  ]);
-
-  // Step 4: Update lead if email was sent
-  if (emailSent && dataSaved) {
-    await markEmailSent(id, lead);
-  }
-
-  return {
-    success: dataSaved,
-    emailSent,
-    dataSaved,
-    error: !dataSaved ? "Failed to save submission" : undefined,
-  };
-}
+export function sendConfigureRequest(data:ContactSubmission) { return submit("configure",data); }
+export function sendContactMessage(data:ContactSubmission) { return submit("contact",data); }

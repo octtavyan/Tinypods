@@ -86,7 +86,7 @@ function safeTimeline(c: ModelDetailContent, lang: string): ModelDetailContent {
   };
 }
 
-let lastViewedModel = ""; // de-duplicates model_view across re-renders / StrictMode double effects
+import {modelView} from "../utils/analytics";
 
 export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const { language } = useLanguage();
@@ -146,6 +146,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const specsText = techApproved ? scrubClaims(content.specs) : safeDefaults.specs;
   const detailsText = techApproved ? scrubClaims(content.details) : safeDefaults.details;
   const offers = resolveOffers(content);
+  const [pending,setPending] = useState(true);
   const addonLang: "en" | "ro" = language === "ro" ? "ro" : "en";
   const addonCopy = ADDON_COPY[addonLang];
   const modelProfile0 = profileFor(slugForModel, registryModel?.descriptionEn || "");
@@ -154,7 +155,12 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const modelProfile = { ...modelProfile0, ...T.profile, capacity: T.profile.capacity || undefined };
   const shortDescription = modelProfile.tagline;
   const floorPlans: MediaItem[] = Array.isArray((content as any).floorPlanImages) ? (content as any).floorPlanImages : [];
-  useEffect(() => { if (lastViewedModel !== slugForModel) { lastViewedModel = slugForModel; track("model_view", { model: slugForModel }); } }, [slugForModel]);
+  useEffect(() => {
+    const send = () => { if (cmsLoaded && registryModel) modelView(slugForModel); };
+    send();
+    window.addEventListener("tinypods:ready",send);
+    return () => window.removeEventListener("tinypods:ready",send);
+  }, [cmsLoaded,slugForModel,registryModel]);
   const seoProfile = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const seoName = registryModel ? getModelName(registryModel, 'en') : content.name;
   const seoVars = { name: seoName, area: formatArea(registryModel?.size), dims: registryModel?.dimensions };
@@ -225,9 +231,15 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       }
     };
 
-    loadContent();
+    setPending(true);
+    const fallback = window.setTimeout(() => { if (isMounted) setPending(false); },8000);
+    loadContent().finally(() => {
+      window.clearTimeout(fallback);
+      if (isMounted) setPending(false);
+    });
     
     return () => {
+      window.clearTimeout(fallback);
       isMounted = false;
     };
   }, [modelId, language, registryModel?.id]);
@@ -380,7 +392,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             {offers.turnkey ? (
               <QuickFact icon={FACT_ICONS.Tag} label={offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl} value={offers.turnkey.price} />
             ) : (
-              <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={ui.requestQuoteBlock} />
+              <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={pending ? (language==="ro" ? "Se încarcă prețul…" : "Loading price…") : ui.requestQuoteBlock} />
             )}
           </div>
           <p className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.footprintNote}</p>

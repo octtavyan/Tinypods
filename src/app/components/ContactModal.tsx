@@ -181,6 +181,7 @@ export function ContactModal({
         : formData.phone;
 
       const result = await sendConfigureRequest({
+        addons, language,
         name: formData.name,
         email: formData.email,
         phone: fullPhoneNumber,

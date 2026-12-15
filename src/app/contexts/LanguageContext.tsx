@@ -1,3 +1,4 @@
+import {languageParam} from "../utils/adJourney";
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { track } from '../utils/analytics';
 import { translations, Language, TranslationKey } from '../utils/translations';
@@ -12,17 +13,31 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
-    // Get language from localStorage or default to English
-    const savedLang = localStorage.getItem('language');
-    return (savedLang === 'ro' || savedLang === 'en') ? savedLang : 'en';
+    const explicit = languageParam();
+    if (explicit) return explicit;
+    try { return localStorage.getItem('language') === 'ro' ? 'ro' : 'en'; }
+    catch { return 'en'; }
   });
 
-  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  useEffect(() => {
+    const sync = () => {
+      const explicit = languageParam();
+      if (explicit) setLanguageState(explicit);
+    };
+    window.addEventListener('popstate',sync);
+    return () => window.removeEventListener('popstate',sync);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = language;
+    try { localStorage.setItem('language',language); } catch {}
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
     if (lang !== language) track("language_change", { to: lang });
     setLanguageState(lang);
-    localStorage.setItem('language', lang);
+    const url=new URL(location.href);
+    url.searchParams.set('lang',lang);
+    history.replaceState(history.state,'',url.href);
   };
 
   const t = (key: TranslationKey): string => {

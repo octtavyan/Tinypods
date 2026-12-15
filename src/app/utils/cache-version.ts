@@ -35,7 +35,7 @@ export function checkAndClearCache(): boolean {
       const authToken = localStorage.getItem('auth_token');
       const supabaseAuth = localStorage.getItem('supabase.auth.token');
       
-      localStorage.clear();
+      clearCacheStorage();
       
       // Restore auth tokens
       if (authToken) localStorage.setItem('auth_token', authToken);
@@ -64,7 +64,7 @@ export function forceClearCache(): void {
   const authToken = localStorage.getItem('auth_token');
   const supabaseAuth = localStorage.getItem('supabase.auth.token');
   
-  localStorage.clear();
+  clearCacheStorage();
   sessionStorage.clear();
   
   if (authToken) localStorage.setItem('auth_token', authToken);
@@ -85,4 +85,10 @@ export function getAppVersion(): string {
  */
 export function getStoredVersion(): string | null {
   return localStorage.getItem(VERSION_KEY);
+}
+function clearCacheStorage() {
+  const keep = new Set(['language','tinypods.marketing.v1','tinypods.campaign.v1']);
+  for (const key of Object.keys(localStorage)) {
+    if (!keep.has(key)) localStorage.removeItem(key);
+  }
 }
