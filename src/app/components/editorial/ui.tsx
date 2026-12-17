@@ -65,7 +65,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 
 export function H2({ children, light = false, className = "" }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
-    <h2 className={`${display} font-semibold tracking-[-0.02em] leading-[1.08] text-[34px] sm:text-[44px] lg:text-[56px] ${light ? "text-white" : "text-[#202321]"} ${className}`}>
+    <h2 className={`${display} font-medium tracking-[-0.035em] leading-[1.1] text-[34px] sm:text-[44px] lg:text-[56px] ${light ? "text-white" : "text-[#202321]"} ${className}`}>
       {children}
     </h2>
   );
@@ -91,7 +91,7 @@ export function Btn({ children, onClick, href, variant = "primary", className = 
     "ghost-light": "bg-transparent text-white border border-white/50 hover:border-white hover:bg-white/10",
     light: "bg-white text-[#202321] border border-white hover:bg-[#F5F4EF]",
   }[variant];
-  const cls = `${body} inline-flex items-center justify-center gap-2 rounded-[8px] px-6 py-3.5 text-[15px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] min-h-[48px] ${styles} ${className}`;
+  const cls = `${body} inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] min-h-[48px] ${styles} ${className}`;
   if (href) {
     return (
       <a href={href} className={cls} onClick={(e) => { e.preventDefault(); onClick?.(); goTo(href); }}>

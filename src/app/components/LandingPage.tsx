@@ -1,3 +1,5 @@
+import visualCopy from "../content/visual-copy.json";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { getLocalizedContent, warmupEdgeFunction, getPageSections } from "../utils/cms-data";
@@ -61,45 +63,40 @@ function Frame44({ className }: { className?: string }) {
 }
 
 function Shade() {
-  return <div className="absolute h-full left-0 top-0 w-full" data-name="shade" style={{ backgroundImage: "linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.4) 100%), linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 5%, rgba(0, 0, 0, 0.15) 10%, rgba(0, 0, 0, 0) 25%), linear-gradient(rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 30%)" }} />;
+  // Let the architecture remain visible; only the edges behind text need strong contrast.
+  return <div className="absolute inset-0 pointer-events-none" data-name="shade" style={{ backgroundImage: "linear-gradient(180deg,rgba(0,0,0,.62),transparent 25%,transparent 42%,rgba(0,0,0,.84) 100%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 80%)" }} />;
 }
-
-function Container() {
-  return <div className="bg-gradient-to-t from-[#000000] h-full to-[rgba(0,0,0,0)] w-full" data-name="Container" />;
-}
-
-const HERO_COPY = { heading: HOME.hero.headline, subheading: HOME.hero.text, primary: HOME.hero.primary, secondary: HOME.hero.secondary };
-
-function Frame51(_props: { heading: string; subheading: string; onConfigureClick: () => void }) {
-  const t = useRo(HERO_COPY);
+function Frame51({count,index,paused,onPrev,onNext,onToggle}:{count:number;index:number;paused:boolean;onPrev:()=>void;onNext:()=>void;onToggle:()=>void}) {
+  const { locale } = useLanguage();
+  const t=visualCopy[locale];
   const { openQuote } = useQuote();
+  const buttonClass="grid place-items-center w-11 h-11 rounded-full border border-white/60 text-white bg-black/20 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
   return (
-    <div className="absolute left-0 right-0 top-[30%] sm:top-[32%] md:top-[33%] flex justify-center px-4 sm:px-6 md:px-8">
-      <div className="w-full max-w-[1280px] flex flex-col items-start not-italic text-white">
-        <h1 className="font-['Manrope','Inter',sans-serif] font-semibold tracking-[-0.025em] text-[36px] sm:text-[48px] md:text-[60px] lg:text-[72px] leading-[1.05] max-w-[960px] break-words">{t.heading}</h1>
-        <p className="font-['Inter',sans-serif] mt-5 text-[16px] sm:text-[18px] md:text-[19px] leading-[1.6] max-w-[720px] text-white/85">{t.subheading}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href="/models" onClick={(e) => { e.preventDefault(); goTo("/models"); }} className="font-['Inter',sans-serif] inline-flex items-center justify-center min-h-[48px] rounded-[8px] bg-white text-[#202321] hover:bg-[#F5F4EF] px-7 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{t.primary}</a>
-          <button type="button" onClick={() => openQuote()} className="font-['Inter',sans-serif] inline-flex items-center justify-center min-h-[48px] rounded-[8px] border border-white/60 text-white hover:bg-white/10 px-7 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{t.secondary}</button>
+    <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] pt-28 pb-14 sm:pb-20 lg:pb-24 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-[800px] min-w-0 text-white">
+        <h1 className="font-['Manrope','Inter',sans-serif] font-medium tracking-[-0.05em] text-[clamp(2.6rem,6.3vw,6.2rem)] leading-[1.03] break-words max-w-[760px]">{t.title}</h1>
+        <p className="font-['Inter',sans-serif] mt-5 sm:mt-6 text-[16px] sm:text-[18px] leading-[1.65] max-w-[565px] text-white/90">{t.intro}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={"/models?lang="+locale} onClick={(e)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo("/models");}} className="font-['Inter',sans-serif] inline-flex items-center gap-2 justify-center min-h-[48px] rounded-full bg-white text-[#202321] hover:bg-[#F5F4EF] px-6 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{t.browse}<ArrowUpRight className="w-4 h-4" aria-hidden /></a>
+          <button type="button" onClick={()=>openQuote()} className="font-['Inter',sans-serif] inline-flex items-center justify-center min-h-[48px] rounded-full border border-white/70 text-white bg-black/15 hover:bg-white/10 px-6 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{t.configure}</button>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Container1({ heading, subheading, onConfigureClick }: { heading: string; subheading: string; onConfigureClick: () => void }) {
-  return (
-    <div className="absolute h-full left-0 top-0 w-full" data-name="Container">
-      <Frame51 heading={heading} subheading={subheading} onConfigureClick={onConfigureClick} />
-      {/* Logo removed - now using Header component */}
+      {count>1&&<div className="flex items-center gap-2 shrink-0 self-start md:self-end md:mr-14 text-white">
+        <span className="text-sm tabular-nums mr-1" aria-hidden>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span>
+        <button type="button" aria-label={t.previous} onClick={onPrev} className={buttonClass}><ChevronLeft className="w-5 h-5" aria-hidden /></button>
+        <button type="button" aria-label={paused?t.play:t.pause} onClick={onToggle} className={buttonClass}>{paused?<Play className="w-4 h-4" aria-hidden/>:<Pause className="w-4 h-4" aria-hidden/>}</button>
+        <button type="button" aria-label={t.next} onClick={onNext} className={buttonClass}><ChevronRight className="w-5 h-5" aria-hidden /></button>
+      </div>}
     </div>
   );
 }
 
 function Section({ content, onConfigureClick }: { content: HeroContent; onConfigureClick: () => void }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [lastVisible,setLastVisible] = useState(0);
   const [imagesLoaded, setImagesLoaded] = useState<Set<number>>(new Set());
   const [firstImageReady, setFirstImageReady] = useState(false);
+  const [paused,setPaused] = useState(()=>typeof window!=='undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Generate cache-busting timestamp once on mount
   const [cacheBuster] = useState(() => Date.now());
   
@@ -163,6 +160,8 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
     }
   }, [images]);
 
+  useEffect(()=>{if(imagesLoaded.has(currentImageIndex))setLastVisible(currentImageIndex);},[currentImageIndex,imagesLoaded]);
+
   // Preload next image after first image loads
   useEffect(() => {
     if (!firstImageReady || images.length <= 1) return;
@@ -178,23 +177,24 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
   }, [currentImageIndex, images, firstImageReady, imagesLoaded]);
 
   useEffect(() => {
-    if (images.length <= 1 || !firstImageReady) return;
+    if (images.length <= 1 || !firstImageReady || paused) return;
     
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [images.length, firstImageReady]);
+  }, [images.length, firstImageReady, paused]);
 
   return (
-    <div className="min-h-screen h-screen overflow-clip relative w-full" data-name="section">
+    <div className="relative flex items-end min-h-[88svh] sm:min-h-[92svh] overflow-hidden w-full bg-[#202321]" data-name="section">
       {/* Background Images - Only render when loaded */}
       <div className="absolute inset-0 w-full h-full bg-black" data-name="Image_upscale01">
         {images.map((img, index) => {
           // Only render current image and next image
           const nextIndex = (currentImageIndex + 1) % images.length;
-          const shouldRender = index === currentImageIndex || index === nextIndex;
+          const visibleIndex=imagesLoaded.has(currentImageIndex)?currentImageIndex:lastVisible;
+          const shouldRender = index === currentImageIndex || index === nextIndex || index === visibleIndex;
           const isLoaded = imagesLoaded.has(index);
           
           if (!shouldRender) return null;
@@ -206,10 +206,11 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
               loading={index === 0 ? "eager" : "lazy"}
               fetchpriority={index === 0 ? "high" : "low"}
               decoding={index === 0 ? "sync" : "async"}
-              className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-1000 ${
-                index === currentImageIndex && isLoaded ? 'opacity-100' : 'opacity-0'
+              className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-1000 motion-reduce:transition-none ${
+                index === visibleIndex && isLoaded ? 'opacity-100' : 'opacity-0'
               }`}
               src={img}
+              onLoad={()=>setImagesLoaded(prev=>prev.has(index)?prev:new Set(prev).add(index))}
             />
           );
         })}
@@ -218,15 +219,7 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
       {/* Shade Overlay */}
       <Shade />
       
-      {/* Top Gradient */}
-      <div className="absolute top-0 left-0 right-0 h-[20%] flex items-center justify-center">
-        <div className="flex-none rotate-[180deg] w-full h-full">
-          <Container />
-        </div>
-      </div>
-      
-      {/* Content (Logo and Text) - Always visible, loads immediately */}
-      <Container1 heading={content.heading} subheading={content.subheading} onConfigureClick={onConfigureClick} />
+      <Frame51 count={images.length} index={currentImageIndex} paused={paused} onPrev={()=>{setPaused(true);setCurrentImageIndex(i=>(i-1+images.length)%images.length);}} onNext={()=>{setPaused(true);setCurrentImageIndex(i=>(i+1)%images.length);}} onToggle={()=>setPaused(p=>!p)} />
     </div>
   );
 }

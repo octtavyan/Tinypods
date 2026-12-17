@@ -35,7 +35,7 @@ export function HomeEditorial() {
           </Reveal>
           <div className="lg:col-span-7 grid gap-4">
             {buyer.cards.map(([title,text], i) => (
-              <Reveal key={title} delay={i * 80} className="border border-[#202321]/10 rounded-2xl p-6 bg-[#F5F4EF]">
+              <Reveal key={title} delay={i * 80} className="border-b border-[#202321]/15 py-6 first:pt-0">
                 <h3 className={`${display} text-[19px] font-semibold text-[#202321]`}>{title}</h3>
                 <p className={`${body} mt-2 text-[15px] leading-[1.65] text-[#4a4d48]`}>{text}</p>
               </Reveal>
@@ -79,7 +79,7 @@ export function HomeEditorial() {
         </ol>
         <div className="mt-12"><TextLink href="/how-it-works">{h.how.cta}</TextLink></div>
         <div className="mt-12 grid md:grid-cols-2 gap-4">
-          <Reveal className="rounded-2xl border border-[#202321]/10 bg-white p-6 sm:p-8">
+          <Reveal className="rounded-[14px] border border-[#202321]/10 bg-white p-6 sm:p-8">
             <h3 className={`${display} text-[22px] font-semibold text-[#202321]`}>{buyer.deliveryTitle}</h3>
             <P className="mt-3 !text-[15px]">{buyer.deliveryText}</P>
             <div className="mt-5"><TextLink href="/how-it-works">{buyer.deliveryCta}</TextLink></div>
