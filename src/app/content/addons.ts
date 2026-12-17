@@ -3,7 +3,7 @@
  * Prices are in EUR and are shown separately from the Turnkey price (they are never added into it).
  */
 export interface Addon {
-  id: "kitchen" | "blinds" | "screws";
+  id: "kitchen" | "blinds" | "screws" | "terrace";
   price: number;
   name: { en: string; ro: string };
   includes?: { en: string[]; ro: string[] };
@@ -21,6 +21,7 @@ export const ADDONS: Addon[] = [
   },
   { id: "blinds", price: 2000, name: { en: "Exterior blinds", ro: "Jaluzele exterioare" } },
   { id: "screws", price: 2000, name: { en: "Ground screws", ro: "Șuruburi de sol" } },
+  { id: "terrace", price: 2000, name: { en: "Terrace", ro: "Terasă" } },
 ];
 
 export const formatEur = (n: number) => `€${n.toLocaleString("en-US")}`;
