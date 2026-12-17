@@ -4,4 +4,11 @@ Disallow: /admin
 Disallow: /test-connection
 Disallow: /unsubscribe
 
+# Search discovery and user-requested retrieval are allowed; preview overrides this file.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /test-connection
+Disallow: /unsubscribe
+
 Sitemap: https://www.tinypods.ro/sitemap.xml

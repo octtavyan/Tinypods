@@ -1,0 +1,222 @@
+{
+  "en": {
+    "name": "English",
+    "title": "Modular tiny homes in Europe",
+    "intro": "Designed and manufactured in Romania, TinyPods are compact modular buildings for guest accommodation, garden offices, private retreats and compact living. Compare three models, their external dimensions and turnkey prices before requesting an individual quotation.",
+    "compare": "Compare the models",
+    "area": "External footprint",
+    "dims": "External dimensions",
+    "vat": "Turnkey price, VAT included",
+    "quote": "Explore photos and configure",
+    "form": "The interactive configurator is currently available in English and Romanian.",
+    "models": [
+      "A compact layout with a dedicated sleeping loft, suitable for guests or a retreat.",
+      "A single-level layout for a garden office, guest space or private retreat.",
+      "A larger single-level concept for longer stays. Nova has not yet been built."
+    ],
+    "construction": "Construction and equipment",
+    "tech": "Galvanized steel framing, closed-cell polyurethane insulation, metal exterior cladding, electrical and plumbing installations and a fitted bathroom. Exact materials and technical specifications are confirmed in the quotation.",
+    "options": "Kitchen, external blinds and ground screws are optional extras. Transport, site preparation and lifting are assessed separately for each project.",
+    "delivery": "Delivery and installation in Europe",
+    "deliveryText": "Tell us the destination, site access and intended use. We assess transport, unloading, ground support, connections and local requirements together before confirming a quotation. Building permits depend on the location and intended use; consult the local authority.",
+    "faq": "Frequently asked questions",
+    "questions": [
+      [
+        "Are the displayed areas usable floor areas?",
+        "No. They are calculated from external dimensions, not internal usable floor area."
+      ],
+      [
+        "Can I request delivery outside Romania?",
+        "Yes, tell us the country and delivery address so we can assess the route and prepare an individual proposal."
+      ],
+      [
+        "Is the kitchen included in the turnkey price?",
+        "The kitchen is an optional extra. The exact equipment, inclusions and overall price are confirmed in writing."
+      ],
+      [
+        "Does TinyPods have finished units?",
+        "Bunkie and Black Star have been built. Nova is a model concept, not a finished demonstration unit. Ask about current availability."
+      ]
+    ],
+    "contact": "Discuss your project",
+    "contactText": "Contact us for a model recommendation, a written quotation and delivery planning.",
+    "back": "Main website (English)",
+    "alt": "Model gallery image"
+  },
+  "ro": {
+    "name": "Română",
+    "title": "Case modulare compacte în Europa",
+    "intro": "Proiectate și fabricate în România, construcțiile modulare TinyPods sunt potrivite pentru cazarea oaspeților, birouri în grădină, spații de relaxare și locuire compactă. Compară cele trei modele, dimensiunile exterioare și prețurile la cheie înainte de a solicita o ofertă personalizată.",
+    "compare": "Compară modelele",
+    "area": "Suprafață exterioară",
+    "dims": "Dimensiuni exterioare",
+    "vat": "Preț la cheie, TVA inclus",
+    "quote": "Vezi fotografiile și configurează",
+    "form": "Configuratorul interactiv este disponibil în română și engleză.",
+    "models": [
+      "Model compact cu zonă de dormit la mezanin, potrivit pentru oaspeți sau relaxare.",
+      "Model pe un singur nivel pentru birou în grădină, oaspeți sau relaxare.",
+      "Concept mai spațios pe un singur nivel pentru șederi mai lungi. Nova nu a fost încă construită."
+    ],
+    "construction": "Construcție și echipare",
+    "tech": "Structură din oțel galvanizat, izolație din poliuretan cu celule închise, placare metalică exterioară, instalații electrice și sanitare și baie echipată. Materialele și specificațiile exacte se confirmă în ofertă.",
+    "options": "Bucătăria, jaluzelele exterioare și șuruburile de fundație sunt opționale. Transportul, pregătirea terenului și ridicarea se evaluează separat.",
+    "delivery": "Livrare și instalare în Europa",
+    "deliveryText": "Spune-ne destinația, condițiile de acces și utilizarea dorită. Evaluăm transportul, descărcarea, sprijinul la sol, racordurile și cerințele locale înainte de confirmarea ofertei. Autorizațiile depind de amplasament și utilizare; consultă autoritatea locală.",
+    "faq": "Întrebări frecvente",
+    "questions": [
+      [
+        "Suprafețele afișate sunt suprafețe utile?",
+        "Nu. Sunt calculate pe baza dimensiunilor exterioare, nu a suprafeței utile interioare."
+      ],
+      [
+        "Se poate solicita livrarea în afara României?",
+        "Da. Comunică țara și adresa pentru evaluarea traseului și o ofertă individuală."
+      ],
+      [
+        "Bucătăria este inclusă în prețul la cheie?",
+        "Bucătăria este opțională. Echiparea, includerile și prețul total se confirmă în scris."
+      ],
+      [
+        "Există unități finalizate?",
+        "Bunkie și Black Star au fost construite. Nova este un concept, nu o unitate demonstrativă finalizată. Întreabă despre disponibilitate."
+      ]
+    ],
+    "contact": "Discută proiectul tău",
+    "contactText": "Contactează-ne pentru recomandarea unui model, ofertă scrisă și planificarea livrării.",
+    "back": "Site principal (română)",
+    "alt": "Fotografie din galeria modelului"
+  },
+  "sk": {
+    "name": "Slovenčina",
+    "title": "Malé modulárne domy na Slovensku a v Európe",
+    "intro": "TinyPods navrhujeme a vyrábame v Rumunsku. Kompaktné modulárne stavby sú vhodné na ubytovanie hostí, záhradnú kanceláriu, oddych alebo kompaktné bývanie. Porovnajte tri modely, vonkajšie rozmery a ceny na kľúč pred vyžiadaním individuálnej ponuky.",
+    "compare": "Porovnanie modelov",
+    "area": "Vonkajšia zastavaná plocha",
+    "dims": "Vonkajšie rozmery",
+    "vat": "Cena na kľúč vrátane DPH",
+    "quote": "Fotografie a konfigurácia",
+    "form": "Interaktívny konfigurátor je zatiaľ v angličtine a rumunčine.",
+    "models": [
+      "Kompaktný model so samostatným priestorom na spanie na vyvýšenom podlaží, vhodný pre hostí alebo oddych.",
+      "Jednopodlažný model ako záhradná kancelária, priestor pre hostí alebo oddych.",
+      "Priestrannejší jednopodlažný koncept na dlhšie pobyty. Model Nova ešte nebol vyrobený."
+    ],
+    "construction": "Konštrukcia a vybavenie",
+    "tech": "Pozinkovaná oceľová konštrukcia, polyuretánová izolácia s uzavretými bunkami, kovový vonkajší obklad, elektroinštalácia, rozvody vody a vybavená kúpeľňa. Presné materiály a technické parametre potvrdíme v ponuke.",
+    "options": "Kuchyňa, vonkajšie žalúzie a zemné skrutky sú voliteľné. Doprava, príprava pozemku a zdvíhanie sa posudzujú individuálne.",
+    "delivery": "Doprava a osadenie na Slovensku",
+    "deliveryText": "Uveďte miesto dodania, prístup na pozemok a plánované využitie. Pred potvrdením ponuky posúdime dopravu, vyloženie, podklad, prípojky a miestne požiadavky. Povolenia závisia od miesta a účelu stavby; overte ich na príslušnom úrade.",
+    "faq": "Časté otázky",
+    "questions": [
+      [
+        "Ide o úžitkovú plochu?",
+        "Nie. Plocha sa vypočítava z vonkajších rozmerov, nejde o vnútornú úžitkovú plochu."
+      ],
+      [
+        "Je možná doprava na Slovensko?",
+        "Áno, uveďte adresu dodania, aby sme mohli posúdiť trasu a pripraviť individuálnu ponuku."
+      ],
+      [
+        "Je kuchyňa zahrnutá v cene?",
+        "Kuchyňa je voliteľná. Presné vybavenie a celkovú cenu potvrdíme písomne."
+      ],
+      [
+        "Sú už modely vyrobené?",
+        "Modely Bunkie a Black Star boli vyrobené. Nova je zatiaľ koncept, nie hotová ukážková stavba. Informujte sa o dostupnosti."
+      ]
+    ],
+    "contact": "Porozprávajme sa o vašom projekte",
+    "contactText": "Kontaktujte nás a získajte odporúčanie modelu, písomnú ponuku a plán dodania.",
+    "back": "Hlavná stránka (anglicky)",
+    "alt": "Obrázok z galérie modelu"
+  },
+  "cs": {
+    "name": "Čeština",
+    "title": "Malé modulární domy v Česku a Evropě",
+    "intro": "TinyPods navrhujeme a vyrábíme v Rumunsku. Kompaktní modulární stavby se hodí pro ubytování hostů, zahradní kancelář, odpočinek i kompaktní bydlení. Porovnejte tři modely, vnější rozměry a ceny na klíč před žádostí o individuální nabídku.",
+    "compare": "Porovnání modelů",
+    "area": "Vnější zastavěná plocha",
+    "dims": "Vnější rozměry",
+    "vat": "Cena na klíč včetně DPH",
+    "quote": "Fotografie a konfigurace",
+    "form": "Interaktivní konfigurátor je zatím dostupný v angličtině a rumunštině.",
+    "models": [
+      "Kompaktní model s vyvýšenou spací částí, vhodný pro hosty nebo odpočinek.",
+      "Jednopodlažní model jako zahradní kancelář, prostor pro hosty nebo odpočinek.",
+      "Prostornější jednopodlažní koncept pro delší pobyty. Model Nova dosud nebyl vyroben."
+    ],
+    "construction": "Konstrukce a vybavení",
+    "tech": "Pozinkovaná ocelová konstrukce, polyuretanová izolace s uzavřenými buňkami, kovový vnější obklad, elektroinstalace, rozvody vody a vybavená koupelna. Přesné materiály a technické parametry potvrdíme v nabídce.",
+    "options": "Kuchyně, venkovní žaluzie a zemní vruty jsou volitelné. Doprava, příprava pozemku a zvedání se posuzují individuálně.",
+    "delivery": "Doprava a instalace v Česku",
+    "deliveryText": "Uveďte místo dodání, přístup na pozemek a plánované využití. Před potvrzením nabídky posoudíme dopravu, vykládku, podklad, přípojky a místní požadavky. Potřebná povolení závisejí na umístění a účelu stavby; ověřte je u příslušného úřadu.",
+    "faq": "Časté dotazy",
+    "questions": [
+      [
+        "Jde o užitnou plochu?",
+        "Ne. Plocha se počítá z vnějších rozměrů, nikoli z vnitřní užitné plochy."
+      ],
+      [
+        "Je možné dodání do Česka?",
+        "Ano, sdělte nám adresu dodání, abychom mohli posoudit trasu a připravit individuální nabídku."
+      ],
+      [
+        "Je kuchyně zahrnuta v ceně?",
+        "Kuchyně je volitelná. Přesné vybavení a celkovou cenu potvrdíme písemně."
+      ],
+      [
+        "Jsou modely již vyrobené?",
+        "Bunkie a Black Star byly vyrobeny. Nova je zatím koncept, nikoli hotová ukázková stavba. Zeptejte se na dostupnost."
+      ]
+    ],
+    "contact": "Proberme váš projekt",
+    "contactText": "Kontaktujte nás pro doporučení modelu, písemnou nabídku a plán dodání.",
+    "back": "Hlavní web (anglicky)",
+    "alt": "Obrázek z galerie modelu"
+  },
+  "pl": {
+    "name": "Polski",
+    "title": "Małe domy modułowe w Polsce i Europie",
+    "intro": "TinyPods projektujemy i produkujemy w Rumunii. Kompaktowe budynki modułowe sprawdzają się jako przestrzeń dla gości, biuro ogrodowe, miejsce wypoczynku lub niewielkie mieszkanie. Porównaj trzy modele, wymiary zewnętrzne i ceny pod klucz przed zamówieniem indywidualnej wyceny.",
+    "compare": "Porównaj modele",
+    "area": "Zewnętrzna powierzchnia zabudowy",
+    "dims": "Wymiary zewnętrzne",
+    "vat": "Cena pod klucz z VAT",
+    "quote": "Zdjęcia i konfiguracja",
+    "form": "Interaktywny konfigurator jest obecnie dostępny po angielsku i rumuńsku.",
+    "models": [
+      "Kompaktowy model z wydzieloną antresolą sypialną, odpowiedni dla gości lub do wypoczynku.",
+      "Parterowy model na biuro ogrodowe, przestrzeń dla gości lub wypoczynek.",
+      "Przestronniejsza koncepcja parterowa na dłuższe pobyty. Model Nova nie został jeszcze wyprodukowany."
+    ],
+    "construction": "Konstrukcja i wyposażenie",
+    "tech": "Stalowa konstrukcja ocynkowana, izolacja poliuretanowa o zamkniętych komórkach, metalowa okładzina zewnętrzna, instalacje elektryczne i wodno-kanalizacyjne oraz wyposażona łazienka. Dokładne materiały i parametry techniczne potwierdzamy w ofercie.",
+    "options": "Kuchnia, rolety zewnętrzne i śruby fundamentowe są opcjonalne. Transport, przygotowanie działki i podnoszenie wyceniamy indywidualnie.",
+    "delivery": "Dostawa i montaż w Polsce",
+    "deliveryText": "Podaj miejsce dostawy, dostęp do działki i planowane użytkowanie. Przed potwierdzeniem oferty oceniamy transport, rozładunek, podłoże, przyłącza i wymagania lokalne. Pozwolenia zależą od lokalizacji i przeznaczenia budynku; należy je sprawdzić w odpowiednim urzędzie.",
+    "faq": "Najczęściej zadawane pytania",
+    "questions": [
+      [
+        "Czy podane powierzchnie są powierzchniami użytkowymi?",
+        "Nie. Obliczono je na podstawie wymiarów zewnętrznych, nie wewnętrznej powierzchni użytkowej."
+      ],
+      [
+        "Czy możliwa jest dostawa do Polski?",
+        "Tak, podaj adres dostawy, abyśmy mogli ocenić trasę i przygotować indywidualną ofertę."
+      ],
+      [
+        "Czy kuchnia jest w cenie?",
+        "Kuchnia jest wyposażeniem opcjonalnym. Dokładny zakres wyposażenia i całkowitą cenę potwierdzamy na piśmie."
+      ],
+      [
+        "Czy modele zostały już wyprodukowane?",
+        "Bunkie i Black Star zostały wyprodukowane. Nova jest na razie koncepcją, a nie gotowym domem pokazowym. Zapytaj o dostępność."
+      ]
+    ],
+    "contact": "Porozmawiajmy o Twoim projekcie",
+    "contactText": "Skontaktuj się z nami, aby uzyskać rekomendację modelu, pisemną wycenę i plan dostawy.",
+    "back": "Strona główna (po angielsku)",
+    "alt": "Zdjęcie z galerii modelu"
+  }
+}
