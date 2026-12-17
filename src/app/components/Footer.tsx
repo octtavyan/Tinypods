@@ -170,10 +170,10 @@ export function Footer() {
               <a href={`tel:${(settings.phone || content.phone).replace(/\s/g, '')}`} className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">
                 {settings.phone || content.phone}
               </a>
-              <a href={contactLinks.maps} className="text-[#b3b3b3] hover:text-white text-[14px] leading-[1.5]">{showroom.address}</a>
+              <a href={contactLinks.maps} target="_blank" rel="noopener noreferrer" className="text-[#b3b3b3] hover:text-white text-[14px] leading-[1.5]">{showroom.address}</a>
               <div className="flex flex-wrap gap-3">
-                <a href={contactLinks.facebook} className="text-[#b3b3b3] hover:text-white text-[14px] underline-offset-4 hover:underline">Facebook</a>
-                <a href={contactLinks.instagram} className="text-[#b3b3b3] hover:text-white text-[14px] underline-offset-4 hover:underline">Instagram</a>
+                <a href={contactLinks.facebook} target="_blank" rel="noopener noreferrer" className="text-[#b3b3b3] hover:text-white text-[14px] underline-offset-4 hover:underline">Facebook</a>
+                <a href={contactLinks.instagram} target="_blank" rel="noopener noreferrer" className="text-[#b3b3b3] hover:text-white text-[14px] underline-offset-4 hover:underline">Instagram</a>
               </div>
             </div>
           </div>
@@ -209,4 +209,5 @@ export function Footer() {
     </footer>
   );
 }
+
 

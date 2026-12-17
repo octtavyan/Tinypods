@@ -236,7 +236,7 @@ export function ContactPage() {
                     {localize(locale, 'Address', 'Adresă')}
                   </h3>
                   <p className="font-sans font-normal text-[#555555]">
-                    <a href={contactLinks.maps} className="underline underline-offset-4">{showroom.address}</a>
+                    <a href={contactLinks.maps} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{showroom.address}</a>
                   </p>
                 </div>
               </div>
@@ -280,8 +280,8 @@ export function ContactPage() {
               </div>
 
               <div className="flex flex-wrap gap-4 mt-5 text-[15px] font-medium">
-                <a className="underline underline-offset-4" href={contactLinks.facebook}>Facebook</a>
-                <a className="underline underline-offset-4" href={contactLinks.instagram}>Instagram</a>
+                <a className="underline underline-offset-4" href={contactLinks.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a className="underline underline-offset-4" href={contactLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
               </div>
               {/* Navigation Buttons & Map */}
               {contactInfo.mapLatitude && contactInfo.mapLongitude && (
@@ -292,13 +292,13 @@ export function ContactPage() {
                     </h3>
                     <div className="flex flex-wrap gap-4 mb-6">
                       <a 
-                        href={contactLinks.waze}
+                        href={contactLinks.waze} target="_blank" rel="noopener noreferrer"
                         className="font-sans font-medium px-6 py-3 text-[14px] bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                       >
                         {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                       </a>
                       <a 
-                        href={contactLinks.directions}
+                        href={contactLinks.directions} target="_blank" rel="noopener noreferrer"
                         className="font-sans font-medium px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                       >
                         {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
@@ -315,7 +315,8 @@ export function ContactPage() {
                       style={{ border: 0, filter: 'grayscale(100%)', minHeight: '300px' }}
                       allowFullScreen
                       loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
+                      referrerPolicy="no-referrer"
+                      sandbox="allow-scripts allow-same-origin"
                       title="Factory Location Map"
                     />
                   </div>
@@ -550,4 +551,5 @@ export function ContactPage() {
     </div>
   );
 }
+
 

@@ -406,7 +406,7 @@ export function AboutPage() {
                   <div className="flex flex-wrap gap-3">
                     {(settings.facebookUrl || "https://www.facebook.com/profile.php?id=61579009795373") && (
                     <a
-                      href={contactLinks.facebook}
+                      href={contactLinks.facebook} target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 font-sans font-medium text-[14px] px-6 py-3 bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                     >
                       <Facebook className="w-5 h-5" />
@@ -415,7 +415,7 @@ export function AboutPage() {
                     )}
                     {(settings.instagramUrl || "https://www.instagram.com/tinypodsoffice") && (
                     <a
-                      href={contactLinks.instagram}
+                      href={contactLinks.instagram} target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 font-sans font-medium text-[14px] px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                     >
                       <Instagram className="w-5 h-5" />
@@ -561,7 +561,7 @@ export function AboutPage() {
               )}
               {content.factoryLocation && (
                 <p className="font-sans font-normal text-[16px] sm:text-[18px] text-[#555555] mb-6">
-                  <a href={contactLinks.maps} className="underline underline-offset-4">{showroom.address}</a>
+                  <a href={contactLinks.maps} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{showroom.address}</a>
                 </p>
               )}
             </div>
@@ -582,13 +582,13 @@ export function AboutPage() {
               <>
                 <div className="flex flex-wrap gap-4 mb-8">
                   <a 
-                    href={contactLinks.waze}
+                    href={contactLinks.waze} target="_blank" rel="noopener noreferrer"
                     className="font-sans font-medium px-8 py-4 text-[16px] bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                   >
                     {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                   </a>
                   <a 
-                    href={contactLinks.directions}
+                    href={contactLinks.directions} target="_blank" rel="noopener noreferrer"
                     className="font-sans font-medium px-8 py-4 text-[16px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                   >
                     {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
@@ -603,7 +603,8 @@ export function AboutPage() {
                     style={{ border: 0, filter: 'grayscale(100%)', minHeight: '384px' }}
                     allowFullScreen
                     loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="no-referrer"
+                      sandbox="allow-scripts allow-same-origin"
                     title="Factory Location Map"
                   />
                 </div>
@@ -637,4 +638,5 @@ export function AboutPage() {
     </div>
   );
 }
+
 
