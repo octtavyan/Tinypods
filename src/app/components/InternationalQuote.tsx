@@ -6,9 +6,8 @@ import { ADDONS } from "../content/addons";
 import { sendConfigureRequest } from "../utils/send-email";
 import { isPreview } from "../utils/enquiry-verification";
 import { track } from "../utils/analytics";
+import { quoteLocale, type QuoteLocale } from "../utils/adJourney";
 import { useSeo } from "../utils/seo";
-export type QuoteLocale = keyof typeof copy;
-export function quoteLocale():QuoteLocale {const l=new URLSearchParams(location.search).get("lang");return l && Object.prototype.hasOwnProperty.call(copy,l)?l as QuoteLocale:"en";}
 const empty={name:"",email:"",phone:"",location:"",message:""};
 const field="w-full rounded-lg border border-[#b8bbb4] bg-white px-3 py-3 text-base outline-offset-2 focus:outline-[#202321]";
 export function InternationalQuote(){

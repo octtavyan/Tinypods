@@ -1,4 +1,4 @@
-import {languageParam} from "../utils/adJourney";
+import {languageParam, quoteLocale} from "../utils/adJourney";
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { track } from '../utils/analytics';
 import { translations, Language, TranslationKey } from '../utils/translations';
@@ -28,6 +28,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('popstate',sync);
   }, []);
   useEffect(() => {
+    if (/^\/quote\/?$/.test(location.pathname)) { document.documentElement.lang=quoteLocale(); return; }
     document.documentElement.lang = language;
     try { localStorage.setItem('language',language); } catch {}
   }, [language]);

@@ -55,3 +55,6 @@ export function languageParam() {
 export function replacePath(path:string) {
   history.replaceState(history.state,'',path+location.search+location.hash);
 }
+
+export type QuoteLocale='en'|'ro'|'sk'|'cs'|'pl';
+export function quoteLocale():QuoteLocale {const l=new URLSearchParams(location.search).get('lang');return l==='ro'||l==='sk'||l==='cs'||l==='pl'?l:'en';}

@@ -1,8 +1,7 @@
 import {useEffect,useState} from 'react';
 import {useLanguage} from '../contexts/LanguageContext';
-import {choice,clearCampaign,consentKey,isPublic,eligible} from '../utils/adJourney';
+import {choice,clearCampaign,consentKey,isPublic,eligible,quoteLocale} from '../utils/adJourney';
 import quoteCopy from '../content/quote-locales.json';
-import {quoteLocale} from './InternationalQuote';
 import {page} from '../utils/analytics';
 
 let started=false;
