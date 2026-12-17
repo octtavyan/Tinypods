@@ -1488,5 +1488,65 @@
     "sk": "Dlhšie pobyty, rodinné ubytovanie",
     "cs": "Delší pobyty, rodinné ubytování",
     "pl": "Dłuższe pobyty, zakwaterowanie rodzin"
+  },
+  "Find the space that fits your plans.": {
+    "sk": "Nájdite priestor pre svoje plány.",
+    "cs": "Najděte prostor pro své plány.",
+    "pl": "Znajdź przestrzeń dla swoich planów."
+  },
+  "Compare the Tinypods modular home range. Black Star combines a main living level with a sleeping loft, Bunkie is a compact single-level model, and Nova offers a longer 32 m² layout. All areas below are external footprints.": {
+    "sk": "Porovnajte modulárne domy Tinypods. Black Star kombinuje hlavné podlažie so spacou galériou, Bunkie je kompaktný jednopodlažný model a Nova ponúka väčší návrh s 32 m². Uvedené plochy sú vonkajšie zastavané plochy.",
+    "cs": "Porovnejte modulární domy Tinypods. Black Star kombinuje hlavní podlaží se spací galerií, Bunkie je kompaktní jednopodlažní model a Nova nabízí větší návrh s 32 m². Uvedené plochy jsou vnější zastavěné plochy.",
+    "pl": "Porównaj domy modułowe Tinypods. Black Star łączy główną kondygnację z antresolą sypialną, Bunkie jest kompaktowym modelem jednopoziomowym, a Nova oferuje większy projekt 32 m². Podane powierzchnie to zewnętrzne powierzchnie zabudowy."
+  },
+  "Not sure where to start?": {
+    "sk": "Neviete, kde začať?",
+    "cs": "Nevíte, kde začít?",
+    "pl": "Nie wiesz, od czego zacząć?"
+  },
+  "Tell us how you plan to use your space. We can help you compare the models and understand which configuration makes sense for your site and budget.": {
+    "sk": "Povedzte nám, ako chcete priestor využívať. Pomôžeme vám porovnať modely a zvoliť konfiguráciu pre pozemok a rozpočet.",
+    "cs": "Řekněte nám, jak chcete prostor využívat. Pomůžeme vám porovnat modely a zvolit konfiguraci pro pozemek a rozpočet.",
+    "pl": "Powiedz nam, jak chcesz korzystać z przestrzeni. Pomożemy porównać modele i dobrać konfigurację do działki i budżetu."
+  },
+  "Get model advice": {
+    "sk": "Poradiť s výberom modelu",
+    "cs": "Poradit s výběrem modelu",
+    "pl": "Uzyskaj poradę dotyczącą modelu"
+  },
+  "Not sure which model fits? Tell us how you plan to use the space.": {
+    "sk": "Neviete, ktorý model je vhodný? Povedzte nám, ako chcete priestor využívať.",
+    "cs": "Nevíte, který model je vhodný? Řekněte nám, jak chcete prostor využívat.",
+    "pl": "Nie wiesz, który model wybrać? Powiedz nam, jak chcesz korzystać z przestrzeni."
+  },
+  "Galvanized steel frame, 1.4 mm, according to the current Tinypods specification.": {
+    "sk": "Pozinkovaný oceľový rám, 1,4 mm, podľa aktuálnej špecifikácie Tinypods.",
+    "cs": "Pozinkovaný ocelový rám, 1,4 mm, dle aktuální specifikace Tinypods.",
+    "pl": "Ocynkowana rama stalowa 1,4 mm zgodnie z aktualną specyfikacją Tinypods."
+  },
+  "Closed-cell rigid polyurethane foam insulation. Thickness for walls, roof and floor is confirmed per model in the project specification.": {
+    "sk": "Tuhá polyuretánová penová izolácia s uzavretými bunkami. Hrúbku stien, strechy a podlahy určuje špecifikácia pre každý model.",
+    "cs": "Tuhá polyuretanová pěnová izolace s uzavřenými buňkami. Tloušťku stěn, střechy a podlahy určuje specifikace pro každý model.",
+    "pl": "Sztywna izolacja z pianki poliuretanowej zamkniętokomórkowej. Grubość izolacji ścian, dachu i podłogi określa specyfikacja każdego modelu."
+  },
+  "Approximate insulation density: 30–40 kg/m³.": {
+    "sk": "Približná hustota izolácie: 30–40 kg/m³.",
+    "cs": "Přibližná hustota izolace: 30–40 kg/m³.",
+    "pl": "Przybliżona gęstość izolacji: 30–40 kg/m³."
+  },
+  "Approximate thermal conductivity: 0.021 W/(m·K).": {
+    "sk": "Približná tepelná vodivosť: 0,021 W/(m·K).",
+    "cs": "Přibližná tepelná vodivost: 0,021 W/(m·K).",
+    "pl": "Przybliżona przewodność cieplna: 0,021 W/(m·K)."
+  },
+  "Novatik METAL CLICK / CLICK S Mat cladding specification available for the exterior system, subject to selected finish.": {
+    "sk": "Vonkajší obklad Novatik METAL CLICK / CLICK S Mat je dostupný podľa zvoleného povrchu.",
+    "cs": "Vnější obklad Novatik METAL CLICK / CLICK S Mat je dostupný dle zvoleného povrchu.",
+    "pl": "Okładzina zewnętrzna Novatik METAL CLICK / CLICK S Mat jest dostępna zależnie od wybranego wykończenia."
+  },
+  "Premium window and glazing options; exact profile and glazing specification confirmed in your quotation.": {
+    "sk": "Prémiové okná a zasklenie; presný profil a zasklenie potvrdí ponuka.",
+    "cs": "Prémiová okna a zasklení; přesný profil a zasklení potvrdí nabídka.",
+    "pl": "Opcje okien i szyb premium; dokładny profil i przeszklenie potwierdzi oferta."
   }
 }

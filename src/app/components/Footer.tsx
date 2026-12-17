@@ -62,8 +62,9 @@ export function Footer() {
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
     e.preventDefault();
-    window.history.pushState({}, '', path);
+    window.history.pushState({}, '', path + '?lang=' + locale);
     window.dispatchEvent(new PopStateEvent('popstate'));
   };
 
@@ -107,81 +108,57 @@ export function Footer() {
             {/* Products Column */}
             <div className="flex flex-col gap-2">
               <p className="font-sans font-medium text-white text-[14px] leading-[21.6px] mb-1">
-                {locale === 'ro' ? "Products" : localize(locale,"Products")}
+                {localize(locale,"Products","Modele")}
               </p>
               {enabledModels.map((m) => (
                 <a
                   key={m.id}
-                  href={`/model/${m.slug}`}
+                  href={`/model/${m.slug}?lang=${locale}`}
                   onClick={(e) => handleNavClick(e, `/model/${m.slug}`)}
                   className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
                 >
                   {getModelName(m, language)}
                 </a>
               ))}
-              <a 
-                href="/" 
-                onClick={(e) => handleNavClick(e, '/')}
-                className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
-              >
-                {locale === 'ro' ? "Custom Builds" : localize(locale,"Custom Builds")}
-              </a>
+              <a href={"/models?lang="+locale} onClick={(e)=>handleNavClick(e,"/models")} className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">{localize(locale,"All models","Toate modelele")}</a>
             </div>
 
             {/* Company Column */}
             <div className="flex flex-col gap-2">
               <p className="font-sans font-medium text-white text-[14px] leading-[21.6px] mb-1">
-                {locale === 'ro' ? "Company" : localize(locale,"Company")}
+                {localize(locale,"Company","Companie")}
               </p>
               <a 
-                href="/about" 
+                href={"/about?lang="+locale} 
                 onClick={(e) => handleNavClick(e, '/about')}
                 className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                {locale === 'ro' ? "About Us" : localize(locale,"About Us")}
+                {localize(locale,"About Us","Despre noi")}
               </a>
-              <a 
-                href="/" 
-                onClick={(e) => handleNavClick(e, '/')}
-                className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
-              >
-                {locale === 'ro' ? "Sustainability" : localize(locale,"Sustainability")}
-              </a>
-              <a 
-                href="/" 
-                onClick={(e) => handleNavClick(e, '/')}
-                className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
-              >
-                {locale === 'ro' ? "Careers" : localize(locale,"Careers")}
-              </a>
+              <a href={"/construction?lang="+locale} onClick={(e)=>handleNavClick(e,"/construction")} className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">{localize(locale,"Construction","Construcție")}</a>
+              <a href={"/how-it-works?lang="+locale} onClick={(e)=>handleNavClick(e,"/how-it-works")} className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors">{localize(locale,"How it works","Cum funcționează")}</a>
             </div>
 
             {/* Support Column */}
             <div className="flex flex-col gap-2">
               <p className="font-sans font-medium text-white text-[14px] leading-[21.6px] mb-1">
-                {locale === 'ro' ? "Support" : localize(locale,"Support")}
+                {localize(locale,"Support","Asistență")}
               </p>
               <a 
-                href="/faq" 
+                href={"/faq?lang="+locale} 
                 onClick={(e) => handleNavClick(e, '/faq')}
                 className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                {locale === 'ro' ? "FAQ" : localize(locale,"FAQ")}
+                {localize(locale,"FAQ","Întrebări frecvente")}
               </a>
               <a 
-                href="/contact" 
+                href={"/contact?lang="+locale} 
                 onClick={(e) => handleNavClick(e, '/contact')}
                 className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                {locale === 'ro' ? "Contact" : localize(locale,"Contact")}
+                {localize(locale,"Contact","Contact")}
               </a>
-              <a 
-                href="/" 
-                onClick={(e) => handleNavClick(e, '/')}
-                className="font-sans font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
-              >
-                {locale === 'ro' ? "Financing" : localize(locale,"Financing")}
-              </a>
+              
             </div>
 
             {/* Contact Info Column */}
@@ -202,21 +179,21 @@ export function Footer() {
                 {settings.legalName ? `${settings.legalName} ; VAT${settings.vatNumber} ; (EUID): ${settings.euid}` : content.legalInfo}
               </p>
               <p className="text-[#737579]">
-                {`© ${settings.copyrightYear || '2025'} ${locale === "ro" ? "All rights reserved." : localize(locale,"All rights reserved.")}`}
+                {`© ${settings.copyrightYear || '2025'} ${localize(locale,"All rights reserved.","Toate drepturile rezervate.")}`}
               </p>
               <a 
-                href="/terms" 
+                href={"/terms?lang="+locale} 
                 onClick={(e) => handleNavClick(e, '/terms')}
                 className="text-[#cfd0d5] underline decoration-solid [text-underline-position:from-font] hover:text-white transition-colors"
               >
-                {locale==="ro"?content.termsLink || "Terms & Conditions":localize(locale,content.termsLink || "Terms & Conditions")}
+                {localize(locale,content.termsLink || "Terms & Conditions","Termeni și condiții")}
               </a>
               <a 
-                href="/privacy" 
+                href={"/privacy?lang="+locale} 
                 onClick={(e) => handleNavClick(e, '/privacy')}
                 className="text-[#cfd0d5] underline decoration-solid [text-underline-position:from-font] hover:text-white transition-colors"
               >
-                {locale==="ro"?content.privacyLink || "Privacy Policy":localize(locale,content.privacyLink || "Privacy Policy")}
+                {localize(locale,content.privacyLink || "Privacy Policy","Politica de confidențialitate")}
               </a>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { MODEL_PROFILES, HOME } from "../content/copy";
 import { useRo } from "../utils/autoTranslate";
 import { track } from "../utils/analytics";
 import { PRICES } from "../content/catalog";
+import architectureCopy from "../content/architecture-copy.json";
 import visualCopy from "../content/visual-copy.json";
 import { formatArea, goTo } from "./editorial/ui";
 import defaultModel1Image from "figma:asset/0e6775f02343eb14b323a23091f87645c9537fb6.png";
@@ -35,7 +36,7 @@ export function ModelsSection(){
             <div className="py-7 flex-1 flex flex-col">
               <div className="flex items-center justify-between gap-2"><h3 className="font-sans text-[28px] tracking-[-0.035em] font-medium">{name}</h3><span className="shrink-0 rounded-full border border-[#171717]/20 w-10 h-10 grid place-items-center group-hover:bg-[#171717] group-hover:text-white transition-colors"><ArrowUpRight className="w-5 h-5" aria-hidden/></span></div>
               <p className="text-sm mt-2 text-[#555555]">{formatArea(m.size)} · {m.dimensions}</p>
-              <p className="text-[15px] leading-relaxed text-[#555555] mt-4 mb-6">{cardCopy.desc[m.slug]||getModelDescription(m,language)}</p>
+              <p className="text-[15px] leading-relaxed text-[#555555] mt-4 mb-6">{cardCopy.desc[m.slug]||getModelDescription(m,language)}{m.slug==="nova" && <span className="block mt-2 text-sm">{architectureCopy[locale].concept}</span>}</p>
               {price?.approved&&price.amount&&<div className="mt-auto border-t border-[#171717]/12 pt-6"><p className="text-[12px] text-[#666666]">{t.price}</p><p className="mt-1 text-[25px] tracking-tight font-medium tabular-nums">{price.amount}</p></div>}
               <span className="sr-only">{cardCopy.explore} {name}</span>
             </div>
