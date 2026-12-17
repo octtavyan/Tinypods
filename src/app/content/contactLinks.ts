@@ -13,6 +13,8 @@ export const contactLinks = {
   directions: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(coordinates),
   waze: "https://www.waze.com/ul?ll=" + encodeURIComponent(coordinates) + "&navigate=yes",
   embed: "https://maps.google.com/maps?q=" + encodeURIComponent(coordinates) + "&z=17&output=embed",
+  whatsapp: "https://wa.me/40752109002",
   facebook: showroom.facebook,
   instagram: showroom.instagram,
 } as const;
+

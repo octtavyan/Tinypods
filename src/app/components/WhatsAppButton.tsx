@@ -2,42 +2,22 @@ import { localize } from "../utils/siteLocale";
 import { track } from "../utils/analytics";
 import { MessageCircle } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { contactLinks } from "../content/contactLinks";
+import { isPreview } from "../utils/enquiry-verification";
 
 export function WhatsAppButton() {
-  const { language , locale} = useLanguage();
-  
-  const handleClick = () => {
-    track("whatsapp_click");
-    const phoneNumber = "40752109002"; // Remove + and spaces for URL
-    const message = localize(locale, "Hello, I am interested in one of your tiny homes!", "Bună ziua, sunt interesat de una dintre casele dumneavoastră modulare!");
-    
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-    
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  };
-
+  const { locale } = useLanguage();
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
-      {/* Text Label - Just text with shadow for visibility on any background */}
-      <p className="text-white font-['Manrope','Inter',sans-serif] font-medium text-[14px] whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+    <div className={`fixed ${isPreview() ? "bottom-16" : "bottom-6"} right-4 sm:right-6 z-50 flex items-center gap-2`}>
+      <p className="bg-white border border-black/10 rounded-full px-3 py-1.5 text-[#171717] font-sans font-medium text-[13px] whitespace-nowrap shadow-sm">
         {localize(locale, 'Questions?', 'Ai întrebări?')}
       </p>
-      
-      {/* WhatsApp Button */}
-      <button
-        onClick={handleClick}
-        className="bg-[#25D366] hover:bg-[#20BA5A] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 group"
-        aria-label="Contact us on WhatsApp"
-      >
-        <MessageCircle className="w-7 h-7" />
-        
-        {/* Tooltip on hover */}
-        <div className="absolute right-full mr-3 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-          {localize(locale, 'Chat on WhatsApp', 'Discută pe WhatsApp')}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-l-4 border-l-gray-900" />
-        </div>
-      </button>
+      <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer"
+        onClick={() => track("whatsapp_click")}
+        className="bg-[#128C46] hover:bg-[#087638] text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+        aria-label={localize(locale,"Contact us on WhatsApp","Contactați-ne pe WhatsApp")}>
+        <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true"/>
+      </a>
     </div>
   );
 }

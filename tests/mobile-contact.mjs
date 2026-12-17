@@ -25,7 +25,9 @@ assert(build.includes('window.open=()=>null'));
 assert(build.includes("connect-src 'none'"));
 assert(build.includes("form-action 'none'"));
 assert(build.includes('frame-src https://maps.google.com/maps https://www.google.com/maps'));
-assert(!build.includes('contactLinks.whatsapp'));
+assert(build.includes('contactLinks.whatsapp'));
+assert(links.includes('https://wa.me/40752109002'));
+assert(read('src/app/components/WhatsAppButton.tsx').includes('href={contactLinks.whatsapp} target="_blank"'));
 for(const file of ['AboutPage','ContactPage','Footer']) {
  const s=read('src/app/components/'+file+'.tsx');
  for(const link of ['maps','facebook','instagram']) assert(s.includes('href={contactLinks.'+link+'} target="_blank" rel="noopener noreferrer"'));
@@ -45,3 +47,4 @@ assert(about.includes('bg-white p-5 sm:p-7'));
 assert(about.includes('step.Icon'));
 assert(!about.includes('bg-gradient-to-br'));
 console.log('PASS light six-step About process');
+
