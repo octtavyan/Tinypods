@@ -342,7 +342,7 @@ export function ContactPage() {
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal"
+                    className="w-full px-4 py-3 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal"
                     placeholder={localize(locale, 'Your name', 'Numele dumneavoastră')}
                     required
                     autoComplete="name"
@@ -365,7 +365,7 @@ export function ContactPage() {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal"
+                    className="w-full px-4 py-3 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal"
                     placeholder={language === 'en' ? 'your.email@example.com' : 'email@exemplu.ro'}
                     required
                     autoComplete="email"
@@ -388,7 +388,7 @@ export function ContactPage() {
                       onValueChange={setSelectedCountryCode}
                       onOpenChange={setIsCountryDropdownOpen}
                     >
-                      <SelectTrigger className="w-[140px] min-h-[52px] px-4 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal text-[#171717] flex items-center">
+                      <SelectTrigger className="w-[140px] min-h-[52px] px-4 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal text-[#171717] flex items-center">
                         <SelectValue>
                           {(() => {
                             const country = getCountryByCode(selectedCountryCode);
@@ -434,7 +434,7 @@ export function ContactPage() {
                         const value = e.target.value.replace(/[^\d\s]/g, '');
                         setFormData({ ...formData, phone: value });
                       }}
-                      className="flex-1 min-w-0 min-h-[52px] px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal text-[#171717] placeholder:text-[#666666]"
+                      className="flex-1 min-w-0 min-h-[52px] px-4 py-3 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal text-[#171717] placeholder:text-[#666666]"
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
                         if (country) {
@@ -453,7 +453,7 @@ export function ContactPage() {
                   <div>
                     <label htmlFor="contact-model" className="block font-sans font-normal text-[14px] mb-2">{ct.model}</label>
                     <select id="contact-model" value={preferredModel} onChange={(e) => setPreferredModel(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 font-sans [&>option]:text-black">
+                      className="w-full px-4 py-3 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 font-sans [&>option]:text-black">
                       <option value="">{ct.notSure}</option>
                       {enabledModels.map((m) => <option key={m.id} value={getModelName(m, 'en')}>{getModelName(m, language)}</option>)}
                     </select>
@@ -462,11 +462,11 @@ export function ContactPage() {
                     <label htmlFor="contact-location" className="block font-sans font-normal text-[14px] mb-2">{ct.location}</label>
                     <input id="contact-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} autoComplete="address-level2"
                       placeholder={localize(locale, 'Town or region', 'Localitate sau regiune')}
-                      className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 font-sans" />
+                      className="w-full px-4 py-3 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 font-sans" />
                   </div>
                 </div>
 
-                <AddonPicker value={addons} onChange={setAddons} tone="dark" />
+                <AddonPicker value={addons} onChange={setAddons} tone="light" />
 
                 {/* Message */}
                 <div>
@@ -480,7 +480,7 @@ export function ContactPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
-                    className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all resize-none font-sans font-normal"
+                    className="w-full px-4 py-3 bg-white text-[#171717] placeholder:text-[#666666] border border-[#858585] rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all resize-none font-sans font-normal"
                     placeholder={localize(locale, 'Tell us about your project...', 'Spuneți-ne despre proiectul dumneavoastră...')}
                     required
                   />
@@ -551,5 +551,6 @@ export function ContactPage() {
     </div>
   );
 }
+
 
 

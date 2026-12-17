@@ -12,26 +12,27 @@ export function AddonPicker({ value, onChange, tone = "light", className = "" }:
   const dark = tone === "dark";
   return (
     <fieldset className={className}>
-      <legend className={`font-['Inter',sans-serif] text-[14px] mb-3 ${dark ? "text-white" : "text-gray-900"}`}>{c.legend}</legend>
+      <legend className={`font-sans text-[14px] mb-3 ${dark ? "text-white" : "text-[#171717]"}`}>{c.legend}</legend>
       <div className="space-y-2">
         {ADDONS.map((a) => {
           const checked = value.includes(a.id);
           return (
-            <label key={a.id} className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${checked ? (dark ? "border-white bg-white/10" : "border-[#060606] bg-gray-50") : (dark ? "border-white/20 hover:border-white/40" : "border-gray-200 hover:border-gray-300")}`}>
-              <input type="checkbox" checked={checked} onChange={() => toggle(a.id)} className="mt-1 w-5 h-5 accent-[#B9784E]" />
-              <span className="flex-1">
-                <span className={`flex items-baseline justify-between gap-3 font-['Inter',sans-serif] text-[15px] font-medium ${dark ? "text-white" : "text-gray-900"}`}>
+            <label key={a.id} className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${checked ? (dark ? "border-white bg-white/10" : "border-[#171717] bg-[#e8e8e8]") : (dark ? "border-white/20 hover:border-white/40" : "border-[#858585] bg-white hover:border-[#171717]")}`}>
+              <input type="checkbox" checked={checked} onChange={() => toggle(a.id)} className="mt-1 w-5 h-5 shrink-0 accent-[#171717] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]" />
+              <span className="flex-1 min-w-0">
+                <span className={`flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 font-sans text-[15px] font-medium ${dark ? "text-white" : "text-[#171717]"}`}>
                   {localize(locale,a.name[l])}<span className="shrink-0">+{formatEur(a.price)}</span>
                 </span>
-                {a.includes && <span className={`block mt-0.5 text-[12px] ${dark ? "text-white/60" : "text-gray-500"}`}>{c.includes}: {a.includes[l].map(v=>localize(locale,v)).join(", ")}</span>}
+                {a.includes && <span className={`block mt-0.5 text-[12px] ${dark ? "text-white/60" : "text-[#555555]"}`}>{c.includes}: {a.includes[l].map(v=>localize(locale,v)).join(", ")}</span>}
               </span>
             </label>
           );
         })}
       </div>
-      <p className={`mt-2 text-[13px] font-['Inter',sans-serif] ${dark ? "text-white/70" : "text-gray-600"}`} aria-live="polite">
+      <p className={`mt-2 text-[13px] font-sans ${dark ? "text-white/70" : "text-[#555555]"}`} aria-live="polite">
         {value.length ? `${c.subtotal}: ${formatEur(total)}` : c.none}
       </p>
     </fieldset>
   );
 }
+

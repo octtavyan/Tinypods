@@ -31,3 +31,17 @@ for(const file of ['AboutPage','ContactPage','Footer']) {
  for(const link of ['maps','facebook','instagram']) assert(s.includes('href={contactLinks.'+link+'} target="_blank" rel="noopener noreferrer"'));
 }
 console.log('PASS safe public navigation, new tabs, map-only iframe, blocked writes');
+
+const contact=read('src/app/components/ContactPage.tsx');
+assert(contact.includes('<AddonPicker value={addons} onChange={setAddons} tone="light" />'));
+assert(!contact.includes('onChange={setAddons} tone="dark"'));
+const picker=read('src/app/components/editorial/AddonPicker.tsx');
+assert(picker.includes('text-[#171717]'));
+assert(picker.includes('bg-white hover:border-[#171717]'));
+assert(picker.includes('accent-[#171717]'));
+console.log('PASS optional extras contrast and monochrome checkbox states');
+const about=read('src/app/components/AboutPage.tsx').split('How We Work – Process Steps')[1].split('Showroom & Factory Section')[0];
+assert(about.includes('bg-white p-5 sm:p-7'));
+assert(about.includes('step.Icon'));
+assert(!about.includes('bg-gradient-to-br'));
+console.log('PASS light six-step About process');

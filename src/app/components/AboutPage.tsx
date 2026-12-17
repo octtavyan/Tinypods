@@ -9,7 +9,7 @@ import { getSection, getCachedSection, getLocalizedContent } from "../utils/cms-
 import { useLanguage } from "../contexts/LanguageContext";
 import { OptimizedImage } from "./OptimizedImage";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { ChevronLeft, ChevronRight, Facebook, Instagram } from "lucide-react";
+import { ChevronLeft, ChevronRight, Facebook, Instagram, MessageCircle, FileCheck, MapPin, Hammer, Truck, KeyRound } from "lucide-react";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 interface MediaItem {
@@ -495,45 +495,36 @@ export function AboutPage() {
       {/* How We Work – Process Steps */}
       {/* ═══════════════════════════════════════════════════════ */}
       {content.processTitle && (
-        <section className="py-20 bg-white">
+        <section className="py-10 sm:py-16 lg:py-24 bg-white">
           <div className="site-grid">
-            <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] text-center mb-16">
+            <h2 className="font-sans font-medium text-[30px] sm:text-[44px] lg:text-[56px] leading-tight text-[#171717] mb-7 sm:mb-12">
               {content.processTitle}
             </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#d6d6d6] border border-[#d6d6d6]">
               {[
-                { num: '01', title: content.processStep1Title, desc: content.processStep1Desc },
-                { num: '02', title: content.processStep2Title, desc: content.processStep2Desc },
-                { num: '03', title: content.processStep3Title, desc: content.processStep3Desc },
-                { num: '04', title: content.processStep4Title, desc: content.processStep4Desc },
-                { num: '05', title: content.processStep5Title, desc: content.processStep5Desc },
-                { num: '06', title: content.processStep6Title, desc: content.processStep6Desc },
+                { num: '01', Icon: MessageCircle, title: content.processStep1Title, desc: content.processStep1Desc },
+                { num: '02', Icon: FileCheck, title: content.processStep2Title, desc: content.processStep2Desc },
+                { num: '03', Icon: MapPin, title: content.processStep3Title, desc: content.processStep3Desc },
+                { num: '04', Icon: Hammer, title: content.processStep4Title, desc: content.processStep4Desc },
+                { num: '05', Icon: Truck, title: content.processStep5Title, desc: content.processStep5Desc },
+                { num: '06', Icon: KeyRound, title: content.processStep6Title, desc: content.processStep6Desc },
               ].filter(step => step.title).map((step) => (
-                <div
-                  key={step.num}
-                  className="group relative border border-[#222222] rounded-2xl p-6 sm:p-8 hover:border-[#DC3545]/40 transition-all duration-300 bg-gradient-to-br from-[#111111] to-[#0a0a0a] hover:from-[#151515] hover:to-[#0d0d0d]"
-                >
-                  {/* Step Number */}
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#bbbbbb] group-hover:border-[#DC3545]/60 transition-colors mb-6 bg-white">
-                    <span className="font-sans font-medium text-[13px] text-[#555555] group-hover:text-[#171717] transition-colors">
-                      {step.num}
-                    </span>
+                <li key={step.num} className="bg-white p-5 sm:p-7 lg:p-9 flex flex-col gap-3 sm:gap-4">
+                  <div className="flex items-center justify-between mb-1 sm:mb-3">
+                    <step.Icon aria-hidden="true" strokeWidth={1.35} className="w-10 h-10 sm:w-12 sm:h-12 text-[#171717]" />
+                    <span className="font-sans font-medium text-[14px] text-[#555555]">{step.num}</span>
                   </div>
-                  {/* Divider */}
-                  <div className="w-full h-px bg-[#dddddd] group-hover:bg-[#171717]/30 transition-colors mb-6" />
-                  {/* Title */}
-                  <h3 className="font-sans font-medium text-[18px] sm:text-[20px] text-[#171717] mb-4">
+                  <h3 className="font-sans font-medium tracking-tight text-[21px] sm:text-[25px] leading-tight text-[#171717]">
                     {step.title}
                   </h3>
-                  {/* Description */}
                   {step.desc && (
-                    <p className="font-sans font-normal text-[13px] sm:text-[14px] leading-relaxed text-[#555555]">
+                    <p className="font-sans text-[15px] sm:text-[16px] leading-relaxed text-[#555555]">
                       {step.desc}
                     </p>
                   )}
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
       )}
