@@ -9,7 +9,10 @@ import { getSection, getLocalizedContent } from "../../utils/cms-data";
 import { MODELS_PAGE, UI } from "../../content/copy";
 import { useRo } from "../../utils/autoTranslate";
 import { profileFor } from "./ModelEditorial";
-import { ModelMosaic, type MosaicImage } from "./ModelMosaic";
+import type { MosaicImage } from "./ModelMosaic";
+import { PRICES } from "../../content/catalog";
+import visualCopy from "../../content/visual-copy.json";
+import { goTo } from "./ui";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { Btn, Eyebrow, H2, P, Reveal, Section, TextLink, formatArea, display, body } from "./ui";
 
@@ -32,45 +35,31 @@ function useModelImages(m: ModelEntry): MosaicImage[] {
 }
 
 function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof UI }) {
-  const { language } = useLanguage();
+  const { language, locale } = useLanguage();
   const { openQuote } = useQuote();
   const name = getModelName(m, language);
   const images = useModelImages(m);
   const tp = useRo(profileFor(m.slug, getModelDescription(m, "en")) as any) as ReturnType<typeof profileFor>;
-  const tagline = tp.tagline;
-  const flip = index % 2 === 1;
-  const specs = [[ui.floorArea, formatArea(m.size)], [ui.dimensions, m.dimensions], [ui.layout, tp.layout], [ui.capacity, tp.capacity]].filter(([, v]) => v);
-
+  const image = m.cardImageUrl?.trim() || images[0]?.url;
+  const price = PRICES[m.id];
+  const path = "/model/" + m.slug;
   return (
-    <Reveal>
-      <article className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-        <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-          {images.length > 0 ? (
-            <ModelMosaic images={images} alt={`Tinypods ${name} modular tiny home${m.dimensions ? `, ${m.dimensions} footprint` : ""}`} tall={false} priority={index === 0} />
-          ) : (
-            <div className="h-[260px] sm:h-[360px] lg:h-[440px] rounded-[20px] sm:rounded-[28px] bg-[#e5e5e5] flex items-center justify-center text-[#666666] font-sans text-[15px]">{ui.photoSoon}</div>
-          )}
+    <article className="min-w-0 flex flex-col gap-6 lg:gap-9">
+      <a href={path+"?lang="+locale} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo(path);}} className="group block overflow-hidden bg-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={ui.explore+" "+name}>
+        {image ? <img src={image} alt={name} loading={index===0?"eager":"lazy"} decoding="async" className="w-full aspect-[4/3] object-cover group-hover:scale-[1.025] transition-transform duration-500 motion-reduce:transition-none"/> : <div className="aspect-[4/3] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>}
+      </a>
+      <div className="flex flex-col flex-1">
+        <h2 className={`${display} text-[36px] sm:text-[44px] font-medium tracking-[-0.045em] leading-tight text-[#171717]`}>{name}</h2>
+        <p className="mt-2 text-[17px] font-medium">{formatArea(m.size)} · {m.dimensions}</p>
+        <p className="mt-4 text-[16px] leading-relaxed text-[#555555] max-w-md">{tp.tagline}</p>
+        <p className="mt-4 text-[14px] text-[#666666]">{tp.layout}</p>
+        {price?.approved && price.amount && <div className="mt-auto pt-8"><p className="text-[13px] text-[#666666]">{visualCopy[locale].price}</p><p className="mt-1 text-[30px] font-medium tracking-tight tabular-nums">{price.amount}</p></div>}
+        <div className="mt-7 flex flex-wrap items-center gap-4 lg:gap-6">
+          <Btn href={path}>{ui.explore} {name}</Btn>
+          <TextLink onClick={() => openQuote(getModelName(m, "en"))}>{ui.requestQuote}</TextLink>
         </div>
-        <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-
-          <h2 className={`${display} text-[36px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.05] text-[#171717]`}>{name}</h2>
-          <p className={`${display} mt-3 text-[19px] text-[#171717]/70`}>{tagline}</p>
-          {tp.uses.length > 0 && <p className={`${body} mt-5 text-[12px] uppercase tracking-[0.14em] text-[#666666]`}>{tp.uses.join("  ·  ")}</p>}
-          <dl className="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-[#171717]/12 pt-6">
-            {specs.map(([k, v]) => (
-              <div key={k as string}>
-                <dt className={`${body} text-[11px] uppercase tracking-[0.12em] text-[#666666]`}>{k}</dt>
-                <dd className={`${display} mt-1 text-[16px] font-medium text-[#171717]`}>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Btn href={`/model/${m.slug}`}>{ui.explore} {name}</Btn>
-            <TextLink onClick={() => openQuote(getModelName(m, "en"))}>{ui.requestQuote}</TextLink>
-          </div>
-        </div>
-      </article>
-    </Reveal>
+      </div>
+    </article>
   );
 }
 
@@ -86,50 +75,52 @@ export function ModelsPage() {
   });
   const { page, ui } = T;
   const profiles = Object.fromEntries(enabledModels.map((m) => [m.id, profileFor(m.slug, getModelDescription(m, "en"))]));
+  const localizedProfiles = useRo(Object.fromEntries(enabledModels.map(m=>[m.id,{layout:profiles[m.id].layout,capacity:profiles[m.id].capacity || ""}])));
   const hasCapacity = enabledModels.some((m) => profiles[m.id].capacity);
   const rows: [string, (m: ModelEntry) => string | undefined][] = [
     [ui.floorArea, (m) => formatArea(m.size)],
     [ui.dimensions, (m) => m.dimensions],
-    [ui.layout, (m) => profiles[m.id].layout],
+    [ui.layout, (m) => localizedProfiles[m.id].layout],
     [ui.bestFor, (m) => T.best[m.id]],
-    ...(hasCapacity ? [[ui.capacity, (m: ModelEntry) => profiles[m.id].capacity] as [string, (m: ModelEntry) => string | undefined]] : []),
+    [visualCopy[locale].price, (m) => PRICES[m.id]?.approved ? PRICES[m.id].amount : undefined],
+    ...(hasCapacity ? [[ui.capacity, (m: ModelEntry) => localizedProfiles[m.id].capacity] as [string, (m: ModelEntry) => string | undefined]] : []),
   ];
 
   return (
     <div className="min-h-screen bg-[#f5f5f5]">
       <Header currentPage="models" />
       <main>
-        <section className="bg-white pt-32 pb-12 sm:pb-16">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
+        <section className="bg-white pt-32 pb-14 sm:pb-20">
+          <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.models }]} />
             <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{page.title}</h1>
-            <P className="mt-8 max-w-2xl">{page.intro}</P>
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"><P className="max-w-2xl">{page.intro}</P><a className="underline underline-offset-4 font-medium shrink-0" href="#compare-models">{ui.compareRange} ↓</a></div>
           </div>
         </section>
 
-        <Section tone="light" label={ui.models}>
-          <div className="space-y-20 sm:space-y-28">
+        <section className="bg-white pb-20 sm:pb-28 lg:pb-36" aria-label={ui.models}>
+          <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-20 xl:gap-x-12">
             {enabledModels.map((m, i) => <ModelRow key={m.id} m={m} index={i} ui={ui} />)}
           </div>
-        </Section>
+        </section>
 
-        <Section tone="white" label={ui.compareRange}>
+        <Section tone="light" id="compare-models" label={ui.compareRange}>
           <Reveal><H2>{ui.compareRange}</H2></Reveal>
           <p className={`${body} mt-4 text-[14px] text-[#666666]`}>{ui.footprintNote}</p>
           <p className={`${body} mt-1 text-[13px] text-[#666666] md:hidden`}>{ui.mobileScroll} →</p>
-          <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={ui.compareRange}>
+          <div className="mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label={ui.compareRange}>
             <table className="w-full min-w-[560px] text-left">
               <thead>
                 <tr className="border-b border-[#171717]/20">
-                  <th className="py-4 pr-4" scope="col"><span className="sr-only">{ui.feature}</span></th>
-                  {enabledModels.map((m) => <th key={m.id} scope="col" className={`${display} py-4 px-4 text-[20px] font-semibold text-[#171717]`}>{getModelName(m, language)}</th>)}
+                  <th className="py-6 pr-4" scope="col"><span className="sr-only">{ui.feature}</span></th>
+                  {enabledModels.map((m) => <th key={m.id} scope="col" className={`${display} py-6 px-4 text-[20px] font-semibold text-[#171717]`}>{getModelName(m, language)}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {rows.map(([label, get]) => (
                   <tr key={label} className="border-b border-[#171717]/10">
-                    <th scope="row" className={`${body} py-4 pr-4 text-[13px] uppercase tracking-[0.12em] text-[#666666] font-medium`}>{label}</th>
-                    {enabledModels.map((m) => <td key={m.id} className={`${body} py-4 px-4 text-[15px] text-[#171717]`}>{get(m) || "—"}</td>)}
+                    <th scope="row" className={`${body} py-6 pr-4 text-[13px] uppercase tracking-[0.12em] text-[#666666] font-medium`}>{label}</th>
+                    {enabledModels.map((m) => <td key={m.id} className={`${body} py-6 px-4 text-[15px] text-[#171717]`}>{get(m) || "—"}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -141,7 +132,7 @@ export function ModelsPage() {
           </div>
         </Section>
 
-        <Section tone="light" label={buyer.headline}>
+        <Section tone="white" label={buyer.headline}>
           <H2>{buyer.headline}</H2>
           <P className="mt-4 max-w-2xl">{buyer.intro}</P>
           <div className="mt-8 grid md:grid-cols-3 gap-8">{buyer.cards.map(([title,text])=><article key={title} className="border-t border-black/15 pt-5"><h3 className="text-xl font-medium">{title}</h3><P className="mt-2">{text}</P></article>)}</div>

@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { SpecList, QuickFact, FACT_ICONS } from "./editorial/SpecBlocks";
 import { formatArea } from "./editorial/ui";
 import { buildDefaultModelDetailsContent, buildDefaultModelDetailsContentRo } from "../utils/model-defaults";
-import { ModelMosaic } from "./editorial/ModelMosaic";
+import { ModelShowcase } from "./editorial/ModelShowcase";
 import { ModelEditorial, profileFor } from "./editorial/ModelEditorial";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -193,6 +193,10 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   });
   // The registry (admin Models) is the source of truth for the visible name; CMS legacy names (Bunky/Blackstar) are ignored.
   const displayName = registryModel ? getModelName(registryModel, language) : content.name;
+  const leadPhoto = registryModel?.cardImageUrl?.trim();
+  const showcaseImages = [...(leadPhoto ? [{id:"model-cover",url:leadPhoto,filename:"",type:"image"}] : []), ...galleryImages]
+    .filter((image,index,list)=>image.url && list.findIndex(item=>item.url===image.url)===index);
+
   
   // Load model content from Supabase on mount and language change
   useEffect(() => {
@@ -367,55 +371,45 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       {/* Header */}
       <Header currentPage={currentPage} />
       
-      {/* Charcoal strip behind the transparent header only */}
       <div className="bg-white h-[84px]" aria-hidden />
-
-      <main className="bg-[#f5f5f5]">
-        {/* 1-3. Name, positioning, external footprint / dimensions / layout */}
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] pt-10 sm:pt-14">
+      <main className="bg-white">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 pt-8 sm:pt-12">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Models', href: '/models' }, { label: displayName }]} />
-          <div className="grid lg:grid-cols-[1.6fr_1fr] gap-7 lg:gap-12 items-start mt-6">
-          {/* 6. Gallery and approved floor plan */}
-          <div className="min-w-0">
-            {!cmsLoaded && galleryImages.length === 0 ? (
-              // Reserve the gallery's space while the CMS content loads to avoid layout shift.
-              <div aria-hidden className="h-[320px] sm:h-[460px] lg:h-[600px] rounded-none bg-[#e9e9e9] animate-pulse motion-reduce:animate-none" />
-            ) : galleryImages.length > 0 ? (
-              <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ''}`} />
-            ) : (
-              <div className="rounded-none bg-[#e5e5e5] aspect-[16/7] flex items-center justify-center text-[#666666] font-sans text-[15px]">{ui.photoSoon}</div>
-            )}
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-14 mt-9 lg:mt-14 mb-10 lg:mb-14">
+            <div className="max-w-3xl">
+              <h1 className="font-sans font-medium tracking-[-0.055em] leading-[1.03] text-[clamp(3rem,7vw,7.5rem)] text-[#171717]">{displayName}</h1>
+              <p className="font-sans mt-4 text-[17px] sm:text-[21px] leading-relaxed text-[#555555] max-w-xl">{shortDescription}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-5 lg:gap-8">
+              <div>
+                <p className="text-[13px] text-[#666666]">{offers.turnkey ? (offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl) : ui.turnkeyTitle}</p>
+                <p className="text-[26px] sm:text-[32px] leading-tight font-medium tracking-tight tabular-nums mt-1">{offers.turnkey ? offers.turnkey.price : pending ? localize(locale, "Loading price…", "Se încarcă prețul…") : ui.requestQuoteBlock}</p>
+              </div>
+              <button onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); setShowContactModal(true); }} className="min-h-[52px] bg-[#171717] hover:bg-[#333333] text-white font-sans px-8 py-3 rounded-sm text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{ui.configureYours}</button>
+            </div>
           </div>
-          <div className="min-w-0 lg:pt-3">
-          <div className="flex flex-col gap-5">
-            <h1 className="font-sans font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[52px] lg:text-[60px] text-[#171717]">{displayName}</h1>
-
+          {showcaseImages.length ? (
+            <ModelShowcase key={slugForModel} images={showcaseImages} alt={displayName + " – " + ui.viewAll} />
+          ) : !cmsLoaded ? (
+            <div aria-hidden className="aspect-[16/9] bg-[#f5f5f5] animate-pulse motion-reduce:animate-none" />
+          ) : (
+            <div className="aspect-[16/9] bg-[#f5f5f5] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>
+          )}
+          <div className="py-20 sm:py-28 lg:py-36 lg:py-32">
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-16">
+              {[[ui.floorArea, formatArea(registryModel?.size)], [ui.dimensions, registryModel?.dimensions], [ui.layout, modelProfile.layout]].filter(([,v])=>v).map(([label,value])=>
+                <div key={label} className="border-t border-black/15 pt-5 lg:pt-7">
+                  <dt className="text-[15px] text-[#666666] mb-3">{label}</dt>
+                  <dd className="font-medium text-[clamp(1.7rem,3vw,3rem)] leading-tight tracking-[-0.04em]">{value}</dd>
+                </div>
+              )}
+            </dl>
+            <p className="mt-6 font-sans text-[13px] text-[#666666] max-w-2xl">{ui.footprintNote}</p>
           </div>
-          <p className="font-sans mt-4 max-w-2xl text-[17px] sm:text-[19px] leading-[1.6] text-[#555555]">{shortDescription}</p>
-
-          {/* External footprint / dimensions / layout / price on one level */}
-          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-1">
-            <QuickFact icon={FACT_ICONS.Ruler} label={ui.floorArea} value={formatArea(registryModel?.size)} />
-            <QuickFact icon={FACT_ICONS.Move} label={ui.dimensions} value={registryModel?.dimensions} />
-            <QuickFact icon={FACT_ICONS.Home} label={ui.layout} value={modelProfile.layout} />
-            {offers.turnkey ? (
-              <QuickFact icon={FACT_ICONS.Tag} label={offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl} value={offers.turnkey.price} />
-            ) : (
-              <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={pending ? (localize(locale, "Loading price…", "Se încarcă prețul…")) : ui.requestQuoteBlock} />
-            )}
-          </div>
-          <p className="mt-3 font-sans text-[13px] text-[#666666]">{ui.footprintNote}</p>
-
-            <button
-              onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); setShowContactModal(true); }}
-              className="mt-6 w-full min-h-[52px] bg-[#171717] hover:bg-[#333333] text-white font-sans px-8 rounded-sm text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555] sm:mb-2"
-            >
-              {ui.configureYours}
-            </button>          </div></div>
           {floorPlans.length > 0 && (
-            <figure className="mt-6 rounded-sm bg-white border border-[#171717]/10 p-5 sm:p-8">
+            <figure className="mb-16 lg:mb-24 bg-[#f5f5f5] p-6 sm:p-12">
               <h2 className="font-sans text-[24px] font-semibold text-[#171717] mb-4">{ui.floorPlanTitle}</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-8">
                 {floorPlans.map((f, i) => (
                   <img key={f.id || i} src={f.url} alt={`${displayName} ${ui.floorPlanTitle.toLowerCase()}`} loading="lazy" decoding="async" className="w-full h-auto rounded-lg bg-[#f5f5f5]" />
                 ))}
@@ -426,13 +420,13 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         </div>
 
         {/* 7-9. Overview, ways to use, space planning */}
-        <ModelEditorial part="intro" slug={slugForModel} name={displayName} size={registryModel?.size} dimensions={registryModel?.dimensions} description={registryModel?.descriptionEn} />
+        <ModelEditorial part="intro" slug={slugForModel} name={displayName} size={registryModel?.size} dimensions={registryModel?.dimensions} description={registryModel?.descriptionEn} photos={showcaseImages.slice(3,5)} />
 
         {/* 9. Key technical specifications */}
         <section aria-label={ui.keySpecs} className="bg-white">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
-            <p className="font-sans text-[12px] tracking-[0.18em] uppercase font-medium mb-5 text-[#555555]">{ui.keySpecs}</p>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36">
+            <h2 className="font-sans text-[30px] sm:text-[44px] leading-tight tracking-tight font-medium mb-10 text-[#171717]">{ui.keySpecs}</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
               <div>
                 <h2 className="font-sans text-[24px] font-semibold text-[#171717] mb-4">{ui.dimensions}</h2>
                 <SpecList text={specsText} hideInsulationThickness={slugForModel === "bunky"} />
@@ -447,9 +441,9 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
         {/* 10. Configuration options and inclusions (only complete, approved offers) */}
         <section aria-label={ui.configInclusions} className="bg-[#f5f5f5]">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36">
             <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold text-[#171717] mb-8">{ui.configInclusions}</h2>
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
               <div>
             {offers.turnkey ? (
               <>
@@ -496,7 +490,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
         {/* 11. Delivery / site planning note */}
         <section aria-label={ui.deliveryTitle} className="bg-white">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-14 sm:py-20 grid lg:grid-cols-2 gap-8">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36 grid lg:grid-cols-2 gap-8">
             <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold text-[#171717]">{ui.deliveryTitle}</h2>
             <p className="font-sans text-[16px] sm:text-[17px] leading-[1.7] text-[#555555]">{ui.deliveryNote}</p>
           </div>

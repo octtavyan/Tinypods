@@ -14,8 +14,8 @@ export function HomeEditorial() {
   const { locale } = useLanguage();
   const buyer = buyerCopy[locale];
   return <div className="w-full bg-white">
-    <section className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 py-12 lg:py-20" aria-label={h.difference.eyebrow}>
-      <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-16 items-center">
+    <section className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 py-20 lg:py-32" aria-label={h.difference.eyebrow}>
+      <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-24 items-center">
         <OptimizedImage src={MEDIA.about.mission} alt="" className="w-full aspect-[5/4] object-cover" loading="lazy" blurColor="#eeeeee" />
         <div className="max-w-lg">
           <H2>{h.difference.headline}</H2>
@@ -24,13 +24,13 @@ export function HomeEditorial() {
         </div>
       </div>
     </section>
-    <section className="bg-[#f5f5f5] py-12 lg:py-20" aria-label={h.how.eyebrow}>
+    <section className="bg-[#f5f5f5] py-20 lg:py-32" aria-label={h.how.eyebrow}>
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12 lg:mb-16">
           <H2>{h.how.headline}</H2>
           <TextLink href="/how-it-works">{h.how.cta}</TextLink>
         </div>
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-10">
+        <div className="grid md:grid-cols-2 gap-9 lg:gap-16">
           <article>
             <OptimizedImage src={MEDIA.about.story} alt="" className="w-full aspect-[16/10] object-cover" loading="lazy" blurColor="#eeeeee"/>
             <h3 className="text-[26px] sm:text-[30px] font-medium tracking-tight mt-5">{buyer.deliveryTitle}</h3>
@@ -44,8 +44,8 @@ export function HomeEditorial() {
         </div>
       </div>
     </section>
-    <section className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 py-14 lg:py-24">
-      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-16 items-center">
+    <section className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 py-20 lg:py-36">
+      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-24 items-center">
         <div className="max-w-lg">
           <H2>{h.final.headline}</H2>
           <P className="mt-4">{h.final.body}</P>

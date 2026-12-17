@@ -10,7 +10,7 @@ import { Accordion, Btn, Eyebrow, H2, P, Reveal, Section, TextLink, formatArea, 
 interface Props {
   /** "intro": overview, ways to use, space planning. "outro": construction, model FAQ, related models, final CTA. */
   part: "intro" | "outro";
-  slug: string; name: string; size?: string; dimensions?: string; description?: string;
+  slug: string; name: string; size?: string; dimensions?: string; description?: string; photos?: {url:string; id:string}[];
 }
 
 export function profileFor(slug: string, description = "") {
@@ -18,7 +18,7 @@ export function profileFor(slug: string, description = "") {
 }
 
 /** Editorial sections shared by every model page. All copy lives in content/copy.ts; model facts come from the Models registry. */
-export function ModelEditorial({ part, slug, name, size, dimensions, description }: Props) {
+export function ModelEditorial({ part, slug, name, size, dimensions, description, photos = [] }: Props) {
   const { openQuote } = useQuote();
   const { enabledModels } = useModels();
   const { language, locale } = useLanguage();
@@ -33,10 +33,10 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
   if (part === "intro") {
     return (
       <div className="w-full">
-        <Section tone="light" label={ui.about}>
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <Section tone="white" label={ui.about}>
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-24">
             <Reveal className="lg:col-span-5">
-              <Eyebrow>{name}</Eyebrow>
+              
               <H2>{p.overviewHeadline}</H2>
             </Reveal>
             <Reveal className="lg:col-span-7 space-y-5" delay={100}>
@@ -45,10 +45,13 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
           </div>
         </Section>
 
+        {photos.length > 0 && <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 pb-8 lg:pb-16 grid sm:grid-cols-2 gap-5 sm:gap-8">
+          {photos.map((photo,i)=><img key={photo.url} src={photo.url} alt={name+" – "+ui.photoOf+" "+(i+4)} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />)}
+        </div>}
         {p.bestUses.length > 0 && (
           <Section tone="white" label={ui.waysToUse}>
-            <Reveal><Eyebrow>{ui.waysToUse}</Eyebrow></Reveal>
-            <div className="grid md:grid-cols-3 gap-8">
+            <Reveal><H2 className="mb-12">{ui.waysToUse}</H2></Reveal>
+            <div className="grid md:grid-cols-3 gap-10 lg:gap-16">
               {p.bestUses.map((u, i) => (
                 <Reveal key={u.title} delay={i * 80} className="bg-white border-t border-black/15 pt-5">
 
@@ -81,7 +84,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
   return (
     <div className="w-full">
       <Section tone="dark" label={ui.constructionComfort}>
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-24">
           <Reveal className="lg:col-span-5">
             <Eyebrow light>{ui.constructionComfort}</Eyebrow>
             <H2 light>{p.constructionHeadline}</H2>
@@ -102,7 +105,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
       </Section>
 
       <Section tone="light" label={`${name} FAQ`}>
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-24">
           <Reveal className="lg:col-span-4"><Eyebrow>{ui.questions}</Eyebrow><H2>{ui.about} {name}</H2></Reveal>
           <Reveal className="lg:col-span-8" delay={100}>
             <Accordion items={p.faqs} />
@@ -113,7 +116,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
       {related.length > 0 && (
         <Section tone="white" label={ui.relatedModels}>
           <Reveal><Eyebrow>{ui.relatedModels}</Eyebrow></Reveal>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-8 lg:gap-12">
             {related.map((m) => (
               <Reveal key={m.id} className="border-b border-black/15 pb-6">
                 {m.cardImageUrl && <img src={m.cardImageUrl} alt={getModelName(m, language)} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover mb-5"/>}

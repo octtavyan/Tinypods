@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const f=p=>readFileSync(p,'utf8');
+const detail=f('src/app/components/ModelDetailPage.tsx'), show=f('src/app/components/editorial/ModelShowcase.tsx'), catalog=f('src/app/components/editorial/ModelsPage.tsx');
+assert.ok(detail.includes('resolveOffers(content)') && detail.includes('offers.turnkey.price') && detail.includes('preselectedModel={registryModel'));
+assert.ok(detail.indexOf('<ModelShowcase') < detail.indexOf('<ModelEditorial part="intro"'));
+assert.ok(detail.includes('...galleryImages') && detail.includes('list.findIndex(item=>item.url===image.url)'));
+assert.ok(show.includes('FullscreenGallery') && show.includes('aria-pressed=') && show.includes('aria-label={t.next}'));
+assert.ok(catalog.includes('enabledModels.map') && catalog.includes('price?.approved') && catalog.includes('ui.compareRange'));
+const copy=JSON.parse(f('src/app/content/visual-copy.json')); for(const lang of ['en','ro','sk','cs','pl'])assert.ok(copy[lang].next&&copy[lang].previous&&copy[lang].price);
+console.log('PASS model-specific visual gallery, fullscreen and keyboard labels, approved price/quote path, comparison and five-language navigation');
