@@ -85,7 +85,10 @@ export default function App() {
     const ld: object[] = crumbs[view] ? [breadcrumbLd(crumbs[view])] : [];
     // FAQ markup mirrors the visible Q&A on the page.
     if (view === "faq") ld.push({ "@type": "FAQPage", mainEntity: FAQ_MASTER.flatMap((g) => g.items).map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) });
-    applySeo({ ...p, jsonLd: ld });
+    const update=()=>applySeo({ ...p, jsonLd: ld });
+    update();
+    window.addEventListener('tinypods:locale',update);
+    return ()=>window.removeEventListener('tinypods:locale',update);
   }, [view]);
 
   // Handle URL routing

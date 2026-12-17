@@ -1,3 +1,5 @@
+import buyerCopy from "../../content/buyer-copy.json";
+import { useLanguage } from "../../contexts/LanguageContext";
 import { HOME } from "../../content/copy";
 import { useRo } from "../../utils/autoTranslate";
 import { useQuote } from "../../contexts/QuoteContext";
@@ -7,6 +9,8 @@ import { Btn, Eyebrow, H2, P, Reveal, Section, TextLink, display, body } from ".
 export function HomeEditorial() {
   const { openQuote } = useQuote();
   const h = useRo(HOME);
+  const { locale } = useLanguage();
+  const buyer = buyerCopy[locale];
   return (
     <div className="w-full">
       <Section tone="light" label="Introduction">
@@ -24,16 +28,16 @@ export function HomeEditorial() {
       <Section tone="white" label="Configuration">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>{h.included.eyebrow}</Eyebrow>
-            <H2 className="!text-[30px] sm:!text-[38px] lg:!text-[46px]">{h.included.headline}</H2>
-            <P className="mt-5">{h.included.body}</P>
-            <div className="mt-6"><TextLink href="/models">{h.included.cta}</TextLink></div>
+            <Eyebrow>{buyer.eyebrow}</Eyebrow>
+            <H2 className="!text-[30px] sm:!text-[38px] lg:!text-[46px]">{buyer.headline}</H2>
+            <P className="mt-5">{buyer.intro}</P>
+            <div className="mt-6"><TextLink href="/models">{buyer.compare}</TextLink></div>
           </Reveal>
           <div className="lg:col-span-7 grid gap-4">
-            {h.included.items.map((it, i) => (
-              <Reveal key={it.title} delay={i * 80} className="border border-[#202321]/10 rounded-2xl p-6 bg-[#F5F4EF]">
-                <h3 className={`${display} text-[19px] font-semibold text-[#202321]`}>{it.title}</h3>
-                <p className={`${body} mt-2 text-[15px] leading-[1.65] text-[#4a4d48]`}>{it.text}</p>
+            {buyer.cards.map(([title,text], i) => (
+              <Reveal key={title} delay={i * 80} className="border border-[#202321]/10 rounded-2xl p-6 bg-[#F5F4EF]">
+                <h3 className={`${display} text-[19px] font-semibold text-[#202321]`}>{title}</h3>
+                <p className={`${body} mt-2 text-[15px] leading-[1.65] text-[#4a4d48]`}>{text}</p>
               </Reveal>
             ))}
           </div>
@@ -74,6 +78,18 @@ export function HomeEditorial() {
           ))}
         </ol>
         <div className="mt-12"><TextLink href="/how-it-works">{h.how.cta}</TextLink></div>
+        <div className="mt-12 grid md:grid-cols-2 gap-4">
+          <Reveal className="rounded-2xl border border-[#202321]/10 bg-white p-6 sm:p-8">
+            <h3 className={`${display} text-[22px] font-semibold text-[#202321]`}>{buyer.deliveryTitle}</h3>
+            <P className="mt-3 !text-[15px]">{buyer.deliveryText}</P>
+            <div className="mt-5"><TextLink href="/how-it-works">{buyer.deliveryCta}</TextLink></div>
+          </Reveal>
+          <Reveal className="rounded-2xl border border-[#202321]/10 bg-white p-6 sm:p-8" delay={80}>
+            <h3 className={`${display} text-[22px] font-semibold text-[#202321]`}>{buyer.visitTitle}</h3>
+            <P className="mt-3 !text-[15px]">{buyer.visitText}</P>
+            <div className="mt-5"><TextLink href="/contact">{buyer.visitCta}</TextLink></div>
+          </Reveal>
+        </div>
       </Section>
 
       <Section tone="dark" label="Request a quote">

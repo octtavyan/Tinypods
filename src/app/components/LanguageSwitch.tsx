@@ -19,7 +19,7 @@ export function LanguageSwitch() {
         </span>
       </summary>
       <div className="absolute right-0 top-full z-[100] min-w-[145px] rounded-lg bg-[#202321] p-2 shadow-lg flex flex-col">
-        {options.map(o=><button type="button" key={o.id} lang={o.id} aria-pressed={o.id===locale} onClick={()=>{setLanguage(o.id);if(menu.current){menu.current.open=false;menu.current.querySelector('summary')?.focus();}}} className="px-3 py-2 text-left text-white text-sm rounded hover:bg-white/10">{o.label}</button>)}
+        {options.map(o=><a href={location.pathname+"?lang="+o.id} key={o.id} lang={o.id} hrefLang={o.id} aria-current={o.id===locale?"true":undefined} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();setLanguage(o.id);if(menu.current){menu.current.open=false;menu.current.querySelector('summary')?.focus();}}} className="px-3 py-2 text-left text-white text-sm rounded hover:bg-white/10">{o.label}</a>)}
       </div>
     </details>
   );

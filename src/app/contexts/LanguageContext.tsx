@@ -23,6 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale;
     try { localStorage.setItem('language',locale); } catch {}
+    window.dispatchEvent(new Event('tinypods:locale'));
   }, [locale]);
   const setLanguage = (lang: SiteLocale) => {
     if (lang !== locale) track("language_change", { to: lang });

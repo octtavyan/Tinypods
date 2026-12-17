@@ -1,0 +1,337 @@
+{
+  "en": {
+    "eyebrow": "WHAT YOUR TINYPOD INCLUDES",
+    "headline": "A clear starting price. Room to make it yours.",
+    "intro": "Every TinyPods model is offered in a turnkey configuration. Compare the three models, choose your optional equipment and request a written quotation that explains the complete project scope.",
+    "cards": [
+      [
+        "The building",
+        "The turnkey configuration includes the steel structure, insulated envelope, windows, interior finishes, fitted bathroom, electrical and plumbing installations, heating and cooling equipment. The model specification confirms the exact items."
+      ],
+      [
+        "Optional equipment",
+        "Choose a kitchen, exterior blinds or ground screws as extras. Their prices are shown separately in the configurator, so you can see which additions affect your estimate."
+      ],
+      [
+        "Delivery and site preparation",
+        "Delivery, unloading, ground support, connections and local site requirements depend on the destination. We assess these separately for each quotation."
+      ]
+    ],
+    "compare": "Compare models and prices",
+    "build": "Configure yours",
+    "visitTitle": "See the details before you decide",
+    "visitText": "Explore the model galleries, compare floor plans and specifications, or contact us to arrange a visit to our workshop in Romania. We can discuss the model, materials and equipment that fit your project.",
+    "visitCta": "Arrange a visit",
+    "deliveryTitle": "Planning a TinyPod for your location?",
+    "deliveryText": "Whether your project is in Romania or elsewhere in Europe, tell us where the building will go, how it will be used and how trucks and lifting equipment can reach the site. We will assess delivery and placement requirements with you.",
+    "deliveryCta": "How delivery works",
+    "quoteTitle": "A useful quotation starts with your site",
+    "quoteBody": "Before asking for a quote, have the following information ready if possible. It is fine if you do not have every answer yet.",
+    "quoteItems": [
+      "Destination country, town and postcode",
+      "Intended use and preferred model",
+      "Access width, turning space and any height restrictions",
+      "Ground conditions and planned support or foundation",
+      "Existing electricity, water and drainage connections",
+      "Desired equipment and target delivery window"
+    ],
+    "quoteCta": "Discuss your project",
+    "modelTitle": "From model price to project quotation",
+    "modelBody": "The published turnkey price includes VAT and applies to the model configuration shown. Optional extras and project-specific delivery, installation and connections are estimated separately. Share your destination and intended use so we can prepare a written quotation.",
+    "modelCta": "Request a project quotation",
+    "meta": {
+      "home": [
+        "TinyPods | Modular Tiny Homes, Made in Romania",
+        "Compare Bunkie, Black Star and Nova modular tiny homes. Explore turnkey prices including VAT, model galleries, optional equipment and European delivery enquiries."
+      ],
+      "models": [
+        "Compare Modular Tiny Homes | TinyPods",
+        "Compare Bunkie, Black Star and Nova by external footprint, layout, turnkey price including VAT and available equipment."
+      ],
+      "delivery": [
+        "Tiny Home Delivery & Site Preparation | TinyPods",
+        "Learn how to plan delivery and placement of a TinyPod in Romania or Europe, from site access and utilities to a written project quotation."
+      ],
+      "bunky": [
+        "Bunkie 19.2 m² Single-Level Modular Tiny Home | TinyPods",
+        "Explore Bunkie, a 3.2 × 6 m single-level modular space for work, guests or a retreat. See its gallery, layout, equipment and turnkey price."
+      ],
+      "blackstar": [
+        "Black Star 24 m² Modular Tiny Home with Loft | TinyPods",
+        "Explore Black Star, a 3.2 × 7.5 m modular home with a sleeping loft. See its gallery, layout, equipment and turnkey price."
+      ],
+      "nova": [
+        "Nova 32 m² Single-Level Modular Tiny Home | TinyPods",
+        "Explore Nova, a 3.2 × 10 m single-level modular home designed for longer stays. See its gallery, layout, equipment and turnkey price."
+      ]
+    }
+  },
+  "ro": {
+    "eyebrow": "CE INCLUDE TINYPODUL TĂU",
+    "headline": "Un preț de pornire clar. Libertate de configurare.",
+    "intro": "Fiecare model TinyPods este oferit în configurație la cheie. Compară cele trei modele, alege echipamentele opționale și solicită o ofertă scrisă care explică întregul proiect.",
+    "cards": [
+      [
+        "Construcția",
+        "Configurația la cheie include structura de oțel, anvelopa izolată, ferestrele, finisajele interioare, baia echipată, instalațiile electrice și sanitare, echipamentele de încălzire și răcire. Specificația modelului confirmă elementele exacte."
+      ],
+      [
+        "Echipamente opționale",
+        "Poți alege bucătăria, jaluzelele exterioare sau șuruburile de sol ca opționale. Prețurile lor sunt afișate separat în configurator, pentru a vedea efectul asupra estimării."
+      ],
+      [
+        "Transport și pregătirea amplasamentului",
+        "Transportul, descărcarea, suportul la sol, racordurile și cerințele locale depind de destinație. Le evaluăm separat pentru fiecare ofertă."
+      ]
+    ],
+    "compare": "Compară modelele și prețurile",
+    "build": "Configurează modelul",
+    "visitTitle": "Descoperă detaliile înainte de a decide",
+    "visitText": "Explorează galeriile modelelor, compară planurile și specificațiile sau contactează-ne pentru a programa o vizită la atelierul nostru din România. Putem discuta modelul, materialele și echipamentele potrivite proiectului tău.",
+    "visitCta": "Programează o vizită",
+    "deliveryTitle": "Planifici un TinyPod pentru terenul tău?",
+    "deliveryText": "Indiferent dacă proiectul este în România sau în altă țară din Europa, spune-ne unde va fi amplasată construcția, cum va fi utilizată și cum pot ajunge camioanele și utilajele de ridicare. Evaluăm împreună cerințele de transport și amplasare.",
+    "deliveryCta": "Cum funcționează livrarea",
+    "quoteTitle": "O ofertă utilă începe cu amplasamentul",
+    "quoteBody": "Înainte de a solicita o ofertă, pregătește aceste informații dacă este posibil. Nu trebuie să ai toate răspunsurile de la început.",
+    "quoteItems": [
+      "Țara, localitatea și codul poștal de destinație",
+      "Utilizarea dorită și modelul preferat",
+      "Lățimea căii de acces, spațiul de manevră și restricțiile de înălțime",
+      "Condițiile terenului și suportul sau fundația planificată",
+      "Racordurile existente la electricitate, apă și canalizare",
+      "Echipamentele dorite și perioada estimată de livrare"
+    ],
+    "quoteCta": "Discută proiectul tău",
+    "modelTitle": "De la prețul modelului la oferta de proiect",
+    "modelBody": "Prețul la cheie afișat include TVA și se aplică configurației prezentate. Echipamentele opționale, transportul, instalarea și racordurile specifice proiectului se estimează separat. Indică destinația și utilizarea dorită pentru a primi o ofertă scrisă.",
+    "modelCta": "Solicită o ofertă de proiect",
+    "meta": {
+      "home": [
+        "TinyPods | Case modulare compacte, fabricate în România",
+        "Compară casele modulare Bunkie, Black Star și Nova. Descoperă prețurile la cheie cu TVA, galeriile, opționalele și opțiunile de transport în Europa."
+      ],
+      "models": [
+        "Compară casele modulare compacte | TinyPods",
+        "Compară Bunkie, Black Star și Nova după amprenta exterioară, configurație, preț la cheie cu TVA și echipamente."
+      ],
+      "delivery": [
+        "Transport și pregătirea terenului pentru case modulare | TinyPods",
+        "Află cum se planifică transportul și amplasarea unui TinyPod în România sau Europa, de la acces și utilități la oferta scrisă."
+      ],
+      "bunky": [
+        "Bunkie 19,2 m² – casă modulară pe un nivel | TinyPods",
+        "Descoperă Bunkie, un spațiu modular de 3,2 × 6 m pe un nivel pentru lucru, oaspeți sau relaxare. Vezi galeria, planul, echiparea și prețul."
+      ],
+      "blackstar": [
+        "Black Star 24 m² – casă modulară cu mezanin | TinyPods",
+        "Descoperă Black Star, o casă modulară de 3,2 × 7,5 m cu zonă de dormit la mezanin. Vezi galeria, planul, echiparea și prețul."
+      ],
+      "nova": [
+        "Nova 32 m² – casă modulară pe un nivel | TinyPods",
+        "Descoperă Nova, o casă modulară de 3,2 × 10 m pe un nivel, concepută pentru șederi mai lungi. Vezi galeria, planul, echiparea și prețul."
+      ]
+    }
+  },
+  "sk": {
+    "eyebrow": "ČO VÁŠ TINYPOD ZAHŔŇA",
+    "headline": "Jasná východisková cena. Priestor na vlastnú konfiguráciu.",
+    "intro": "Každý model TinyPods ponúkame v konfigurácii na kľúč. Porovnajte tri modely, vyberte si voliteľné vybavenie a požiadajte o písomnú cenovú ponuku s úplným rozsahom projektu.",
+    "cards": [
+      [
+        "Stavba",
+        "Konfigurácia na kľúč zahŕňa oceľovú konštrukciu, izolovaný plášť, okná, vnútorné povrchy, vybavenú kúpeľňu, elektrické a vodovodné rozvody, vykurovanie a chladenie. Presné položky potvrdzuje špecifikácia modelu."
+      ],
+      [
+        "Voliteľné vybavenie",
+        "Ako doplnky si môžete vybrať kuchyňu, vonkajšie žalúzie alebo zemné skrutky. Ich ceny sú v konfigurátore uvedené samostatne, aby ste videli vplyv na odhad."
+      ],
+      [
+        "Doprava a príprava pozemku",
+        "Doprava, vykládka, podpora stavby, prípojky a miestne požiadavky závisia od miesta určenia. Posudzujeme ich osobitne pre každú ponuku."
+      ]
+    ],
+    "compare": "Porovnať modely a ceny",
+    "build": "Nakonfigurujte si svoj model",
+    "visitTitle": "Spoznajte detaily pred rozhodnutím",
+    "visitText": "Prezrite si galérie modelov, porovnajte pôdorysy a špecifikácie alebo nás kontaktujte a dohodnite si návštevu našej dielne v Rumunsku. Preberieme model, materiály a vybavenie vhodné pre váš projekt.",
+    "visitCta": "Dohodnúť návštevu",
+    "deliveryTitle": "Plánujete TinyPod pre svoj pozemok?",
+    "deliveryText": "Či je váš projekt v Rumunsku alebo inde v Európe, povedzte nám, kde bude stavba umiestnená, ako ju budete využívať a ako sa na pozemok dostanú nákladné vozidlá a zdvíhacie zariadenia. Spoločne posúdime dopravu a umiestnenie.",
+    "deliveryCta": "Ako funguje doprava",
+    "quoteTitle": "Dobrá cenová ponuka začína pozemkom",
+    "quoteBody": "Pred vyžiadaním ponuky si podľa možností pripravte tieto informácie. Nemusíte mať všetky odpovede hneď.",
+    "quoteItems": [
+      "Krajina, mesto a PSČ miesta dodania",
+      "Účel využitia a preferovaný model",
+      "Šírka prístupu, priestor na otáčanie a výškové obmedzenia",
+      "Podmienky pozemku a plánovaná podpora alebo základ",
+      "Existujúce prípojky elektriny, vody a kanalizácie",
+      "Požadované vybavenie a predpokladaný termín dodania"
+    ],
+    "quoteCta": "Prediskutovať projekt",
+    "modelTitle": "Od ceny modelu k cenovej ponuke projektu",
+    "modelBody": "Uvedená cena na kľúč zahŕňa DPH a platí pre zobrazenú konfiguráciu. Voliteľné doplnky, dopravu, inštaláciu a prípojky odhadujeme samostatne. Uveďte miesto dodania a účel využitia, aby sme pripravili písomnú ponuku.",
+    "modelCta": "Vyžiadať cenovú ponuku",
+    "meta": {
+      "home": [
+        "TinyPods | Modulárne minidomy z Rumunska",
+        "Porovnajte Bunkie, Black Star a Nova. Pozrite si ceny na kľúč s DPH, galérie, doplnky a možnosti dopravy po Európe."
+      ],
+      "models": [
+        "Porovnanie modulárnych minidomov | TinyPods",
+        "Porovnajte Bunkie, Black Star a Nova podľa vonkajšej plochy, dispozície, ceny na kľúč s DPH a vybavenia."
+      ],
+      "delivery": [
+        "Doprava minidomu a príprava pozemku | TinyPods",
+        "Ako naplánovať dopravu a umiestnenie TinyPodu v Rumunsku alebo Európe: prístup, prípojky a cenová ponuka."
+      ],
+      "bunky": [
+        "Bunkie 19,2 m² – jednopodlažný modulárny minidom | TinyPods",
+        "Bunkie 3,2 × 6 m je jednopodlažný modul na prácu, pre hostí alebo oddych. Pozrite si galériu, dispozíciu, vybavenie a cenu."
+      ],
+      "blackstar": [
+        "Black Star 24 m² – modulárny minidom so spacou galériou | TinyPods",
+        "Black Star 3,2 × 7,5 m so spacou galériou. Pozrite si galériu, dispozíciu, vybavenie a cenu na kľúč."
+      ],
+      "nova": [
+        "Nova 32 m² – jednopodlažný modulárny minidom | TinyPods",
+        "Nova 3,2 × 10 m je jednopodlažný model na dlhšie pobyty. Pozrite si galériu, dispozíciu, vybavenie a cenu na kľúč."
+      ]
+    }
+  },
+  "cs": {
+    "eyebrow": "CO VÁŠ TINYPOD ZAHRNUJE",
+    "headline": "Jasná výchozí cena. Prostor pro vlastní konfiguraci.",
+    "intro": "Každý model TinyPods nabízíme v konfiguraci na klíč. Porovnejte tři modely, vyberte si volitelné vybavení a požádejte o písemnou cenovou nabídku s úplným rozsahem projektu.",
+    "cards": [
+      [
+        "Stavba",
+        "Konfigurace na klíč zahrnuje ocelovou konstrukci, izolovaný plášť, okna, vnitřní povrchy, vybavenou koupelnu, elektrické a vodovodní rozvody, vytápění a chlazení. Přesné položky potvrzuje specifikace modelu."
+      ],
+      [
+        "Volitelné vybavení",
+        "Jako doplňky si můžete vybrat kuchyň, venkovní žaluzie nebo zemní vruty. Jejich ceny jsou v konfigurátoru uvedeny samostatně, abyste viděli vliv na odhad."
+      ],
+      [
+        "Doprava a příprava pozemku",
+        "Doprava, vykládka, podpora stavby, přípojky a místní požadavky závisí na místě určení. Posuzujeme je samostatně pro každou nabídku."
+      ]
+    ],
+    "compare": "Porovnat modely a ceny",
+    "build": "Nakonfigurujte svůj model",
+    "visitTitle": "Poznejte detaily před rozhodnutím",
+    "visitText": "Prohlédněte si galerie modelů, porovnejte půdorysy a specifikace nebo nás kontaktujte a domluvte si návštěvu naší dílny v Rumunsku. Probereme model, materiály a vybavení vhodné pro váš projekt.",
+    "visitCta": "Domluvit návštěvu",
+    "deliveryTitle": "Plánujete TinyPod pro svůj pozemek?",
+    "deliveryText": "Ať je váš projekt v Rumunsku, nebo jinde v Evropě, řekněte nám, kde bude stavba umístěna, jak ji budete využívat a jak se na pozemek dostanou nákladní vozidla a zdvihací zařízení. Společně posoudíme dopravu a umístění.",
+    "deliveryCta": "Jak funguje doprava",
+    "quoteTitle": "Dobrá cenová nabídka začíná pozemkem",
+    "quoteBody": "Před vyžádáním nabídky si podle možností připravte tyto informace. Nemusíte mít všechny odpovědi hned.",
+    "quoteItems": [
+      "Země, město a PSČ místa dodání",
+      "Účel využití a preferovaný model",
+      "Šířka přístupu, prostor pro otáčení a výšková omezení",
+      "Podmínky pozemku a plánovaná podpora nebo základ",
+      "Existující přípojky elektřiny, vody a kanalizace",
+      "Požadované vybavení a předpokládaný termín dodání"
+    ],
+    "quoteCta": "Probrat svůj projekt",
+    "modelTitle": "Od ceny modelu k cenové nabídce projektu",
+    "modelBody": "Uvedená cena na klíč zahrnuje DPH a platí pro zobrazenou konfiguraci. Volitelné doplňky, dopravu, instalaci a přípojky odhadujeme samostatně. Uveďte místo dodání a účel využití, abychom připravili písemnou nabídku.",
+    "modelCta": "Vyžádat cenovou nabídku",
+    "meta": {
+      "home": [
+        "TinyPods | Modulární minidomy z Rumunska",
+        "Porovnejte Bunkie, Black Star a Nova. Prohlédněte si ceny na klíč s DPH, galerie, doplňky a možnosti dopravy po Evropě."
+      ],
+      "models": [
+        "Porovnání modulárních minidomů | TinyPods",
+        "Porovnejte Bunkie, Black Star a Nova podle vnější plochy, dispozice, ceny na klíč s DPH a vybavení."
+      ],
+      "delivery": [
+        "Doprava minidomu a příprava pozemku | TinyPods",
+        "Jak naplánovat dopravu a umístění TinyPodu v Rumunsku nebo Evropě: přístup, přípojky a cenová nabídka."
+      ],
+      "bunky": [
+        "Bunkie 19,2 m² – jednopodlažní modulární minidům | TinyPods",
+        "Bunkie 3,2 × 6 m je jednopodlažní modul pro práci, hosty nebo odpočinek. Prohlédněte si galerii, dispozici, vybavení a cenu."
+      ],
+      "blackstar": [
+        "Black Star 24 m² – modulární minidům se spací galerií | TinyPods",
+        "Black Star 3,2 × 7,5 m se spací galerií. Prohlédněte si galerii, dispozici, vybavení a cenu na klíč."
+      ],
+      "nova": [
+        "Nova 32 m² – jednopodlažní modulární minidům | TinyPods",
+        "Nova 3,2 × 10 m je jednopodlažní model pro delší pobyty. Prohlédněte si galerii, dispozici, vybavení a cenu na klíč."
+      ]
+    }
+  },
+  "pl": {
+    "eyebrow": "CO ZAWIERA TWÓJ TINYPOD",
+    "headline": "Jasna cena wyjściowa. Miejsce na własną konfigurację.",
+    "intro": "Każdy model TinyPods oferujemy w konfiguracji pod klucz. Porównaj trzy modele, wybierz wyposażenie opcjonalne i poproś o pisemną wycenę obejmującą pełny zakres projektu.",
+    "cards": [
+      [
+        "Budynek",
+        "Konfiguracja pod klucz obejmuje stalową konstrukcję, izolowaną obudowę, okna, wykończenie wnętrza, wyposażoną łazienkę, instalacje elektryczne i wodno-kanalizacyjne, ogrzewanie i chłodzenie. Dokładne elementy potwierdza specyfikacja modelu."
+      ],
+      [
+        "Wyposażenie opcjonalne",
+        "Jako dodatki możesz wybrać kuchnię, rolety zewnętrzne lub śruby gruntowe. Ich ceny są podane oddzielnie w konfiguratorze, dzięki czemu widzisz wpływ na szacunkową kwotę."
+      ],
+      [
+        "Dostawa i przygotowanie działki",
+        "Transport, rozładunek, podparcie budynku, przyłącza i lokalne wymagania zależą od miejsca docelowego. Oceniamy je osobno dla każdej wyceny."
+      ]
+    ],
+    "compare": "Porównaj modele i ceny",
+    "build": "Skonfiguruj swój model",
+    "visitTitle": "Poznaj szczegóły przed podjęciem decyzji",
+    "visitText": "Obejrzyj galerie modeli, porównaj rzuty i specyfikacje lub skontaktuj się z nami, aby umówić wizytę w naszym warsztacie w Rumunii. Omówimy model, materiały i wyposażenie odpowiednie dla Twojego projektu.",
+    "visitCta": "Umów wizytę",
+    "deliveryTitle": "Planujesz TinyPod na swojej działce?",
+    "deliveryText": "Niezależnie od tego, czy Twój projekt znajduje się w Rumunii, czy w innym kraju Europy, powiedz nam, gdzie stanie budynek, jak będzie użytkowany oraz jak ciężarówki i urządzenia dźwigowe dotrą na działkę. Wspólnie ocenimy wymagania dostawy i ustawienia.",
+    "deliveryCta": "Jak przebiega dostawa",
+    "quoteTitle": "Dobra wycena zaczyna się od działki",
+    "quoteBody": "Przed poproszeniem o wycenę przygotuj te informacje, jeśli to możliwe. Nie musisz znać wszystkich odpowiedzi od razu.",
+    "quoteItems": [
+      "Kraj, miejscowość i kod pocztowy miejsca dostawy",
+      "Przeznaczenie i preferowany model",
+      "Szerokość dojazdu, miejsce do zawracania i ograniczenia wysokości",
+      "Warunki działki i planowane podparcie lub fundament",
+      "Istniejące przyłącza prądu, wody i kanalizacji",
+      "Preferowane wyposażenie i planowany termin dostawy"
+    ],
+    "quoteCta": "Omów swój projekt",
+    "modelTitle": "Od ceny modelu do wyceny projektu",
+    "modelBody": "Podana cena pod klucz obejmuje VAT i dotyczy przedstawionej konfiguracji. Wyposażenie opcjonalne, dostawa, montaż i przyłącza są wyceniane osobno. Podaj miejsce docelowe i przeznaczenie, abyśmy przygotowali pisemną wycenę.",
+    "modelCta": "Poproś o wycenę projektu",
+    "meta": {
+      "home": [
+        "TinyPods | Małe domy modułowe z Rumunii",
+        "Porównaj Bunkie, Black Star i Nova. Sprawdź ceny pod klucz z VAT, galerie, opcjonalne wyposażenie i dostawę w Europie."
+      ],
+      "models": [
+        "Porównaj małe domy modułowe | TinyPods",
+        "Porównaj Bunkie, Black Star i Nova według powierzchni zewnętrznej, układu, ceny pod klucz z VAT i wyposażenia."
+      ],
+      "delivery": [
+        "Dostawa małego domu i przygotowanie działki | TinyPods",
+        "Dowiedz się, jak zaplanować dostawę i ustawienie TinyPod w Rumunii lub Europie: dojazd, przyłącza i pisemna wycena."
+      ],
+      "bunky": [
+        "Bunkie 19,2 m² – parterowy mały dom modułowy | TinyPods",
+        "Bunkie 3,2 × 6 m to parterowy moduł do pracy, dla gości lub wypoczynku. Zobacz galerię, układ, wyposażenie i cenę."
+      ],
+      "blackstar": [
+        "Black Star 24 m² – mały dom modułowy z antresolą | TinyPods",
+        "Black Star 3,2 × 7,5 m z antresolą sypialną. Zobacz galerię, układ, wyposażenie i cenę pod klucz."
+      ],
+      "nova": [
+        "Nova 32 m² – parterowy mały dom modułowy | TinyPods",
+        "Nova 3,2 × 10 m to parterowy model na dłuższe pobyty. Zobacz galerię, układ, wyposażenie i cenę pod klucz."
+      ]
+    }
+  }
+}

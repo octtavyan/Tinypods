@@ -1,3 +1,5 @@
+import buyerCopy from "../../content/buyer-copy.json";
+import {useLanguage} from "../../contexts/LanguageContext";
 import { useRo } from "../../utils/autoTranslate";
 import { UI } from "../../content/copy";
 import { Header } from "../Header";
@@ -9,6 +11,8 @@ import { Btn, Eyebrow, H2, P, Reveal, Section, display } from "./ui";
 
 export function HowItWorksPage() {
   const { openQuote } = useQuote();
+  const { locale } = useLanguage();
+  const buyer = buyerCopy[locale];
   const T = useRo({ h: HOW_IT_WORKS, ui: UI });
   const h = T.h;
   const ui = T.ui;
@@ -36,16 +40,17 @@ export function HowItWorksPage() {
             ))}
           </ol>
         </Section>
-        <Section tone="white" label={h.needsTitle}>
+        <Section tone="white" label={buyer.quoteTitle}>
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
             <Reveal>
-              <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{h.needsTitle}</H2>
-              <ul className="mt-6 space-y-3">{h.needs.map((n) => <li key={n} className="font-['Inter',sans-serif] text-[16px] text-[#202321] pl-4 border-l-2 border-[#B9784E]">{n}</li>)}</ul>
+              <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{buyer.quoteTitle}</H2>
+              <P className="mt-4 !text-[15px]">{buyer.quoteBody}</P>
+              <ul className="mt-6 space-y-3">{buyer.quoteItems.map((n) => <li key={n} className="font-['Inter',sans-serif] text-[16px] text-[#202321] pl-4 border-l-2 border-[#B9784E]">{n}</li>)}</ul>
             </Reveal>
             <Reveal delay={100}>
               <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{h.notIncludedTitle}</H2>
               <P className="mt-6">{h.notIncludedBody}</P>
-              <div className="mt-6 flex gap-5"><a href="/faq" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">FAQ</a><a href="/contact" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">{ui.requestQuote}</a></div>
+              <div className="mt-6 flex gap-5"><a href="/faq" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">FAQ</a><a href="/contact" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">{buyer.quoteCta}</a></div>
             </Reveal>
           </div>
         </Section>

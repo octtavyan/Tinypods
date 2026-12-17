@@ -1,3 +1,4 @@
+import buyerCopy from "../../content/buyer-copy.json";
 import { Check } from "lucide-react";
 import { MODEL_PROFILES, SHARED_TECHNICAL, UI, genericProfile, fill } from "../../content/copy";
 import { useQuote } from "../../contexts/QuoteContext";
@@ -20,7 +21,8 @@ export function profileFor(slug: string, description = "") {
 export function ModelEditorial({ part, slug, name, size, dimensions, description }: Props) {
   const { openQuote } = useQuote();
   const { enabledModels } = useModels();
-  const { language } = useLanguage();
+  const { language, locale } = useLanguage();
+  const buyer=buyerCopy[locale];
   const area = formatArea(size);
   // Translate the tokenised profile first, then fill {name}/{area}/{dims}.
   const T = useRo({ p: profileFor(slug, description), shared: SHARED_TECHNICAL, ui: UI });
@@ -125,10 +127,10 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
 
       <Section tone="stone" label={ui.requestQuote}>
         <Reveal className="max-w-3xl">
-          <H2>{p.finalHeadline}</H2>
-          <P className="mt-5">{p.finalBody}</P>
+          <H2>{buyer.modelTitle}</H2>
+          <P className="mt-5">{buyer.modelBody}</P>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Btn onClick={() => openQuote(name)}>{ui.requestQuote}</Btn>
+            <Btn onClick={() => openQuote(name)}>{buyer.modelCta}</Btn>
             <Btn variant="secondary" href="/models">{ui.compareAll}</Btn>
           </div>
         </Reveal>

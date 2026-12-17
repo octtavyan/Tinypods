@@ -1,20 +1,19 @@
 # TinyPods
 
-> TinyPods is a Romanian manufacturer of prefabricated compact homes, built off site on an independent steel chassis and transported to the customer's site.
+TinyPods designs and manufactures compact modular buildings in Romania for garden offices, guest accommodation, hospitality and everyday living. Model selection, configuration and project-specific delivery are discussed in a written quotation.
 
-All TinyPods models are 3.2 m wide. Areas below are rectangular external footprints (width x length), not net usable area.
+## Model catalog
+- [Bunkie](https://www.tinypods.ro/model/bunky): single-level compact modular space, 3.2 × 6 m externally (19.2 m² external footprint).
+- [Black Star](https://www.tinypods.ro/model/black-star): main level and sleeping loft, 3.2 × 7.5 m externally (24 m² external footprint).
+- [Nova](https://www.tinypods.ro/model/nova): single-level model for longer stays, 3.2 × 10 m externally (32 m² external footprint).
 
-## Models
-- [Bunkie](https://www.tinypods.ro/model/bunky): 3.2 x 6.0 m, 19.2 m2 external footprint, single level, kitchen and bathroom. Garden office, guest accommodation, compact Airbnb.
-- [Blackstar](https://www.tinypods.ro/model/black-star): 3.2 x 7.5 m, 24 m2 external footprint, main level plus sleeping loft, kitchen and bathroom. Holiday home, rental, guest house.
-- Nova: 3.2 x 10.0 m, 32 m2 external footprint, single level with dedicated sleeping area. (Model page not yet published.)
+All external footprints are based on exterior dimensions, not net usable interior area. Use the model page for current VAT-inclusive turnkey prices, specifications, galleries and optional equipment. No stock or availability is implied.
 
-## Construction
-- Closed-cell sprayed polyurethane foam insulation, supplier reference lambda approx. 0.021 W/(m.K).
-- Salamander greenEvolution 76 MD Premium PVC windows with insulated glazing and Roto NX hardware.
-
-## Pages
-- [Home](https://www.tinypods.ro/)
+## Buying guidance
+- [Compare the models](https://www.tinypods.ro/models)
+- [Construction and materials](https://www.tinypods.ro/construction)
+- [Delivery and site preparation](https://www.tinypods.ro/how-it-works)
 - [FAQ](https://www.tinypods.ro/faq)
-- [About](https://www.tinypods.ro/about)
-- [Contact](https://www.tinypods.ro/contact)
+- [Contact and workshop visit enquiries](https://www.tinypods.ro/contact)
+
+Kitchen, exterior blinds and ground screws are optional extras. Transport, unloading, site preparation and utility connections depend on the project and are included only when quoted. Exact material and equipment specifications are confirmed in the quotation.
