@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Logo } from "./Logo";
@@ -39,7 +40,7 @@ header[data-light="true"] .bg-white.text-\\[\\#202321\\]:hover{background-color:
 `;
 
 export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
-  const { language } = useLanguage();
+  const { language , locale} = useLanguage();
   const { enabledModels } = useModels();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [modelsOpen, setModelsOpen] = useState(false); // desktop dropdown
@@ -165,7 +166,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                   isModelActive ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/70"
                 }`}
               >
-                {language === "en" ? "Models" : "Modele"}
+                {localize(locale, "Models", "Modele")}
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ${modelsOpen ? "rotate-180" : ""}`}
                 />
@@ -180,7 +181,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               {/* Mega menu panel: wide, centred under the header, one picture card per model */}
               <div
                 role="menu"
-                aria-label={language === "en" ? "Models" : "Modele"}
+                aria-label={localize(locale, "Models", "Modele")}
                 className={`absolute left-1/2 -translate-x-1/2 top-full w-[min(920px,calc(100vw-48px))] pt-2 transition-all duration-200 origin-top ${
                   modelsOpen
                     ? "opacity-100 visible translate-y-0"
@@ -189,7 +190,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               >
                 <div className="mega-panel rounded-[16px] border border-white/10 bg-[#0d0d0d]/95 backdrop-blur-md shadow-2xl overflow-hidden p-5">
                   {enabledModels.length === 0 ? (
-                    <div className="px-2 py-3 text-white/40 text-[15px]">{language === "en" ? "No models yet" : "Niciun model încă"}</div>
+                    <div className="px-2 py-3 text-white/40 text-[15px]">{localize(locale, "No models yet", "Niciun model încă")}</div>
                   ) : (
                     <div className={`grid gap-4 ${enabledModels.length >= 3 ? "grid-cols-3" : enabledModels.length === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
                       {enabledModels.map((m) => {
@@ -224,7 +225,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                               <span className="block mt-0.5 font-['Inter',sans-serif] text-[13px] text-white/60">
                                 {[m.size?.replace(/\s*external footprint/i, "").replace(/\s*(sqm|mp|m2)\b/i, " m²"), m.dimensions].filter(Boolean).join(" · ")}
                               </span>
-                              {layout && <span className="block mt-1 font-['Inter',sans-serif] text-[12px] text-white/40">{language === "ro" ? staticRo(layout) ?? layout : layout}</span>}
+                              {layout && <span className="block mt-1 font-['Inter',sans-serif] text-[12px] text-white/40">{localize(locale,layout,staticRo(layout) ?? layout)}</span>}
                             </span>
                           </button>
                         );
@@ -236,7 +237,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                     onClick={() => handleNavigation("models")}
                     className="mt-4 w-full flex items-center justify-between rounded-[10px] border border-white/10 px-4 py-3 text-white/90 hover:bg-white/5 hover:text-white transition-colors text-[15px] font-['Inter',sans-serif] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
                   >
-                    <span>{language === "en" ? "Compare all models" : "Comparați toate modelele"}</span>
+                    <span>{localize(locale, "Compare all models", "Comparați toate modelele")}</span>
                     <span aria-hidden>→</span>
                   </button>
                 </div>
@@ -252,7 +253,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                   currentPage === item.id ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/70"
                 } group`}
               >
-                {language === "en" ? item.labelEn : item.labelRo}
+                {localize(locale,item.labelEn,item.labelRo)}
                 <span
                   className={`absolute left-0 right-0 bottom-0 h-[2px] bg-white rounded-full transition-all duration-300 ${
                     currentPage === item.id ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-70 group-hover:scale-x-100"
@@ -266,7 +267,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               onClick={() => openQuote()}
               className="font-['Inter',sans-serif] font-medium text-[15px] bg-white text-[#202321] hover:bg-[#F5F4EF] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
             >
-              {language === "en" ? "Configure yours" : "Configurează"}
+              {localize(locale, "Configure yours", "Configurează")}
             </button>
           </nav>
 
@@ -276,7 +277,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               onClick={() => openQuote()}
               className="font-['Inter',sans-serif] font-medium text-[13px] bg-white text-[#202321] rounded-[8px] px-2 min-[360px]:px-3 py-2 min-h-[40px]"
             >
-              {language === "en" ? "Configure" : "Configurează"}
+              {localize(locale, "Configure", "Configurează")}
             </button>
             <LanguageSwitch />
             <button
@@ -302,7 +303,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                   isModelActive ? "text-white font-['Inter',sans-serif] font-medium bg-white/5" : "text-white/70"
                 }`}
               >
-                {language === "en" ? "Models" : "Modele"}
+                {localize(locale, "Models", "Modele")}
                 <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${mobileModelsOpen ? "rotate-180" : ""}`} />
               </button>
               {mobileModelsOpen && (
@@ -311,7 +312,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                     onClick={() => handleNavigation("models")}
                     className="font-['Inter',sans-serif] font-normal text-[18px] text-white/90 text-left py-2.5 px-3 rounded-lg hover:bg-white/5"
                   >
-                    {language === "en" ? "All models" : "Toate modelele"}
+                    {localize(locale, "All models", "Toate modelele")}
                   </button>
                   {enabledModels.map((m) => {
                     const active = currentPage === m.slug || currentPage === m.id;
@@ -339,7 +340,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                     currentPage === item.id ? "text-white font-['Inter',sans-serif] font-medium bg-white/5" : "text-white/70"
                   }`}
                 >
-                  {language === "en" ? item.labelEn : item.labelRo}
+                  {localize(locale,item.labelEn,item.labelRo)}
                 </button>
               ))}
             </div>

@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -11,12 +12,12 @@ interface PrivacyContent {
 }
 
 export function PrivacyPage() {
-  const { language } = useLanguage();
+  const { language , locale} = useLanguage();
   const [showContactModal, setShowContactModal] = useState(false);
 
   // Default fallback content
   const defaultContent: PrivacyContent = {
-    title: language === 'en' ? 'Privacy Policy' : 'Politica de Confidențialitate',
+    title: localize(locale, 'Privacy Policy', 'Politica de Confidențialitate'),
     intro: language === 'en'
       ? `Privacy Policy
 
@@ -199,7 +200,7 @@ Pentru orice întrebări despre această Politică de Confidențialitate, vă ru
           {/* Header */}
           <div className="mb-12">
             <h1 className="font-['Manrope','Inter',sans-serif] font-semibold text-[40px] md:text-[56px] text-white mb-4">
-              {content.title || (language === 'en' ? 'Privacy Policy' : 'Politica de Confidențialitate')}
+              {content.title || (localize(locale, 'Privacy Policy', 'Politica de Confidențialitate'))}
             </h1>
           </div>
 
@@ -217,7 +218,7 @@ Pentru orice întrebări despre această Politică de Confidențialitate, vă ru
         onClick={() => setShowContactModal(true)}
         className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       {/* Desktop Sticky Configure Button - Always visible */}
@@ -225,7 +226,7 @@ Pentru orice întrebări despre această Politică de Confidențialitate, vă ru
         onClick={() => setShowContactModal(true)}
         className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
       
       {/* Contact Modal */}

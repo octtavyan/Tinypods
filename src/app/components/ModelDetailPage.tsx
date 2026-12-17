@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { SpecList, QuickFact, FACT_ICONS } from "./editorial/SpecBlocks";
@@ -89,7 +90,7 @@ function safeTimeline(c: ModelDetailContent, lang: string): ModelDetailContent {
 import {modelView} from "../utils/analytics";
 
 export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
-  const { language } = useLanguage();
+  const { language , locale} = useLanguage();
   const { models } = useModels();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -392,7 +393,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             {offers.turnkey ? (
               <QuickFact icon={FACT_ICONS.Tag} label={offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl} value={offers.turnkey.price} />
             ) : (
-              <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={pending ? (language==="ro" ? "Se încarcă prețul…" : "Loading price…") : ui.requestQuoteBlock} />
+              <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={pending ? (localize(locale, "Loading price…", "Se încarcă prețul…")) : ui.requestQuoteBlock} />
             )}
           </div>
           <p className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.footprintNote}</p>
@@ -512,7 +513,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       {/* Desktop Sticky Configure Button - Positioned above WhatsApp */}
@@ -522,7 +523,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
       
       {/* Contact Modal - prices loaded internally via ModelPricesContext */}

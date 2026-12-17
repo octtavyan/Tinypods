@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { MEDIA,mediaItems } from '../content/media';
 import { useState, useEffect } from "react";
 import { Header } from "./Header";
@@ -86,31 +87,31 @@ function sanitizeAbout<T extends Record<string, any>>(c: T, lang: string): T {
 }
 
 export function AboutPage() {
-  const { language } = useLanguage();
+  const { language , locale} = useLanguage();
   const { settings } = useSiteSettings();
 
   // Default fallback content — defined first so we can use it as initial state
   const defaultContent: AboutContent = {
-    heroTitle: language === 'en' ? 'About us' : 'Despre noi',
-    heroSubtitle: language === 'en' ? 'Building the future\nof living' : 'Construim viitorul\nlocuinței',
+    heroTitle: localize(locale, 'About us', 'Despre noi'),
+    heroSubtitle: localize(locale, 'Building the future\nof living', 'Construim viitorul\nlocuinței'),
     heroDescription: language === 'en' 
       ? 'TINYPODS is a Romanian company dedicated to manufacturing high-quality modular homes. We combine innovative design with sustainable materials to create homes that are efficient, beautiful, and built to last.'
       : 'TINYPODS este o companie românească dedicată fabricării de case modulare de înaltă calitate. Combinăm designul inovator cu materiale sustenabile pentru a crea case eficiente, frumoase și construite să dureze.',
     // Mission & Vision defaults
-    missionTitle: language === 'en' ? 'Our Mission & Vision' : 'Misiunea și viziunea TINYPODS',
+    missionTitle: localize(locale, 'Our Mission & Vision', 'Misiunea și viziunea TINYPODS'),
     missionDescription: language === 'en'
       ? 'Our mission is to empower individuals and families to adopt a simpler, more sustainable lifestyle through our beautifully crafted tiny homes.\n\nWe strive to redefine the concept of home, making it more accessible, more ecological, and adapted to the unique needs of each owner.\n\nAt the heart of everything we do is a commitment to quality, craftsmanship, and innovation.\n\nWe believe that small spaces should never compromise on comfort or style.'
       : 'Misiunea noastră este de a împuternici indivizii și familiile să adopte un stil de viață mai simplu și mai durabil prin casele noastre minuscule frumos lucrate.\n\nNe străduim să redefinim conceptul de casă, făcându-l mai accesibil, mai ecologic și adaptat nevoilor unice ale fiecărui proprietar.\n\nÎn centrul a tot ceea ce facem este angajamentul față de calitate, măiestrie și inovație.\n\nCredem că spațiile mici nu trebuie să facă compromisuri la confort sau stil.',
     missionImage: mediaItems([MEDIA.about.mission]),
     // Our Story defaults
-    storyTitle: language === 'en' ? 'How TINYPODS Was Born' : 'Cum s-a născut TINYPODS',
+    storyTitle: localize(locale, 'How TINYPODS Was Born', 'Cum s-a născut TINYPODS'),
     storyDescription: language === 'en'
       ? 'We live in a world where the days pass by without us realizing. Morning, coffee, work, traffic, phones, notifications, plans. And, in the end, a long sigh: another day has passed.\n\nBut us, two couples united by friendship and a love for nature, said stop. We promised ourselves that we would not let ourselves be caught up in this endless race, that we would always find time for ourselves, for peace, for freedom.\n\nIn the beginning, it was just a weekend getaway. An escape from the city, a breath of fresh air. Then, slowly, it became a lifestyle.\n\nAnd so TINYPODS was born. Not from a business plan or a spur-of-the-moment idea, but from a real need. We wanted something simple, beautiful, integrated into nature.'
       : 'Trăim într-o lume unde zilele se scurg fără să ne dăm seama. Dimineață, cafea, muncă, trafic, telefoane, notificări, planuri. Și, la final, un oftat lung: iar a trecut o zi.\n\nDar noi, două cupluri legate de prietenie și de dragostea pentru natură, am zis stop. Ne-am promis că nu ne vom lăsa prinși în fuga asta continuă, că o să găsim mereu timp pentru noi, pentru liniște, pentru libertate.\n\nLa început, era doar o escapadă de weekend. O evadare din oraș, o gură de aer curat. Apoi, încet-încet, a devenit un stil de viață.\n\nAșa s-a născut TINYPODS. Nu dintr-un plan de afaceri sau dintr-o idee de moment, ci dintr-o nevoie reală. Ne-am dorit ceva simplu, frumos, integrat în natură.',
     storyImage: mediaItems([MEDIA.about.story]),
     // How We Work defaults
-    processTitle: language === 'en' ? 'How We Work' : 'Cum lucrăm',
-    processStep1Title: language === 'en' ? 'Contact Us' : 'Ne contactezi',
+    processTitle: localize(locale, 'How We Work', 'Cum lucrăm'),
+    processStep1Title: localize(locale, 'Contact Us', 'Ne contactezi'),
     processStep1Desc: language === 'en'
       ? 'We\'ll design your tiny home just the way you like it. We start by offering plans for architecture and electricity, but please note that this service has a fee. Once this fee is accepted, we\'ll provide images showing the final design of your tiny home. When you\'re happy with the project, construction begins.'
       : 'Îți vom proiecta casa micuță așa cum îți place. Vom începe prin a vă oferi planuri pentru arhitectură și electricitate, dar vă rugăm să rețineți că acest serviciu va suporta o taxă. Odată ce taxa este acceptată, vă vom oferi imagini care prezintă designul final al casei dumneavoastră mici. Când sunteți mulțumit de proiect, construcția va începe.',
@@ -134,12 +135,12 @@ export function AboutPage() {
     processStep6Desc: language === 'en'
       ? 'We hand over the house, providing all documentation and quality certificates. Our 5-year warranty guarantees peace of mind as you move in and start living in your new tiny home.'
       : 'Predăm casa, furnizând toată documentația și certificatele de calitate. Garanția noastră de 5 ani vă garantează liniștea sufletească pe măsură ce vă mutați și începeți să locuiți în casa dumneavoastră mică.',
-    showroomTitle: language === 'en' ? 'Visit our showroom' : 'Vizitează showroom-ul nostru',
+    showroomTitle: localize(locale, 'Visit our showroom', 'Vizitează showroom-ul nostru'),
     showroomDescription: language === 'en'
       ? 'Come and see our models in person. Our showroom is open for visits by appointment.'
       : 'Vino și vezi modelele noastre în persoană. Showroom-ul nostru este deschis vizitelor cu programare.',
     showroomPhone: '+40 752 109 002',
-    factoryTitle: language === 'en' ? 'Our Factory' : 'Fabrica noastră',
+    factoryTitle: localize(locale, 'Our Factory', 'Fabrica noastră'),
     factoryDescription: language === 'en' ? 'TINYPODS Factory' : 'Fabrica TINYPODS',
     factoryLocation: 'Str. Bisericii nr. 5, Movilita, Romania',
     mapLatitude: '44.6316',
@@ -399,7 +400,7 @@ export function AboutPage() {
                 )}
                 <div className="mt-8">
                   <p className="text-gray-400 text-[14px] font-['Manrope','Inter',sans-serif] font-medium mb-4">
-                    {language === 'en' ? 'Follow us on social media' : 'Urmărește-ne pe social media'}
+                    {localize(locale, 'Follow us on social media', 'Urmărește-ne pe social media')}
                   </p>
                   <div className="flex gap-4">
                     {(settings.facebookUrl || "https://www.facebook.com/profile.php?id=61579009795373") && (
@@ -589,7 +590,7 @@ export function AboutPage() {
                     rel="noopener noreferrer"
                     className="font-['Manrope','Inter',sans-serif] font-medium px-8 py-4 text-[16px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
                   >
-                    {language === 'en' ? 'Navigate with Waze' : 'Condu cu Waze'}
+                    {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                   </a>
                   <a 
                     href={`https://www.google.com/maps/dir/?api=1&destination=${content.mapLatitude},${content.mapLongitude}`}
@@ -597,7 +598,7 @@ export function AboutPage() {
                     rel="noopener noreferrer"
                     className="font-['Manrope','Inter',sans-serif] font-medium px-8 py-4 text-[16px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                   >
-                    {language === 'en' ? 'Navigate with Maps' : 'Condu cu Maps'}
+                    {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
                   </a>
                 </div>
                 
@@ -626,14 +627,14 @@ export function AboutPage() {
         onClick={() => setShowContactModal(true)}
         className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
         className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
       
       <ContactFormSwitch 

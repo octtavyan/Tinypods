@@ -32,9 +32,9 @@ function start() {
   page();window.dispatchEvent(new Event('tinypods:ready'));
 }
 export function MarketingChoice({active}:{active:boolean}) {
-  const {language}=useLanguage();
+  const {language,locale}=useLanguage();
   const ro=language==='ro';
-  const localized=/^\/quote\/?$/.test(location.pathname)?quoteCopy[quoteLocale()]:null;
+  const localized=locale==="en"||locale==="ro"?null:quoteCopy[locale];
   const [value,setValue]=useState(choice);
   const [open,setOpen]=useState(false);
   const [path,setPath]=useState(location.pathname);
@@ -72,7 +72,7 @@ export function MarketingChoice({active}:{active:boolean}) {
       <button type="button" className="p-3 text-xs" onClick={()=>setOpen(true)}>{localized?.cookie??(ro?'Preferințe cookie':'Cookie settings')}</button> :
       <div className="max-w-sm p-4 text-sm" role="region" aria-label="Cookies">
         <p>{localized?.marketing??(ro?'Putem folosi Meta Pixel și ChatGPT Ads Pixel pentru măsurarea publicității? Poți cere o ofertă și dacă refuzi.':'May we use Meta Pixel and ChatGPT Ads Pixel for advertising measurement? You can request a quote either way.')}</p>
-        <a className="underline" href={"/privacy?lang="+(localized?(quoteLocale()==="ro"?"ro":"en"):language)} target="_blank" rel="noopener noreferrer">{localized?.privacyLink??(ro?'Confidențialitate':'Privacy')}</a>
+        <a className="underline" href={"/privacy?lang="+locale} target="_blank" rel="noopener noreferrer">{localized?.privacyLink??(ro?'Confidențialitate':'Privacy')}</a>
         <div className="mt-2 flex gap-2">{['no','yes'].map(v=><button type="button" className="flex-1 rounded border p-3" key={v} onClick={()=>choose(v)}>{v==="yes"?(localized?.accept??"Accept"):(localized?.decline??(ro?"Refuz":"Decline"))}</button>)}</div>
       </div>}
   </aside>;

@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect } from "react";
 import { X, Check, ChevronRight, ChevronLeft, ArrowRight, Send } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -20,7 +21,7 @@ interface ContactModalV2Props {
   promoName?: string;
 }
 
-const t = (lang: string, en: string, ro: string) => (lang === "en" ? en : ro);
+const t = localize;
 
 export function ContactModalV2({
   isOpen,
@@ -31,7 +32,7 @@ export function ContactModalV2({
   imageOverrides,
   promoName,
 }: ContactModalV2Props) {
-  const { language } = useLanguage();
+  const { language, locale } = useLanguage();
   const catalog = useModelCatalog();
   const models = (allowedModelIds?.length ? catalog.filter((m) => allowedModelIds.includes(m.id)) : catalog).map((m) => ({
     ...m,
@@ -128,7 +129,7 @@ export function ContactModalV2({
 
       if (!result.success) throw new Error("Failed");
 
-      toast.success(t(language, "Your request has been received.", "Cererea dumneavoastră a fost primită."));
+      toast.success(t(locale, "Your request has been received.", "Cererea dumneavoastră a fost primită."));
       setFormData({ name: "", email: "", phone: "", message: "" });
       setSelectedModel(preselectedId);
       setSelectedConfig("turnkey");
@@ -136,7 +137,7 @@ export function ContactModalV2({
       setStep(1);
       onClose();
     } catch {
-      toast.error(t(language, "Failed to send. Please try again.", "Eroare la trimitere. Incercati din nou."));
+      toast.error(t(locale, "Failed to send. Please try again.", "Eroare la trimitere. Incercati din nou."));
     } finally {
       setIsSubmitting(false);
     }
@@ -145,9 +146,9 @@ export function ContactModalV2({
   if (!isOpen) return null;
 
   const stepLabels = [
-    t(language, "Model", "Model"),
-    t(language, "Configuration", "Configuratie"),
-    t(language, "Contact", "Contact"),
+    t(locale, "Model", "Model"),
+    t(locale, "Configuration", "Configuratie"),
+    t(locale, "Contact", "Contact"),
   ];
 
   return (
@@ -157,7 +158,7 @@ export function ContactModalV2({
         <div className="flex items-center justify-between px-4 sm:px-7 py-3 sm:py-5 border-b border-gray-100">
           <div>
             <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] sm:text-[22px] text-gray-900">
-              {t(language, "Configure your Tinypod", "Configureaza-ti tinypodul")}
+              {t(locale, "Configure your Tinypod", "Configureaza-ti tinypodul")}
             </h3>
             {/* Step indicator */}
             <div className="flex items-center gap-2 mt-2">
@@ -188,7 +189,7 @@ export function ContactModalV2({
           {/* Step 1 - Select Model */}
           {step === 1 && (
             <div className="space-y-3 sm:space-y-4">
-              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Choose your model", "Alege modelul tau")}</p>
+              <p className="text-gray-500 text-sm sm:text-base">{t(locale, "Choose your model", "Alege modelul tau")}</p>
               <div className={`grid gap-3 sm:gap-4 ${models.length <= 1 ? "grid-cols-1 max-w-[420px] mx-auto" : models.length === 2 || models.length === 4 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`}>
                 {models.map((model) => (
                   <button
@@ -231,7 +232,7 @@ export function ContactModalV2({
               </div>
               {!selectedModel && (
                 <p className="text-center text-xs text-gray-400 pt-1">
-                  {t(language, "Select one to proceed", "Selecteaza una pentru a continua")}
+                  {t(locale, "Select one to proceed", "Selecteaza una pentru a continua")}
                 </p>
               )}
             </div>
@@ -252,11 +253,11 @@ export function ContactModalV2({
                 </div>
               </div>
 
-              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Configuration", "Configurație")}</p>
+              <p className="text-gray-500 text-sm sm:text-base">{t(locale, "Configuration", "Configurație")}</p>
               <div className="rounded-xl border-2 border-[#060606] bg-gray-50 p-3 sm:p-4">
-                <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">{t(language, "Turnkey", "La cheie")}</p>
+                <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">{t(locale, "Turnkey", "La cheie")}</p>
                 <p className="text-[12px] sm:text-sm text-gray-500 mt-1">
-                  {t(language, "The exact scope, price and inclusions are confirmed in your itemised quotation.", "Sfera exactă, prețul și elementele incluse sunt confirmate în oferta detaliată.")}
+                  {t(locale, "The exact scope, price and inclusions are confirmed in your itemised quotation.", "Sfera exactă, prețul și elementele incluse sunt confirmate în oferta detaliată.")}
                 </p>
               </div>
               <AddonPicker value={addons} onChange={setAddons} />
@@ -275,24 +276,24 @@ export function ContactModalV2({
                 <div>
                   <p className="text-sm text-gray-900">{modelLabel} - {modelSize}</p>
                   <p className="text-xs text-gray-400">
-                    {t(language, "Turnkey", "La cheie")}
+                    {t(locale, "Turnkey", "La cheie")}
                   </p>
                 </div>
               </div>
 
-              <p className="text-gray-500 text-sm sm:text-base">{t(language, "Your contact details", "Datele tale de contact")}</p>
+              <p className="text-gray-500 text-sm sm:text-base">{t(locale, "Your contact details", "Datele tale de contact")}</p>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs text-gray-500 mb-1">{t(language, "Name", "Nume")} *</label>
+                  <label className="block text-xs text-gray-500 mb-1">{t(locale, "Name", "Nume")} *</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className={`w-full px-4 py-3 rounded-xl border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
-                    placeholder={t(language, "Your full name", "Numele complet")}
+                    placeholder={t(locale, "Your full name", "Numele complet")}
                   />
-                  {errors.name && <p className="text-red-500 text-xs mt-1">{t(language, "Required", "Obligatoriu")}</p>}
+                  {errors.name && <p className="text-red-500 text-xs mt-1">{t(locale, "Required", "Obligatoriu")}</p>}
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">Email *</label>
@@ -303,10 +304,10 @@ export function ContactModalV2({
                     className={`w-full px-4 py-3 rounded-xl border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
                     placeholder="email@example.com"
                   />
-                  {errors.email && <p className="text-red-500 text-xs mt-1">{t(language, "Please enter a valid email", "Email invalid")}</p>}
+                  {errors.email && <p className="text-red-500 text-xs mt-1">{t(locale, "Please enter a valid email", "Email invalid")}</p>}
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-500 mb-1">{t(language, "Phone", "Telefon")} *</label>
+                  <label className="block text-xs text-gray-500 mb-1">{t(locale, "Phone", "Telefon")} *</label>
                   <div className="flex gap-2 items-stretch">
                     <Select value={selectedCountryCode} onValueChange={setSelectedCountryCode}>
                       <SelectTrigger className={`w-[110px] !h-[48px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
@@ -341,22 +342,22 @@ export function ContactModalV2({
                       className={`flex-1 h-[48px] px-4 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
-                        return country ? `${country.mobileDigits} ${t(language, "digits", "cifre")}` : t(language, "Your phone number", "Numarul tau de telefon");
+                        return country ? `${country.mobileDigits} ${t(locale, "digits", "cifre")}` : t(locale, "Your phone number", "Numarul tau de telefon");
                       })()}
                     />
                   </div>
-                  {errors.phone && !phoneError && <p className="text-red-500 text-xs mt-1">{t(language, "Required", "Obligatoriu")}</p>}
+                  {errors.phone && !phoneError && <p className="text-red-500 text-xs mt-1">{t(locale, "Required", "Obligatoriu")}</p>}
                   {phoneError && <p className="text-red-500 text-xs mt-1">{phoneError}</p>}
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-500 mb-1">{t(language, "Additional Message", "Mesaj suplimentar")}</label>
+                  <label className="block text-xs text-gray-500 mb-1">{t(locale, "Additional Message", "Mesaj suplimentar")}</label>
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#060606] transition-colors text-sm resize-none"
                     rows={3}
                     placeholder={t(
-                      language,
+                      locale,
                       "Tell us more about your project like location, accessibility, type of land, utilities, what you plan to use the tinyhome for...",
                       "Spune-ne mai multe despre proiectul tau, cum ar fi locatia, accesibilitatea, tipul de teren, utilitati, pentru ce planuiesti sa folosesti tinyhome-ul..."
                     )}
@@ -376,7 +377,7 @@ export function ContactModalV2({
               className="flex items-center gap-1.5 px-4 py-2.5 text-gray-500 hover:text-gray-700 text-sm transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
-              {t(language, "Back", "Inapoi")}
+              {t(locale, "Back", "Inapoi")}
             </button>
           ) : (
             <button
@@ -384,7 +385,7 @@ export function ContactModalV2({
               onClick={onClose}
               className="px-4 py-2.5 text-gray-500 hover:text-gray-700 text-sm transition-colors"
             >
-              {t(language, "Cancel", "Anuleaza")}
+              {t(locale, "Cancel", "Anuleaza")}
             </button>
           )}
 
@@ -395,7 +396,7 @@ export function ContactModalV2({
               onClick={() => setStep(step + 1)}
               className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-200 disabled:text-gray-400 text-white rounded-xl text-sm transition-all"
             >
-              {t(language, "Continue", "Continua")}
+              {t(locale, "Continue", "Continua")}
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
@@ -408,12 +409,12 @@ export function ContactModalV2({
               {isSubmitting ? (
                 <span className="flex items-center gap-2">
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  {t(language, "Sending...", "Se trimite...")}
+                  {t(locale, "Sending...", "Se trimite...")}
                 </span>
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  {t(language, "Send Request", "Trimite Cererea")}
+                  {t(locale, "Send Request", "Trimite Cererea")}
                 </>
               )}
             </button>

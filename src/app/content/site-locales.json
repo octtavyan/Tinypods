@@ -1,0 +1,1222 @@
+{
+  "Request a quote": {
+    "sk": "Vyžiadať cenovú ponuku",
+    "cs": "Vyžádat cenovou nabídku",
+    "pl": "Poproś o wycenę"
+  },
+  "Model gallery": {
+    "sk": "Fotogaléria modelu",
+    "cs": "Fotogalerie modelu",
+    "pl": "Galeria modelu"
+  },
+  "View model and gallery": {
+    "sk": "Zobraziť model a fotogalériu",
+    "cs": "Zobrazit model a fotogalerii",
+    "pl": "Zobacz model i galerię"
+  },
+  "Compare all models": {
+    "sk": "Porovnať všetky modely",
+    "cs": "Porovnat všechny modely",
+    "pl": "Porównaj wszystkie modele"
+  },
+  "Choose a model": {
+    "sk": "Vyberte model",
+    "cs": "Vyberte model",
+    "pl": "Wybierz model"
+  },
+  "Optional extras": {
+    "sk": "Voliteľná výbava",
+    "cs": "Volitelná výbava",
+    "pl": "Wyposażenie opcjonalne"
+  },
+  "Optional extras are added to the turnkey price; delivery and site-specific costs are quoted separately.": {
+    "sk": "Voliteľná výbava sa pripočítava k cene na kľúč; doprava a náklady súvisiace s pozemkom sa kalkulujú samostatne.",
+    "cs": "Volitelná výbava se připočítává k ceně na klíč; doprava a náklady související s pozemkem se kalkulují zvlášť.",
+    "pl": "Wyposażenie opcjonalne doliczamy do ceny pod klucz; transport i koszty związane z działką wyceniamy osobno."
+  },
+  "Kitchen": {
+    "sk": "Kuchyňa",
+    "cs": "Kuchyně",
+    "pl": "Kuchnia"
+  },
+  "Exterior blinds": {
+    "sk": "Vonkajšie žalúzie",
+    "cs": "Venkovní žaluzie",
+    "pl": "Żaluzje zewnętrzne"
+  },
+  "Ground screws": {
+    "sk": "Zemné skrutky",
+    "cs": "Zemní vruty",
+    "pl": "Śruby fundamentowe"
+  },
+  "Selected extras": {
+    "sk": "Vybraná výbava",
+    "cs": "Vybraná výbava",
+    "pl": "Wybrane wyposażenie"
+  },
+  "Indicative total": {
+    "sk": "Orientačná celková cena",
+    "cs": "Orientační celková cena",
+    "pl": "Orientacyjna cena łączna"
+  },
+  "Turnkey price, VAT included": {
+    "sk": "Cena na kľúč vrátane DPH",
+    "cs": "Cena na klíč včetně DPH",
+    "pl": "Cena pod klucz z VAT"
+  },
+  "Full name": {
+    "sk": "Meno a priezvisko",
+    "cs": "Jméno a příjmení",
+    "pl": "Imię i nazwisko"
+  },
+  "Email address": {
+    "sk": "E-mailová adresa",
+    "cs": "E-mailová adresa",
+    "pl": "Adres e-mail"
+  },
+  "Phone number (include country code)": {
+    "sk": "Telefónne číslo vrátane predvoľby",
+    "cs": "Telefonní číslo včetně předvolby",
+    "pl": "Numer telefonu z kodem kraju"
+  },
+  "Delivery country / town": {
+    "sk": "Krajina / miesto dodania",
+    "cs": "Země / místo dodání",
+    "pl": "Kraj / miejscowość dostawy"
+  },
+  "Tell us about your project (optional)": {
+    "sk": "Opíšte svoj projekt (nepovinné)",
+    "cs": "Popište svůj projekt (nepovinné)",
+    "pl": "Opisz swój projekt (opcjonalnie)"
+  },
+  "I have read the privacy policy": {
+    "sk": "Prečítal(a) som si zásady ochrany osobných údajov",
+    "cs": "Přečetl(a) jsem si zásady ochrany osobních údajů",
+    "pl": "Zapoznałem(-am) się z polityką prywatności"
+  },
+  "Privacy policy (English)": {
+    "sk": "Zásady ochrany osobných údajov (anglicky)",
+    "cs": "Zásady ochrany osobních údajů (anglicky)",
+    "pl": "Polityka prywatności (po angielsku)"
+  },
+  "Request my quotation": {
+    "sk": "Vyžiadať ponuku",
+    "cs": "Vyžádat nabídku",
+    "pl": "Poproś o ofertę"
+  },
+  "Sending…": {
+    "sk": "Odosiela sa…",
+    "cs": "Odesílá se…",
+    "pl": "Wysyłanie…"
+  },
+  "Your request has been received.": {
+    "sk": "Vašu žiadosť sme prijali.",
+    "cs": "Vaši žádost jsme přijali.",
+    "pl": "Otrzymaliśmy Twoje zapytanie."
+  },
+  "Delivery could not be confirmed. Please retry with the same details.": {
+    "sk": "Doručenie sa nepodarilo potvrdiť. Skúste znova s rovnakými údajmi.",
+    "cs": "Doručení se nepodařilo potvrdit. Zkuste to znovu se stejnými údaji.",
+    "pl": "Nie udało się potwierdzić dostarczenia. Spróbuj ponownie z tymi samymi danymi."
+  },
+  "Please enter a valid phone number with at least six digits.": {
+    "sk": "Zadajte platné telefónne číslo s aspoň šiestimi číslicami.",
+    "cs": "Zadejte platné telefonní číslo s alespoň šesti číslicemi.",
+    "pl": "Wprowadź poprawny numer telefonu zawierający co najmniej sześć cyfr."
+  },
+  "We will confirm the specification, delivery and final price in a written quotation.": {
+    "sk": "Špecifikáciu, dodanie a konečnú cenu potvrdíme v písomnej ponuke.",
+    "cs": "Specifikaci, dodání a konečnou cenu potvrdíme v písemné nabídce.",
+    "pl": "Specyfikację, dostawę i ostateczną cenę potwierdzimy w pisemnej ofercie."
+  },
+  "Preview only — no real enquiry is sent.": {
+    "sk": "Iba náhľad — žiadosť sa skutočne neodosiela.",
+    "cs": "Pouze náhled — žádost se skutečně neodesílá.",
+    "pl": "Tylko podgląd — zapytanie nie zostanie rzeczywiście wysłane."
+  },
+  "Show all photos": {
+    "sk": "Zobraziť všetky fotografie",
+    "cs": "Zobrazit všechny fotografie",
+    "pl": "Zobacz wszystkie zdjęcia"
+  },
+  "Metal chassis and walls": {
+    "sk": "Kovový rám a steny",
+    "cs": "Kovový rám a stěny",
+    "pl": "Metalowe podwozie i ściany"
+  },
+  "Closed-cell foam insulation": {
+    "sk": "Izolácia s uzavretými bunkami",
+    "cs": "Izolace s uzavřenými buňkami",
+    "pl": "Izolacja zamkniętokomórkowa"
+  },
+  "Electrical and plumbing": {
+    "sk": "Elektroinštalácia a rozvody vody",
+    "cs": "Elektroinstalace a rozvody vody",
+    "pl": "Instalacje elektryczne i wodno-kanalizacyjne"
+  },
+  "Triple-pane anti-reflective windows": {
+    "sk": "Trojsklá s antireflexnou úpravou",
+    "cs": "Trojskla s antireflexní úpravou",
+    "pl": "Szyby trzyszybowe z powłoką antyrefleksyjną"
+  },
+  "OSB interior finish": {
+    "sk": "Interiérový OSB povrch",
+    "cs": "Interiérový OSB povrch",
+    "pl": "Wykończenie wewnętrzne OSB"
+  },
+  "Fully equipped bathroom": {
+    "sk": "Plne vybavená kúpeľňa",
+    "cs": "Plně vybavená koupelna",
+    "pl": "W pełni wyposażona łazienka"
+  },
+  "MDF walls": {
+    "sk": "MDF steny",
+    "cs": "MDF stěny",
+    "pl": "Ściany MDF"
+  },
+  "Wi-Fi AC and boiler": {
+    "sk": "Klimatizácia a bojler s Wi-Fi",
+    "cs": "Klimatizace a bojler s Wi-Fi",
+    "pl": "Klimatyzacja i bojler z Wi-Fi"
+  },
+  "Interior/exterior lights and outlets": {
+    "sk": "Vnútorné a vonkajšie svetlá a zásuvky",
+    "cs": "Vnitřní a venkovní osvětlení a zásuvky",
+    "pl": "Oświetlenie i gniazda wewnętrzne i zewnętrzne"
+  },
+  "Laminate floors": {
+    "sk": "Laminátové podlahy",
+    "cs": "Laminátové podlahy",
+    "pl": "Podłogi laminowane"
+  },
+  "Included in the turnkey configuration": {
+    "sk": "Súčasťou vyhotovenia na kľúč",
+    "cs": "Zahrnuto v provedení na klíč",
+    "pl": "W cenie pod klucz"
+  },
+  "May we use Meta Pixel and ChatGPT Ads Pixel for advertising measurement? You can request a quotation even if you decline.": {
+    "sk": "Môžeme používať Meta Pixel a ChatGPT Ads Pixel na meranie reklamy? Cenovú ponuku si môžete vyžiadať aj bez súhlasu.",
+    "cs": "Můžeme používat Meta Pixel a ChatGPT Ads Pixel k měření reklamy? Nabídku si můžete vyžádat i bez souhlasu.",
+    "pl": "Czy możemy używać Meta Pixel i ChatGPT Ads Pixel do pomiaru reklam? Możesz poprosić o ofertę również bez zgody."
+  },
+  "Accept": {
+    "sk": "Prijať",
+    "cs": "Přijmout",
+    "pl": "Zaakceptuj"
+  },
+  "Decline": {
+    "sk": "Odmietnuť",
+    "cs": "Odmítnout",
+    "pl": "Odrzuć"
+  },
+  "Cookie settings": {
+    "sk": "Nastavenia cookies",
+    "cs": "Nastavení cookies",
+    "pl": "Ustawienia plików cookie"
+  },
+  "English": {
+    "sk": "Slovenčina",
+    "cs": "Čeština",
+    "pl": "Polski"
+  },
+  "Modular tiny homes in Europe": {
+    "sk": "Malé modulárne domy na Slovensku a v Európe",
+    "cs": "Malé modulární domy v Česku a Evropě",
+    "pl": "Małe domy modułowe w Polsce i Europie"
+  },
+  "Designed and manufactured in Romania, TinyPods are compact modular buildings for guest accommodation, garden offices, private retreats and compact living. Compare three models, their external dimensions and turnkey prices before requesting an individual quotation.": {
+    "sk": "TinyPods navrhujeme a vyrábame v Rumunsku. Kompaktné modulárne stavby sú vhodné na ubytovanie hostí, záhradnú kanceláriu, oddych alebo kompaktné bývanie. Porovnajte tri modely, vonkajšie rozmery a ceny na kľúč pred vyžiadaním individuálnej ponuky.",
+    "cs": "TinyPods navrhujeme a vyrábíme v Rumunsku. Kompaktní modulární stavby se hodí pro ubytování hostů, zahradní kancelář, odpočinek i kompaktní bydlení. Porovnejte tři modely, vnější rozměry a ceny na klíč před žádostí o individuální nabídku.",
+    "pl": "TinyPods projektujemy i produkujemy w Rumunii. Kompaktowe budynki modułowe sprawdzają się jako przestrzeń dla gości, biuro ogrodowe, miejsce wypoczynku lub niewielkie mieszkanie. Porównaj trzy modele, wymiary zewnętrzne i ceny pod klucz przed zamówieniem indywidualnej wyceny."
+  },
+  "Compare the models": {
+    "sk": "Porovnanie modelov",
+    "cs": "Porovnání modelů",
+    "pl": "Porównaj modele"
+  },
+  "External footprint": {
+    "sk": "Vonkajšia zastavaná plocha",
+    "cs": "Vnější zastavěná plocha",
+    "pl": "Zewnętrzna powierzchnia zabudowy"
+  },
+  "External dimensions": {
+    "sk": "Vonkajšie rozmery",
+    "cs": "Vnější rozměry",
+    "pl": "Wymiary zewnętrzne"
+  },
+  "Explore photos and configure": {
+    "sk": "Fotografie a konfigurácia",
+    "cs": "Fotografie a konfigurace",
+    "pl": "Zdjęcia i konfiguracja"
+  },
+  "The interactive configurator is currently available in English and Romanian.": {
+    "sk": "Interaktívny konfigurátor je zatiaľ v angličtine a rumunčine.",
+    "cs": "Interaktivní konfigurátor je zatím dostupný v angličtině a rumunštině.",
+    "pl": "Interaktywny konfigurator jest obecnie dostępny po angielsku i rumuńsku."
+  },
+  "A compact layout with a dedicated sleeping loft, suitable for guests or a retreat.": {
+    "sk": "Kompaktný model so samostatným priestorom na spanie na vyvýšenom podlaží, vhodný pre hostí alebo oddych.",
+    "cs": "Kompaktní model s vyvýšenou spací částí, vhodný pro hosty nebo odpočinek.",
+    "pl": "Kompaktowy model z wydzieloną antresolą sypialną, odpowiedni dla gości lub do wypoczynku."
+  },
+  "A single-level layout for a garden office, guest space or private retreat.": {
+    "sk": "Jednopodlažný model ako záhradná kancelária, priestor pre hostí alebo oddych.",
+    "cs": "Jednopodlažní model jako zahradní kancelář, prostor pro hosty nebo odpočinek.",
+    "pl": "Parterowy model na biuro ogrodowe, przestrzeń dla gości lub wypoczynek."
+  },
+  "A larger single-level concept for longer stays. Nova has not yet been built.": {
+    "sk": "Priestrannejší jednopodlažný koncept na dlhšie pobyty. Model Nova ešte nebol vyrobený.",
+    "cs": "Prostornější jednopodlažní koncept pro delší pobyty. Model Nova dosud nebyl vyroben.",
+    "pl": "Przestronniejsza koncepcja parterowa na dłuższe pobyty. Model Nova nie został jeszcze wyprodukowany."
+  },
+  "Construction and equipment": {
+    "sk": "Konštrukcia a vybavenie",
+    "cs": "Konstrukce a vybavení",
+    "pl": "Konstrukcja i wyposażenie"
+  },
+  "Galvanized steel framing, closed-cell polyurethane insulation, metal exterior cladding, electrical and plumbing installations and a fitted bathroom. Exact materials and technical specifications are confirmed in the quotation.": {
+    "sk": "Pozinkovaná oceľová konštrukcia, polyuretánová izolácia s uzavretými bunkami, kovový vonkajší obklad, elektroinštalácia, rozvody vody a vybavená kúpeľňa. Presné materiály a technické parametre potvrdíme v ponuke.",
+    "cs": "Pozinkovaná ocelová konstrukce, polyuretanová izolace s uzavřenými buňkami, kovový vnější obklad, elektroinstalace, rozvody vody a vybavená koupelna. Přesné materiály a technické parametry potvrdíme v nabídce.",
+    "pl": "Stalowa konstrukcja ocynkowana, izolacja poliuretanowa o zamkniętych komórkach, metalowa okładzina zewnętrzna, instalacje elektryczne i wodno-kanalizacyjne oraz wyposażona łazienka. Dokładne materiały i parametry techniczne potwierdzamy w ofercie."
+  },
+  "Kitchen, external blinds and ground screws are optional extras. Transport, site preparation and lifting are assessed separately for each project.": {
+    "sk": "Kuchyňa, vonkajšie žalúzie a zemné skrutky sú voliteľné. Doprava, príprava pozemku a zdvíhanie sa posudzujú individuálne.",
+    "cs": "Kuchyně, venkovní žaluzie a zemní vruty jsou volitelné. Doprava, příprava pozemku a zvedání se posuzují individuálně.",
+    "pl": "Kuchnia, rolety zewnętrzne i śruby fundamentowe są opcjonalne. Transport, przygotowanie działki i podnoszenie wyceniamy indywidualnie."
+  },
+  "Delivery and installation in Europe": {
+    "sk": "Doprava a osadenie na Slovensku",
+    "cs": "Doprava a instalace v Česku",
+    "pl": "Dostawa i montaż w Polsce"
+  },
+  "Tell us the destination, site access and intended use. We assess transport, unloading, ground support, connections and local requirements together before confirming a quotation. Building permits depend on the location and intended use; consult the local authority.": {
+    "sk": "Uveďte miesto dodania, prístup na pozemok a plánované využitie. Pred potvrdením ponuky posúdime dopravu, vyloženie, podklad, prípojky a miestne požiadavky. Povolenia závisia od miesta a účelu stavby; overte ich na príslušnom úrade.",
+    "cs": "Uveďte místo dodání, přístup na pozemek a plánované využití. Před potvrzením nabídky posoudíme dopravu, vykládku, podklad, přípojky a místní požadavky. Potřebná povolení závisejí na umístění a účelu stavby; ověřte je u příslušného úřadu.",
+    "pl": "Podaj miejsce dostawy, dostęp do działki i planowane użytkowanie. Przed potwierdzeniem oferty oceniamy transport, rozładunek, podłoże, przyłącza i wymagania lokalne. Pozwolenia zależą od lokalizacji i przeznaczenia budynku; należy je sprawdzić w odpowiednim urzędzie."
+  },
+  "Frequently asked questions": {
+    "sk": "Časté otázky",
+    "cs": "Časté dotazy",
+    "pl": "Najczęściej zadawane pytania"
+  },
+  "Are the displayed areas usable floor areas?": {
+    "sk": "Ide o úžitkovú plochu?",
+    "cs": "Jde o užitnou plochu?",
+    "pl": "Czy podane powierzchnie są powierzchniami użytkowymi?"
+  },
+  "No. They are calculated from external dimensions, not internal usable floor area.": {
+    "sk": "Nie. Plocha sa vypočítava z vonkajších rozmerov, nejde o vnútornú úžitkovú plochu.",
+    "cs": "Ne. Plocha se počítá z vnějších rozměrů, nikoli z vnitřní užitné plochy.",
+    "pl": "Nie. Obliczono je na podstawie wymiarów zewnętrznych, nie wewnętrznej powierzchni użytkowej."
+  },
+  "Can I request delivery outside Romania?": {
+    "sk": "Je možná doprava na Slovensko?",
+    "cs": "Je možné dodání do Česka?",
+    "pl": "Czy możliwa jest dostawa do Polski?"
+  },
+  "Yes, tell us the country and delivery address so we can assess the route and prepare an individual proposal.": {
+    "sk": "Áno, uveďte adresu dodania, aby sme mohli posúdiť trasu a pripraviť individuálnu ponuku.",
+    "cs": "Ano, sdělte nám adresu dodání, abychom mohli posoudit trasu a připravit individuální nabídku.",
+    "pl": "Tak, podaj adres dostawy, abyśmy mogli ocenić trasę i przygotować indywidualną ofertę."
+  },
+  "Is the kitchen included in the turnkey price?": {
+    "sk": "Je kuchyňa zahrnutá v cene?",
+    "cs": "Je kuchyně zahrnuta v ceně?",
+    "pl": "Czy kuchnia jest w cenie?"
+  },
+  "The kitchen is an optional extra. The exact equipment, inclusions and overall price are confirmed in writing.": {
+    "sk": "Kuchyňa je voliteľná. Presné vybavenie a celkovú cenu potvrdíme písomne.",
+    "cs": "Kuchyně je volitelná. Přesné vybavení a celkovou cenu potvrdíme písemně.",
+    "pl": "Kuchnia jest wyposażeniem opcjonalnym. Dokładny zakres wyposażenia i całkowitą cenę potwierdzamy na piśmie."
+  },
+  "Does TinyPods have finished units?": {
+    "sk": "Sú už modely vyrobené?",
+    "cs": "Jsou modely již vyrobené?",
+    "pl": "Czy modele zostały już wyprodukowane?"
+  },
+  "Bunkie and Black Star have been built. Nova is a model concept, not a finished demonstration unit. Ask about current availability.": {
+    "sk": "Modely Bunkie a Black Star boli vyrobené. Nova je zatiaľ koncept, nie hotová ukážková stavba. Informujte sa o dostupnosti.",
+    "cs": "Bunkie a Black Star byly vyrobeny. Nova je zatím koncept, nikoli hotová ukázková stavba. Zeptejte se na dostupnost.",
+    "pl": "Bunkie i Black Star zostały wyprodukowane. Nova jest na razie koncepcją, a nie gotowym domem pokazowym. Zapytaj o dostępność."
+  },
+  "Discuss your project": {
+    "sk": "Porozprávajme sa o vašom projekte",
+    "cs": "Proberme váš projekt",
+    "pl": "Porozmawiajmy o Twoim projekcie"
+  },
+  "Contact us for a model recommendation, a written quotation and delivery planning.": {
+    "sk": "Kontaktujte nás a získajte odporúčanie modelu, písomnú ponuku a plán dodania.",
+    "cs": "Kontaktujte nás pro doporučení modelu, písemnou nabídku a plán dodání.",
+    "pl": "Skontaktuj się z nami, aby uzyskać rekomendację modelu, pisemną wycenę i plan dostawy."
+  },
+  "Main website (English)": {
+    "sk": "Hlavná stránka (anglicky)",
+    "cs": "Hlavní web (anglicky)",
+    "pl": "Strona główna (po angielsku)"
+  },
+  "Model gallery image": {
+    "sk": "Obrázok z galérie modelu",
+    "cs": "Obrázek z galerie modelu",
+    "pl": "Zdjęcie z galerii modelu"
+  },
+  "Models": {
+    "sk": "Modely",
+    "cs": "Modely",
+    "pl": "Modele"
+  },
+  "No models yet": {
+    "sk": "Zatiaľ žiadne modely",
+    "cs": "Zatím žádné modely",
+    "pl": "Brak modeli"
+  },
+  "All models": {
+    "sk": "Všetky modely",
+    "cs": "Všechny modely",
+    "pl": "Wszystkie modele"
+  },
+  "Configure yours": {
+    "sk": "Nakonfigurujte si svoj",
+    "cs": "Nakonfigurujte si svůj",
+    "pl": "Skonfiguruj swój"
+  },
+  "Configure": {
+    "sk": "Konfigurovať",
+    "cs": "Konfigurovat",
+    "pl": "Konfiguruj"
+  },
+  "Construction": {
+    "sk": "Konštrukcia",
+    "cs": "Konstrukce",
+    "pl": "Konstrukcja"
+  },
+  "How it works": {
+    "sk": "Ako to funguje",
+    "cs": "Jak to funguje",
+    "pl": "Jak to działa"
+  },
+  "About Us": {
+    "sk": "O nás",
+    "cs": "O nás",
+    "pl": "O nas"
+  },
+  "About us": {
+    "sk": "O nás",
+    "cs": "O nás",
+    "pl": "O nas"
+  },
+  "Contact": {
+    "sk": "Kontakt",
+    "cs": "Kontakt",
+    "pl": "Kontakt"
+  },
+  "Contact Us": {
+    "sk": "Kontaktujte nás",
+    "cs": "Kontaktujte nás",
+    "pl": "Skontaktuj się z nami"
+  },
+  "FAQ": {
+    "sk": "Časté otázky",
+    "cs": "Časté otázky",
+    "pl": "Najczęstsze pytania"
+  },
+  "Loading price…": {
+    "sk": "Načítava sa cena…",
+    "cs": "Načítá se cena…",
+    "pl": "Wczytywanie ceny…"
+  },
+  "Other models": {
+    "sk": "Ďalšie modely",
+    "cs": "Další modely",
+    "pl": "Inne modele"
+  },
+  "View": {
+    "sk": "Zobraziť",
+    "cs": "Zobrazit",
+    "pl": "Zobacz"
+  },
+  "Floor plan": {
+    "sk": "Pôdorys",
+    "cs": "Půdorys",
+    "pl": "Rzut"
+  },
+  "Illustrative layout": {
+    "sk": "Ilustračný pôdorys",
+    "cs": "Ilustrační půdorys",
+    "pl": "Układ poglądowy"
+  },
+  "Photography coming soon": {
+    "sk": "Fotografie už čoskoro",
+    "cs": "Fotografie již brzy",
+    "pl": "Zdjęcia wkrótce"
+  },
+  "Delivery and site planning": {
+    "sk": "Doprava a príprava pozemku",
+    "cs": "Doprava a příprava pozemku",
+    "pl": "Dostawa i przygotowanie terenu"
+  },
+  "Turnkey price (VAT included)": {
+    "sk": "Cena na kľúč (s DPH)",
+    "cs": "Cena na klíč (s DPH)",
+    "pl": "Cena pod klucz (z VAT)"
+  },
+  "Turnkey price (VAT excluded)": {
+    "sk": "Cena na kľúč (bez DPH)",
+    "cs": "Cena na klíč (bez DPH)",
+    "pl": "Cena pod klucz (bez VAT)"
+  },
+  "Turnkey": {
+    "sk": "Na kľúč",
+    "cs": "Na klíč",
+    "pl": "Pod klucz"
+  },
+  "VAT included": {
+    "sk": "S DPH",
+    "cs": "S DPH",
+    "pl": "Z VAT"
+  },
+  "VAT excluded": {
+    "sk": "Bez DPH",
+    "cs": "Bez DPH",
+    "pl": "Bez VAT"
+  },
+  "Key technical specifications": {
+    "sk": "Hlavné technické parametre",
+    "cs": "Hlavní technické parametry",
+    "pl": "Główne parametry techniczne"
+  },
+  "Configuration and inclusions": {
+    "sk": "Konfigurácia a vybavenie",
+    "cs": "Konfigurace a vybavení",
+    "pl": "Konfiguracja i wyposażenie"
+  },
+  "Layout": {
+    "sk": "Dispozícia",
+    "cs": "Dispozice",
+    "pl": "Układ"
+  },
+  "Help me choose": {
+    "sk": "Pomôžte mi vybrať",
+    "cs": "Pomozte mi vybrat",
+    "pl": "Pomóż mi wybrać"
+  },
+  "Scroll the table sideways to compare": {
+    "sk": "Posunutím tabuľky porovnajte modely",
+    "cs": "Posunutím tabulky porovnejte modely",
+    "pl": "Przewiń tabelę w bok, aby porównać"
+  },
+  "Dimensions": {
+    "sk": "Rozmery",
+    "cs": "Rozměry",
+    "pl": "Wymiary"
+  },
+  "Intended use": {
+    "sk": "Účel využitia",
+    "cs": "Účel využití",
+    "pl": "Przeznaczenie"
+  },
+  "Capacity": {
+    "sk": "Kapacita",
+    "cs": "Kapacita",
+    "pl": "Liczba osób"
+  },
+  "Ways to use it": {
+    "sk": "Možnosti využitia",
+    "cs": "Možnosti využití",
+    "pl": "Możliwości wykorzystania"
+  },
+  "Space planning": {
+    "sk": "Plánovanie priestoru",
+    "cs": "Plánování prostoru",
+    "pl": "Planowanie przestrzeni"
+  },
+  "Construction and comfort": {
+    "sk": "Konštrukcia a pohodlie",
+    "cs": "Konstrukce a pohodlí",
+    "pl": "Konstrukcja i komfort"
+  },
+  "Construction and materials": {
+    "sk": "Konštrukcia a materiály",
+    "cs": "Konstrukce a materiály",
+    "pl": "Konstrukcja i materiały"
+  },
+  "Configuration": {
+    "sk": "Konfigurácia",
+    "cs": "Konfigurace",
+    "pl": "Konfiguracja"
+  },
+  "Questions": {
+    "sk": "Otázky",
+    "cs": "Otázky",
+    "pl": "Pytania"
+  },
+  "Learn about": {
+    "sk": "Zistite viac",
+    "cs": "Zjistěte více",
+    "pl": "Dowiedz się więcej"
+  },
+  "Explore": {
+    "sk": "Preskúmať",
+    "cs": "Prozkoumat",
+    "pl": "Odkryj"
+  },
+  "Quote": {
+    "sk": "Cenová ponuka",
+    "cs": "Cenová nabídka",
+    "pl": "Wycena"
+  },
+  "Compare the range": {
+    "sk": "Porovnajte ponuku",
+    "cs": "Porovnejte nabídku",
+    "pl": "Porównaj ofertę"
+  },
+  "Best for": {
+    "sk": "Ideálne pre",
+    "cs": "Ideální pro",
+    "pl": "Najlepszy do"
+  },
+  "Confirmed in quotation": {
+    "sk": "Potvrdíme v cenovej ponuke",
+    "cs": "Potvrdíme v cenové nabídce",
+    "pl": "Potwierdzimy w wycenie"
+  },
+  "Gallery": {
+    "sk": "Galéria",
+    "cs": "Galerie",
+    "pl": "Galeria"
+  },
+  "photos": {
+    "sk": "fotografie",
+    "cs": "fotografie",
+    "pl": "zdjęcia"
+  },
+  "View all photos": {
+    "sk": "Zobraziť všetky fotografie",
+    "cs": "Zobrazit všechny fotografie",
+    "pl": "Zobacz wszystkie zdjęcia"
+  },
+  "Photos coming soon": {
+    "sk": "Fotografie už čoskoro",
+    "cs": "Fotografie již brzy",
+    "pl": "Zdjęcia wkrótce"
+  },
+  "Explore the models": {
+    "sk": "Preskúmajte modely",
+    "cs": "Prozkoumejte modely",
+    "pl": "Poznaj modele"
+  },
+  "Sections": {
+    "sk": "Sekcie",
+    "cs": "Sekce",
+    "pl": "Sekcje"
+  },
+  "Feature": {
+    "sk": "Vlastnosť",
+    "cs": "Vlastnost",
+    "pl": "Cecha"
+  },
+  "Photo": {
+    "sk": "Fotografia",
+    "cs": "Fotografie",
+    "pl": "Zdjęcie"
+  },
+  "Overview": {
+    "sk": "Prehľad",
+    "cs": "Přehled",
+    "pl": "Przegląd"
+  },
+  "Main level + sleeping loft": {
+    "sk": "Prízemie + spacia galéria",
+    "cs": "Přízemí + spací galerie",
+    "pl": "Parter + antresola s miejscem do spania"
+  },
+  "Single level": {
+    "sk": "Jedno podlažie",
+    "cs": "Jedno podlaží",
+    "pl": "Jedna kondygnacja"
+  },
+  "Guest accommodation": {
+    "sk": "Ubytovanie hostí",
+    "cs": "Ubytování hostů",
+    "pl": "Zakwaterowanie gości"
+  },
+  "Private retreat": {
+    "sk": "Súkromné útočisko",
+    "cs": "Soukromé útočiště",
+    "pl": "Prywatna przestrzeń wypoczynkowa"
+  },
+  "Compact living": {
+    "sk": "Kompaktné bývanie",
+    "cs": "Kompaktní bydlení",
+    "pl": "Kompaktowe mieszkanie"
+  },
+  "Garden office": {
+    "sk": "Záhradná kancelária",
+    "cs": "Zahradní kancelář",
+    "pl": "Biuro ogrodowe"
+  },
+  "Holiday retreat": {
+    "sk": "Rekreačný domček",
+    "cs": "Rekreační domek",
+    "pl": "Domek wypoczynkowy"
+  },
+  "Longer stays": {
+    "sk": "Dlhšie pobyty",
+    "cs": "Delší pobyty",
+    "pl": "Dłuższe pobyty"
+  },
+  "Family accommodation": {
+    "sk": "Rodinné ubytovanie",
+    "cs": "Rodinné ubytování",
+    "pl": "Zakwaterowanie rodzinne"
+  },
+  "A compact modular space with a dedicated sleeping loft.": {
+    "sk": "Kompaktný modulárny priestor so spacou galériou.",
+    "cs": "Kompaktní modulární prostor se spací galerií.",
+    "pl": "Kompaktowa przestrzeń modułowa z antresolą sypialną."
+  },
+  "A compact, single-level modular space for work, guests or a private retreat.": {
+    "sk": "Kompaktný jednopodlažný modul na prácu, pre hostí alebo oddych.",
+    "cs": "Kompaktní jednopodlažní modul pro práci, hosty nebo odpočinek.",
+    "pl": "Kompaktowy, parterowy moduł do pracy, dla gości lub wypoczynku."
+  },
+  "A compact, single-level space for work, guests or a private retreat.": {
+    "sk": "Kompaktný jednopodlažný priestor na prácu, pre hostí alebo oddych.",
+    "cs": "Kompaktní jednopodlažní prostor pro práci, hosty nebo odpočinek.",
+    "pl": "Kompaktowa, parterowa przestrzeń do pracy, dla gości lub wypoczynku."
+  },
+  "A larger single-level modular layout designed for longer stays.": {
+    "sk": "Väčšia jednopodlažná modulárna dispozícia na dlhšie pobyty.",
+    "cs": "Větší jednopodlažní modulární dispozice pro delší pobyty.",
+    "pl": "Większy parterowy moduł przeznaczony na dłuższe pobyty."
+  },
+  "A larger single-level layout designed for longer stays.": {
+    "sk": "Väčšia jednopodlažná dispozícia na dlhšie pobyty.",
+    "cs": "Větší jednopodlažní dispozice pro delší pobyty.",
+    "pl": "Większy układ parterowy na dłuższe pobyty."
+  },
+  "Modular tiny homes, designed and built in Romania.": {
+    "sk": "Modulárne minidomy navrhnuté a vyrobené v Rumunsku.",
+    "cs": "Modulární minidomy navržené a vyrobené v Rumunsku.",
+    "pl": "Modułowe małe domy zaprojektowane i wyprodukowane w Rumunii."
+  },
+  "Explore compact modular buildings for garden offices, guest accommodation and everyday living. Choose from Black Star, Bunkie and Nova, then define the finishes, equipment and delivery requirements around your project.": {
+    "sk": "Objavte kompaktné modulárne stavby pre záhradné kancelárie, ubytovanie hostí a každodenné bývanie. Vyberte si Black Star, Bunkie alebo Nova a prispôsobte povrchové úpravy, vybavenie a dopravu svojmu projektu.",
+    "cs": "Objevte kompaktní modulární stavby pro zahradní kanceláře, ubytování hostů a každodenní bydlení. Vyberte si Black Star, Bunkie nebo Nova a přizpůsobte povrchy, vybavení a dopravu svému projektu.",
+    "pl": "Poznaj kompaktowe budynki modułowe na biuro ogrodowe, dla gości i do codziennego życia. Wybierz Black Star, Bunkie lub Nova, a następnie dopasuj wykończenie, wyposażenie i dostawę do swojego projektu."
+  },
+  "A NEW WAY TO MAKE SPACE": {
+    "sk": "NOVÝ SPÔSOB TVORBY PRIESTORU",
+    "cs": "NOVÝ ZPŮSOB TVORBY PROSTORU",
+    "pl": "NOWY SPOSÓB TWORZENIA PRZESTRZENI"
+  },
+  "More considered space.": {
+    "sk": "Premyslenejší priestor.",
+    "cs": "Promyšlenější prostor.",
+    "pl": "Bardziej przemyślana przestrzeń."
+  },
+  "Less unnecessary complexity.": {
+    "sk": "Menej zbytočnej zložitosti.",
+    "cs": "Méně zbytečné složitosti.",
+    "pl": "Mniej zbędnej złożoności."
+  },
+  "CONFIGURATION": {
+    "sk": "KONFIGURÁCIA",
+    "cs": "KONFIGURACE",
+    "pl": "KONFIGURACJA"
+  },
+  "Turnkey configuration.": {
+    "sk": "Konfigurácia na kľúč.",
+    "cs": "Konfigurace na klíč.",
+    "pl": "Konfiguracja pod klucz."
+  },
+  "Turnkey configuration": {
+    "sk": "Konfigurácia na kľúč",
+    "cs": "Konfigurace na klíč",
+    "pl": "Konfiguracja pod klucz"
+  },
+  "The exact scope depends on the selected model and is confirmed in an itemised quotation.": {
+    "sk": "Presný rozsah závisí od zvoleného modelu a potvrdíme ho v podrobnej cenovej ponuke.",
+    "cs": "Přesný rozsah závisí na zvoleném modelu a potvrdíme jej v podrobné cenové nabídce.",
+    "pl": "Dokładny zakres zależy od wybranego modelu i zostanie potwierdzony w szczegółowej wycenie."
+  },
+  "CONSTRUCTION": {
+    "sk": "KONŠTRUKCIA",
+    "cs": "KONSTRUKCE",
+    "pl": "KONSTRUKCJA"
+  },
+  "The details behind a more considered space.": {
+    "sk": "Detaily premysleného priestoru.",
+    "cs": "Detaily promyšleného prostoru.",
+    "pl": "Szczegóły przemyślanej przestrzeni."
+  },
+  "Galvanized steel structure": {
+    "sk": "Pozinkovaná oceľová konštrukcia",
+    "cs": "Pozinkovaná ocelová konstrukce",
+    "pl": "Ocynkowana konstrukcja stalowa"
+  },
+  "Closed-cell insulation": {
+    "sk": "Izolácia s uzavretými bunkami",
+    "cs": "Izolace s uzavřenými buňkami",
+    "pl": "Izolacja zamkniętokomórkowa"
+  },
+  "Exterior finish": {
+    "sk": "Vonkajšia povrchová úprava",
+    "cs": "Vnější povrchová úprava",
+    "pl": "Wykończenie zewnętrzne"
+  },
+  "Explore construction and materials": {
+    "sk": "Preskúmajte konštrukciu a materiály",
+    "cs": "Prozkoumejte konstrukci a materiály",
+    "pl": "Poznaj konstrukcję i materiały"
+  },
+  "PROCESS": {
+    "sk": "PROCES",
+    "cs": "PROCES",
+    "pl": "PROCES"
+  },
+  "A clearer path from first conversation to delivery.": {
+    "sk": "Jasná cesta od prvého rozhovoru po dodanie.",
+    "cs": "Jasná cesta od prvního rozhovoru k dodání.",
+    "pl": "Jasna droga od pierwszej rozmowy do dostawy."
+  },
+  "Choose your model": {
+    "sk": "Vyberte si model",
+    "cs": "Vyberte si model",
+    "pl": "Wybierz model"
+  },
+  "Define your configuration": {
+    "sk": "Zvoľte konfiguráciu",
+    "cs": "Zvolte konfiguraci",
+    "pl": "Ustal konfigurację"
+  },
+  "Review your proposal": {
+    "sk": "Skontrolujte ponuku",
+    "cs": "Zkontrolujte nabídku",
+    "pl": "Sprawdź ofertę"
+  },
+  "Confirm the project": {
+    "sk": "Potvrďte projekt",
+    "cs": "Potvrďte projekt",
+    "pl": "Potwierdź projekt"
+  },
+  "Production": {
+    "sk": "Výroba",
+    "cs": "Výroba",
+    "pl": "Produkcja"
+  },
+  "Delivery and positioning": {
+    "sk": "Dodanie a umiestnenie",
+    "cs": "Dodání a umístění",
+    "pl": "Dostawa i ustawienie"
+  },
+  "See how the process works": {
+    "sk": "Pozrite sa, ako proces funguje",
+    "cs": "Podívejte se, jak proces funguje",
+    "pl": "Zobacz, jak wygląda proces"
+  },
+  "Make room for what comes next.": {
+    "sk": "Vytvorte priestor pre to, čo príde.",
+    "cs": "Vytvořte prostor pro to, co přijde.",
+    "pl": "Zrób miejsce na to, co przed Tobą."
+  },
+  "Ask us a question": {
+    "sk": "Opýtajte sa nás",
+    "cs": "Zeptejte se nás",
+    "pl": "Zadaj nam pytanie"
+  },
+  "Model": {
+    "sk": "Model",
+    "cs": "Model",
+    "pl": "Model"
+  },
+  "Configure your Tinypod": {
+    "sk": "Nakonfigurujte si Tinypod",
+    "cs": "Nakonfigurujte si Tinypod",
+    "pl": "Skonfiguruj swój Tinypod"
+  },
+  "Select one to proceed": {
+    "sk": "Vyberte jednu možnosť a pokračujte",
+    "cs": "Vyberte jednu možnost a pokračujte",
+    "pl": "Wybierz jedną opcję, aby kontynuować"
+  },
+  "Your contact details": {
+    "sk": "Vaše kontaktné údaje",
+    "cs": "Vaše kontaktní údaje",
+    "pl": "Twoje dane kontaktowe"
+  },
+  "Name": {
+    "sk": "Meno",
+    "cs": "Jméno",
+    "pl": "Imię i nazwisko"
+  },
+  "Your full name": {
+    "sk": "Vaše celé meno",
+    "cs": "Vaše celé jméno",
+    "pl": "Imię i nazwisko"
+  },
+  "Required": {
+    "sk": "Povinné",
+    "cs": "Povinné",
+    "pl": "Wymagane"
+  },
+  "Please enter a valid email": {
+    "sk": "Zadajte platnú e-mailovú adresu",
+    "cs": "Zadejte platnou e-mailovou adresu",
+    "pl": "Wpisz poprawny adres e-mail"
+  },
+  "Phone": {
+    "sk": "Telefón",
+    "cs": "Telefon",
+    "pl": "Telefon"
+  },
+  "digits": {
+    "sk": "číslic",
+    "cs": "číslic",
+    "pl": "cyfr"
+  },
+  "Your phone number": {
+    "sk": "Vaše telefónne číslo",
+    "cs": "Vaše telefonní číslo",
+    "pl": "Twój numer telefonu"
+  },
+  "Additional Message": {
+    "sk": "Doplňujúca správa",
+    "cs": "Doplňující zpráva",
+    "pl": "Dodatkowa wiadomość"
+  },
+  "Back": {
+    "sk": "Späť",
+    "cs": "Zpět",
+    "pl": "Wstecz"
+  },
+  "Cancel": {
+    "sk": "Zrušiť",
+    "cs": "Zrušit",
+    "pl": "Anuluj"
+  },
+  "Continue": {
+    "sk": "Pokračovať",
+    "cs": "Pokračovat",
+    "pl": "Kontynuuj"
+  },
+  "Sending...": {
+    "sk": "Odosiela sa...",
+    "cs": "Odesílá se...",
+    "pl": "Wysyłanie..."
+  },
+  "Send Request": {
+    "sk": "Odoslať žiadosť",
+    "cs": "Odeslat žádost",
+    "pl": "Wyślij zapytanie"
+  },
+  "Failed to send. Please try again.": {
+    "sk": "Odoslanie zlyhalo. Skúste to znova.",
+    "cs": "Odeslání se nezdařilo. Zkuste to znovu.",
+    "pl": "Wysyłanie nie powiodło się. Spróbuj ponownie."
+  },
+  "Terms & Conditions": {
+    "sk": "Obchodné podmienky",
+    "cs": "Obchodní podmínky",
+    "pl": "Regulamin"
+  },
+  "Privacy Policy": {
+    "sk": "Zásady ochrany osobných údajov",
+    "cs": "Zásady ochrany osobních údajů",
+    "pl": "Polityka prywatności"
+  },
+  "All rights reserved.": {
+    "sk": "Všetky práva vyhradené.",
+    "cs": "Všechna práva vyhrazena.",
+    "pl": "Wszelkie prawa zastrzeżone."
+  },
+  "Email": {
+    "sk": "E-mail",
+    "cs": "E-mail",
+    "pl": "E-mail"
+  },
+  "Address": {
+    "sk": "Adresa",
+    "cs": "Adresa",
+    "pl": "Adres"
+  },
+  "Find Us": {
+    "sk": "Nájdete nás",
+    "cs": "Najdete nás",
+    "pl": "Znajdź nas"
+  },
+  "Send us a message": {
+    "sk": "Pošlite nám správu",
+    "cs": "Pošlete nám zprávu",
+    "pl": "Wyślij nam wiadomość"
+  },
+  "Your name": {
+    "sk": "Vaše meno",
+    "cs": "Vaše jméno",
+    "pl": "Twoje imię i nazwisko"
+  },
+  "Please enter your name": {
+    "sk": "Zadajte svoje meno",
+    "cs": "Zadejte své jméno",
+    "pl": "Wpisz imię i nazwisko"
+  },
+  "Town or region": {
+    "sk": "Mesto alebo región",
+    "cs": "Město nebo region",
+    "pl": "Miejscowość lub region"
+  },
+  "Tell us about your project...": {
+    "sk": "Povedzte nám o svojom projekte...",
+    "cs": "Řekněte nám o svém projektu...",
+    "pl": "Opowiedz nam o swoim projekcie..."
+  },
+  "Navigate with Waze": {
+    "sk": "Navigovať cez Waze",
+    "cs": "Navigovat pomocí Waze",
+    "pl": "Nawiguj z Waze"
+  },
+  "Navigate with Maps": {
+    "sk": "Navigovať cez Mapy",
+    "cs": "Navigovat pomocí Map",
+    "pl": "Nawiguj z Mapami"
+  },
+  "Questions?": {
+    "sk": "Otázky?",
+    "cs": "Otázky?",
+    "pl": "Pytania?"
+  },
+  "Chat on WhatsApp": {
+    "sk": "Napíšte nám na WhatsApp",
+    "cs": "Napište nám na WhatsApp",
+    "pl": "Napisz na WhatsApp"
+  },
+  "Hello, I am interested in one of your tiny homes!": {
+    "sk": "Dobrý deň, mám záujem o jeden z vašich minidomov!",
+    "cs": "Dobrý den, mám zájem o jeden z vašich minidomů!",
+    "pl": "Dzień dobry, interesuje mnie jeden z Państwa małych domów!"
+  },
+  "Follow us on social media": {
+    "sk": "Sledujte nás na sociálnych sieťach",
+    "cs": "Sledujte nás na sociálních sítích",
+    "pl": "Obserwuj nas w mediach społecznościowych"
+  },
+  "Visit our showroom": {
+    "sk": "Navštívte náš showroom",
+    "cs": "Navštivte náš showroom",
+    "pl": "Odwiedź nasz showroom"
+  },
+  "Our Factory": {
+    "sk": "Naša výroba",
+    "cs": "Naše výroba",
+    "pl": "Nasza fabryka"
+  },
+  "Our Mission & Vision": {
+    "sk": "Naše poslanie a vízia",
+    "cs": "Naše poslání a vize",
+    "pl": "Nasza misja i wizja"
+  },
+  "How TINYPODS Was Born": {
+    "sk": "Ako vznikol TINYPODS",
+    "cs": "Jak vznikl TINYPODS",
+    "pl": "Jak powstał TINYPODS"
+  },
+  "How We Work": {
+    "sk": "Ako pracujeme",
+    "cs": "Jak pracujeme",
+    "pl": "Jak pracujemy"
+  },
+  "Products": {
+    "sk": "Produkty",
+    "cs": "Produkty",
+    "pl": "Produkty"
+  },
+  "Custom Builds": {
+    "sk": "Výroba na mieru",
+    "cs": "Výroba na míru",
+    "pl": "Budowa na zamówienie"
+  },
+  "Company": {
+    "sk": "Spoločnosť",
+    "cs": "Společnost",
+    "pl": "Firma"
+  },
+  "Sustainability": {
+    "sk": "Udržateľnosť",
+    "cs": "Udržitelnost",
+    "pl": "Zrównoważony rozwój"
+  },
+  "Careers": {
+    "sk": "Kariéra",
+    "cs": "Kariéra",
+    "pl": "Kariera"
+  },
+  "Support": {
+    "sk": "Podpora",
+    "cs": "Podpora",
+    "pl": "Wsparcie"
+  },
+  "Financing": {
+    "sk": "Financovanie",
+    "cs": "Financování",
+    "pl": "Finansowanie"
+  },
+  "Includes": {
+    "sk": "Obsahuje",
+    "cs": "Obsahuje",
+    "pl": "Zawiera"
+  },
+  "Optional extras (added to the Turnkey price)": {
+    "sk": "Voliteľné doplnky (pripočítajú sa k cene na kľúč)",
+    "cs": "Volitelné doplňky (připočítávají se k ceně na klíč)",
+    "pl": "Opcjonalne dodatki (doliczane do ceny pod klucz)"
+  },
+  "No extras selected": {
+    "sk": "Nie sú vybrané žiadne doplnky",
+    "cs": "Nejsou vybrány žádné doplňky",
+    "pl": "Nie wybrano dodatków"
+  },
+  "Fridge": {
+    "sk": "Chladnička",
+    "cs": "Lednice",
+    "pl": "Lodówka"
+  },
+  "Electric stove": {
+    "sk": "Elektrický sporák",
+    "cs": "Elektrický sporák",
+    "pl": "Kuchenka elektryczna"
+  },
+  "Washing machine": {
+    "sk": "Práčka",
+    "cs": "Pračka",
+    "pl": "Pralka"
+  },
+  "Sink": {
+    "sk": "Drez",
+    "cs": "Dřez",
+    "pl": "Zlewozmywak"
+  },
+  "The exact scope, price and inclusions are confirmed in your itemised quotation.": {
+    "sk": "Presný rozsah, cenu a vybavenie potvrdíme v podrobnej cenovej ponuke.",
+    "cs": "Přesný rozsah, cenu a vybavení potvrdíme v podrobné cenové nabídce.",
+    "pl": "Dokładny zakres, cenę i wyposażenie potwierdzimy w szczegółowej wycenie."
+  },
+  "Not every project needs a conventional building. Sometimes you need a place to work, a welcoming space for guests, a quieter retreat or a compact place to stay.": {
+    "sk": "Nie každý projekt vyžaduje bežnú stavbu. Niekedy potrebujete miesto na prácu, príjemný priestor pre hostí, pokojné útočisko alebo kompaktné bývanie.",
+    "cs": "Ne každý projekt vyžaduje běžnou stavbu. Někdy potřebujete místo pro práci, příjemný prostor pro hosty, klidné útočiště nebo kompaktní bydlení.",
+    "pl": "Nie każdy projekt wymaga tradycyjnego budynku. Czasem potrzebujesz miejsca do pracy, przyjaznej przestrzeni dla gości, spokojnego azylu lub kompaktowego miejsca do zamieszkania."
+  },
+  "Tinypods brings design, manufacturing and practical use together in a modular format. Each model is designed around its footprint, with a construction system focused on structural reliability, insulation and a clean contemporary finish.": {
+    "sk": "Tinypods spája dizajn, výrobu a praktické využitie v modulárnom formáte. Každý model je navrhnutý podľa svojej zastavanej plochy s dôrazom na spoľahlivosť konštrukcie, izoláciu a čisté moderné vyhotovenie.",
+    "cs": "Tinypods spojuje design, výrobu a praktické využití v modulárním formátu. Každý model je navržen podle své zastavěné plochy s důrazem na spolehlivost konstrukce, izolaci a čisté moderní provedení.",
+    "pl": "Tinypods łączy design, produkcję i praktyczne zastosowania w formie modułowej. Każdy model jest projektowany z uwzględnieniem jego powierzchni zewnętrznej, niezawodności konstrukcji, izolacji i nowoczesnego wykończenia."
+  },
+  "A more complete interior and equipment package. The exact finishes, fixtures and equipment are listed in the approved model specification and quotation.": {
+    "sk": "Kompletnejší interiér a balík vybavenia. Presné povrchy, zariadenia a vybavenie sú uvedené v schválenej špecifikácii a ponuke.",
+    "cs": "Kompletnější interiér a balíček vybavení. Přesné povrchy, zařízení a vybavení jsou uvedeny ve schválené specifikaci a nabídce.",
+    "pl": "Pełniejszy pakiet wnętrza i wyposażenia. Dokładne wykończenie, instalacje i wyposażenie są wymienione w zatwierdzonej specyfikacji i wycenie."
+  },
+  "A compact building depends on more than its appearance. Tinypods combines a galvanized steel structure, closed-cell insulation and a durable metal exterior finish. The final specification is confirmed for each model and project.": {
+    "sk": "Kompaktná stavba závisí od viac než len vzhľadu. Tinypods kombinuje pozinkovanú oceľovú konštrukciu, izoláciu s uzavretými bunkami a odolný kovový obklad. Konečnú špecifikáciu potvrdíme pre každý model a projekt.",
+    "cs": "Kompaktní stavba závisí na více než jen vzhledu. Tinypods kombinuje pozinkovanou ocelovou konstrukci, izolaci s uzavřenými buňkami a odolný kovový obklad. Konečnou specifikaci potvrdíme pro každý model a projekt.",
+    "pl": "Kompaktowy budynek to więcej niż wygląd. Tinypods łączy ocynkowaną konstrukcję stalową, izolację zamkniętokomórkową i trwałe metalowe wykończenie. Ostateczną specyfikację potwierdzamy dla każdego modelu i projektu."
+  },
+  "The structural frame uses galvanized steel profiles. The final structural specification is confirmed for the selected model and project.": {
+    "sk": "Nosný rám využíva pozinkované oceľové profily. Konečnú špecifikáciu potvrdíme pre vybraný model a projekt.",
+    "cs": "Nosný rám využívá pozinkované ocelové profily. Konečnou specifikaci potvrdíme pro vybraný model a projekt.",
+    "pl": "Rama nośna wykorzystuje ocynkowane profile stalowe. Ostateczną specyfikację potwierdzamy dla wybranego modelu i projektu."
+  },
+  "Tinypods uses closed-cell rigid polyurethane foam insulation. Thickness can differ by model and by building element. The approved project specification identifies the values for the walls, roof and floor.": {
+    "sk": "Tinypods používa tuhú polyuretánovú penu s uzavretými bunkami. Hrúbka sa môže líšiť podľa modelu a prvku stavby. Hodnoty pre steny, strechu a podlahu uvádza schválená špecifikácia projektu.",
+    "cs": "Tinypods používá tuhou polyuretanovou pěnu s uzavřenými buňkami. Tloušťka se může lišit podle modelu a prvku stavby. Hodnoty pro stěny, střechu a podlahu uvádí schválená specifikace projektu.",
+    "pl": "Tinypods stosuje sztywną piankę poliuretanową zamkniętokomórkową. Grubość może się różnić w zależności od modelu i elementu budynku. Zatwierdzona specyfikacja określa wartości dla ścian, dachu i podłogi."
+  },
+  "The specified exterior cladding option includes the Novatik METAL CLICK / CLICK S Mat steel system. The exact finish and colour are confirmed for the selected project.": {
+    "sk": "Vonkajší obklad zahŕňa možnosť oceľového systému Novatik METAL CLICK / CLICK S Mat. Presný povrch a farbu potvrdíme pre vybraný projekt.",
+    "cs": "Vnější obklad zahrnuje možnost ocelového systému Novatik METAL CLICK / CLICK S Mat. Přesný povrch a barvu potvrdíme pro vybraný projekt.",
+    "pl": "Opcja okładziny zewnętrznej obejmuje stalowy system Novatik METAL CLICK / CLICK S Mat. Dokładne wykończenie i kolor potwierdzamy dla wybranego projektu."
+  },
+  "Windows, services, heating and cooling, ventilation and interior equipment depend on the selected model and completion level. The approved quotation identifies what is included.": {
+    "sk": "Okná, rozvody, vykurovanie a chladenie, vetranie a vnútorné vybavenie závisia od modelu a stupňa dokončenia. Schválená ponuka určuje rozsah.",
+    "cs": "Okna, rozvody, vytápění a chlazení, větrání a vnitřní vybavení závisí na modelu a stupni dokončení. Schválená nabídka určuje rozsah.",
+    "pl": "Okna, instalacje, ogrzewanie i chłodzenie, wentylacja oraz wyposażenie wnętrza zależą od modelu i zakresu wykończenia. Zatwierdzona wycena określa zakres."
+  },
+  "Explore the models and tell us how you plan to use your Tinypod.": {
+    "sk": "Preskúmajte modely a povedzte nám, ako chcete Tinypod využívať.",
+    "cs": "Prozkoumejte modely a řekněte nám, jak chcete Tinypod využívat.",
+    "pl": "Poznaj modele i powiedz nam, jak zamierzasz korzystać z Tinypod."
+  },
+  "Discuss layout requirements, finishes, equipment, utility connections and any available options.": {
+    "sk": "Preberieme dispozíciu, povrchy, vybavenie, prípojky a dostupné možnosti.",
+    "cs": "Probereme dispozici, povrchy, vybavení, přípojky a dostupné možnosti.",
+    "pl": "Omówimy układ, wykończenie, wyposażenie, przyłącza i dostępne opcje."
+  },
+  "Receive an itemised proposal covering the selected model, scope, price, delivery assumptions and estimated schedule.": {
+    "sk": "Dostanete podrobnú ponuku s modelom, rozsahom, cenou, podmienkami dopravy a odhadom termínu.",
+    "cs": "Dostanete podrobnou nabídku s modelem, rozsahem, cenou, podmínkami dopravy a odhadem termínu.",
+    "pl": "Otrzymasz szczegółową ofertę obejmującą model, zakres, cenę, założenia dostawy i szacowany harmonogram."
+  },
+  "The agreed specification, commercial terms and schedule are documented before production.": {
+    "sk": "Dohodnutú špecifikáciu, obchodné podmienky a termín zdokumentujeme pred výrobou.",
+    "cs": "Dohodnutou specifikaci, obchodní podmínky a termín zdokumentujeme před výrobou.",
+    "pl": "Uzgodniona specyfikacja, warunki handlowe i harmonogram są dokumentowane przed produkcją."
+  },
+  "Your Tinypod is prepared to the agreed specification. Project milestones are communicated during the process.": {
+    "sk": "Váš Tinypod vyrobíme podľa dohodnutej špecifikácie. O jednotlivých etapách vás informujeme počas výroby.",
+    "cs": "Váš Tinypod vyrobíme podle dohodnuté specifikace. O jednotlivých etapách vás informujeme během výroby.",
+    "pl": "Twój Tinypod powstaje zgodnie z uzgodnioną specyfikacją. Informujemy o kolejnych etapach realizacji."
+  },
+  "Transport and placement are planned around the building, route, access, lifting requirements and site conditions.": {
+    "sk": "Dopravu a umiestnenie plánujeme podľa stavby, trasy, prístupu, požiadaviek na zdvíhanie a podmienok pozemku.",
+    "cs": "Dopravu a umístění plánujeme podle stavby, trasy, přístupu, požadavků na zdvihání a podmínek pozemku.",
+    "pl": "Transport i ustawienie planujemy z uwzględnieniem budynku, trasy, dojazdu, podnoszenia i warunków na działce."
+  },
+  "Tell us where you want to place your Tinypod and how you plan to use it. We will help you compare the models and prepare a proposal around your project.": {
+    "sk": "Povedzte nám, kam chcete Tinypod umiestniť a ako ho chcete využívať. Pomôžeme vám porovnať modely a pripraviť ponuku pre váš projekt.",
+    "cs": "Řekněte nám, kam chcete Tinypod umístit a jak ho chcete využívat. Pomůžeme vám porovnat modely a připravit nabídku pro váš projekt.",
+    "pl": "Powiedz nam, gdzie chcesz ustawić Tinypod i jak zamierzasz z niego korzystać. Pomożemy porównać modele i przygotować ofertę dla Twojego projektu."
+  },
+  "Area is calculated from the building's external dimensions. It is not the net usable interior floor area.": {
+    "sk": "Plocha sa vypočítava z vonkajších rozmerov stavby. Nejde o čistú úžitkovú plochu interiéru.",
+    "cs": "Plocha se počítá z vnějších rozměrů stavby. Nejde o čistou užitnou plochu interiéru.",
+    "pl": "Powierzchnia jest obliczana z wymiarów zewnętrznych budynku. Nie jest to wewnętrzna powierzchnia użytkowa netto."
+  },
+  "Areas are calculated from the buildings’ external dimensions. They are not net usable interior floor areas.": {
+    "sk": "Plochy sa vypočítavajú z vonkajších rozmerov stavieb. Nejde o čisté úžitkové plochy interiéru.",
+    "cs": "Plochy se počítají z vnějších rozměrů staveb. Nejde o čisté užitné plochy interiéru.",
+    "pl": "Powierzchnie są obliczane z wymiarów zewnętrznych budynków. Nie są to wewnętrzne powierzchnie użytkowe netto."
+  },
+  "The approved floor plan for this model will be shown here.": {
+    "sk": "Tu bude zobrazený schválený pôdorys tohto modelu.",
+    "cs": "Zde bude zobrazen schválený půdorys tohoto modelu.",
+    "pl": "Tutaj pojawi się zatwierdzony rzut tego modelu."
+  },
+  "Get in touch with us for any inquiries about our modular homes": {
+    "sk": "Kontaktujte nás s otázkami o našich modulárnych domoch",
+    "cs": "Kontaktujte nás s dotazy o našich modulárních domech",
+    "pl": "Skontaktuj się z nami w sprawie naszych domów modułowych."
+  },
+  "Building the future\nof living": {
+    "sk": "Budujeme budúcnosť\nbývania",
+    "cs": "Budujeme budoucnost\nbydlení",
+    "pl": "Budujemy przyszłość\nmieszkalnictwa"
+  },
+  "Search": {
+    "sk": "Hľadať",
+    "cs": "Hledat",
+    "pl": "Szukaj"
+  },
+  "Searching for:": {
+    "sk": "Hľadá sa:",
+    "cs": "Hledá se:",
+    "pl": "Szukasz:"
+  },
+  "Home": {
+    "sk": "Domov",
+    "cs": "Domů",
+    "pl": "Strona główna"
+  },
+  "Prices below are in addition to the Turnkey price and are the same for every model. Select the extras you want when you configure yours.": {
+    "sk": "Uvedené ceny sa pripočítajú k cene na kľúč a sú rovnaké pre všetky modely. Pri konfigurácii si vyberte požadované doplnky.",
+    "cs": "Uvedené ceny se připočítávají k ceně na klíč a jsou stejné pro všechny modely. Při konfiguraci vyberte požadované doplňky.",
+    "pl": "Podane ceny są doliczane do ceny pod klucz i jednakowe dla wszystkich modeli. Wybierz dodatki podczas konfiguracji."
+  }
+}

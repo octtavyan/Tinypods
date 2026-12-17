@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useRef } from "react";
 import { MapPin, Phone, Mail, Send } from "lucide-react";
 import { Header } from "./Header";
@@ -46,7 +47,7 @@ const CONTACT_COPY = {
 };
 
 export function ContactPage() {
-  const { t, language } = useLanguage();
+  const { t, language , locale} = useLanguage();
   const { settings } = useSiteSettings();
   const [formData, setFormData] = useState({
     name: "",
@@ -76,11 +77,9 @@ export function ContactPage() {
 
   // Default fallback content
   const defaultContent: ContactContent = {
-    title: language === 'en' ? 'Contact Us' : 'Contactați-ne',
-    subtitle: language === 'en'
-      ? 'Get in touch with us for any inquiries about our modular homes'
-      : 'Contactați-ne pentru orice întrebări despre casele noastre modulare',
-    formTitle: language === 'en' ? 'Send us a message' : 'Trimiteți-ne un mesaj',
+    title: localize(locale, 'Contact Us', 'Contactați-ne'),
+    subtitle: localize(locale, 'Get in touch with us for any inquiries about our modular homes', 'Contactați-ne pentru orice întrebări despre casele noastre modulare'),
+    formTitle: localize(locale, 'Send us a message', 'Trimiteți-ne un mesaj'),
     address: "Str. Bisericii nr. 5, Movilita, Romania",
     phone: "+40 752 109 002",
     email: "hello@tinypods.ro",
@@ -233,7 +232,7 @@ export function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
-                    {language === 'en' ? 'Address' : 'Adresă'}
+                    {localize(locale, 'Address', 'Adresă')}
                   </h3>
                   <p className="font-['Inter',sans-serif] font-normal text-white/70">
                     {contactInfo.address}
@@ -248,7 +247,7 @@ export function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
-                    {language === 'en' ? 'Phone' : 'Telefon'}
+                    {localize(locale, 'Phone', 'Telefon')}
                   </h3>
                   <a 
                     href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
@@ -267,7 +266,7 @@ export function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
-                    {language === 'en' ? 'Email' : 'Email'}
+                    {localize(locale, 'Email', 'Email')}
                   </h3>
                   <a 
                     href={`mailto:${contactInfo.email}`}
@@ -284,7 +283,7 @@ export function ContactPage() {
                 <>
                   <div className="mt-8">
                     <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-4">
-                      {language === 'en' ? 'Find Us' : 'Găsiți-ne'}
+                      {localize(locale, 'Find Us', 'Găsiți-ne')}
                     </h3>
                     <div className="flex flex-wrap gap-4 mb-6">
                       <a 
@@ -293,7 +292,7 @@ export function ContactPage() {
                         rel="noopener noreferrer"
                         className="font-['Manrope','Inter',sans-serif] font-medium px-6 py-3 text-[14px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
                       >
-                        {language === 'en' ? 'Navigate with Waze' : 'Condu cu Waze'}
+                        {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                       </a>
                       <a 
                         href={`https://www.google.com/maps/dir/?api=1&destination=${contactInfo.mapLatitude},${contactInfo.mapLongitude}`}
@@ -301,7 +300,7 @@ export function ContactPage() {
                         rel="noopener noreferrer"
                         className="font-['Manrope','Inter',sans-serif] font-medium px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                       >
-                        {language === 'en' ? 'Navigate with Maps' : 'Condu cu Maps'}
+                        {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
                       </a>
                     </div>
                   </div>
@@ -342,13 +341,13 @@ export function ContactPage() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal"
-                    placeholder={language === 'en' ? 'Your name' : 'Numele dumneavoastră'}
+                    placeholder={localize(locale, 'Your name', 'Numele dumneavoastră')}
                     required
                     autoComplete="name"
                   />
                   {validationErrors.name && (
                     <p className="text-red-400 text-xs mt-1">
-                      {language === 'en' ? 'Please enter your name' : 'Vă rugăm să introduceți numele'}
+                      {localize(locale, 'Please enter your name', 'Vă rugăm să introduceți numele')}
                     </p>
                   )}
                 </div>
@@ -371,7 +370,7 @@ export function ContactPage() {
                   />
                   {validationErrors.email && (
                     <p className="text-red-400 text-xs mt-1">
-                      {language === 'en' ? 'Please enter a valid email' : 'Vă rugăm să introduceți un email valid'}
+                      {localize(locale, 'Please enter a valid email', 'Vă rugăm să introduceți un email valid')}
                     </p>
                   )}
                 </div>
@@ -398,7 +397,7 @@ export function ContactPage() {
                       <SelectContent className="max-h-[300px]">
                         {countrySearchQuery && (
                           <div className="px-3 py-2 text-xs text-gray-500 border-b border-gray-200 bg-gray-50">
-                            {language === 'en' ? 'Searching for:' : 'Căutare:'} <span className="font-medium text-gray-700">{countrySearchQuery}</span>
+                            {localize(locale, 'Searching for:', 'Căutare:')} <span className="font-medium text-gray-700">{countrySearchQuery}</span>
                           </div>
                         )}
                         {COUNTRY_PHONE_CODES.filter(country => 
@@ -460,7 +459,7 @@ export function ContactPage() {
                   <div>
                     <label htmlFor="contact-location" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{ct.location}</label>
                     <input id="contact-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} autoComplete="address-level2"
-                      placeholder={language === 'en' ? 'Town or region' : 'Localitate sau regiune'}
+                      placeholder={localize(locale, 'Town or region', 'Localitate sau regiune')}
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif]" />
                   </div>
                 </div>
@@ -480,7 +479,7 @@ export function ContactPage() {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all resize-none font-['Inter',sans-serif] font-normal"
-                    placeholder={language === 'en' ? 'Tell us about your project...' : 'Spuneți-ne despre proiectul dumneavoastră...'}
+                    placeholder={localize(locale, 'Tell us about your project...', 'Spuneți-ne despre proiectul dumneavoastră...')}
                     required
                   />
                   {fieldErrors.message && <p className="text-red-400 text-xs mt-1">{fieldErrors.message}</p>}
@@ -533,14 +532,14 @@ export function ContactPage() {
         onClick={() => setShowContactModal(true)}
         className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
         className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       <ContactFormSwitch

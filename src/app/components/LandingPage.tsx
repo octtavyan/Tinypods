@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { getLocalizedContent, warmupEdgeFunction, getPageSections } from "../utils/cms-data";
 import svgPaths from "../imports/svg-sk9fwd17qf";
@@ -231,7 +232,7 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
 }
 
 export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
-  const { t, language } = useLanguage();
+  const { t, language , locale} = useLanguage();
   
   // INSTANT LOAD: Use localStorage-cached hero images for immediate render
   const cachedMedia = useMemo(() => getCachedHeroMedia(), []);
@@ -349,7 +350,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       {/* Desktop Sticky Configure Button - Positioned above WhatsApp */}
@@ -359,7 +360,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
       
       {/* Contact Modal - prices loaded internally via ModelPricesContext */}

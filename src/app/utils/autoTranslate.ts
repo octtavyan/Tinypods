@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { localize } from "./siteLocale";
 import { useLanguage } from "../contexts/LanguageContext";
 import { needsTranslation, staticRo, translateMany } from "./machineTranslate";
 
@@ -22,7 +23,7 @@ function collect(v: unknown, into: Set<string>) {
  * text is machine-translated in the background (cached) and falls back to English until ready.
  */
 export function useRo<T extends object>(value: T): T {
-  const { language } = useLanguage();
+  const { language, locale } = useLanguage();
   const json = JSON.stringify(value);
   const [mt, setMt] = useState<Record<string, string>>({});
 
@@ -45,7 +46,7 @@ export function useRo<T extends object>(value: T): T {
   }, [missing]);
 
   return useMemo(
-    () => (language === "ro" ? deepMap(JSON.parse(json) as T, (s) => staticRo(s) ?? mt[s] ?? s) : value),
-    [language, json, mt],
+    () => (language === "ro" ? deepMap(JSON.parse(json) as T, (s) => staticRo(s) ?? mt[s] ?? s) : locale === "en" ? value : deepMap(JSON.parse(json) as T, (s) => localize(locale,s))),
+    [language, locale, json, mt],
   );
 }

@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect } from "react";
 import { getSection } from "../utils/cms-data";
 import svgPaths from "../imports/svg-sk9fwd17qf";
@@ -30,7 +31,7 @@ interface FooterContent {
 }
 
 export function Footer() {
-  const { t, language } = useLanguage();
+  const { t, language , locale} = useLanguage();
   const { enabledModels } = useModels();
   const { settings } = useSiteSettings();
   const [content, setContent] = useState<FooterContent>({
@@ -106,7 +107,7 @@ export function Footer() {
             {/* Products Column */}
             <div className="flex flex-col gap-2">
               <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[14px] leading-[21.6px] mb-1">
-                Products
+                {locale === 'ro' ? "Products" : localize(locale,"Products")}
               </p>
               {enabledModels.map((m) => (
                 <a
@@ -123,63 +124,63 @@ export function Footer() {
                 onClick={(e) => handleNavClick(e, '/')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                Custom Builds
+                {locale === 'ro' ? "Custom Builds" : localize(locale,"Custom Builds")}
               </a>
             </div>
 
             {/* Company Column */}
             <div className="flex flex-col gap-2">
               <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[14px] leading-[21.6px] mb-1">
-                Company
+                {locale === 'ro' ? "Company" : localize(locale,"Company")}
               </p>
               <a 
                 href="/about" 
                 onClick={(e) => handleNavClick(e, '/about')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                About Us
+                {locale === 'ro' ? "About Us" : localize(locale,"About Us")}
               </a>
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                Sustainability
+                {locale === 'ro' ? "Sustainability" : localize(locale,"Sustainability")}
               </a>
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                Careers
+                {locale === 'ro' ? "Careers" : localize(locale,"Careers")}
               </a>
             </div>
 
             {/* Support Column */}
             <div className="flex flex-col gap-2">
               <p className="font-['Manrope','Inter',sans-serif] font-medium text-white text-[14px] leading-[21.6px] mb-1">
-                Support
+                {locale === 'ro' ? "Support" : localize(locale,"Support")}
               </p>
               <a 
                 href="/faq" 
                 onClick={(e) => handleNavClick(e, '/faq')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                FAQ
+                {locale === 'ro' ? "FAQ" : localize(locale,"FAQ")}
               </a>
               <a 
                 href="/contact" 
                 onClick={(e) => handleNavClick(e, '/contact')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                Contact
+                {locale === 'ro' ? "Contact" : localize(locale,"Contact")}
               </a>
               <a 
                 href="/" 
                 onClick={(e) => handleNavClick(e, '/')}
                 className="font-['Inter',sans-serif] font-normal text-[#b3b3b3] hover:text-white text-[14px] leading-[21.6px] transition-colors"
               >
-                Financing
+                {locale === 'ro' ? "Financing" : localize(locale,"Financing")}
               </a>
             </div>
 
@@ -201,21 +202,21 @@ export function Footer() {
                 {settings.legalName ? `${settings.legalName} ; VAT${settings.vatNumber} ; (EUID): ${settings.euid}` : content.legalInfo}
               </p>
               <p className="text-[#737579]">
-                {`© ${settings.copyrightYear || '2025'} All rights reserved.`}
+                {`© ${settings.copyrightYear || '2025'} ${locale === "ro" ? "All rights reserved." : localize(locale,"All rights reserved.")}`}
               </p>
               <a 
                 href="/terms" 
                 onClick={(e) => handleNavClick(e, '/terms')}
                 className="text-[#cfd0d5] underline decoration-solid [text-underline-position:from-font] hover:text-white transition-colors"
               >
-                {content.termsLink || "Terms & Conditions"}
+                {locale==="ro"?content.termsLink || "Terms & Conditions":localize(locale,content.termsLink || "Terms & Conditions")}
               </a>
               <a 
                 href="/privacy" 
                 onClick={(e) => handleNavClick(e, '/privacy')}
                 className="text-[#cfd0d5] underline decoration-solid [text-underline-position:from-font] hover:text-white transition-colors"
               >
-                {content.privacyLink || "Privacy Policy"}
+                {locale==="ro"?content.privacyLink || "Privacy Policy":localize(locale,content.privacyLink || "Privacy Policy")}
               </a>
             </div>
           </div>

@@ -16,7 +16,10 @@ export const body = "font-['Inter',sans-serif]";
 
 export function goTo(path: string) {
   window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  window.history.pushState({}, "", path);
+  const url = new URL(path, location.href);
+  const lang = new URLSearchParams(location.search).get("lang");
+  if (lang && !url.searchParams.has("lang")) url.searchParams.set("lang",lang);
+  window.history.pushState({}, "", url.pathname + url.search + url.hash);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
 

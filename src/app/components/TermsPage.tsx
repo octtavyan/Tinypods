@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -11,12 +12,12 @@ interface TermsContent {
 }
 
 export function TermsPage() {
-  const { language } = useLanguage();
+  const { language , locale} = useLanguage();
   const [showContactModal, setShowContactModal] = useState(false);
 
   // Default fallback content
   const defaultContent: TermsContent = {
-    title: language === 'en' ? 'Terms & Conditions' : 'Termeni și Condiții',
+    title: localize(locale, 'Terms & Conditions', 'Termeni și Condiții'),
     intro: language === 'en' 
       ? `Terms and Conditions of Use
 
@@ -142,7 +143,7 @@ Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să n
           {/* Header */}
           <div className="mb-12">
             <h1 className="font-['Manrope','Inter',sans-serif] font-semibold text-[40px] md:text-[56px] text-white mb-4">
-              {content.title || (language === 'en' ? 'Terms & Conditions' : 'Termeni și Condiții')}
+              {content.title || (localize(locale, 'Terms & Conditions', 'Termeni și Condiții'))}
             </h1>
           </div>
 
@@ -160,7 +161,7 @@ Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să n
         onClick={() => setShowContactModal(true)}
         className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       {/* Desktop Sticky Configure Button - Always visible */}
@@ -168,7 +169,7 @@ Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să n
         onClick={() => setShowContactModal(true)}
         className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
-        {language === 'ro' ? 'Configurează' : 'Configure'}
+        {localize(locale, 'Configure', 'Configurează')}
       </button>
       
       {/* Contact Modal */}
