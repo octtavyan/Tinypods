@@ -87,12 +87,13 @@ assert.ok(readFileSync(main,'utf8').includes('ReactDOM.createRoot'));
 assert.ok(!existsSync('src/staging-app.tsx'));
 renameSync(main,'src/staging-app.tsx');
 writeFileSync('src/staging-mock.ts', mock);
-writeFileSync(main, "import './staging-mock';\nvoid import('./staging-app');\n");
+writeFileSync(main, "import './staging-mock';\nimport './staging-app';\n");
 for (const p of ['src/app/utils/supabase/info.tsx','utils/supabase/info.tsx']) {
   assert.ok(existsSync(p));
   writeFileSync(p,'export const projectId = "tinypods-preview";\nexport const publicAnonKey = "staging-only-not-a-real-key";\n');
 }
 writeFileSync('src/app/components/ResourceHints.tsx','export function ResourceHints(){return null;}\n');
+writeFileSync('src/styles/fonts.css', '/* Staging uses system font fallbacks; remote fonts are deliberately blocked. */\n');
 const result=spawnSync('pnpm',['build'],{stdio:'inherit'});
 if(result.status!==0) throw new Error('Staging Vite build failed');
 assert.ok(existsSync('dist/index.html'));
