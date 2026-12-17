@@ -1,1 +1,20 @@
-import assert from 'node:assert/strict';import {EnquiryReceipt,validate} from '../worker/enquiry.mjs';const storage=new Map();const ctx={storage:{transaction:async f=>f({get:k=>storage.get(k),put:(k,v)=>storage.set(k,v)}),put:async(k,v)=>storage.set(k,v),setAlarm:async()=>{},deleteAll:async()=>storage.clear()}};let sends=0;const env={EMAIL:{send:async()=>{sends++}},ENQUIRY_FROM:'test@example.invalid',ENQUIRY_TO:'owner@example.invalid'};const input={id:'12345678-1234-1234-1234-123456789abc',source:'configure',name:'Synthetic',email:'test@example.invalid',phone:'700000000',modelName:'Bunkie',addons:['kitchen']};const req=()=>new Request('https://internal/send',{method:'POST',body:JSON.stringify(input)});assert.throws(()=>validate({...input,email:'bad'}));assert.throws(()=>validate({...input,addons:['bad']}));const obj=new EnquiryReceipt(ctx,env);assert.equal((await (await obj.fetch(req())).json()).accepted,true);assert.equal((await(await obj.fetch(req())).json()).duplicate,true);assert.equal(sends,1);assert.deepEqual([...storage.values()],['accepted']);await obj.alarm();const bad=new EnquiryReceipt(ctx,{...env,EMAIL:{send:async()=>{throw Error('synthetic failure')}}});assert.equal((await bad.fetch(req())).status,503);assert.equal((await bad.fetch(req())).status,409);assert.deepEqual([...storage.values()],['uncertain']);console.log('PASS worker: validation, one accepted email invocation on retry, no personal data persisted, no false success on failure');
+import assert from 'node:assert/strict';
+import worker,{EnquiryReceipt,validate} from '../worker/enquiry.mjs';
+const store=new Map();const ctx={storage:{transaction:async f=>f({get:k=>store.get(k),put:(k,v)=>store.set(k,v)}),put:async(k,v)=>store.set(k,v),setAlarm:async()=>{},deleteAll:async()=>store.clear()}};
+const env={RESEND_API_KEY:'synthetic-secret',ENQUIRY_FROM:'test@example.invalid',ENQUIRY_TO:'owner@example.invalid',TURNSTILE_SECRET:'synthetic',ENQUIRY_LIMITER:{limit:async()=>({success:true})}};
+const input={id:'12345678-1234-1234-1234-123456789abc',source:'configure',name:'Synthetic',email:'test@example.invalid',phone:'700000000',modelName:'Bunkie',addons:['kitchen'],language:'sk'};
+const req=(data=input)=>new Request('https://internal/send',{method:'POST',body:JSON.stringify(data)});
+assert.throws(()=>validate({...input,email:'bad'}));assert.throws(()=>validate({...input,addons:['bad']}));assert.throws(()=>validate({...input,language:'xx'}));
+let sends=0,fail=false;
+globalThis.fetch=async (url,options)=>{
+ assert.equal(url,'https://api.resend.com/emails');
+ assert.equal(options.headers.Authorization,'Bearer synthetic-secret');
+ assert.equal(options.headers['Idempotency-Key'],'tinypods-enquiry/'+input.id);
+ const p=JSON.parse(options.body);assert.deepEqual(p.to,['owner@example.invalid']);assert.equal(p.reply_to,input.email);
+ sends++; if(fail)return Response.json({message:'fake error'},{status:503});return Response.json({id:'simulated-resend-id'});
+};
+const obj=new EnquiryReceipt(ctx,env);assert.equal((await(await obj.fetch(req())).json()).accepted,true);assert.equal((await(await obj.fetch(req())).json()).duplicate,true);assert.equal(sends,1);assert.equal((await obj.fetch(req({...input,name:'Different'}))).status,409);
+assert.equal(store.get('receipt').status,'accepted');assert.ok(!JSON.stringify([...store.values()]).includes(input.email));
+await obj.alarm();fail=true;assert.equal((await obj.fetch(req())).status,503);assert.equal(store.get('receipt').status,'pending');fail=false;assert.equal((await(await obj.fetch(req())).json()).accepted,true);assert.equal(sends,3);assert.equal((await(await obj.fetch(req())).json()).duplicate,true);assert.equal(sends,3);
+assert.equal((await worker.fetch(new Request('https://worker.invalid/api/enquiry',{method:'POST',headers:{Origin:'https://evil.invalid','Content-Type':'application/json'},body:JSON.stringify(input)}),env)).status,403);
+console.log('PASS isolated Resend contract, idempotency, rejected changed payload, retry, no raw personal data stored, no external traffic');
