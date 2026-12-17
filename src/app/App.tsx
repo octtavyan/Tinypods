@@ -25,13 +25,14 @@ import { applySeo, breadcrumbLd } from "./utils/seo";
 import { FAQ_MASTER } from "./content/copy";
 import { NotFoundPage } from "./components/editorial/NotFoundPage";
 
+import { InternationalQuote } from "./components/InternationalQuote";
 import { MarketingChoice } from "./components/MarketingChoice";
 import { replacePath } from "./utils/adJourney";
 
-type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks" | "notFound";
+type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetail" | "leads" | "contact" | "faq" | "about" | "terms" | "privacy" | "connectionTest" | "settings" | "unsubscribe" | "models" | "construction" | "howItWorks" | "notFound" | "internationalQuote";
 
 export default function App() {
-  const [view, setView] = useState<View>("public");
+  const [view, setView] = useState<View>(() => /^\/quote\/?$/.test(location.pathname) ? "internationalQuote" : "public");
   const [modelIdFromUrl, setModelIdFromUrl] = useState<string | null>(null);
 
   // Wrap setView in startTransition to avoid suspense errors with lazy components
@@ -60,7 +61,7 @@ export default function App() {
 
   // Per-route SEO (title, description, canonical, robots, OG, JSON-LD). Model pages set their own via useSeo.
   useEffect(() => {
-    if (view === "modelDetail") return;
+    if (view === "modelDetail" || view === "internationalQuote") return;
     const pages: Record<string, { title: string; description: string; path: string }> = {
       public: { title: "Tinypods | Modular Tiny Homes Designed in Romania", description: "Explore Tinypods modular tiny homes: Black Star, Bunkie and Nova. Compare compact spaces for work, guest accommodation and living, built with a steel structure and insulated envelope.", path: "/" },
       models: { title: "Compare Modular Tiny Homes | Black Star, Bunkie & Nova | Tinypods", description: "Compare Tinypods modular models by external footprint, dimensions, layout and configuration. Find a compact space for a garden office, guests or longer stays.", path: "/models" },
@@ -123,6 +124,7 @@ export default function App() {
         return;
       }
 
+      if (path === "/quote" || path === "/quote/") { changeView("internationalQuote"); return; }
       if (path === "/models") { changeView("models"); return; }
       if (path === "/construction") { changeView("construction"); return; }
       if (path === "/how-it-works") { changeView("howItWorks"); return; }
@@ -183,12 +185,13 @@ export default function App() {
         <SiteSettingsProvider>
         <QuoteProvider>
           <Toaster />
-          <MarketingChoice active={["public","modelDetail","models","construction","howItWorks","contact","faq","about","terms","privacy"].includes(view)} />
+          <MarketingChoice active={["internationalQuote","public","modelDetail","models","construction","howItWorks","contact","faq","about","terms","privacy"].includes(view)} />
           
           {/* WhatsApp Button - Show on public pages only */}
           {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
           {view === "public" && <LandingPage />}
+          {view === "internationalQuote" && <InternationalQuote />}
           {view === "notFound" && <NotFoundPage />}
           {view === "models" && <ModelsPage />}
           {view === "construction" && <ConstructionPage />}

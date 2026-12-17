@@ -1,6 +1,8 @@
 import {useEffect,useState} from 'react';
 import {useLanguage} from '../contexts/LanguageContext';
 import {choice,clearCampaign,consentKey,isPublic,eligible} from '../utils/adJourney';
+import quoteCopy from '../content/quote-locales.json';
+import {quoteLocale} from './InternationalQuote';
 import {page} from '../utils/analytics';
 
 let started=false;
@@ -33,6 +35,7 @@ function start() {
 export function MarketingChoice({active}:{active:boolean}) {
   const {language}=useLanguage();
   const ro=language==='ro';
+  const localized=/^\/quote\/?$/.test(location.pathname)?quoteCopy[quoteLocale()]:null;
   const [value,setValue]=useState(choice);
   const [open,setOpen]=useState(false);
   const [path,setPath]=useState(location.pathname);
@@ -67,11 +70,11 @@ export function MarketingChoice({active}:{active:boolean}) {
   }
   return <aside className="fixed bottom-3 left-3 z-[100] max-w-[calc(100vw-24px)] rounded-xl bg-white text-black shadow-lg">
     {!open && (value==='yes'||value==='no') ?
-      <button type="button" className="p-3 text-xs" onClick={()=>setOpen(true)}>{ro?'Preferințe cookie':'Cookie settings'}</button> :
+      <button type="button" className="p-3 text-xs" onClick={()=>setOpen(true)}>{localized?.cookie??(ro?'Preferințe cookie':'Cookie settings')}</button> :
       <div className="max-w-sm p-4 text-sm" role="region" aria-label="Cookies">
-        <p>{ro?'Putem folosi Meta Pixel și ChatGPT Ads Pixel pentru măsurarea publicității? Poți cere o ofertă și dacă refuzi.':'May we use Meta Pixel and ChatGPT Ads Pixel for advertising measurement? You can request a quote either way.'}</p>
-        <a className="underline" href="/privacy" target="_blank" rel="noopener noreferrer">{ro?'Confidențialitate':'Privacy'}</a>
-        <div className="mt-2 flex gap-2">{['no','yes'].map(v=><button type="button" className="flex-1 rounded border p-3" key={v} onClick={()=>choose(v)}>{v==='yes'?"Accept":(ro?'Refuz':'Decline')}</button>)}</div>
+        <p>{localized?.marketing??(ro?'Putem folosi Meta Pixel și ChatGPT Ads Pixel pentru măsurarea publicității? Poți cere o ofertă și dacă refuzi.':'May we use Meta Pixel and ChatGPT Ads Pixel for advertising measurement? You can request a quote either way.')}</p>
+        <a className="underline" href={"/privacy?lang="+(localized?(quoteLocale()==="ro"?"ro":"en"):language)} target="_blank" rel="noopener noreferrer">{localized?.privacyLink??(ro?'Confidențialitate':'Privacy')}</a>
+        <div className="mt-2 flex gap-2">{['no','yes'].map(v=><button type="button" className="flex-1 rounded border p-3" key={v} onClick={()=>choose(v)}>{v==="yes"?(localized?.accept??"Accept"):(localized?.decline??(ro?"Refuz":"Decline"))}</button>)}</div>
       </div>}
   </aside>;
 }

@@ -4,7 +4,7 @@ const lifetime = 30 * 86400000;
 export function isPublic() {
   return window.top === window && location.protocol === 'https:' &&
     ['www.tinypods.ro','tinypods.ro'].includes(location.hostname) &&
-    /^\/(?:models|construction|how-it-works|contact|faq|about|terms|privacy|model\/(?:bunky|nova|black-star))?\/?$/.test(location.pathname);
+    /^\/(?:quote|models|construction|how-it-works|contact|faq|about|terms|privacy|model\/(?:bunky|nova|black-star))?\/?$/.test(location.pathname);
 }
 export function choice() {
   try { return localStorage.getItem(consentKey); } catch { return 'no'; }
