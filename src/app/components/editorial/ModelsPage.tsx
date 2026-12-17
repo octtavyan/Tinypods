@@ -1,3 +1,4 @@
+import buyerCopy from "../../content/buyer-copy.json";
 import { useEffect, useState } from "react";
 import { Header } from "../Header";
 import { Footer } from "../Footer";
@@ -47,19 +48,19 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
           {images.length > 0 ? (
             <ModelMosaic images={images} alt={`Tinypods ${name} modular tiny home${m.dimensions ? `, ${m.dimensions} footprint` : ""}`} tall={false} priority={index === 0} />
           ) : (
-            <div className="h-[260px] sm:h-[360px] lg:h-[440px] rounded-[20px] sm:rounded-[28px] bg-[#D8D4CA] flex items-center justify-center text-[#73766F] font-['Inter',sans-serif] text-[15px]">{ui.photoSoon}</div>
+            <div className="h-[260px] sm:h-[360px] lg:h-[440px] rounded-[20px] sm:rounded-[28px] bg-[#e5e5e5] flex items-center justify-center text-[#666666] font-sans text-[15px]">{ui.photoSoon}</div>
           )}
         </div>
         <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-          <Eyebrow>{String(index + 1).padStart(2, "0")}</Eyebrow>
-          <h2 className={`${display} text-[36px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.05] text-[#202321]`}>{name}</h2>
-          <p className={`${display} mt-3 text-[19px] text-[#202321]/70`}>{tagline}</p>
-          {tp.uses.length > 0 && <p className={`${body} mt-5 text-[12px] uppercase tracking-[0.14em] text-[#73766F]`}>{tp.uses.join("  ·  ")}</p>}
-          <dl className="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-[#202321]/12 pt-6">
+
+          <h2 className={`${display} text-[36px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.05] text-[#171717]`}>{name}</h2>
+          <p className={`${display} mt-3 text-[19px] text-[#171717]/70`}>{tagline}</p>
+          {tp.uses.length > 0 && <p className={`${body} mt-5 text-[12px] uppercase tracking-[0.14em] text-[#666666]`}>{tp.uses.join("  ·  ")}</p>}
+          <dl className="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-[#171717]/12 pt-6">
             {specs.map(([k, v]) => (
               <div key={k as string}>
-                <dt className={`${body} text-[11px] uppercase tracking-[0.12em] text-[#73766F]`}>{k}</dt>
-                <dd className={`${display} mt-1 text-[16px] font-medium text-[#202321]`}>{v}</dd>
+                <dt className={`${body} text-[11px] uppercase tracking-[0.12em] text-[#666666]`}>{k}</dt>
+                <dd className={`${display} mt-1 text-[16px] font-medium text-[#171717]`}>{v}</dd>
               </div>
             ))}
           </dl>
@@ -75,7 +76,8 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
 
 export function ModelsPage() {
   const { enabledModels } = useModels();
-  const { language } = useLanguage();
+  const { language, locale } = useLanguage();
+  const buyer = buyerCopy[locale];
   const { openQuote } = useQuote();
   const T = useRo({
     page: MODELS_PAGE,
@@ -94,14 +96,14 @@ export function ModelsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F4EF]">
+    <div className="min-h-screen bg-[#f5f5f5]">
       <Header currentPage="models" />
       <main>
-        <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
+        <section className="bg-white pt-32 pb-12 sm:pb-16">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-            <Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: ui.models }]} />
-            <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{page.title}</h1>
-            <P light className="mt-8 max-w-2xl">{page.intro}</P>
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.models }]} />
+            <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{page.title}</h1>
+            <P className="mt-8 max-w-2xl">{page.intro}</P>
           </div>
         </section>
 
@@ -113,32 +115,37 @@ export function ModelsPage() {
 
         <Section tone="white" label={ui.compareRange}>
           <Reveal><H2>{ui.compareRange}</H2></Reveal>
-          <p className={`${body} mt-4 text-[14px] text-[#73766F]`}>{ui.footprintNote}</p>
-          <p className={`${body} mt-1 text-[13px] text-[#73766F] md:hidden`}>{ui.mobileScroll} →</p>
+          <p className={`${body} mt-4 text-[14px] text-[#666666]`}>{ui.footprintNote}</p>
+          <p className={`${body} mt-1 text-[13px] text-[#666666] md:hidden`}>{ui.mobileScroll} →</p>
           <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={ui.compareRange}>
             <table className="w-full min-w-[560px] text-left">
               <thead>
-                <tr className="border-b border-[#202321]/20">
+                <tr className="border-b border-[#171717]/20">
                   <th className="py-4 pr-4" scope="col"><span className="sr-only">{ui.feature}</span></th>
-                  {enabledModels.map((m) => <th key={m.id} scope="col" className={`${display} py-4 px-4 text-[20px] font-semibold text-[#202321]`}>{getModelName(m, language)}</th>)}
+                  {enabledModels.map((m) => <th key={m.id} scope="col" className={`${display} py-4 px-4 text-[20px] font-semibold text-[#171717]`}>{getModelName(m, language)}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {rows.map(([label, get]) => (
-                  <tr key={label} className="border-b border-[#202321]/10">
-                    <th scope="row" className={`${body} py-4 pr-4 text-[13px] uppercase tracking-[0.12em] text-[#73766F] font-medium`}>{label}</th>
-                    {enabledModels.map((m) => <td key={m.id} className={`${body} py-4 px-4 text-[15px] text-[#202321]`}>{get(m) || "—"}</td>)}
+                  <tr key={label} className="border-b border-[#171717]/10">
+                    <th scope="row" className={`${body} py-4 pr-4 text-[13px] uppercase tracking-[0.12em] text-[#666666] font-medium`}>{label}</th>
+                    {enabledModels.map((m) => <td key={m.id} className={`${body} py-4 px-4 text-[15px] text-[#171717]`}>{get(m) || "—"}</td>)}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <p className={`${body} text-[16px] text-[#202321]`}>{page.tableCta}</p>
+            <p className={`${body} text-[16px] text-[#171717]`}>{page.tableCta}</p>
             <Btn onClick={() => openQuote()}>{ui.requestQuote}</Btn>
           </div>
         </Section>
 
+        <Section tone="light" label={buyer.headline}>
+          <H2>{buyer.headline}</H2>
+          <P className="mt-4 max-w-2xl">{buyer.intro}</P>
+          <div className="mt-8 grid md:grid-cols-3 gap-8">{buyer.cards.map(([title,text])=><article key={title} className="border-t border-black/15 pt-5"><h3 className="text-xl font-medium">{title}</h3><P className="mt-2">{text}</P></article>)}</div>
+        </Section>
         <Section tone="dark" label="Advice">
           <Reveal className="max-w-3xl">
             <H2 light>{page.helpTitle}</H2>
@@ -151,3 +158,4 @@ export function ModelsPage() {
     </div>
   );
 }
+

@@ -243,12 +243,12 @@ export function ContactModal({
       >
         {/* Header - Sticky Top */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 flex-shrink-0">
-          <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[22px] text-[#060606]">
+          <h3 className="font-sans font-medium text-[22px] text-[#060606]">
             {language === 'en' ? 'Configure' : 'Configurează'}
           </h3>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-600 hover:text-gray-600 transition-colors"
             aria-label="Close"
           >
             <X className="w-6 h-6" />
@@ -260,7 +260,7 @@ export function ContactModal({
           <div className="p-6 space-y-6">
             {/* Model Selection */}
             <div>
-              <label className="block font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-3">
+              <label className="block font-sans font-medium text-[16px] text-gray-900 mb-3">
                 {language === 'en' ? 'Select Your Model' : 'Selectează Modelul'}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -286,7 +286,7 @@ export function ContactModal({
                           <Icon className={`w-6 h-6 ${active ? 'text-white' : 'text-gray-600'}`} />
                         </div>
                         <div className="flex-1">
-                          <p className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] text-gray-900">{model.name}</p>
+                          <p className="font-sans font-medium text-[18px] text-gray-900">{model.name}</p>
                           <p className="text-sm text-gray-500 mt-1">{model.size}</p>
                         </div>
                       </div>
@@ -305,7 +305,7 @@ export function ContactModal({
 
             {/* Contact Information */}
             <div className="space-y-4" ref={contactSectionRef}>
-              <h4 className="font-['Manrope','Inter',sans-serif] font-medium text-[16px] text-gray-900 mb-3">
+              <h4 className="font-sans font-medium text-[16px] text-gray-900 mb-3">
                 {language === 'en' ? 'Your Contact Information' : 'Informațiile Tale de Contact'}
               </h4>
 

@@ -3,16 +3,16 @@ import { ChevronDown, ArrowRight } from "lucide-react";
 
 /** Editorial palette (Tinypods redesign). */
 export const C = {
-  charcoal: "#202321",
-  offwhite: "#F5F4EF",
-  stone: "#D8D4CA",
-  sage: "#A8B2A0",
-  copper: "#B9784E",
-  muted: "#73766F",
+  charcoal: "#171717",
+  offwhite: "#f5f5f5",
+  stone: "#e5e5e5",
+  sage: "#737373",
+  copper: "#555555",
+  muted: "#666666",
 };
 
-export const display = "font-['Manrope','Poppins',sans-serif]";
-export const body = "font-['Inter',sans-serif]";
+export const display = "font-sans";
+export const body = "font-sans";
 
 export function goTo(path: string) {
   window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -57,7 +57,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className={`${body} text-[12px] tracking-[0.18em] uppercase font-medium mb-5 ${light ? "text-white/60" : "text-[#B9784E]"}`}>
+    <p className={`${body} text-[12px] tracking-[0.18em] uppercase font-medium mb-5 ${light ? "text-white/60" : "text-[#555555]"}`}>
       {children}
     </p>
   );
@@ -65,14 +65,14 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 
 export function H2({ children, light = false, className = "" }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
-    <h2 className={`${display} font-medium tracking-[-0.035em] leading-[1.1] text-[34px] sm:text-[44px] lg:text-[56px] ${light ? "text-white" : "text-[#202321]"} ${className}`}>
+    <h2 className={`${display} font-medium tracking-[-0.035em] leading-[1.1] text-[34px] sm:text-[44px] lg:text-[56px] ${light ? "text-white" : "text-[#171717]"} ${className}`}>
       {children}
     </h2>
   );
 }
 
 export function P({ children, light = false, className = "" }: { children: ReactNode; light?: boolean; className?: string }) {
-  return <p className={`${body} text-[16px] sm:text-[17px] leading-[1.7] ${light ? "text-white/75" : "text-[#4a4d48]"} ${className}`}>{children}</p>;
+  return <p className={`${body} text-[16px] sm:text-[17px] leading-[1.7] ${light ? "text-white/75" : "text-[#555555]"} ${className}`}>{children}</p>;
 }
 
 type BtnProps = {
@@ -86,12 +86,12 @@ type BtnProps = {
 /** Link-styled button. Internal hrefs navigate client-side. */
 export function Btn({ children, onClick, href, variant = "primary", className = "" }: BtnProps) {
   const styles = {
-    primary: "bg-[#202321] text-white hover:bg-[#383c39] border border-[#202321]",
-    secondary: "bg-transparent text-[#202321] border border-[#202321]/40 hover:border-[#202321] hover:bg-[#202321]/5",
+    primary: "bg-[#171717] text-white hover:bg-[#333333] border border-[#171717]",
+    secondary: "bg-transparent text-[#171717] border border-[#171717]/40 hover:border-[#171717] hover:bg-[#171717]/5",
     "ghost-light": "bg-transparent text-white border border-white/50 hover:border-white hover:bg-white/10",
-    light: "bg-white text-[#202321] border border-white hover:bg-[#F5F4EF]",
+    light: "bg-white text-[#171717] border border-white hover:bg-[#f5f5f5]",
   }[variant];
-  const cls = `${body} inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] min-h-[48px] ${styles} ${className}`;
+  const cls = `${body} inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-[15px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555] min-h-[48px] ${styles} ${className}`;
   if (href) {
     return (
       <a href={href} className={cls} onClick={(e) => { e.preventDefault(); onClick?.(); goTo(href); }}>
@@ -103,7 +103,7 @@ export function Btn({ children, onClick, href, variant = "primary", className = 
 }
 
 export function TextLink({ children, href, onClick, light = false }: { children: ReactNode; href?: string; onClick?: () => void; light?: boolean }) {
-  const cls = `${body} group inline-flex items-center gap-2 text-[15px] font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9784E] ${light ? "text-white" : "text-[#202321]"}`;
+  const cls = `${body} group inline-flex items-center gap-2 text-[15px] font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#555555] ${light ? "text-white" : "text-[#171717]"}`;
   const inner = <>{children}<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>;
   return href ? (
     <a href={href} className={cls} onClick={(e) => { e.preventDefault(); onClick?.(); goTo(href); }}>{inner}</a>
@@ -119,7 +119,7 @@ export function Accordion({ items, light = false }: { items: AccItem[]; light?: 
   const [open, setOpen] = useState<number | null>(null);
   const uid = useId();
   return (
-    <div className={`divide-y ${light ? "divide-white/15 border-y border-white/15" : "divide-[#202321]/12 border-y border-[#202321]/12"}`}>
+    <div className={`divide-y ${light ? "divide-white/15 border-y border-white/15" : "divide-[#171717]/12 border-y border-[#171717]/12"}`}>
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
@@ -131,7 +131,7 @@ export function Accordion({ items, light = false }: { items: AccItem[]; light?: 
                 aria-expanded={isOpen}
                 aria-controls={`${uid}-p${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className={`${display} w-full flex items-center justify-between gap-4 text-left py-5 text-[18px] sm:text-[20px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9784E] ${light ? "text-white" : "text-[#202321]"}`}
+                className={`${display} w-full flex items-center justify-between gap-4 text-left py-5 text-[18px] sm:text-[20px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#555555] ${light ? "text-white" : "text-[#171717]"}`}
               >
                 {it.q}
                 <ChevronDown className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -144,7 +144,7 @@ export function Accordion({ items, light = false }: { items: AccItem[]; light?: 
               className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <p className={`${body} pb-6 pr-8 text-[16px] leading-[1.7] ${light ? "text-white/70" : "text-[#4a4d48]"}`}>{it.a}</p>
+                <p className={`${body} pb-6 pr-8 text-[16px] leading-[1.7] ${light ? "text-white/70" : "text-[#555555]"}`}>{it.a}</p>
               </div>
             </div>
           </div>
@@ -155,10 +155,11 @@ export function Accordion({ items, light = false }: { items: AccItem[]; light?: 
 }
 
 export function Section({ children, tone = "light", id, className = "", label }: { children: ReactNode; tone?: "light" | "white" | "dark" | "stone"; id?: string; className?: string; label?: string }) {
-  const bg = { light: "bg-[#F5F4EF]", white: "bg-white", dark: "bg-[#202321]", stone: "bg-[#ebe9e1]" }[tone];
+  const bg = { light: "bg-[#f5f5f5]", white: "bg-white", dark: "bg-[#171717]", stone: "bg-[#eeeeee]" }[tone];
   return (
     <section id={id} aria-label={label} className={`${bg} w-full scroll-mt-24 ${className}`}>
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24 lg:py-32">{children}</div>
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-14 sm:py-20 lg:py-24">{children}</div>
     </section>
   );
 }
+

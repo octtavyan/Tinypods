@@ -12,14 +12,14 @@ export function FAQPage() {
   const { openQuote } = useQuote();
   const { groups, h, ui } = T;
   return (
-    <div className="min-h-screen bg-[#F5F4EF]">
+    <div className="min-h-screen bg-[#f5f5f5]">
       <Header currentPage="faq" />
       <main>
-        <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
+        <section className="bg-white pt-32 pb-12 sm:pb-16">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-            <Breadcrumbs light items={[{ label: h.home, href: "/" }, { label: h.faq }]} />
-            <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[72px] max-w-4xl`}>{h.title}</h1>
-            <P light className="mt-8 max-w-2xl">{h.intro}</P>
+            <Breadcrumbs items={[{ label: h.home, href: "/" }, { label: h.faq }]} />
+            <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[72px] max-w-4xl`}>{h.title}</h1>
+            <P className="mt-8 max-w-2xl">{h.intro}</P>
           </div>
         </section>
         {groups.map((g, i) => (
@@ -45,3 +45,4 @@ export function FAQPage() {
     </div>
   );
 }
+

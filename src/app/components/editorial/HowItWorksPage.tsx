@@ -1,3 +1,4 @@
+import { MEDIA } from "../../content/media";
 import buyerCopy from "../../content/buyer-copy.json";
 import {useLanguage} from "../../contexts/LanguageContext";
 import { useRo } from "../../utils/autoTranslate";
@@ -17,23 +18,24 @@ export function HowItWorksPage() {
   const h = T.h;
   const ui = T.ui;
   return (
-    <div className="min-h-screen bg-[#F5F4EF]">
+    <div className="min-h-screen bg-[#f5f5f5]">
       <Header currentPage="how-it-works" />
       <main>
-        <section className="bg-[#202321] pt-36 pb-20 sm:pb-28">
+        <section className="bg-white pt-32 pb-12 sm:pb-16">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
-            <Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: ui.howItWorks }]} />
-            <h1 className={`${display} text-white font-semibold tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{h.headline}</h1>
-            <P light className="mt-8 max-w-2xl">{h.intro}</P>
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.howItWorks }]} />
+            <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{h.headline}</h1>
+            <P className="mt-8 max-w-2xl">{h.intro}</P>
           </div>
         </section>
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16"><img src={MEDIA.about.story} alt="" className="w-full aspect-[16/7] md:aspect-[21/8] object-cover" loading="eager" decoding="async" /></div>
         <Section tone="light" label="Process">
-          <ol className="divide-y divide-[#202321]/12 border-y border-[#202321]/12">
+          <ol className="divide-y divide-[#171717]/12 border-y border-[#171717]/12">
             {h.steps.map((s, i) => (
               <Reveal key={s.title}>
                 <li className="grid md:grid-cols-12 gap-4 md:gap-10 py-8 sm:py-10">
-                  <span className={`${display} md:col-span-1 text-[#B9784E] text-[15px] font-medium pt-2`}>{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className={`${display} md:col-span-4 text-[24px] sm:text-[30px] font-semibold tracking-[-0.01em] text-[#202321]`}>{s.title}</h2>
+                  <span className={`${display} md:col-span-1 text-[#555555] text-[15px] font-medium pt-2`}>{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className={`${display} md:col-span-4 text-[24px] sm:text-[30px] font-semibold tracking-[-0.01em] text-[#171717]`}>{s.title}</h2>
                   <P className="md:col-span-7">{s.text}</P>
                 </li>
               </Reveal>
@@ -45,14 +47,17 @@ export function HowItWorksPage() {
             <Reveal>
               <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{buyer.quoteTitle}</H2>
               <P className="mt-4 !text-[15px]">{buyer.quoteBody}</P>
-              <ul className="mt-6 space-y-3">{buyer.quoteItems.map((n) => <li key={n} className="font-['Inter',sans-serif] text-[16px] text-[#202321] pl-4 border-l-2 border-[#B9784E]">{n}</li>)}</ul>
+              <ul className="mt-6 space-y-3">{buyer.quoteItems.map((n) => <li key={n} className="font-sans text-[16px] text-[#171717] pl-4 border-l-2 border-[#555555]">{n}</li>)}</ul>
             </Reveal>
             <Reveal delay={100}>
               <H2 className="!text-[28px] sm:!text-[36px] lg:!text-[44px]">{h.notIncludedTitle}</H2>
               <P className="mt-6">{h.notIncludedBody}</P>
-              <div className="mt-6 flex gap-5"><a href="/faq" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">FAQ</a><a href="/contact" className="font-['Inter',sans-serif] text-[15px] font-medium underline underline-offset-4">{buyer.quoteCta}</a></div>
+              <div className="mt-6 flex gap-5"><a href="/faq" className="font-sans text-[15px] font-medium underline underline-offset-4">FAQ</a><a href="/contact" className="font-sans text-[15px] font-medium underline underline-offset-4">{buyer.quoteCta}</a></div>
             </Reveal>
           </div>
+        </Section>
+        <Section tone="light" label={buyer.deliveryTitle}>
+          <div className="grid md:grid-cols-2 gap-10"><div><H2 className="!text-[30px]">{buyer.deliveryTitle}</H2><P className="mt-4">{buyer.deliveryText}</P></div><div><H2 className="!text-[30px]">{buyer.visitTitle}</H2><P className="mt-4">{buyer.visitText}</P><div className="mt-5"><Btn href="/contact">{buyer.visitCta}</Btn></div></div></div>
         </Section>
         <Section tone="dark" label="Start">
           <Reveal className="max-w-3xl">
@@ -68,3 +73,4 @@ export function HowItWorksPage() {
     </div>
   );
 }
+

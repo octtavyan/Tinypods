@@ -368,25 +368,33 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       <Header currentPage={currentPage} />
       
       {/* Charcoal strip behind the transparent header only */}
-      <div className="bg-[#202321] h-[84px]" aria-hidden />
+      <div className="bg-white h-[84px]" aria-hidden />
 
-      <main className="bg-[#F5F4EF]">
+      <main className="bg-[#f5f5f5]">
         {/* 1-3. Name, positioning, external footprint / dimensions / layout */}
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] pt-10 sm:pt-14">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Models', href: '/models' }, { label: displayName }]} />
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
-            <h1 className="font-['Manrope','Inter',sans-serif] font-semibold tracking-[-0.025em] leading-[1.04] text-[44px] sm:text-[64px] lg:text-[80px] text-[#202321]">{displayName}</h1>
-            <button
-              onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); setShowContactModal(true); }}
-              className="shrink-0 min-h-[52px] bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-8 rounded-xl text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] sm:mb-2"
-            >
-              {ui.configureYours}
-            </button>
+          <div className="grid lg:grid-cols-[1.6fr_1fr] gap-7 lg:gap-12 items-start mt-6">
+          {/* 6. Gallery and approved floor plan */}
+          <div className="min-w-0">
+            {!cmsLoaded && galleryImages.length === 0 ? (
+              // Reserve the gallery's space while the CMS content loads to avoid layout shift.
+              <div aria-hidden className="h-[320px] sm:h-[460px] lg:h-[600px] rounded-none bg-[#e9e9e9] animate-pulse motion-reduce:animate-none" />
+            ) : galleryImages.length > 0 ? (
+              <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ''}`} />
+            ) : (
+              <div className="rounded-none bg-[#e5e5e5] aspect-[16/7] flex items-center justify-center text-[#666666] font-sans text-[15px]">{ui.photoSoon}</div>
+            )}
           </div>
-          <p className="font-['Inter',sans-serif] mt-4 max-w-2xl text-[17px] sm:text-[19px] leading-[1.6] text-[#4a4d48]">{shortDescription}</p>
+          <div className="min-w-0 lg:pt-3">
+          <div className="flex flex-col gap-5">
+            <h1 className="font-sans font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[52px] lg:text-[60px] text-[#171717]">{displayName}</h1>
+
+          </div>
+          <p className="font-sans mt-4 max-w-2xl text-[17px] sm:text-[19px] leading-[1.6] text-[#555555]">{shortDescription}</p>
 
           {/* External footprint / dimensions / layout / price on one level */}
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-1">
             <QuickFact icon={FACT_ICONS.Ruler} label={ui.floorArea} value={formatArea(registryModel?.size)} />
             <QuickFact icon={FACT_ICONS.Move} label={ui.dimensions} value={registryModel?.dimensions} />
             <QuickFact icon={FACT_ICONS.Home} label={ui.layout} value={modelProfile.layout} />
@@ -396,28 +404,23 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
               <QuickFact icon={FACT_ICONS.Tag} label={ui.turnkeyTitle} value={pending ? (localize(locale, "Loading price…", "Se încarcă prețul…")) : ui.requestQuoteBlock} />
             )}
           </div>
-          <p className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.footprintNote}</p>
+          <p className="mt-3 font-sans text-[13px] text-[#666666]">{ui.footprintNote}</p>
 
-          {/* 6. Gallery and approved floor plan */}
-          <div className="mt-8">
-            {!cmsLoaded && galleryImages.length === 0 ? (
-              // Reserve the gallery's space while the CMS content loads to avoid layout shift.
-              <div aria-hidden className="h-[320px] sm:h-[460px] lg:h-[600px] rounded-[20px] sm:rounded-[28px] bg-[#E6E3DA] animate-pulse motion-reduce:animate-none" />
-            ) : galleryImages.length > 0 ? (
-              <ModelMosaic images={galleryImages} alt={`Tinypods ${displayName} modular tiny home${registryModel?.dimensions ? `, ${registryModel.dimensions} footprint` : ''}`} />
-            ) : (
-              <div className="rounded-[20px] sm:rounded-[28px] bg-[#D8D4CA] aspect-[16/7] flex items-center justify-center text-[#73766F] font-['Inter',sans-serif] text-[15px]">{ui.photoSoon}</div>
-            )}
-          </div>
+            <button
+              onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); setShowContactModal(true); }}
+              className="mt-6 w-full min-h-[52px] bg-[#171717] hover:bg-[#333333] text-white font-sans px-8 rounded-sm text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555] sm:mb-2"
+            >
+              {ui.configureYours}
+            </button>          </div></div>
           {floorPlans.length > 0 && (
-            <figure className="mt-6 rounded-2xl bg-white border border-[#202321]/10 p-5 sm:p-8">
-              <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.floorPlanTitle}</h2>
+            <figure className="mt-6 rounded-sm bg-white border border-[#171717]/10 p-5 sm:p-8">
+              <h2 className="font-sans text-[24px] font-semibold text-[#171717] mb-4">{ui.floorPlanTitle}</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {floorPlans.map((f, i) => (
-                  <img key={f.id || i} src={f.url} alt={`${displayName} ${ui.floorPlanTitle.toLowerCase()}`} loading="lazy" decoding="async" className="w-full h-auto rounded-lg bg-[#F5F4EF]" />
+                  <img key={f.id || i} src={f.url} alt={`${displayName} ${ui.floorPlanTitle.toLowerCase()}`} loading="lazy" decoding="async" className="w-full h-auto rounded-lg bg-[#f5f5f5]" />
                 ))}
               </div>
-              <figcaption className="mt-3 font-['Inter',sans-serif] text-[13px] text-[#73766F]">{ui.floorPlanIllustrative}</figcaption>
+              <figcaption className="mt-3 font-sans text-[13px] text-[#666666]">{ui.floorPlanIllustrative}</figcaption>
             </figure>
           )}
         </div>
@@ -428,14 +431,14 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         {/* 9. Key technical specifications */}
         <section aria-label={ui.keySpecs} className="bg-white">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
-            <p className="font-['Inter',sans-serif] text-[12px] tracking-[0.18em] uppercase font-medium mb-5 text-[#B9784E]">{ui.keySpecs}</p>
+            <p className="font-sans text-[12px] tracking-[0.18em] uppercase font-medium mb-5 text-[#555555]">{ui.keySpecs}</p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
               <div>
-                <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.dimensions}</h2>
+                <h2 className="font-sans text-[24px] font-semibold text-[#171717] mb-4">{ui.dimensions}</h2>
                 <SpecList text={specsText} hideInsulationThickness={slugForModel === "bunky"} />
               </div>
               <div>
-                <h2 className="font-['Manrope','Inter',sans-serif] text-[24px] font-semibold text-[#202321] mb-4">{ui.configuration}</h2>
+                <h2 className="font-sans text-[24px] font-semibold text-[#171717] mb-4">{ui.configuration}</h2>
                 <SpecList text={detailsText} />
               </div>
             </div>
@@ -443,49 +446,49 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         </section>
 
         {/* 10. Configuration options and inclusions (only complete, approved offers) */}
-        <section aria-label={ui.configInclusions} className="bg-[#F5F4EF]">
+        <section aria-label={ui.configInclusions} className="bg-[#f5f5f5]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-16 sm:py-24">
-            <h2 className="font-['Manrope','Inter',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#202321] mb-8">{ui.configInclusions}</h2>
+            <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold text-[#171717] mb-8">{ui.configInclusions}</h2>
             <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
               <div>
             {offers.turnkey ? (
               <>
-                <article className="bg-white border border-[#202321]/10 rounded-2xl p-6 sm:p-8">
-                  <h3 className="font-['Manrope','Inter',sans-serif] text-[22px] font-semibold text-[#202321]">{ui.turnkeyTitle}</h3>
-                  <p className="mt-1 font-['Manrope','Inter',sans-serif] text-[28px] font-semibold text-[#B9784E]">{offers.turnkey.price}</p>
-                  <p className="font-['Inter',sans-serif] text-[14px] text-[#73766F]">{offers.turnkey.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
+                <article className="bg-white border border-[#171717]/10 rounded-sm p-6 sm:p-8">
+                  <h3 className="font-sans text-[22px] font-semibold text-[#171717]">{ui.turnkeyTitle}</h3>
+                  <p className="mt-1 font-sans text-[28px] font-semibold text-[#555555]">{offers.turnkey.price}</p>
+                  <p className="font-sans text-[14px] text-[#666666]">{offers.turnkey.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
                   <ul className="mt-5 space-y-2">
                     {offers.turnkey.items.map((t) => (
-                      <li key={t} className="flex gap-2.5 font-['Inter',sans-serif] text-[15px] text-[#4a4d48]"><Check className="w-4 h-4 mt-1 shrink-0 text-[#A8B2A0]" aria-hidden />{t}</li>
+                      <li key={t} className="flex gap-2.5 font-sans text-[15px] text-[#555555]"><Check className="w-4 h-4 mt-1 shrink-0 text-[#737373]" aria-hidden />{t}</li>
                     ))}
                   </ul>
                 </article>
-                {offers.scopeNote && <p className="mt-4 font-['Inter',sans-serif] text-[14px] text-[#4a4d48]">{offers.scopeNote}</p>}
+                {offers.scopeNote && <p className="mt-4 font-sans text-[14px] text-[#555555]">{offers.scopeNote}</p>}
               </>
             ) : (
-              <p className="font-['Inter',sans-serif] text-[16px] leading-[1.7] text-[#4a4d48]">{ui.quoteBlockText}</p>
+              <p className="font-sans text-[16px] leading-[1.7] text-[#555555]">{ui.quoteBlockText}</p>
             )}
 
               </div>
 
             {/* Optional extras: same prices on every model, listed separately from (and never included in) the Turnkey price */}
             <div aria-labelledby="extras-title">
-              <h3 id="extras-title" className="font-['Manrope','Inter',sans-serif] text-[22px] sm:text-[26px] font-semibold text-[#202321]">{addonCopy.title}</h3>
-              <p className="mt-2 font-['Inter',sans-serif] text-[15px] leading-[1.7] text-[#4a4d48]">{addonCopy.intro}</p>
+              <h3 id="extras-title" className="font-sans text-[22px] sm:text-[26px] font-semibold text-[#171717]">{addonCopy.title}</h3>
+              <p className="mt-2 font-sans text-[15px] leading-[1.7] text-[#555555]">{addonCopy.intro}</p>
               <ul className="mt-6 grid gap-4">
                 {ADDONS.map((a) => (
-                  <li key={a.id} className="bg-white border border-[#202321]/10 rounded-2xl p-6">
+                  <li key={a.id} className="bg-white border border-[#171717]/10 rounded-sm p-6">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h4 className="font-['Manrope','Inter',sans-serif] text-[18px] font-semibold text-[#202321]">{a.name[addonLang]}</h4>
-                      <p className="shrink-0 font-['Manrope','Inter',sans-serif] text-[18px] font-semibold text-[#B9784E]">+{formatEur(a.price)}</p>
+                      <h4 className="font-sans text-[18px] font-semibold text-[#171717]">{a.name[addonLang]}</h4>
+                      <p className="shrink-0 font-sans text-[18px] font-semibold text-[#555555]">+{formatEur(a.price)}</p>
                     </div>
                     {a.includes && (
-                      <p className="mt-2 font-['Inter',sans-serif] text-[14px] text-[#4a4d48]"><span className="text-[#73766F]">{addonCopy.includes}: </span>{a.includes[addonLang].join(", ")}</p>
+                      <p className="mt-2 font-sans text-[14px] text-[#555555]"><span className="text-[#666666]">{addonCopy.includes}: </span>{a.includes[addonLang].join(", ")}</p>
                     )}
                   </li>
                 ))}
               </ul>
-              <button onClick={() => setShowContactModal(true)} className="mt-6 min-h-[48px] rounded-xl bg-[#202321] hover:bg-[#383c39] text-white font-['Inter',sans-serif] px-7 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]">{ui.configureYours}</button>
+              <button onClick={() => setShowContactModal(true)} className="mt-6 min-h-[48px] rounded-xl bg-[#171717] hover:bg-[#333333] text-white font-sans px-7 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555]">{ui.configureYours}</button>
             </div>
             </div>
           </div>
@@ -494,8 +497,8 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         {/* 11. Delivery / site planning note */}
         <section aria-label={ui.deliveryTitle} className="bg-white">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-14 sm:py-20 grid lg:grid-cols-2 gap-8">
-            <h2 className="font-['Manrope','Inter',sans-serif] text-[28px] sm:text-[36px] font-semibold text-[#202321]">{ui.deliveryTitle}</h2>
-            <p className="font-['Inter',sans-serif] text-[16px] sm:text-[17px] leading-[1.7] text-[#4a4d48]">{ui.deliveryNote}</p>
+            <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold text-[#171717]">{ui.deliveryTitle}</h2>
+            <p className="font-sans text-[16px] sm:text-[17px] leading-[1.7] text-[#555555]">{ui.deliveryNote}</p>
           </div>
         </section>
 
@@ -509,7 +512,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       {/* Mobile Sticky Configure Button - Shows only when scrolled, with proper spacing from WhatsApp */}
       <button
         onClick={() => setShowContactModal(true)}
-        className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
+        className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
@@ -519,7 +522,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       {/* Desktop Sticky Configure Button - Positioned above WhatsApp */}
       <button
         onClick={() => setShowContactModal(true)}
-        className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
+        className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >

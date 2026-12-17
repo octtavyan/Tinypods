@@ -24,7 +24,7 @@ export function SpecList({ text, hideInsulationThickness = false }: { text: stri
     : b;
   const blocks = (text || "").split(/\n\s*\n/).map((b) => redact(b.trim())).filter(Boolean);
   return (
-    <ul className="divide-y divide-[#202321]/10 border-y border-[#202321]/10">
+    <ul className="divide-y divide-[#171717]/10 border-y border-[#171717]/10">
       {blocks.map((b, i) => {
         const m = b.match(/^(.{2,70}?)\s[-–—]\s([\s\S]+)$/);
         const title = m ? m[1] : "";
@@ -32,9 +32,9 @@ export function SpecList({ text, hideInsulationThickness = false }: { text: stri
         const Icon = iconFor(b);
         return (
           <li key={i} className="flex gap-4 py-5">
-            <span className="shrink-0 w-10 h-10 rounded-full bg-[#202321]/[0.06] text-[#B9784E] flex items-center justify-center"><Icon className="w-5 h-5" aria-hidden /></span>
-            <div className={`${body} text-[15px] leading-[1.65] text-[#4a4d48]`}>
-              {title && <p className={`${display} text-[17px] font-semibold text-[#202321] mb-0.5`}>{title}</p>}
+            <span className="shrink-0 w-10 h-10 rounded-full bg-[#171717]/[0.06] text-[#555555] flex items-center justify-center"><Icon className="w-5 h-5" aria-hidden /></span>
+            <div className={`${body} text-[15px] leading-[1.65] text-[#555555]`}>
+              {title && <p className={`${display} text-[16px] font-medium text-[#171717] mb-0.5`}>{title}</p>}
               {desc}
             </div>
           </li>
@@ -47,14 +47,15 @@ export function SpecList({ text, hideInsulationThickness = false }: { text: stri
 export function QuickFact({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value?: string }) {
   if (!value) return null;
   return (
-    <div className="flex items-center gap-4 bg-white border border-[#202321]/10 rounded-2xl px-5 py-4 min-h-[92px]">
-      <span className="w-11 h-11 rounded-full bg-[#F5F4EF] text-[#B9784E] flex items-center justify-center shrink-0"><Icon className="w-5 h-5" aria-hidden /></span>
+    <div className="flex items-start gap-2 border-b border-black/10 py-4 min-w-0">
+      <span className="w-6 h-6 text-[#555555] flex items-center justify-center shrink-0"><Icon className="w-5 h-5" aria-hidden /></span>
       <div>
-        <p className={`${body} text-[11px] uppercase tracking-[0.14em] text-[#73766F]`}>{label}</p>
-        <p className={`${display} text-[17px] font-semibold text-[#202321]`}>{value}</p>
+        <p className={`${body} text-[12px] text-[#666666]`}>{label}</p>
+        <p className={`${display} text-[16px] font-medium text-[#171717]`}>{value}</p>
       </div>
     </div>
   );
 }
 export const FACT_ICONS = { Ruler, Move, Users, Home, Tag };
 export const STEP_ICONS = [Factory, Truck, KeyRound];
+

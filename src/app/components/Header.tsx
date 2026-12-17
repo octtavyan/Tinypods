@@ -24,19 +24,19 @@ interface HeaderProps {
 
 /** When the page is scrolled the header turns white; these overrides flip the white-on-dark utility classes inside it. */
 const LIGHT_CSS = `
-header[data-light="true"] .text-white{color:#202321}
-header[data-light="true"] .text-white\\/90{color:rgba(32,35,33,.9)}
-header[data-light="true"] .text-white\\/75,header[data-light="true"] .text-white\\/70{color:rgba(32,35,33,.65)}
-header[data-light="true"] .text-white\\/60{color:rgba(32,35,33,.6)}
-header[data-light="true"] .text-white\\/40{color:rgba(32,35,33,.45)}
-header[data-light="true"] .hover\\:text-white:hover{color:#202321}
-header[data-light="true"] .bg-white\\/10,header[data-light="true"] .bg-white\\/5{background-color:rgba(32,35,33,.06)}
-header[data-light="true"] .hover\\:bg-white\\/5:hover,header[data-light="true"] .hover\\:bg-white\\/10:hover{background-color:rgba(32,35,33,.07)}
-header[data-light="true"] .border-white\\/10,header[data-light="true"] .border-white\\/20{border-color:rgba(32,35,33,.15)}
-header[data-light="true"] .hover\\:bg-white\\/20:hover{background-color:rgba(32,35,33,.1)}
-header[data-light="true"] .mega-panel{background-color:rgba(255,255,255,.98);border-color:rgba(32,35,33,.12);box-shadow:0 20px 40px rgba(32,35,33,.15)}
-header[data-light="true"] .bg-white.text-\\[\\#202321\\]{background-color:#202321;color:#fff}
-header[data-light="true"] .bg-white.text-\\[\\#202321\\]:hover{background-color:#383c39}
+header[data-light="true"] .text-white{color:#171717}
+header[data-light="true"] .text-white\\/90{color:rgba(23,23,23,.9)}
+header[data-light="true"] .text-white\\/75,header[data-light="true"] .text-white\\/70{color:rgba(23,23,23,.65)}
+header[data-light="true"] .text-white\\/60{color:rgba(23,23,23,.6)}
+header[data-light="true"] .text-white\\/40{color:rgba(23,23,23,.45)}
+header[data-light="true"] .hover\\:text-white:hover{color:#171717}
+header[data-light="true"] .bg-white\\/10,header[data-light="true"] .bg-white\\/5{background-color:rgba(23,23,23,.06)}
+header[data-light="true"] .hover\\:bg-white\\/5:hover,header[data-light="true"] .hover\\:bg-white\\/10:hover{background-color:rgba(23,23,23,.07)}
+header[data-light="true"] .border-white\\/10,header[data-light="true"] .border-white\\/20{border-color:rgba(23,23,23,.15)}
+header[data-light="true"] .hover\\:bg-white\\/20:hover{background-color:rgba(23,23,23,.1)}
+header[data-light="true"] .mega-panel{background-color:rgba(255,255,255,.98);border-color:rgba(23,23,23,.12);box-shadow:0 20px 40px rgba(23,23,23,.15)}
+header[data-light="true"] .bg-white.text-\\[\\#171717\\]{background-color:#171717;color:#fff}
+header[data-light="true"] .bg-white.text-\\[\\#171717\\]:hover{background-color:#333333}
 `;
 
 export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
@@ -61,16 +61,6 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
     return () => document.removeEventListener("keydown", onKey);
   }, [mobileMenuOpen, modelsOpen, mobileModelsOpen]);
   const { openQuote } = useQuote();
-  const [scrolled, setScrolled] = useState(false);
-
-  // Transparent over the hero, solid once the page scrolls
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   // Close the desktop dropdown on outside click
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -98,7 +88,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
 
   const goTo = (path: string) => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    window.history.pushState({}, "", path);
+    const url = new URL(path, location.href); url.searchParams.set("lang", locale); window.history.pushState({}, "", url.pathname + url.search);
     window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
@@ -136,7 +126,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   };
 
   return (
-    <header data-light={scrolled ? "true" : "false"} className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${scrolled ? "bg-white/90 backdrop-blur-xl shadow-[0_1px_0_rgba(32,35,33,0.08)]" : mobileMenuOpen ? "bg-[#202321]" : "bg-transparent backdrop-blur-sm"}`}>
+    <header data-light="true" className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-black/10">
       <style>{LIGHT_CSS}</style>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[40px] xl:px-[80px]">
         <div className="flex justify-between items-center py-3">
@@ -146,7 +136,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             className="hover:opacity-80 transition-opacity"
             aria-label="Go to home"
           >
-            <span className="block max-[359px]:[&>div]:!w-[108px] max-[359px]:[&>div]:!h-[42px]"><Logo width={140} height={55} dark={scrolled} /></span>
+            <span className="block max-[359px]:[&>div]:!w-[108px] max-[359px]:[&>div]:!h-[42px]"><Logo width={140} height={55} dark={true} /></span>
           </button>
 
           {/* Desktop Navigation */}
@@ -162,8 +152,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 onClick={() => setModelsOpen((v) => !v)}
                 aria-haspopup="menu"
                 aria-expanded={modelsOpen}
-                className={`relative flex items-center gap-1.5 font-['Inter',sans-serif] font-normal text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 group ${
-                  isModelActive ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/70"
+                className={`relative flex items-center gap-1.5 font-sans font-normal text-[14px] xl:text-[15px] hover:text-white transition-colors pb-1 group ${
+                  isModelActive ? "text-white font-sans font-medium" : "text-white/70"
                 }`}
               >
                 {localize(locale, "Models", "Modele")}
@@ -171,7 +161,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                   className={`w-4 h-4 transition-transform duration-300 ${modelsOpen ? "rotate-180" : ""}`}
                 />
                 <span
-                  className={`absolute left-0 right-6 bottom-0 h-[2px] bg-white rounded-full transition-all duration-300 ${
+                  className={`absolute left-0 right-6 bottom-0 h-[2px] bg-black rounded-full transition-all duration-300 ${
                     isModelActive ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-70 group-hover:scale-x-100"
                   }`}
                   style={{ transformOrigin: "center" }}
@@ -203,11 +193,11 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                             key={m.id}
                             role="menuitem"
                             onClick={() => handleModelClick(m.slug)}
-                            className={`group/card text-left rounded-[12px] overflow-hidden border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E] ${
+                            className={`group/card text-left rounded-[12px] overflow-hidden border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555] ${
                               active ? "border-white/40 bg-white/10" : "border-white/10 hover:border-white/30 hover:bg-white/5"
                             }`}
                           >
-                            <span className="block aspect-[16/10] w-full overflow-hidden bg-[#2a2d2b]">
+                            <span className="block aspect-[16/10] w-full overflow-hidden bg-[#292929]">
                               {img && (
                                 <img
                                   src={img}
@@ -221,11 +211,11 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                               )}
                             </span>
                             <span className="block p-3.5">
-                              <span className="block font-['Manrope','Inter',sans-serif] font-semibold text-[18px] text-white">{name}</span>
-                              <span className="block mt-0.5 font-['Inter',sans-serif] text-[13px] text-white/60">
+                              <span className="block font-sans font-semibold text-[18px] text-white">{name}</span>
+                              <span className="block mt-0.5 font-sans text-[13px] text-white/60">
                                 {[m.size?.replace(/\s*external footprint/i, "").replace(/\s*(sqm|mp|m2)\b/i, " m²"), m.dimensions].filter(Boolean).join(" · ")}
                               </span>
-                              {layout && <span className="block mt-1 font-['Inter',sans-serif] text-[12px] text-white/40">{localize(locale,layout,staticRo(layout) ?? layout)}</span>}
+                              {layout && <span className="block mt-1 font-sans text-[12px] text-white/40">{localize(locale,layout,staticRo(layout) ?? layout)}</span>}
                             </span>
                           </button>
                         );
@@ -235,7 +225,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                   <button
                     role="menuitem"
                     onClick={() => handleNavigation("models")}
-                    className="mt-4 w-full flex items-center justify-between rounded-[10px] border border-white/10 px-4 py-3 text-white/90 hover:bg-white/5 hover:text-white transition-colors text-[15px] font-['Inter',sans-serif] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
+                    className="mt-4 w-full flex items-center justify-between rounded-[10px] border border-white/10 px-4 py-3 text-white/90 hover:bg-white/5 hover:text-white transition-colors text-[15px] font-sans focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555]"
                   >
                     <span>{localize(locale, "Compare all models", "Comparați toate modelele")}</span>
                     <span aria-hidden>→</span>
@@ -249,13 +239,13 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className={`relative font-['Inter',sans-serif] font-normal text-[16px] xl:text-[17px] hover:text-white transition-colors pb-1 ${
-                  currentPage === item.id ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/70"
+                className={`relative font-sans font-normal text-[14px] xl:text-[15px] hover:text-white transition-colors pb-1 ${
+                  currentPage === item.id ? "text-white font-sans font-medium" : "text-white/70"
                 } group`}
               >
                 {localize(locale,item.labelEn,item.labelRo)}
                 <span
-                  className={`absolute left-0 right-0 bottom-0 h-[2px] bg-white rounded-full transition-all duration-300 ${
+                  className={`absolute left-0 right-0 bottom-0 h-[2px] bg-black rounded-full transition-all duration-300 ${
                     currentPage === item.id ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-70 group-hover:scale-x-100"
                   }`}
                   style={{ transformOrigin: "center" }}
@@ -265,7 +255,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             <LanguageSwitch />
             <button
               onClick={() => openQuote()}
-              className="font-['Inter',sans-serif] font-medium text-[15px] bg-white text-[#202321] hover:bg-[#F5F4EF] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9784E]"
+              className="font-sans font-medium text-[15px] bg-white text-[#171717] hover:bg-[#f5f5f5] rounded-[8px] px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555]"
             >
               {localize(locale, "Configure yours", "Configurează")}
             </button>
@@ -275,7 +265,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
           <div className="flex lg:hidden items-center gap-1.5 min-[360px]:gap-3">
             <button
               onClick={() => openQuote()}
-              className="font-['Inter',sans-serif] font-medium text-[13px] bg-white text-[#202321] rounded-[8px] px-2 min-[360px]:px-3 py-2 min-h-[40px]"
+              className="font-sans font-medium text-[13px] bg-white text-[#171717] rounded-[8px] px-2 min-[360px]:px-3 py-2 min-h-[40px]"
             >
               {localize(locale, "Configure", "Configurează")}
             </button>
@@ -299,8 +289,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
               <button
                 onClick={() => setMobileModelsOpen((v) => !v)}
                 aria-expanded={mobileModelsOpen}
-                className={`flex items-center justify-between font-['Inter',sans-serif] font-normal text-[20px] transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
-                  isModelActive ? "text-white font-['Inter',sans-serif] font-medium bg-white/5" : "text-white/70"
+                className={`flex items-center justify-between font-sans font-normal text-[20px] transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
+                  isModelActive ? "text-white font-sans font-medium bg-white/5" : "text-white/70"
                 }`}
               >
                 {localize(locale, "Models", "Modele")}
@@ -310,7 +300,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 <div className="flex flex-col pl-3 border-l border-white/10 ml-3">
                   <button
                     onClick={() => handleNavigation("models")}
-                    className="font-['Inter',sans-serif] font-normal text-[18px] text-white/90 text-left py-2.5 px-3 rounded-lg hover:bg-white/5"
+                    className="font-sans font-normal text-[18px] text-white/90 text-left py-2.5 px-3 rounded-lg hover:bg-white/5"
                   >
                     {localize(locale, "All models", "Toate modelele")}
                   </button>
@@ -320,8 +310,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                       <button
                         key={m.id}
                         onClick={() => handleModelClick(m.slug)}
-                        className={`font-['Inter',sans-serif] font-normal text-[18px] transition-colors text-left py-2.5 px-3 rounded-lg hover:bg-white/5 ${
-                          active ? "text-white font-['Inter',sans-serif] font-medium" : "text-white/60"
+                        className={`font-sans font-normal text-[18px] transition-colors text-left py-2.5 px-3 rounded-lg hover:bg-white/5 ${
+                          active ? "text-white font-sans font-medium" : "text-white/60"
                         }`}
                       >
                         {getModelName(m, language)}
@@ -336,8 +326,8 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
                 <button
                   key={item.id}
                   onClick={() => handleNavigation(item.id)}
-                  className={`font-['Inter',sans-serif] font-normal text-[20px] hover:text-white transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
-                    currentPage === item.id ? "text-white font-['Inter',sans-serif] font-medium bg-white/5" : "text-white/70"
+                  className={`font-sans font-normal text-[20px] hover:text-white transition-colors text-left py-3 px-3 rounded-lg hover:bg-white/5 ${
+                    currentPage === item.id ? "text-white font-sans font-medium bg-white/5" : "text-white/70"
                   }`}
                 >
                   {localize(locale,item.labelEn,item.labelRo)}
@@ -350,3 +340,4 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
     </header>
   );
 }
+

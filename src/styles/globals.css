@@ -254,3 +254,9 @@ html {
 [data-sonner-toast] {
   animation: slideInFromTop 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) forwards !important;
 }
+
+/* TinyPods: one type family, neutral architecture-first design. */
+:root { --font-sans: 'Inter', Arial, sans-serif; }
+body, button, input, select, textarea { font-family: var(--font-sans); }
+[class*="font-['Manrope"], [class*="font-['Poppins"], [class*="font-['Inter"] { font-family: var(--font-sans) !important; }
+h1, h2, h3, h4 { font-family: var(--font-sans) !important; text-wrap: balance; }

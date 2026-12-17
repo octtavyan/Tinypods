@@ -48,11 +48,11 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
         {p.bestUses.length > 0 && (
           <Section tone="white" label={ui.waysToUse}>
             <Reveal><Eyebrow>{ui.waysToUse}</Eyebrow></Reveal>
-            <div className="grid md:grid-cols-3 gap-px bg-[#202321]/10 border border-[#202321]/10">
+            <div className="grid md:grid-cols-3 gap-8">
               {p.bestUses.map((u, i) => (
-                <Reveal key={u.title} delay={i * 80} className="bg-white p-8 lg:p-10">
-                  <span className={`${display} text-[13px] text-[#B9784E]`}>0{i + 1}</span>
-                  <h3 className={`${display} mt-4 text-[24px] font-semibold text-[#202321]`}>{u.title}</h3>
+                <Reveal key={u.title} delay={i * 80} className="bg-white border-t border-black/15 pt-5">
+
+                  <h3 className={`${display} mt-4 text-[24px] font-semibold text-[#171717]`}>{u.title}</h3>
                   <P className="mt-3">{u.text}</P>
                 </Reveal>
               ))}
@@ -69,7 +69,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
               </Reveal>
               <Reveal delay={100} className="space-y-5">
                 {p.spacePlanning.map((t, i) => <P key={i}>{t}</P>)}
-                <P className="!text-[14px] !text-[#73766F]">{ui.footprintNote}</P>
+                <P className="!text-[14px] !text-[#666666]">{ui.footprintNote}</P>
               </Reveal>
             </div>
           </Section>
@@ -91,7 +91,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
             <ul className="divide-y divide-white/15 border-y border-white/15">
               {T.shared.map((t) => (
                 <li key={t} className={`${body} flex gap-4 py-4 text-[15px] text-white/80`}>
-                  <Check className="w-5 h-5 shrink-0 text-[#A8B2A0] mt-0.5" aria-hidden />{t}
+                  <Check className="w-5 h-5 shrink-0 text-[#737373] mt-0.5" aria-hidden />{t}
                 </li>
               ))}
             </ul>
@@ -115,9 +115,10 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
           <Reveal><Eyebrow>{ui.relatedModels}</Eyebrow></Reveal>
           <div className="grid sm:grid-cols-2 gap-4">
             {related.map((m) => (
-              <Reveal key={m.id} className="border border-[#202321]/10 rounded-2xl p-6 bg-[#F5F4EF]">
-                <h3 className={`${display} text-[24px] font-semibold text-[#202321]`}>{getModelName(m, language)}</h3>
-                <p className={`${body} mt-1 text-[14px] text-[#73766F]`}>{formatArea(m.size)} · {m.dimensions}</p>
+              <Reveal key={m.id} className="border-b border-black/15 pb-6">
+                {m.cardImageUrl && <img src={m.cardImageUrl} alt={getModelName(m, language)} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover mb-5"/>}
+                <h3 className={`${display} text-[24px] font-semibold text-[#171717]`}>{getModelName(m, language)}</h3>
+                <p className={`${body} mt-1 text-[14px] text-[#666666]`}>{formatArea(m.size)} · {m.dimensions}</p>
                 <div className="mt-4"><TextLink href={`/model/${m.slug}`}>{ui.explore} {getModelName(m, language)}</TextLink></div>
               </Reveal>
             ))}
@@ -138,3 +139,4 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
     </div>
   );
 }
+

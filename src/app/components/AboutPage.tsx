@@ -206,28 +206,28 @@ export function AboutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#060606]">
+    <div className="min-h-screen bg-white">
       <Header currentPage="about" />
       
       {/* Hero Section */}
       <section className="pt-[140px] pb-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
         <div className="mb-12">
           {content.heroTitle && (content.heroSubtitle ? (
-            <p className="font-['Inter',sans-serif] font-normal text-[14px] leading-[23.04px] text-[#DC3545] mb-4">
+            <p className="font-sans font-normal text-[14px] leading-[23.04px] text-[#171717] mb-4">
               {content.heroTitle}
             </p>
           ) : (
-            <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[48px] sm:text-[77px] leading-tight text-white max-w-2xl mb-6">
+            <h1 className="font-sans font-medium text-[48px] sm:text-[77px] leading-tight text-[#171717] max-w-2xl mb-6">
               {content.heroTitle}
             </h1>
           ))}
           {content.heroSubtitle && (
-            <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[48px] sm:text-[77px] leading-tight text-white max-w-2xl mb-6">
+            <h1 className="font-sans font-medium text-[48px] sm:text-[77px] leading-tight text-[#171717] max-w-2xl mb-6">
               {content.heroSubtitle}
             </h1>
           )}
           {content.heroDescription && (
-            <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] leading-relaxed text-[#888888] max-w-2xl">
+            <p className="font-sans font-normal text-[16px] sm:text-[18px] leading-relaxed text-[#555555] max-w-2xl">
               {content.heroDescription}
             </p>
           )}
@@ -237,7 +237,7 @@ export function AboutPage() {
         {(content.heroImageLeft || content.heroImageRight) && (
           <div className="grid md:grid-cols-2 gap-6">
             {content.heroImageLeft && content.heroImageLeft.length > 0 && (
-              <div className="relative aspect-[4/3] bg-[#111111] rounded-xl overflow-hidden">
+              <div className="relative aspect-[4/3] bg-[#e5e5e5] rounded-none overflow-hidden">
                 <OptimizedImage
                   src={content.heroImageLeft[0].url}
                   alt="Before"
@@ -247,7 +247,7 @@ export function AboutPage() {
               </div>
             )}
             {content.heroImageRight && content.heroImageRight.length > 0 && (
-              <div className="relative aspect-[4/3] bg-[#111111] rounded-xl overflow-hidden">
+              <div className="relative aspect-[4/3] bg-[#e5e5e5] rounded-none overflow-hidden">
                 <OptimizedImage
                   src={content.heroImageRight[0].url}
                   alt="After"
@@ -264,7 +264,7 @@ export function AboutPage() {
       {content.galleryImages && content.galleryImages.length > 0 && (
         <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
           {content.galleryTitle && (
-            <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[40px] sm:text-[56px] leading-tight text-white mb-8">
+            <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] mb-8">
               {content.galleryTitle}
             </h2>
           )}
@@ -273,7 +273,7 @@ export function AboutPage() {
           <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-3 auto-rows-fr">
             <div className="grid grid-rows-3 gap-3">
               {content.galleryImages[0] && (
-                <div className="relative rounded-xl overflow-hidden aspect-[16/9] bg-[#111111]">
+                <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[0].url}
                     alt="Gallery 1"
@@ -282,7 +282,7 @@ export function AboutPage() {
                 </div>
               )}
               {content.galleryImages[1] && (
-                <div className="relative rounded-xl overflow-hidden aspect-[16/9] bg-[#111111]">
+                <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[1].url}
                     alt="Gallery 2"
@@ -291,7 +291,7 @@ export function AboutPage() {
                 </div>
               )}
               {content.galleryImages[2] && (
-                <div className="relative rounded-xl overflow-hidden aspect-[16/9] bg-[#111111]">
+                <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[2].url}
                     alt="Gallery 3"
@@ -303,7 +303,7 @@ export function AboutPage() {
 
             <div className="grid grid-rows-3 gap-3">
               {content.galleryImages[3] && (
-                <div className="relative rounded-xl overflow-hidden row-span-2 aspect-[9/16] md:aspect-auto bg-[#111111]">
+                <div className="relative rounded-none overflow-hidden row-span-2 aspect-[9/16] md:aspect-auto bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[3].url}
                     alt="Gallery 4"
@@ -312,7 +312,7 @@ export function AboutPage() {
                 </div>
               )}
               {content.galleryImages[4] && (
-                <div className="relative rounded-xl overflow-hidden aspect-[16/9] bg-[#111111]">
+                <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[4].url}
                     alt="Gallery 5"
@@ -325,14 +325,14 @@ export function AboutPage() {
 
           {/* Mobile Carousel */}
           <div className="md:hidden relative">
-            <div className="overflow-hidden rounded-xl">
+            <div className="overflow-hidden rounded-none">
               <div 
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
               >
                 {content.galleryImages.map((image, index) => (
                   <div key={image.id} className="min-w-full px-2">
-                    <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-[#111111]">
+                    <div className="relative rounded-none overflow-hidden aspect-[4/5] bg-[#e5e5e5]">
                       <OptimizedImage
                         src={image.url}
                         alt={`Gallery ${index + 1}`}
@@ -365,7 +365,7 @@ export function AboutPage() {
                   key={index}
                   onClick={() => goToSlide(index)}
                   className={`w-2 h-2 rounded-full transition-colors ${
-                    index === currentSlide ? 'bg-[#DC3545]' : 'bg-[#888888]'
+                    index === currentSlide ? 'bg-[#171717]' : 'bg-[#888888]'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -379,27 +379,27 @@ export function AboutPage() {
       {/* Mission & Vision Section */}
       {/* ═══════════════════════════════════════════════════════ */}
       {(content.missionTitle || content.missionDescription) && (
-        <section className="py-20 bg-[#060606]">
+        <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
             <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
               {/* Text Side */}
               <div>
                 {content.missionTitle && (
-                  <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[36px] sm:text-[48px] leading-tight text-white mb-8">
+                  <h2 className="font-sans font-medium text-[36px] sm:text-[48px] leading-tight text-[#171717] mb-8">
                     {content.missionTitle}
                   </h2>
                 )}
                 {content.missionDescription && (
                   <div className="space-y-4">
                     {content.missionDescription.split('\n').filter(Boolean).map((paragraph, i) => (
-                      <p key={i} className="font-['Inter',sans-serif] font-normal text-[15px] sm:text-[16px] leading-relaxed text-[#aaaaaa]">
+                      <p key={i} className="font-sans font-normal text-[15px] sm:text-[16px] leading-relaxed text-[#555555]">
                         {paragraph}
                       </p>
                     ))}
                   </div>
                 )}
                 <div className="mt-8">
-                  <p className="text-gray-400 text-[14px] font-['Manrope','Inter',sans-serif] font-medium mb-4">
+                  <p className="text-gray-600 text-[14px] font-sans font-medium mb-4">
                     {localize(locale, 'Follow us on social media', 'Urmărește-ne pe social media')}
                   </p>
                   <div className="flex gap-4">
@@ -408,7 +408,7 @@ export function AboutPage() {
                       href={settings.facebookUrl || "https://www.facebook.com/profile.php?id=61579009795373"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-['Manrope','Inter',sans-serif] font-medium text-[14px] px-6 py-3 bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
+                      className="inline-flex items-center gap-2 font-sans font-medium text-[14px] px-6 py-3 bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                     >
                       <Facebook className="w-5 h-5" />
                       Facebook
@@ -419,7 +419,7 @@ export function AboutPage() {
                       href={settings.instagramUrl || "https://www.instagram.com/tinypodsoffice"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-['Manrope','Inter',sans-serif] font-medium text-[14px] px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                      className="inline-flex items-center gap-2 font-sans font-medium text-[14px] px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                     >
                       <Instagram className="w-5 h-5" />
                       Instagram
@@ -429,7 +429,7 @@ export function AboutPage() {
                 </div>
               </div>
               {/* Image Side */}
-              <div className="relative aspect-[4/3] md:aspect-[3/4] lg:aspect-[4/3] rounded-xl overflow-hidden bg-[#111111]">
+              <div className="relative aspect-[4/3] md:aspect-[3/4] lg:aspect-[4/3] rounded-none overflow-hidden bg-[#e5e5e5]">
                 {content.missionImage && content.missionImage.length > 0 ? (
                   <OptimizedImage
                     src={content.missionImage[0].url}
@@ -453,20 +453,20 @@ export function AboutPage() {
       {/* Our Story Section */}
       {/* ═══════════════════════════════════════════════════════ */}
       {(content.storyTitle || content.storyDescription) && (
-        <section className="py-20 bg-[#0a0a0a]">
+        <section className="py-20 bg-[#f5f5f5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
             <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
               {/* Text Side */}
               <div className="order-2 md:order-1">
                 {content.storyTitle && (
-                  <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[36px] sm:text-[48px] leading-tight text-white mb-8">
+                  <h2 className="font-sans font-medium text-[36px] sm:text-[48px] leading-tight text-[#171717] mb-8">
                     {content.storyTitle}
                   </h2>
                 )}
                 {content.storyDescription && (
                   <div className="space-y-4">
                     {content.storyDescription.split('\n').filter(Boolean).map((paragraph, i) => (
-                      <p key={i} className="font-['Inter',sans-serif] font-normal text-[15px] sm:text-[16px] leading-relaxed text-[#aaaaaa]">
+                      <p key={i} className="font-sans font-normal text-[15px] sm:text-[16px] leading-relaxed text-[#555555]">
                         {paragraph}
                       </p>
                     ))}
@@ -474,7 +474,7 @@ export function AboutPage() {
                 )}
               </div>
               {/* Image Side */}
-              <div className="relative aspect-[4/3] md:aspect-[3/4] lg:aspect-[4/3] rounded-xl overflow-hidden bg-[#111111] order-1 md:order-2">
+              <div className="relative aspect-[4/3] md:aspect-[3/4] lg:aspect-[4/3] rounded-none overflow-hidden bg-[#e5e5e5] order-1 md:order-2">
                 {content.storyImage && content.storyImage.length > 0 ? (
                   <OptimizedImage
                     src={content.storyImage[0].url}
@@ -498,9 +498,9 @@ export function AboutPage() {
       {/* How We Work – Process Steps */}
       {/* ═══════════════════════════════════════════════════════ */}
       {content.processTitle && (
-        <section className="py-20 bg-[#060606]">
+        <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
-            <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[40px] sm:text-[56px] leading-tight text-white text-center mb-16">
+            <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] text-center mb-16">
               {content.processTitle}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -517,20 +517,20 @@ export function AboutPage() {
                   className="group relative border border-[#222222] rounded-2xl p-6 sm:p-8 hover:border-[#DC3545]/40 transition-all duration-300 bg-gradient-to-br from-[#111111] to-[#0a0a0a] hover:from-[#151515] hover:to-[#0d0d0d]"
                 >
                   {/* Step Number */}
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#333333] group-hover:border-[#DC3545]/60 transition-colors mb-6 bg-[#060606]">
-                    <span className="font-['Manrope','Inter',sans-serif] font-medium text-[13px] text-[#888888] group-hover:text-[#DC3545] transition-colors">
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#bbbbbb] group-hover:border-[#DC3545]/60 transition-colors mb-6 bg-white">
+                    <span className="font-sans font-medium text-[13px] text-[#555555] group-hover:text-[#171717] transition-colors">
                       {step.num}
                     </span>
                   </div>
                   {/* Divider */}
-                  <div className="w-full h-px bg-[#222222] group-hover:bg-[#DC3545]/30 transition-colors mb-6" />
+                  <div className="w-full h-px bg-[#dddddd] group-hover:bg-[#171717]/30 transition-colors mb-6" />
                   {/* Title */}
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] sm:text-[20px] text-white mb-4">
+                  <h3 className="font-sans font-medium text-[18px] sm:text-[20px] text-[#171717] mb-4">
                     {step.title}
                   </h3>
                   {/* Description */}
                   {step.desc && (
-                    <p className="font-['Inter',sans-serif] font-normal text-[13px] sm:text-[14px] leading-relaxed text-[#888888]">
+                    <p className="font-sans font-normal text-[13px] sm:text-[14px] leading-relaxed text-[#555555]">
                       {step.desc}
                     </p>
                   )}
@@ -543,39 +543,39 @@ export function AboutPage() {
 
       {/* Showroom & Factory Section */}
       {(content.showroomTitle || content.factoryDescription || content.mapLatitude) && (
-        <section className="py-20 bg-[#0a0a0a]">
+        <section className="py-20 bg-[#f5f5f5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
             {content.showroomTitle && (
-              <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[40px] sm:text-[56px] leading-tight text-white mb-6">
+              <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] mb-6">
                 {content.showroomTitle}
               </h2>
             )}
             {content.showroomDescription && (
-              <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] leading-relaxed text-[#888888] mb-8">
+              <p className="font-sans font-normal text-[16px] sm:text-[18px] leading-relaxed text-[#555555] mb-8">
                 {content.showroomDescription}
               </p>
             )}
             
             <div className="mb-8">
               {content.factoryDescription && (
-                <p className="font-['Manrope','Inter',sans-serif] font-medium text-[24px] sm:text-[28px] text-white mb-2">
+                <p className="font-sans font-medium text-[24px] sm:text-[28px] text-[#171717] mb-2">
                   {content.factoryDescription}
                 </p>
               )}
               {content.factoryLocation && (
-                <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] text-[#888888] mb-6">
+                <p className="font-sans font-normal text-[16px] sm:text-[18px] text-[#555555] mb-6">
                   {content.factoryLocation}
                 </p>
               )}
             </div>
             
             {content.showroomPhone && (
-              <p className="font-['Inter',sans-serif] font-normal text-[16px] sm:text-[18px] text-[#888888] mb-8">
+              <p className="font-sans font-normal text-[16px] sm:text-[18px] text-[#555555] mb-8">
                 {language === 'en' 
                   ? 'If you are interested in visiting us, please contact us at: '
                   : 'În caz că sunteți interesați să ne faceți o vizită, vă rugăm să ne contactați la numărul de telefon: '
                 }
-                <a href={`tel:${content.showroomPhone.replace(/\s/g, '')}`} className="text-[#DC3545] hover:underline font-['Manrope','Inter',sans-serif] font-medium">
+                <a href={`tel:${content.showroomPhone.replace(/\s/g, '')}`} className="text-[#171717] hover:underline font-sans font-medium">
                   {content.showroomPhone}
                 </a>
               </p>
@@ -588,7 +588,7 @@ export function AboutPage() {
                     href={`https://waze.com/ul?ll=${content.mapLatitude},${content.mapLongitude}&navigate=yes`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-['Manrope','Inter',sans-serif] font-medium px-8 py-4 text-[16px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
+                    className="font-sans font-medium px-8 py-4 text-[16px] bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                   >
                     {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                   </a>
@@ -596,18 +596,18 @@ export function AboutPage() {
                     href={`https://www.google.com/maps/dir/?api=1&destination=${content.mapLatitude},${content.mapLongitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-['Manrope','Inter',sans-serif] font-medium px-8 py-4 text-[16px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                    className="font-sans font-medium px-8 py-4 text-[16px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                   >
                     {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
                   </a>
                 </div>
                 
-                <div className="w-full h-96 rounded-xl overflow-hidden">
+                <div className="w-full h-96 rounded-none overflow-hidden">
                   <iframe
                     src={`https://maps.google.com/maps?q=${content.mapLatitude},${content.mapLongitude}&t=m&z=15&output=embed&iwloc=near`}
                     width="100%"
                     height="100%"
-                    style={{ border: 0, filter: 'grayscale(100%) invert(100%) brightness(90%) contrast(110%)', minHeight: '384px' }}
+                    style={{ border: 0, filter: 'grayscale(100%)', minHeight: '384px' }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -625,14 +625,14 @@ export function AboutPage() {
       {/* Configure Buttons */}
       <button
         onClick={() => setShowContactModal(true)}
-        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
-        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {localize(locale, 'Configure', 'Configurează')}
       </button>

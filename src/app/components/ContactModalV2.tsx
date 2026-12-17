@@ -153,11 +153,11 @@ export function ContactModalV2({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-white rounded-2xl w-full max-w-[860px] max-h-[95vh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-white rounded-sm w-full max-w-[940px] max-h-[94svh] sm:max-h-[90svh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="flex items-center justify-between px-4 sm:px-7 py-3 sm:py-5 border-b border-gray-100">
+        <div className="flex items-center justify-between px-5 sm:px-8 py-4 sm:py-6 border-b border-gray-200">
           <div>
-            <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[18px] sm:text-[22px] text-gray-900">
+            <h3 className="font-sans font-medium text-[22px] sm:text-[28px] text-gray-900">
               {t(locale, "Configure your Tinypod", "Configureaza-ti tinypodul")}
             </h3>
             {/* Step indicator */}
@@ -165,13 +165,13 @@ export function ContactModalV2({
               {[1, 2, 3].map((s) => (
                 <div key={s} className="flex items-center gap-2">
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs transition-all ${
-                    step > s ? "bg-[#22c55e] text-white" :
+                    step > s ? "bg-[#171717] text-white" :
                     step === s ? "bg-[#060606] text-white" :
-                    "bg-gray-200 text-gray-400"
+                    "bg-gray-200 text-gray-600"
                   }`}>
                     {step > s ? <Check className="w-3.5 h-3.5" /> : s}
                   </div>
-                  <span className={`text-xs hidden sm:block ${step >= s ? "text-gray-700" : "text-gray-400"}`}>
+                  <span className={`text-xs hidden sm:block ${step >= s ? "text-gray-700" : "text-gray-600"}`}>
                     {stepLabels[s - 1]}
                   </span>
                   {s < 3 && <ChevronRight className="w-3 h-3 text-gray-300 mx-1" />}
@@ -179,13 +179,13 @@ export function ContactModalV2({
               ))}
             </div>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1">
+          <button onClick={onClose} className="text-gray-600 hover:text-gray-600 transition-colors p-1">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto flex-1 p-4 sm:p-6">
+        <div className="overflow-y-auto flex-1 p-5 sm:p-8">
           {/* Step 1 - Select Model */}
           {step === 1 && (
             <div className="space-y-3 sm:space-y-4">
@@ -196,7 +196,7 @@ export function ContactModalV2({
                     key={model.id}
                     type="button"
                     onClick={() => setSelectedModel(model.id)}
-                    className={`relative rounded-xl overflow-hidden border-2 transition-all duration-200 hover:shadow-lg group ${
+                    className={`relative rounded-sm overflow-hidden border-2 transition-all duration-200 hover:shadow-lg group ${
                       selectedModel === model.id
                         ? "border-[#060606] shadow-md"
                         : "border-gray-200 hover:border-gray-300"
@@ -224,14 +224,14 @@ export function ContactModalV2({
                       />
                     </div>
                     <div className="p-2.5 sm:p-3 text-left">
-                      <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">{model.name}</p>
-                      <p className="text-[11px] sm:text-xs text-gray-400">{model.size}</p>
+                      <p className="font-sans font-medium text-[14px] sm:text-[16px] text-gray-900">{model.name}</p>
+                      <p className="text-[13px] sm:text-xs text-gray-600">{model.size}</p>
                     </div>
                   </button>
                 ))}
               </div>
               {!selectedModel && (
-                <p className="text-center text-xs text-gray-400 pt-1">
+                <p className="text-center text-xs text-gray-600 pt-1">
                   {t(locale, "Select one to proceed", "Selecteaza una pentru a continua")}
                 </p>
               )}
@@ -243,19 +243,19 @@ export function ContactModalV2({
             return (
             <div className="space-y-3 sm:space-y-4">
               {/* Model thumbnail */}
-              <div className="flex items-center gap-3 p-2.5 sm:p-3 bg-gray-50 rounded-xl">
+              <div className="flex items-center gap-3 p-2.5 sm:p-3 bg-gray-50 rounded-sm">
                 <div className="w-14 h-10 sm:w-16 sm:h-12 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
                   <OptimizedImage src={modelImage} alt={modelLabel} className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="text-sm sm:text-base text-gray-900 font-['Manrope','Inter',sans-serif] font-medium">{modelLabel}</p>
-                  <p className="text-xs text-gray-400">{modelSize}</p>
+                  <p className="text-sm sm:text-base text-gray-900 font-sans font-medium">{modelLabel}</p>
+                  <p className="text-xs text-gray-600">{modelSize}</p>
                 </div>
               </div>
 
               <p className="text-gray-500 text-sm sm:text-base">{t(locale, "Configuration", "Configurație")}</p>
-              <div className="rounded-xl border-2 border-[#060606] bg-gray-50 p-3 sm:p-4">
-                <p className="font-['Manrope','Inter',sans-serif] font-medium text-[14px] sm:text-[16px] text-gray-900">{t(locale, "Turnkey", "La cheie")}</p>
+              <div className="rounded-sm border-2 border-[#060606] bg-gray-50 p-3 sm:p-4">
+                <p className="font-sans font-medium text-[14px] sm:text-[16px] text-gray-900">{t(locale, "Turnkey", "La cheie")}</p>
                 <p className="text-[12px] sm:text-sm text-gray-500 mt-1">
                   {t(locale, "The exact scope, price and inclusions are confirmed in your itemised quotation.", "Sfera exactă, prețul și elementele incluse sunt confirmate în oferta detaliată.")}
                 </p>
@@ -269,13 +269,13 @@ export function ContactModalV2({
           {step === 3 && (
             <div className="space-y-4">
               {/* Summary */}
-              <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-sm">
                 <div className="w-14 h-10 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
                   <OptimizedImage src={modelImage} alt={modelLabel} className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-900">{modelLabel} - {modelSize}</p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-gray-600">
                     {t(locale, "Turnkey", "La cheie")}
                   </p>
                 </div>
@@ -290,7 +290,7 @@ export function ContactModalV2({
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className={`w-full px-4 py-3 rounded-xl border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                    className={`w-full px-4 py-3 rounded-sm border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
                     placeholder={t(locale, "Your full name", "Numele complet")}
                   />
                   {errors.name && <p className="text-red-500 text-xs mt-1">{t(locale, "Required", "Obligatoriu")}</p>}
@@ -301,7 +301,7 @@ export function ContactModalV2({
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className={`w-full px-4 py-3 rounded-xl border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                    className={`w-full px-4 py-3 rounded-sm border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
                     placeholder="email@example.com"
                   />
                   {errors.email && <p className="text-red-500 text-xs mt-1">{t(locale, "Please enter a valid email", "Email invalid")}</p>}
@@ -310,7 +310,7 @@ export function ContactModalV2({
                   <label className="block text-xs text-gray-500 mb-1">{t(locale, "Phone", "Telefon")} *</label>
                   <div className="flex gap-2 items-stretch">
                     <Select value={selectedCountryCode} onValueChange={setSelectedCountryCode}>
-                      <SelectTrigger className={`w-[110px] !h-[48px] px-3 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
+                      <SelectTrigger className={`w-[110px] !h-[48px] px-3 rounded-sm border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}>
                         <SelectValue>
                           {(() => {
                             const country = getCountryByCode(selectedCountryCode);
@@ -339,7 +339,7 @@ export function ContactModalV2({
                         const value = e.target.value.replace(/[^\d\s]/g, "");
                         setFormData({ ...formData, phone: value });
                       }}
-                      className={`flex-1 h-[48px] px-4 rounded-xl border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
+                      className={`flex-1 h-[48px] px-4 rounded-sm border ${errors.phone || phoneError ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-[#060606] transition-colors text-sm`}
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
                         return country ? `${country.mobileDigits} ${t(locale, "digits", "cifre")}` : t(locale, "Your phone number", "Numarul tau de telefon");
@@ -354,7 +354,7 @@ export function ContactModalV2({
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#060606] transition-colors text-sm resize-none"
+                    className="w-full px-4 py-3 rounded-sm border border-gray-200 focus:outline-none focus:border-[#060606] transition-colors text-sm resize-none"
                     rows={3}
                     placeholder={t(
                       locale,
@@ -369,7 +369,7 @@ export function ContactModalV2({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between gap-3">
+        <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between gap-3">
           {step > 1 ? (
             <button
               type="button"
@@ -394,7 +394,7 @@ export function ContactModalV2({
               type="button"
               disabled={(step === 1 && !selectedModel) || (step === 2 && !selectedConfig)}
               onClick={() => setStep(step + 1)}
-              className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-200 disabled:text-gray-400 text-white rounded-xl text-sm transition-all"
+              className="flex items-center gap-2 px-7 py-3.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-200 disabled:text-gray-600 text-white rounded-sm text-sm transition-all"
             >
               {t(locale, "Continue", "Continua")}
               <ArrowRight className="w-4 h-4" />
@@ -404,7 +404,7 @@ export function ContactModalV2({
               type="button"
               disabled={isSubmitting || !!phoneError}
               onClick={handleSubmit}
-              className="flex items-center gap-2 px-6 py-2.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-300 disabled:text-gray-400 text-white rounded-xl text-sm transition-all"
+              className="flex items-center gap-2 px-7 py-3.5 bg-[#060606] hover:bg-[#1a1a1a] disabled:bg-gray-300 disabled:text-gray-600 text-white rounded-sm text-sm transition-all"
             >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">

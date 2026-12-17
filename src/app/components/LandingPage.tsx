@@ -62,35 +62,30 @@ function Frame44({ className }: { className?: string }) {
   );
 }
 
-function Shade() {
-  // Let the architecture remain visible; only the edges behind text need strong contrast.
-  return <div className="absolute inset-0 pointer-events-none" data-name="shade" style={{ backgroundImage: "linear-gradient(180deg,rgba(0,0,0,.62),transparent 25%,transparent 42%,rgba(0,0,0,.84) 100%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 80%)" }} />;
+function HeroTitle() {
+  const {locale}=useLanguage();
+  const t=visualCopy[locale];
+  const {openQuote}=useQuote();
+  return <div className="w-full bg-white pt-[105px] sm:pt-[124px] pb-7 sm:pb-10">
+    <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 grid lg:grid-cols-[1.6fr_1fr] gap-5 lg:gap-12 items-end">
+      <h1 className="font-sans font-medium tracking-[-0.055em] text-[clamp(2.4rem,5.2vw,5.5rem)] leading-[1.04] text-[#171717]">{t.title}</h1>
+      <div className="lg:pb-1"><p className="text-[16px] sm:text-[17px] leading-relaxed text-[#555555] max-w-lg">{t.intro}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <a href={"/models?lang="+locale} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo("/models");}} className="inline-flex items-center gap-2 min-h-[48px] bg-[#171717] text-white px-6 py-3 rounded-sm text-sm font-medium hover:bg-[#333333]">{t.browse}<ArrowUpRight className="w-4 h-4" aria-hidden/></a>
+        <button type="button" onClick={()=>openQuote()} className="border border-black/30 px-6 py-3 rounded-sm text-sm font-medium hover:bg-[#f5f5f5]">{t.configure}</button></div></div>
+    </div>
+  </div>;
 }
 function Frame51({count,index,paused,onPrev,onNext,onToggle}:{count:number;index:number;paused:boolean;onPrev:()=>void;onNext:()=>void;onToggle:()=>void}) {
-  const { locale } = useLanguage();
-  const t=visualCopy[locale];
-  const { openQuote } = useQuote();
-  const buttonClass="grid place-items-center w-11 h-11 rounded-full border border-white/60 text-white bg-black/20 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-  return (
-    <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] pt-28 pb-14 sm:pb-20 lg:pb-24 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-[800px] min-w-0 text-white">
-        <h1 className="font-['Manrope','Inter',sans-serif] font-medium tracking-[-0.05em] text-[clamp(2.6rem,6.3vw,6.2rem)] leading-[1.03] break-words max-w-[760px]">{t.title}</h1>
-        <p className="font-['Inter',sans-serif] mt-5 sm:mt-6 text-[16px] sm:text-[18px] leading-[1.65] max-w-[565px] text-white/90">{t.intro}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a href={"/models?lang="+locale} onClick={(e)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo("/models");}} className="font-['Inter',sans-serif] inline-flex items-center gap-2 justify-center min-h-[48px] rounded-full bg-white text-[#202321] hover:bg-[#F5F4EF] px-6 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{t.browse}<ArrowUpRight className="w-4 h-4" aria-hidden /></a>
-          <button type="button" onClick={()=>openQuote()} className="font-['Inter',sans-serif] inline-flex items-center justify-center min-h-[48px] rounded-full border border-white/70 text-white bg-black/15 hover:bg-white/10 px-6 py-3 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{t.configure}</button>
-        </div>
-      </div>
-      {count>1&&<div className="flex items-center gap-2 shrink-0 self-start md:self-end md:mr-14 text-white">
-        <span className="text-sm tabular-nums mr-1" aria-hidden>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span>
-        <button type="button" aria-label={t.previous} onClick={onPrev} className={buttonClass}><ChevronLeft className="w-5 h-5" aria-hidden /></button>
-        <button type="button" aria-label={paused?t.play:t.pause} onClick={onToggle} className={buttonClass}>{paused?<Play className="w-4 h-4" aria-hidden/>:<Pause className="w-4 h-4" aria-hidden/>}</button>
-        <button type="button" aria-label={t.next} onClick={onNext} className={buttonClass}><ChevronRight className="w-5 h-5" aria-hidden /></button>
-      </div>}
-    </div>
-  );
+  const {locale}=useLanguage(); const t=visualCopy[locale];
+  const btn="grid place-items-center w-11 h-11 rounded-full border border-white/60 text-white bg-black/50 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+  return count>1?<div className="absolute z-10 right-5 bottom-5 flex items-center gap-2 text-white">
+    <span className="bg-black/50 rounded-full px-3 py-2 text-sm tabular-nums" aria-hidden>{index+1} / {count}</span>
+    <button type="button" aria-label={t.previous} onClick={onPrev} className={btn}><ChevronLeft className="w-5 h-5" aria-hidden/></button>
+    <button type="button" aria-label={paused?t.play:t.pause} onClick={onToggle} className={btn}>{paused?<Play className="w-4 h-4" aria-hidden/>:<Pause className="w-4 h-4" aria-hidden/>}</button>
+    <button type="button" aria-label={t.next} onClick={onNext} className={btn}><ChevronRight className="w-5 h-5" aria-hidden/></button>
+  </div>:null;
 }
-
 function Section({ content, onConfigureClick }: { content: HeroContent; onConfigureClick: () => void }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [lastVisible,setLastVisible] = useState(0);
@@ -187,7 +182,7 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
   }, [images.length, firstImageReady, paused]);
 
   return (
-    <div className="relative flex items-end min-h-[88svh] sm:min-h-[92svh] overflow-hidden w-full bg-[#202321]" data-name="section">
+    <div className="relative h-[53svh] min-h-[300px] sm:h-[65svh] lg:h-[73svh] overflow-hidden w-full bg-[#e5e5e5]" data-name="section">
       {/* Background Images - Only render when loaded */}
       <div className="absolute inset-0 w-full h-full bg-black" data-name="Image_upscale01">
         {images.map((img, index) => {
@@ -216,8 +211,7 @@ function Section({ content, onConfigureClick }: { content: HeroContent; onConfig
         })}
       </div>
       
-      {/* Shade Overlay */}
-      <Shade />
+
       
       <Frame51 count={images.length} index={currentImageIndex} paused={paused} onPrev={()=>{setPaused(true);setCurrentImageIndex(i=>(i-1+images.length)%images.length);}} onNext={()=>{setPaused(true);setCurrentImageIndex(i=>(i+1)%images.length);}} onToggle={()=>setPaused(p=>!p)} />
     </div>
@@ -309,6 +303,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
         }
       }} />
       
+      <HeroTitle />
       <Section 
         key={`hero-${heroContent?.media?.length || 0}-${heroContent?.media?.[0]?.id || 'default'}`}
         content={heroContent || {
@@ -321,25 +316,13 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       <ModelsSection />
       <HomeEditorial />
 
-      {/* Discover Section */}
-      <DiscoverSection 
-        sectionName="Discover Section"
-        defaultContent={{
-          heading: "Explore the\nmodels",
-          subheading: "MODELS",
-          description: "Compare external footprints, layouts and configurations, then request a quote for your project.",
-          buttonText: "Discover",
-          image: []
-        }}
-      />
-
       {/* Footer */}
       <Footer />
       
       {/* Mobile Sticky Configure Button - Shows only when scrolled, with proper spacing from WhatsApp */}
       <button
         onClick={() => setShowContactModal(true)}
-        className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
+        className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
@@ -349,7 +332,7 @@ export function LandingPage({ onAdminClick }: { onAdminClick?: () => void }) {
       {/* Desktop Sticky Configure Button - Positioned above WhatsApp */}
       <button
         onClick={() => setShowContactModal(true)}
-        className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
+        className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >

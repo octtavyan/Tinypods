@@ -205,19 +205,19 @@ export function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060606] text-white">
+    <div className="min-h-screen bg-white text-[#171717]">
       {/* Header */}
       <Header currentPage="contact" />
 
       {/* Main Content */}
-      <div className="pt-24 pb-16">
+      <div className="pt-32 pb-16">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
           {/* Page Title */}
           <div className="mb-12">
-            <h1 className="font-['Manrope','Inter',sans-serif] font-medium text-[42px] sm:text-[52px] md:text-[62px] mb-4">
+            <h1 className="font-sans font-medium text-[42px] sm:text-[52px] md:text-[62px] mb-4">
               {ct.title}
             </h1>
-            <p className="font-['Inter',sans-serif] font-normal text-[16px] md:text-[18px] text-white/70">
+            <p className="font-sans font-normal text-[16px] md:text-[18px] text-[#555555]">
               {ct.intro}
             </p>
           </div>
@@ -227,14 +227,14 @@ export function ContactPage() {
             <div className="space-y-8">
               {/* Address */}
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
+                  <h3 className="font-sans font-medium text-[20px] mb-2">
                     {localize(locale, 'Address', 'Adresă')}
                   </h3>
-                  <p className="font-['Inter',sans-serif] font-normal text-white/70">
+                  <p className="font-sans font-normal text-[#555555]">
                     {contactInfo.address}
                   </p>
                 </div>
@@ -242,17 +242,17 @@ export function ContactPage() {
 
               {/* Phone */}
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
+                  <h3 className="font-sans font-medium text-[20px] mb-2">
                     {localize(locale, 'Phone', 'Telefon')}
                   </h3>
                   <a 
                     href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
                     onClick={() => track("phone_click", { page: "contact" })}
-                    className="font-['Inter',sans-serif] font-normal text-white/70 hover:text-white transition-colors"
+                    className="font-sans font-normal text-[#555555] hover:text-black transition-colors"
                   >
                     {contactInfo.phone}
                   </a>
@@ -261,17 +261,17 @@ export function ContactPage() {
 
               {/* Email */}
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                <div className="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-2">
+                  <h3 className="font-sans font-medium text-[20px] mb-2">
                     {localize(locale, 'Email', 'Email')}
                   </h3>
                   <a 
                     href={`mailto:${contactInfo.email}`}
                     onClick={() => track("email_click", { page: "contact" })}
-                    className="font-['Inter',sans-serif] font-normal text-white/70 hover:text-white transition-colors"
+                    className="font-sans font-normal text-[#555555] hover:text-black transition-colors"
                   >
                     {contactInfo.email}
                   </a>
@@ -282,7 +282,7 @@ export function ContactPage() {
               {contactInfo.mapLatitude && contactInfo.mapLongitude && (
                 <>
                   <div className="mt-8">
-                    <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[20px] mb-4">
+                    <h3 className="font-sans font-medium text-[20px] mb-4">
                       {localize(locale, 'Find Us', 'Găsiți-ne')}
                     </h3>
                     <div className="flex flex-wrap gap-4 mb-6">
@@ -290,7 +290,7 @@ export function ContactPage() {
                         href={`https://waze.com/ul?ll=${contactInfo.mapLatitude},${contactInfo.mapLongitude}&navigate=yes`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-['Manrope','Inter',sans-serif] font-medium px-6 py-3 text-[14px] bg-[#DC3545] text-white rounded-lg hover:bg-[#c82333] transition-colors"
+                        className="font-sans font-medium px-6 py-3 text-[14px] bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                       >
                         {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                       </a>
@@ -298,7 +298,7 @@ export function ContactPage() {
                         href={`https://www.google.com/maps/dir/?api=1&destination=${contactInfo.mapLatitude},${contactInfo.mapLongitude}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-['Manrope','Inter',sans-serif] font-medium px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                        className="font-sans font-medium px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                       >
                         {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
                       </a>
@@ -306,12 +306,12 @@ export function ContactPage() {
                   </div>
                   
                   {/* Map */}
-                  <div className="w-full h-[300px] rounded-lg overflow-hidden border border-white/10">
+                  <div className="w-full h-[300px] rounded-lg overflow-hidden border border-black/10">
                     <iframe
                       src={`https://maps.google.com/maps?q=${contactInfo.mapLatitude},${contactInfo.mapLongitude}&t=m&z=15&output=embed&iwloc=near`}
                       width="100%"
                       height="100%"
-                      style={{ border: 0, filter: 'grayscale(100%) invert(100%) brightness(90%) contrast(110%)', minHeight: '300px' }}
+                      style={{ border: 0, filter: 'grayscale(100%)', minHeight: '300px' }}
                       allowFullScreen
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
@@ -323,16 +323,16 @@ export function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-white/10">
-              <h2 className="font-['Manrope','Inter',sans-serif] font-medium text-[28px] md:text-[32px] mb-6">
+            <div className="bg-[#f5f5f5] rounded-sm p-5 md:p-9 border border-black/10">
+              <h2 className="font-sans font-medium text-[28px] md:text-[32px] mb-6">
                 {content?.formTitle || defaultContent.formTitle}
               </h2>
               
               <form onSubmit={handleSubmit} noValidate onFocusCapture={() => { if (!started.current) { started.current = true; track("contact_form_start"); } }} className="space-y-6">
                 {/* Name */}
                 <div>
-                  <label htmlFor="contact-name" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {ct.name} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
+                  <label htmlFor="contact-name" className="block font-sans font-normal text-[14px] mb-2">
+                    {ct.name} <span className="text-red-700" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <input
                     id="contact-name"
@@ -340,13 +340,13 @@ export function ContactPage() {
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal"
+                    className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal"
                     placeholder={localize(locale, 'Your name', 'Numele dumneavoastră')}
                     required
                     autoComplete="name"
                   />
                   {validationErrors.name && (
-                    <p className="text-red-400 text-xs mt-1">
+                    <p className="text-red-700 text-xs mt-1">
                       {localize(locale, 'Please enter your name', 'Vă rugăm să introduceți numele')}
                     </p>
                   )}
@@ -354,8 +354,8 @@ export function ContactPage() {
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="contact-email" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {ct.email} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
+                  <label htmlFor="contact-email" className="block font-sans font-normal text-[14px] mb-2">
+                    {ct.email} <span className="text-red-700" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <input
                     id="contact-email"
@@ -363,13 +363,13 @@ export function ContactPage() {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal"
+                    className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal"
                     placeholder={language === 'en' ? 'your.email@example.com' : 'email@exemplu.ro'}
                     required
                     autoComplete="email"
                   />
                   {validationErrors.email && (
-                    <p className="text-red-400 text-xs mt-1">
+                    <p className="text-red-700 text-xs mt-1">
                       {localize(locale, 'Please enter a valid email', 'Vă rugăm să introduceți un email valid')}
                     </p>
                   )}
@@ -377,8 +377,8 @@ export function ContactPage() {
 
                 {/* Phone */}
                 <div>
-                  <label htmlFor="contact-phone" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {ct.phone} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
+                  <label htmlFor="contact-phone" className="block font-sans font-normal text-[14px] mb-2">
+                    {ct.phone} <span className="text-red-700" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <div className="flex gap-2">
                     <Select
@@ -386,7 +386,7 @@ export function ContactPage() {
                       onValueChange={setSelectedCountryCode}
                       onOpenChange={setIsCountryDropdownOpen}
                     >
-                      <SelectTrigger className="w-[140px] min-h-[52px] px-4 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal text-white flex items-center">
+                      <SelectTrigger className="w-[140px] min-h-[52px] px-4 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal text-[#171717] flex items-center">
                         <SelectValue>
                           {(() => {
                             const country = getCountryByCode(selectedCountryCode);
@@ -432,7 +432,7 @@ export function ContactPage() {
                         const value = e.target.value.replace(/[^\d\s]/g, '');
                         setFormData({ ...formData, phone: value });
                       }}
-                      className="flex-1 min-w-0 min-h-[52px] px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-['Inter',sans-serif] font-normal text-white placeholder:text-white/50"
+                      className="flex-1 min-w-0 min-h-[52px] px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all font-sans font-normal text-[#171717] placeholder:text-[#666666]"
                       placeholder={(() => {
                         const country = getCountryByCode(selectedCountryCode);
                         if (country) {
@@ -443,24 +443,24 @@ export function ContactPage() {
                       })()}
                     />
                   </div>
-                  {fieldErrors.phone && <p id="contact-phone-err" className="text-red-400 text-xs mt-1">{fieldErrors.phone}</p>}
+                  {fieldErrors.phone && <p id="contact-phone-err" className="text-red-700 text-xs mt-1">{fieldErrors.phone}</p>}
                 </div>
 
                 {/* Preferred model + delivery location */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-model" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{ct.model}</label>
+                    <label htmlFor="contact-model" className="block font-sans font-normal text-[14px] mb-2">{ct.model}</label>
                     <select id="contact-model" value={preferredModel} onChange={(e) => setPreferredModel(e.target.value)}
-                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif] [&>option]:text-black">
+                      className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 font-sans [&>option]:text-black">
                       <option value="">{ct.notSure}</option>
                       {enabledModels.map((m) => <option key={m.id} value={getModelName(m, 'en')}>{getModelName(m, language)}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="contact-location" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">{ct.location}</label>
+                    <label htmlFor="contact-location" className="block font-sans font-normal text-[14px] mb-2">{ct.location}</label>
                     <input id="contact-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} autoComplete="address-level2"
                       placeholder={localize(locale, 'Town or region', 'Localitate sau regiune')}
-                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 font-['Inter',sans-serif]" />
+                      className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 font-sans" />
                   </div>
                 </div>
 
@@ -468,8 +468,8 @@ export function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="contact-message" className="block font-['Inter',sans-serif] font-normal text-[14px] mb-2">
-                    {ct.message} <span className="text-red-400" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
+                  <label htmlFor="contact-message" className="block font-sans font-normal text-[14px] mb-2">
+                    {ct.message} <span className="text-red-700" aria-hidden="true">*</span><span className="sr-only"> ({ct.required})</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -478,29 +478,29 @@ export function ContactPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 transition-all resize-none font-['Inter',sans-serif] font-normal"
+                    className="w-full px-4 py-3 bg-white border border-black/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-black/30 transition-all resize-none font-sans font-normal"
                     placeholder={localize(locale, 'Tell us about your project...', 'Spuneți-ne despre proiectul dumneavoastră...')}
                     required
                   />
-                  {fieldErrors.message && <p className="text-red-400 text-xs mt-1">{fieldErrors.message}</p>}
+                  {fieldErrors.message && <p className="text-red-700 text-xs mt-1">{fieldErrors.message}</p>}
                 </div>
 
                 {/* Consent */}
                 <div>
                   <div className="flex items-start gap-3">
-                    <input id="contact-consent" type="checkbox" required aria-required="true" aria-invalid={!!fieldErrors.consent} aria-describedby={fieldErrors.consent ? "contact-consent-err" : undefined} checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 w-5 h-5 accent-white" />
-                    <label htmlFor="contact-consent" className="font-['Inter',sans-serif] text-[14px] text-white/80">
-                      {ct.consentBefore}<a href="/privacy" className="underline underline-offset-4">{ct.privacy}</a>.<span className="text-red-400" aria-hidden="true">*</span>
+                    <input id="contact-consent" type="checkbox" required aria-required="true" aria-invalid={!!fieldErrors.consent} aria-describedby={fieldErrors.consent ? "contact-consent-err" : undefined} checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 w-5 h-5 accent-black" />
+                    <label htmlFor="contact-consent" className="font-sans text-[14px] text-[#333333]">
+                      {ct.consentBefore}<a href="/privacy" className="underline underline-offset-4">{ct.privacy}</a>.<span className="text-red-700" aria-hidden="true">*</span>
                     </label>
                   </div>
-                  {fieldErrors.consent && <p id="contact-consent-err" className="text-red-400 text-xs mt-1">{fieldErrors.consent}</p>}
+                  {fieldErrors.consent && <p id="contact-consent-err" className="text-red-700 text-xs mt-1">{fieldErrors.consent}</p>}
                 </div>
 
                 <div aria-live="polite" role="status" className="min-h-[1px]">
-                  {sent && <p className="text-green-400 text-sm">{ct.success}</p>}
+                  {sent && <p className="text-green-700 text-sm">{ct.success}</p>}
                 </div>
                 <div role="alert">
-                  {formError && <p className="text-red-400 text-sm">{formError}</p>}
+                  {formError && <p className="text-red-700 text-sm">{formError}</p>}
                 </div>
 
                 {/* Submit Button */}
@@ -508,7 +508,7 @@ export function ContactPage() {
                   type="submit"
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="w-full bg-white text-[#060606] py-4 rounded-lg font-['Manrope','Inter',sans-serif] font-medium text-[18px] hover:bg-white/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="w-full bg-[#171717] text-white py-4 rounded-sm font-sans font-medium text-[18px] hover:bg-[#333333] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
                   {isSubmitting ? ct.sending : (
                     <>
@@ -517,7 +517,7 @@ export function ContactPage() {
                     </>
                   )}
                 </button>
-                <p className="font-['Inter',sans-serif] text-[12px] text-white/50">{ct.microcopy}</p>
+                <p className="font-sans text-[12px] text-[#666666]">{ct.microcopy}</p>
               </form>
             </div>
           </div>
@@ -530,14 +530,14 @@ export function ContactPage() {
       {/* Configure Buttons */}
       <button
         onClick={() => setShowContactModal(true)}
-        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {localize(locale, 'Configure', 'Configurează')}
       </button>
 
       <button
         onClick={() => setShowContactModal(true)}
-        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-['Manrope','Inter',sans-serif] font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
+        className="hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100"
       >
         {localize(locale, 'Configure', 'Configurează')}
       </button>

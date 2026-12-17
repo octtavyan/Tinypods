@@ -21,17 +21,17 @@ export function ModelMosaic({ images, alt, className = "", tall = true, priority
   // No approved photos yet: render nothing (never a placeholder or another model's image).
   if (images.length === 0) return null;
   const [a, b, c] = images;
-  const tile = "relative overflow-hidden bg-[#2a2d2b] group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B9784E]";
+  const tile = "relative overflow-hidden bg-[#292929] group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#555555]";
   const img = "absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none";
 
   return (
     <div className={`${className}`}>
-      <div className={`grid gap-1.5 sm:gap-2 rounded-[20px] sm:rounded-[28px] overflow-hidden ${height} ${b ? "grid-cols-1 md:grid-cols-[1.55fr_1fr]" : "grid-cols-1"}`}>
+      <div className={`grid gap-1.5 sm:gap-2 rounded-none overflow-hidden ${height} ${b ? "grid-cols-1 xl:grid-cols-[1.55fr_1fr]" : "grid-cols-1"}`}>
         <button type="button" className={`${tile} min-h-0`} onClick={() => show(0)} aria-label={`${ui.viewAll} (${images.length})`}>
           <img src={a.url} alt={alt} className={img} loading={priority ? "eager" : "lazy"} decoding="async" {...({ fetchpriority: priority ? "high" : "auto" } as Record<string, string>)} />
         </button>
         {b && (
-          <div className={`hidden md:grid gap-1.5 sm:gap-2 min-h-0 ${c ? "grid-rows-2" : "grid-rows-1"}`}>
+          <div className={`hidden xl:grid gap-1.5 sm:gap-2 min-h-0 ${c ? "grid-rows-2" : "grid-rows-1"}`}>
             <button type="button" className={`${tile} min-h-0`} onClick={() => show(1)} aria-label={`${ui.photoOf} 2`}>
               <img src={b.url} alt={`${alt} 2`} className={img} loading="lazy" decoding="async" />
             </button>
@@ -48,7 +48,7 @@ export function ModelMosaic({ images, alt, className = "", tall = true, priority
           <button
             type="button"
             onClick={() => show(0)}
-            className="absolute -top-14 right-4 sm:right-6 flex items-center gap-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur px-4 py-2 text-[13px] text-white font-['Inter',sans-serif] transition-colors"
+            className="absolute -top-14 right-4 sm:right-6 flex items-center gap-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur px-4 py-2 text-[13px] text-white font-sans transition-colors"
           >
             <Images className="w-4 h-4" aria-hidden />{images.length} {ui.photos}
           </button>
@@ -58,3 +58,4 @@ export function ModelMosaic({ images, alt, className = "", tall = true, priority
     </div>
   );
 }
+
