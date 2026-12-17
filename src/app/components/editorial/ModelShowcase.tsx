@@ -8,7 +8,7 @@ import visualCopy from "../../content/visual-copy.json";
 import type { MosaicImage } from "./ModelMosaic";
 
 /** Large, manually controlled architectural gallery. Only the current model's media is used. */
-export function ModelShowcase({ images, alt }: { images: MosaicImage[]; alt: string }) {
+export function ModelShowcase({ images, alt, wideCover = false }: { images: MosaicImage[]; alt: string; wideCover?: boolean }) {
   const { locale } = useLanguage();
   const t = visualCopy[locale];
   const ui = useRo(UI);
@@ -20,7 +20,7 @@ export function ModelShowcase({ images, alt }: { images: MosaicImage[]; alt: str
   const controls = "inline-flex shrink-0 items-center justify-center w-11 h-11 rounded-full border border-black/15 bg-white hover:bg-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2";
   return (
     <div className="w-full" aria-label={alt}>
-      <div className="relative model-cover-stage overflow-hidden">
+      <div className="relative model-cover-stage overflow-hidden" style={wideCover ? {aspectRatio:"16 / 9"} : undefined}>
         <button type="button" className="absolute inset-0 w-full h-full group focus-visible:outline-2 focus-visible:outline-offset-[-4px]" aria-label={ui.viewAll} onClick={() => setFullscreen(true)}>
           <img key={images[active].url} src={images[active].url} alt={alt + " – " + (active + 1)} className="w-full h-full object-contain" decoding="async" loading="eager" />
         </button>

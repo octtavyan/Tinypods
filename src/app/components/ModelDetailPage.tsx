@@ -201,7 +201,13 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   // The registry (admin Models) is the source of truth for the visible name; CMS legacy names (Bunky/Blackstar) are ignored.
   const displayName = registryModel ? getModelName(registryModel, language) : content.name;
   const leadPhoto = registryModel?.cardImageUrl?.trim();
-  const showcaseImages = [...(leadPhoto ? [{id:"model-cover",url:leadPhoto,filename:"",type:"image"}] : []), ...galleryImages]
+  const cardPhoto = leadPhoto ? [{id:"model-cover",url:leadPhoto,filename:"",type:"image"}] : [];
+  // Black Star's original portrait card already cuts off part of the building.
+  // Lead with the verified 1920 × 1080 exterior from its own Cloudinary gallery.
+  const blackStarCover = {id:"black-star-landscape-cover",url:"https://res.cloudinary.com/driv1havv/image/upload/v1781777311/weeghwz8pf7mxqm5hg8w.webp",filename:"Black Star exterior at dusk",type:"image"};
+  const showcaseImages = (slugForModel === "black-star"
+    ? [blackStarCover, ...galleryImages, ...cardPhoto]
+    : [...cardPhoto, ...galleryImages])
     .filter((image,index,list)=>image.url && list.findIndex(item=>item.url===image.url)===index);
 
   
@@ -399,7 +405,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         </div>
         <div id="model-gallery" className="scroll-mt-24">
         {showcaseImages.length ? (
-            <ModelShowcase key={slugForModel} images={showcaseImages} alt={displayName + " – " + ui.viewAll} />
+            <ModelShowcase key={slugForModel} images={showcaseImages} alt={displayName + " – " + ui.viewAll} wideCover={slugForModel === "black-star"} />
           ) : !cmsLoaded ? (
             <div aria-hidden className="aspect-[16/9] bg-[#f5f5f5] animate-pulse motion-reduce:animate-none" />
           ) : (
