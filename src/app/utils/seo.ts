@@ -1,3 +1,4 @@
+import { showroom } from "../content/contactLinks";
 import buyerCopy from "../content/buyer-copy.json";
 import { getSiteLocale, parseLocale } from "./siteLocale";
 import { useEffect } from "react";
@@ -29,8 +30,8 @@ const ORGANIZATION = {
   url: `${SITE_URL}/`,
   telephone: "+40 752 109 002",
   email: "hello@tinypods.ro",
-  address: { "@type": "PostalAddress", streetAddress: "Str. Bisericii nr. 5", addressLocality: "Movilita", addressCountry: "RO" },
-  sameAs: ["https://www.facebook.com/profile.php?id=61579009795373", "https://www.instagram.com/tinypodsoffice"],
+  address: { "@type": "PostalAddress", streetAddress: "Str. Bisericii nr. 5", addressLocality: "Movilița", postalCode: "927180", addressCountry: "RO" },
+  sameAs: [showroom.facebook, showroom.instagram],
 };
 const WEBSITE = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Tinypods", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#organization` } };
 
@@ -88,3 +89,4 @@ export function useSeo(o: SeoOptions | null) {
   const key = o ? JSON.stringify(o) : "";
   useEffect(() => { if (!o) return; const update=()=>applySeo(o); update(); window.addEventListener("tinypods:locale",update); return()=>window.removeEventListener("tinypods:locale",update); }, [key]);
 }
+

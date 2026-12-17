@@ -57,7 +57,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className={`${body} text-[12px] tracking-[0.18em] uppercase font-medium mb-5 ${light ? "text-white/60" : "text-[#555555]"}`}>
+    <p className={`${body} text-[12px] tracking-[0.18em] uppercase font-medium mb-3 sm:mb-5 ${light ? "text-white/60" : "text-[#555555]"}`}>
       {children}
     </p>
   );
@@ -65,14 +65,14 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 
 export function H2({ children, light = false, className = "" }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
-    <h2 className={`${display} font-medium tracking-[-0.035em] leading-[1.1] text-[34px] sm:text-[44px] lg:text-[56px] ${light ? "text-white" : "text-[#171717]"} ${className}`}>
+    <h2 className={`${display} font-medium tracking-[-0.035em] leading-[1.1] text-[28px] sm:text-[44px] lg:text-[56px] ${light ? "text-white" : "text-[#171717]"} ${className}`}>
       {children}
     </h2>
   );
 }
 
 export function P({ children, light = false, className = "" }: { children: ReactNode; light?: boolean; className?: string }) {
-  return <p className={`${body} text-[16px] sm:text-[17px] leading-[1.7] ${light ? "text-white/75" : "text-[#555555]"} ${className}`}>{children}</p>;
+  return <p className={`${body} text-[16px] sm:text-[17px] leading-[1.55] sm:leading-[1.7] ${light ? "text-white/75" : "text-[#555555]"} ${className}`}>{children}</p>;
 }
 
 type BtnProps = {
@@ -144,7 +144,7 @@ export function Accordion({ items, light = false }: { items: AccItem[]; light?: 
               className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <p className={`${body} pb-6 pr-8 text-[16px] leading-[1.7] ${light ? "text-white/70" : "text-[#555555]"}`}>{it.a}</p>
+                <p className={`${body} pb-6 pr-8 text-[16px] leading-[1.55] sm:leading-[1.7] ${light ? "text-white/70" : "text-[#555555]"}`}>{it.a}</p>
               </div>
             </div>
           </div>
@@ -158,8 +158,9 @@ export function Section({ children, tone = "light", id, className = "", label }:
   const bg = { light: "bg-[#f5f5f5]", white: "bg-white", dark: "bg-[#171717]", stone: "bg-[#eeeeee]" }[tone];
   return (
     <section id={id} aria-label={label} className={`${bg} w-full scroll-mt-24 ${className}`}>
-      <div className="site-grid py-20 sm:py-28 lg:py-36">{children}</div>
+      <div className="site-grid py-10 sm:py-20 lg:py-36">{children}</div>
     </section>
   );
 }
+
 

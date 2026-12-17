@@ -34,7 +34,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
     return (
       <div className="w-full">
         <Section tone="white" label={ui.about}>
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-24">
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-24">
             <Reveal className="lg:col-span-5">
               
               <H2>{p.overviewHeadline}</H2>
@@ -51,7 +51,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
         {p.bestUses.length > 0 && (
           <Section tone="white" label={ui.waysToUse}>
             <Reveal><H2 className="mb-12">{ui.waysToUse}</H2></Reveal>
-            <div className="grid md:grid-cols-3 gap-10 lg:gap-16">
+            <div className="grid md:grid-cols-3 gap-5 lg:gap-16">
               {p.bestUses.map((u, i) => (
                 <Reveal key={u.title} delay={i * 80} className="bg-white border-t border-black/15 pt-5">
 
@@ -65,7 +65,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
 
         {p.spacePlanning.length > 0 && (
           <Section tone="light" label={ui.spacePlanning}>
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
+            <div className="grid lg:grid-cols-2 gap-5 lg:gap-20">
               <Reveal>
                 <Eyebrow>{ui.spacePlanning}</Eyebrow>
                 <H2>{p.spaceHeadline}</H2>
@@ -84,7 +84,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
   return (
     <div className="w-full">
       <Section tone="dark" label={ui.constructionComfort}>
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-24">
+        <div className="grid lg:grid-cols-12 gap-5 lg:gap-24">
           <Reveal className="lg:col-span-5">
             <Eyebrow light>{ui.constructionComfort}</Eyebrow>
             <H2 light>{p.constructionHeadline}</H2>
@@ -105,7 +105,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
       </Section>
 
       <Section tone="light" label={`${name} FAQ`}>
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-24">
+        <div className="grid lg:grid-cols-12 gap-5 lg:gap-24">
           <Reveal className="lg:col-span-4"><Eyebrow>{ui.questions}</Eyebrow><H2>{ui.about} {name}</H2></Reveal>
           <Reveal className="lg:col-span-8" delay={100}>
             <Accordion items={p.faqs} />
@@ -142,4 +142,5 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
     </div>
   );
 }
+
 

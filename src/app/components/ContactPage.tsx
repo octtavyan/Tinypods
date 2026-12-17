@@ -1,3 +1,4 @@
+import { showroom, contactLinks } from "../content/contactLinks";
 import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useRef } from "react";
 import { MapPin, Phone, Mail, Send } from "lucide-react";
@@ -80,11 +81,11 @@ export function ContactPage() {
     title: localize(locale, 'Contact Us', 'Contactați-ne'),
     subtitle: localize(locale, 'Get in touch with us for any inquiries about our modular homes', 'Contactați-ne pentru orice întrebări despre casele noastre modulare'),
     formTitle: localize(locale, 'Send us a message', 'Trimiteți-ne un mesaj'),
-    address: "Str. Bisericii nr. 5, Movilita, Romania",
+    address: showroom.address,
     phone: "+40 752 109 002",
     email: "hello@tinypods.ro",
-    mapLatitude: "44.6316",
-    mapLongitude: "26.4769"
+    mapLatitude: showroom.latitude,
+    mapLongitude: showroom.longitude
   };
 
   // Initialize with defaults — CMS data upgrades seamlessly in the background
@@ -235,7 +236,7 @@ export function ContactPage() {
                     {localize(locale, 'Address', 'Adresă')}
                   </h3>
                   <p className="font-sans font-normal text-[#555555]">
-                    {contactInfo.address}
+                    <a href={contactLinks.maps} className="underline underline-offset-4">{showroom.address}</a>
                   </p>
                 </div>
               </div>
@@ -278,6 +279,10 @@ export function ContactPage() {
                 </div>
               </div>
 
+              <div className="flex flex-wrap gap-4 mt-5 text-[15px] font-medium">
+                <a className="underline underline-offset-4" href={contactLinks.facebook}>Facebook</a>
+                <a className="underline underline-offset-4" href={contactLinks.instagram}>Instagram</a>
+              </div>
               {/* Navigation Buttons & Map */}
               {contactInfo.mapLatitude && contactInfo.mapLongitude && (
                 <>
@@ -287,17 +292,13 @@ export function ContactPage() {
                     </h3>
                     <div className="flex flex-wrap gap-4 mb-6">
                       <a 
-                        href={`https://waze.com/ul?ll=${contactInfo.mapLatitude},${contactInfo.mapLongitude}&navigate=yes`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={contactLinks.waze}
                         className="font-sans font-medium px-6 py-3 text-[14px] bg-[#171717] text-white rounded-lg hover:bg-[#333333] transition-colors"
                       >
                         {localize(locale, 'Navigate with Waze', 'Condu cu Waze')}
                       </a>
                       <a 
-                        href={`https://www.google.com/maps/dir/?api=1&destination=${contactInfo.mapLatitude},${contactInfo.mapLongitude}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={contactLinks.directions}
                         className="font-sans font-medium px-6 py-3 text-[14px] bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
                       >
                         {localize(locale, 'Navigate with Maps', 'Condu cu Maps')}
@@ -308,7 +309,7 @@ export function ContactPage() {
                   {/* Map */}
                   <div className="w-full h-[300px] rounded-lg overflow-hidden border border-black/10">
                     <iframe
-                      src={`https://maps.google.com/maps?q=${contactInfo.mapLatitude},${contactInfo.mapLongitude}&t=m&z=15&output=embed&iwloc=near`}
+                      src={contactLinks.embed}
                       width="100%"
                       height="100%"
                       style={{ border: 0, filter: 'grayscale(100%)', minHeight: '300px' }}
@@ -549,3 +550,4 @@ export function ContactPage() {
     </div>
   );
 }
+

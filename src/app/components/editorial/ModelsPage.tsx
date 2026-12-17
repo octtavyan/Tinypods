@@ -93,7 +93,7 @@ export function ModelsPage() {
     <div className="min-h-screen bg-[#f5f5f5]">
       <Header currentPage="models" />
       <main>
-        <section className="bg-white pt-32 pb-14 sm:pb-20">
+        <section className="bg-white pt-24 sm:pt-32 pb-8 sm:pb-20">
           <div className="site-grid">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.models }]} />
             <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{page.title}</h1>
@@ -153,4 +153,5 @@ export function ModelsPage() {
     </div>
   );
 }
+
 

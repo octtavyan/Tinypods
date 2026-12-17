@@ -1,3 +1,4 @@
+import { showroom } from "../content/contactLinks";
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 
 // ── Types ────────────────────────────────────────────────────────
@@ -198,19 +199,19 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   // Contact
   phone: "+40 752 109 002",
   email: "hello@tinypods.ro",
-  address: "Str. Bisericii nr. 5, Movilita, Romania",
+  address: showroom.address,
   addressLocality: "Movilita",
   addressCountry: "RO",
 
   // Location / Maps
-  mapLatitude: "44.6316",
-  mapLongitude: "26.4769",
+  mapLatitude: showroom.latitude,
+  mapLongitude: showroom.longitude,
   googleMapsUrl: "",
   wazeUrl: "",
 
   // Social Media
-  facebookUrl: "https://www.facebook.com/profile.php?id=61579009795373",
-  instagramUrl: "https://www.instagram.com/tinypodsoffice",
+  facebookUrl: showroom.facebook,
+  instagramUrl: showroom.instagram,
   tiktokUrl: "",
   youtubeUrl: "",
   linkedinUrl: "",
@@ -289,3 +290,4 @@ export function useSiteSettings() {
 
 // ── Provider ─────────────────────────────────────────────────────
 export function SiteSettingsProvider({children}:{children:ReactNode}) {return <SiteSettingsContext.Provider value={{settings:DEFAULT_SETTINGS,loading:false,saveSettings:async()=>false,refreshSettings:async()=>{}}}>{children}</SiteSettingsContext.Provider>;}
+
