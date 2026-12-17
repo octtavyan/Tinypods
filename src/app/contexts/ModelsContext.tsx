@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-import { kvGet, kvSet } from "../utils/supabase-direct";
+import { MODELS } from '../content/catalog';
 
 // ── Types ────────────────────────────────────────────────────────
 // A model is a tiny-home product. The registry is the single source of truth
@@ -24,36 +24,7 @@ export interface ModelEntry {
 const KV_KEY = "models:registry";
 
 // Seeded models — the two that already exist. Never removed; editable but not deletable.
-export const SEED_MODELS: ModelEntry[] = [
-  {
-    id: "black-star-detail",
-    slug: "black-star",
-    nameEn: "Black Star",
-    nameRo: "Black Star",
-    enabled: true,
-    order: 0,
-    size: "24 m² external footprint",
-    dimensions: "3.2 × 7.5 m",
-    descriptionEn: "specifically build for your Garden Office/Air Bnb/Tiny Living",
-    descriptionRo: "construită special pentru Biroul de Grădină/Air Bnb/Tiny Living",
-    cardImageUrl: "",
-    builtin: true,
-  },
-  {
-    id: "bunky-detail",
-    slug: "bunky",
-    nameEn: "Bunkie",
-    nameRo: "Bunkie",
-    enabled: true,
-    order: 1,
-    size: "19.2 m² external footprint",
-    dimensions: "3.2 × 6 m",
-    descriptionEn: "specifically build for your Garden Office/Air Bnb/Tiny Living",
-    descriptionRo: "construită special pentru Biroul de Grădină/Air Bnb/Tiny Living",
-    cardImageUrl: "",
-    builtin: true,
-  },
-];
+export const SEED_MODELS = MODELS;
 
 /** Merge stored models with the seeds so the builtins are ALWAYS present. */
 function withSeeds(stored: ModelEntry[] | null | undefined): ModelEntry[] {
@@ -108,43 +79,4 @@ export function useModels() {
 }
 
 // ── Provider ─────────────────────────────────────────────────────
-export function ModelsProvider({ children }: { children: ReactNode }) {
-  const [models, setModels] = useState<ModelEntry[]>(withSeeds(null));
-  const [loading, setLoading] = useState(true);
-
-  const loadModels = useCallback(async () => {
-    try {
-      const stored = await kvGet(KV_KEY);
-      setModels(withSeeds(stored?.models ?? stored));
-    } catch {
-      setModels(withSeeds(null));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadModels();
-  }, [loadModels]);
-
-  const saveModels = useCallback(async (next: ModelEntry[]): Promise<boolean> => {
-    // Normalise order to match array position and always keep the seeds.
-    const normalised = withSeeds(next).map((m, i) => ({ ...m, order: i }));
-    const ok = await kvSet(KV_KEY, { models: normalised });
-    if (ok) setModels(normalised);
-    return ok;
-  }, []);
-
-  const refreshModels = useCallback(async () => {
-    setLoading(true);
-    await loadModels();
-  }, [loadModels]);
-
-  const enabledModels = models.filter((m) => m.enabled);
-
-  return (
-    <ModelsContext.Provider value={{ models, enabledModels, loading, saveModels, refreshModels }}>
-      {children}
-    </ModelsContext.Provider>
-  );
-}
+export function ModelsProvider({children}:{children:ReactNode}) { return <ModelsContext.Provider value={{models:MODELS,enabledModels:MODELS.filter(m=>m.enabled),loading:false,saveModels:async()=>false,refreshModels:async()=>{}}}>{children}</ModelsContext.Provider>; }

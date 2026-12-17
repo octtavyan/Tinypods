@@ -5,7 +5,7 @@ import {page} from '../utils/analytics';
 
 let started=false;
 function start() {
-  if (!eligible()) return;
+  if (!eligible() || import.meta.env.VITE_ADS_ENABLED !== 'true') return;
   started=true;
   const w = window as any;
   if (!w.fbq) {
@@ -26,16 +26,9 @@ function start() {
     fb('set','autoConfig',false,'1080502560385030');
     fb('init','1080502560385030');
   }
-  page();
-  window.dispatchEvent(new Event("tinypods:ready"));
-  if (!w.hj) {
-    w.hj=function(...args:any[]) { (w.hj.q ||= []).push(args); };
-    w._hjSettings={hjid:6627620,hjsv:6};
-    const js=document.createElement('script');
-    js.async=true;
-    js.src='https://static.hotjar.com/c/hotjar-6627620.js?sv=6';
-    document.head.appendChild(js);
-  }
+  const pixelId=import.meta.env.VITE_CHATGPT_PIXEL_ID;
+  if(pixelId&&!w.oaiq){const q:any=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;q('consent',false);q('init',{pixelId});q('consent',true);const script=document.createElement('script');script.async=true;script.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';document.head.appendChild(script);}
+  page();window.dispatchEvent(new Event('tinypods:ready'));
 }
 export function MarketingChoice({active}:{active:boolean}) {
   const {language}=useLanguage();
@@ -66,7 +59,7 @@ export function MarketingChoice({active}:{active:boolean}) {
   if(!active || !isPublic()) return null;
   function choose(v:string) {
     try {
-      if(value==='yes' && v==='no') (window as any).fbq?.('consent','revoke');
+      if(value==='yes' && v==='no') { (window as any).fbq?.('consent','revoke'); (window as any).oaiq?.('consent',false); }
     } catch {}
     try { localStorage.setItem(consentKey,v); } catch { setValue('no');setOpen(false);return; }
     if(v==='no') clearCampaign();
@@ -76,7 +69,7 @@ export function MarketingChoice({active}:{active:boolean}) {
     {!open && (value==='yes'||value==='no') ?
       <button type="button" className="p-3 text-xs" onClick={()=>setOpen(true)}>{ro?'Preferințe cookie':'Cookie settings'}</button> :
       <div className="max-w-sm p-4 text-sm" role="region" aria-label="Cookies">
-        <p>{ro?'Putem folosi Meta Pixel pentru publicitate și Hotjar pentru analiza utilizării? Poți cere o ofertă și dacă refuzi.':'May we use Meta Pixel for advertising and Hotjar for usage analytics? You can request a quote either way.'}</p>
+        <p>{ro?'Putem folosi Meta Pixel și ChatGPT Ads Pixel pentru măsurarea publicității? Poți cere o ofertă și dacă refuzi.':'May we use Meta Pixel and ChatGPT Ads Pixel for advertising measurement? You can request a quote either way.'}</p>
         <a className="underline" href="/privacy" target="_blank" rel="noopener noreferrer">{ro?'Confidențialitate':'Privacy'}</a>
         <div className="mt-2 flex gap-2">{['no','yes'].map(v=><button type="button" className="flex-1 rounded border p-3" key={v} onClick={()=>choose(v)}>{v==='yes'?"Accept":(ro?'Refuz':'Decline')}</button>)}</div>
       </div>}

@@ -1,5 +1,4 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-import { kvGet, kvSet } from "../utils/supabase-direct";
 
 // ── Types ────────────────────────────────────────────────────────
 export interface PromoItem {
@@ -223,7 +222,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
   // Analytics
   metaPixelId: "1080502560385030",
-  hotjarId: "6627620",
+  hotjarId: "",
 
   // SEO
   siteUrl: "https://www.tinypods.ro",
@@ -232,13 +231,13 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   defaultKeywords: "tiny homes Romania, modular homes, transportable homes, prefab homes Romania, case modulare, case mici, case pasive, TINYPODS",
 
   // Forms
-  activeFormType: "form1",
+  activeFormType: "form2",
   formModelImageBlackStar: "",
   formModelImageBunky: "",
   formModelImages: {},
 
   // Promo Modal
-  promoEnabled: true,
+  promoEnabled: false,
   promoDelayMs: 1500,
   promoHeadlineEn: "Summer Stock Sale",
   promoHeadlineRo: "Stoc de Vară",
@@ -262,8 +261,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   // Cloudinary CDN
   cloudinaryEnabled: false,
   cloudinaryCloudName: "driv1havv",
-  cloudinaryUploadPreset: "bluehand",
-  cloudinaryApiKey: "896974791334947",
+  cloudinaryUploadPreset: "",
+  cloudinaryApiKey: "",
   cloudinaryApiSecret: "",
 };
 
@@ -289,52 +288,4 @@ export function useSiteSettings() {
 }
 
 // ── Provider ─────────────────────────────────────────────────────
-export function SiteSettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
-  const [loading, setLoading] = useState(true);
-
-  const loadSettings = useCallback(async () => {
-    try {
-      const stored = await kvGet(KV_KEY);
-      if (stored && typeof stored === "object") {
-        // Merge with defaults so new fields are always present
-        const merged: SiteSettings = { ...DEFAULT_SETTINGS, ...stored };
-        // Migrate legacy single-promo fields into promos[] if list is empty
-        if (!Array.isArray(merged.promos) || merged.promos.length === 0) {
-          merged.promos = [promoFromLegacy(merged)];
-        }
-        setSettings(merged);
-      } else {
-        // No stored settings yet — seed promos with the legacy defaults
-        setSettings({ ...DEFAULT_SETTINGS, promos: [promoFromLegacy(DEFAULT_SETTINGS)] });
-      }
-    } catch {
-      // Use defaults on error
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadSettings();
-  }, [loadSettings]);
-
-  const saveSettings = useCallback(async (newSettings: SiteSettings): Promise<boolean> => {
-    const success = await kvSet(KV_KEY, newSettings);
-    if (success) {
-      setSettings(newSettings);
-    }
-    return success;
-  }, []);
-
-  const refreshSettings = useCallback(async () => {
-    setLoading(true);
-    await loadSettings();
-  }, [loadSettings]);
-
-  return (
-    <SiteSettingsContext.Provider value={{ settings, loading, saveSettings, refreshSettings }}>
-      {children}
-    </SiteSettingsContext.Provider>
-  );
-}
+export function SiteSettingsProvider({children}:{children:ReactNode}) {return <SiteSettingsContext.Provider value={{settings:DEFAULT_SETTINGS,loading:false,saveSettings:async()=>false,refreshSettings:async()=>{}}}>{children}</SiteSettingsContext.Provider>;}

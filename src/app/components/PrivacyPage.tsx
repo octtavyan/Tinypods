@@ -38,7 +38,7 @@ Phone: +40 752 109 002
 3. INFORMATION WE COLLECT
 
 We may collect the following types of information:
-- Contact information (name, email address, phone number) when you submit our contact form
+- Contact information (name, email, phone and project details) when you submit an enquiry. It is sent through Cloudflare Email Service to our business inbox; this site does not store a lead database.
 - Technical data (IP address, browser type, device information) through cookies and analytics
 - Communication preferences
 
@@ -83,7 +83,7 @@ To exercise these rights, please contact us at hello@tinypods.ro.
 
 9. COOKIES
 
-Our website uses cookies to enhance your browsing experience. You can manage your cookie preferences through your browser settings.
+Optional Meta and ChatGPT advertising measurement is enabled only with your permission. WhatsApp opens an external service subject to its own privacy terms. You can withdraw measurement consent through Cookie settings. No contact fields are passed to advertising pixels.
 
 10. CHANGES TO THIS POLICY
 
@@ -112,7 +112,7 @@ Telefon: +40 752 109 002
 3. INFORMAȚII PE CARE LE COLECTĂM
 
 Putem colecta următoarele tipuri de informații:
-- Informații de contact (nume, adresă de email, număr de telefon) când completați formularul de contact
+- Informații de contact (nume, email, telefon și detalii despre proiect) transmise prin Cloudflare Email Service către căsuța noastră de email; site-ul nu păstrează o bază de date de lead-uri.
 - Date tehnice (adresă IP, tip de browser, informații despre dispozitiv) prin cookie-uri și analize
 - Preferințe de comunicare
 
@@ -157,7 +157,7 @@ Pentru a exercita aceste drepturi, vă rugăm să ne contactați la hello@tinypo
 
 9. COOKIE-URI
 
-Site-ul nostru folosește cookie-uri pentru a îmbunătăți experiența de navigare. Puteți gestiona preferințele de cookie-uri prin setările browserului dumneavoastră.
+Măsurarea opțională pentru publicitatea Meta și ChatGPT este activată numai cu permisiunea dumneavoastră. WhatsApp deschide un serviciu extern cu condiții proprii de confidențialitate. Consimțământul pentru măsurare poate fi retras din Preferințe cookie. Datele de contact nu sunt transmise pixelilor publicitari.
 
 10. MODIFICĂRI ALE ACESTEI POLITICI
 
@@ -176,6 +176,7 @@ Pentru orice întrebări despre această Politică de Confidențialitate, vă ru
       try {
         const sectionData = await getSection("privacy-page", "Privacy Section");
         
+        if (!sectionData) setContent(defaultContent);
         if (sectionData) {
           const localizedContent = getLocalizedContent(sectionData, language);
           setContent(localizedContent as PrivacyContent);

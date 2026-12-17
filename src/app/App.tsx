@@ -9,25 +9,14 @@ import { PrivacyPage } from "./components/PrivacyPage";
 import { WhatsAppButton } from "./components/WhatsAppButton";
 import { Toaster } from "./components/ui/sonner";
 import { ResourceHints } from "./components/ResourceHints";
-import { supabase } from "./utils/supabase/client";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ModelPricesProvider } from "./contexts/ModelPricesContext";
 import { ModelsProvider } from "./contexts/ModelsContext";
-import { checkAndClearCache } from "./utils/cache-version";
 import { warmupEdgeFunction, getSection, getLocalizedContent } from "./utils/cms-data";
-import LeadsManagement from "./components/LeadsManagement";
-import { LoginPage } from "./components/LoginPage";
-import { SignupPage } from "./components/SignupPage";
-import { AdminDashboard } from "./components/AdminDashboard";
-import { PageEditorNew as PageEditor } from "./components/PageEditorNew";
-import { SupabaseConnectionTest } from "./components/SupabaseConnectionTest";
-import SiteSettingsEditor from "./components/SiteSettingsEditor";
 import { SiteSettingsProvider, useSiteSettings, getActivePromo } from "./contexts/SiteSettingsContext";
-import { setCloudinaryConfig } from "./utils/cloudinary";
 import { PromoModal } from "./components/PromoModal";
 import { useModelCatalog, selectPromoModels } from "./contexts/useModelCatalog";
 import { ContactFormSwitch } from "./components/ContactFormSwitch";
-import { UnsubscribePage } from "./components/UnsubscribePage";
 import { ModelsPage } from "./components/editorial/ModelsPage";
 import { ConstructionPage } from "./components/editorial/ConstructionPage";
 import { HowItWorksPage } from "./components/editorial/HowItWorksPage";
@@ -44,8 +33,6 @@ type View = "public" | "login" | "signup" | "dashboard" | "editor" | "modelDetai
 export default function App() {
   const [view, setView] = useState<View>("public");
   const [modelIdFromUrl, setModelIdFromUrl] = useState<string | null>(null);
-  const [editingPageId, setEditingPageId] = useState<string | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Wrap setView in startTransition to avoid suspense errors with lazy components
   const changeView = (newView: View) => {
@@ -54,10 +41,7 @@ export default function App() {
 
   // 🚀 AUTOMATIC CACHE CLEARING ON VERSION CHANGE
   useEffect(() => {
-    checkAndClearCache();
-    
-    // Warm up Edge Function to reduce cold start delays
-    warmupEdgeFunction();
+
 
     // Prefetch the About page content and its first images so opening it is instant
     getSection("about-page", "About Section")
@@ -111,18 +95,7 @@ export default function App() {
       
 
       
-      // Check for unsubscribe page
-      if (path === "/unsubscribe") {
-        changeView("unsubscribe");
-        return;
-      }
-
-      // Check for connection test
-      if (path === "/test-connection") {
-        changeView("connectionTest");
-        return;
-      }
-      
+      // Only public routes are supported.
       // Check for model detail pages (both /model/X and direct /X formats)
       if (path.startsWith("/model/")) {
         changeView("modelDetail");
@@ -184,10 +157,7 @@ export default function App() {
         return;
       }
       
-      if (path === "/admin") {
-        changeView("dashboard");
-        return;
-      }
+
       
       // Default to public view; unknown URLs get a real "not found" page (noindex) instead of duplicating the homepage.
       if (path === "/") {
@@ -204,89 +174,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", handleRoute);
   }, []);
 
-  useEffect(() => {
-    // Check if user is already logged in - non-blocking
-    const checkAuth = async () => {
-      try {
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Auth check timeout')), 2000) // Reduced from 5s to 2s
-        );
-        
-        const authPromise = supabase.auth.getSession();
-        
-        const { data: { session }, error } = await Promise.race([authPromise, timeoutPromise]) as any;
-        
-        // If there's an error with the session (like invalid refresh token), clear it
-        if (error) {
-          await supabase.auth.signOut();
-          setIsAuthenticated(false);
-        } else {
-          setIsAuthenticated(!!session);
-          // Only go to dashboard if explicitly on /admin route
-          const path = window.location.pathname;
-          if (session && path === "/admin") {
-            changeView("dashboard");
-          }
-        }
-      } catch (error) {
-        // Silently continue without auth on timeout/error
-      }
-      // Removed setCheckingAuth(false) - no longer blocking page load
-    };
 
-    checkAuth();
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      // Handle token refresh errors
-      if (event === 'TOKEN_REFRESHED' && !session) {
-        await supabase.auth.signOut();
-        setIsAuthenticated(false);
-        if (view !== "public") {
-          changeView("login");
-        }
-      } else if (event === 'SIGNED_OUT') {
-        setIsAuthenticated(false);
-        if (view !== "public") {
-          changeView("login");
-        }
-      } else {
-        setIsAuthenticated(!!session);
-        if (!session && view !== "public") {
-          changeView("login");
-        }
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const handleLoginSuccess = () => {
-    setIsAuthenticated(true);
-    changeView("dashboard");
-  };
-
-  const handleLogout = () => {
-    setIsAuthenticated(false);
-    changeView("public");
-    window.history.pushState({}, "", "/");
-  };
-
-  const handleEditPage = (pageId: string) => {
-    setEditingPageId(pageId);
-    changeView("editor");
-  };
-
-  const handleBackToDashboard = () => {
-    setEditingPageId(null);
-    changeView("dashboard");
-  };
-
-  const handleViewWebsite = () => {
-    changeView("public");
-  };
-
-  // Removed checkingAuth blocking - page loads immediately
 
   return (
     <LanguageProvider>
@@ -300,7 +188,7 @@ export default function App() {
           {/* WhatsApp Button - Show on public pages only */}
           {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <WhatsAppButton />}
 
-          {view === "public" && <LandingPage onAdminClick={() => { if ((window as any)._hjSettings) location.assign("/admin"); else changeView("login"); }} />}
+          {view === "public" && <LandingPage />}
           {view === "notFound" && <NotFoundPage />}
           {view === "models" && <ModelsPage />}
           {view === "construction" && <ConstructionPage />}
@@ -309,85 +197,11 @@ export default function App() {
           {view === "about" && <AboutPage />}
           {view === "terms" && <TermsPage />}
           {view === "privacy" && <PrivacyPage />}
-          {view === "login" && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
-          {view === "signup" && (
-            <SignupPage 
-              onSignupSuccess={() => changeView("login")}
-              onBackToLogin={() => changeView("login")}
-            />
-          )}
-          {/* Protected Routes - Only render if authenticated */}
-          {view === "dashboard" && isAuthenticated && (
-            <AdminDashboard 
-              onLogout={handleLogout} 
-              onEditPage={handleEditPage}
-              onViewWebsite={handleViewWebsite}
-              onViewLeads={() => changeView("leads")}
-              onViewSettings={() => changeView("settings")}
-            />
-          )}
-          {view === "dashboard" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
-          {view === "editor" && editingPageId && isAuthenticated && (
-            <PageEditor 
-              pageId={editingPageId} 
-              onBack={handleBackToDashboard}
-              onViewWebsite={handleViewWebsite}
-            />
-          )}
-          {view === "editor" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
           {view === "modelDetail" && modelIdFromUrl && (
             <ModelDetailPage key={modelIdFromUrl} modelId={modelIdFromUrl} />
           )}
-          {view === "leads" && isAuthenticated && (
-            <LeadsManagement 
-              onBack={handleBackToDashboard}
-              onViewWebsite={handleViewWebsite}
-              onLogout={handleLogout}
-            />
-          )}
-          {view === "leads" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
           {view === "contact" && <ContactPage />}
-          {view === "unsubscribe" && <UnsubscribePage />}
-          {view === "connectionTest" && (
-            <SupabaseConnectionTest />
-          )}
-          {view === "settings" && isAuthenticated && (
-            <SiteSettingsEditor 
-              onBack={handleBackToDashboard}
-              onViewWebsite={handleViewWebsite}
-              onLogout={handleLogout}
-              onViewDashboard={handleBackToDashboard}
-              onViewLeads={() => changeView("leads")}
-            />
-          )}
-          {view === "settings" && !isAuthenticated && (
-            <LoginPage 
-              onLoginSuccess={handleLoginSuccess} 
-              onSignupClick={() => changeView("signup")}
-            />
-          )}
           {(view === "public" || view === "modelDetail" || view === "models" || view === "construction" || view === "howItWorks" || view === "contact" || view === "faq" || view === "about" || view === "terms" || view === "privacy") && <PromoHost />}
-          <CloudinaryBridge />
           <ResourceHints />
         </QuoteProvider>
         </SiteSettingsProvider>
@@ -443,23 +257,3 @@ function PromoHost() {
   );
 }
 
-/** Syncs Cloudinary config from SiteSettings context into the cloudinary util module. */
-function CloudinaryBridge() {
-  const { settings } = useSiteSettings();
-  useEffect(() => {
-    setCloudinaryConfig({
-      enabled: !!settings.cloudinaryEnabled,
-      cloudName: settings.cloudinaryCloudName || "",
-      uploadPreset: settings.cloudinaryUploadPreset || "",
-      apiKey: settings.cloudinaryApiKey || "",
-      apiSecret: settings.cloudinaryApiSecret || "",
-    });
-  }, [
-    settings.cloudinaryEnabled,
-    settings.cloudinaryCloudName,
-    settings.cloudinaryUploadPreset,
-    settings.cloudinaryApiKey,
-    settings.cloudinaryApiSecret,
-  ]);
-  return null;
-}

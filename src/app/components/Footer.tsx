@@ -204,13 +204,6 @@ export function Footer() {
                 {`© ${settings.copyrightYear || '2025'} All rights reserved.`}
               </p>
               <a 
-                href="/admin" 
-                onClick={(e) => handleNavClick(e, '/admin')}
-                className="text-[#cfd0d5] underline decoration-solid [text-underline-position:from-font] hover:text-white transition-colors"
-              >
-                CMS
-              </a>
-              <a 
                 href="/terms" 
                 onClick={(e) => handleNavClick(e, '/terms')}
                 className="text-[#cfd0d5] underline decoration-solid [text-underline-position:from-font] hover:text-white transition-colors"

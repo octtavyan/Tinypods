@@ -1,3 +1,4 @@
+import { MEDIA,mediaItems } from '../content/media';
 import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -100,13 +101,13 @@ export function AboutPage() {
     missionDescription: language === 'en'
       ? 'Our mission is to empower individuals and families to adopt a simpler, more sustainable lifestyle through our beautifully crafted tiny homes.\n\nWe strive to redefine the concept of home, making it more accessible, more ecological, and adapted to the unique needs of each owner.\n\nAt the heart of everything we do is a commitment to quality, craftsmanship, and innovation.\n\nWe believe that small spaces should never compromise on comfort or style.'
       : 'Misiunea noastră este de a împuternici indivizii și familiile să adopte un stil de viață mai simplu și mai durabil prin casele noastre minuscule frumos lucrate.\n\nNe străduim să redefinim conceptul de casă, făcându-l mai accesibil, mai ecologic și adaptat nevoilor unice ale fiecărui proprietar.\n\nÎn centrul a tot ceea ce facem este angajamentul față de calitate, măiestrie și inovație.\n\nCredem că spațiile mici nu trebuie să facă compromisuri la confort sau stil.',
-    missionImage: [],
+    missionImage: mediaItems([MEDIA.about.mission]),
     // Our Story defaults
     storyTitle: language === 'en' ? 'How TINYPODS Was Born' : 'Cum s-a născut TINYPODS',
     storyDescription: language === 'en'
       ? 'We live in a world where the days pass by without us realizing. Morning, coffee, work, traffic, phones, notifications, plans. And, in the end, a long sigh: another day has passed.\n\nBut us, two couples united by friendship and a love for nature, said stop. We promised ourselves that we would not let ourselves be caught up in this endless race, that we would always find time for ourselves, for peace, for freedom.\n\nIn the beginning, it was just a weekend getaway. An escape from the city, a breath of fresh air. Then, slowly, it became a lifestyle.\n\nAnd so TINYPODS was born. Not from a business plan or a spur-of-the-moment idea, but from a real need. We wanted something simple, beautiful, integrated into nature.'
       : 'Trăim într-o lume unde zilele se scurg fără să ne dăm seama. Dimineață, cafea, muncă, trafic, telefoane, notificări, planuri. Și, la final, un oftat lung: iar a trecut o zi.\n\nDar noi, două cupluri legate de prietenie și de dragostea pentru natură, am zis stop. Ne-am promis că nu ne vom lăsa prinși în fuga asta continuă, că o să găsim mereu timp pentru noi, pentru liniște, pentru libertate.\n\nLa început, era doar o escapadă de weekend. O evadare din oraș, o gură de aer curat. Apoi, încet-încet, a devenit un stil de viață.\n\nAșa s-a născut TINYPODS. Nu dintr-un plan de afaceri sau dintr-o idee de moment, ci dintr-o nevoie reală. Ne-am dorit ceva simplu, frumos, integrat în natură.',
-    storyImage: [],
+    storyImage: mediaItems([MEDIA.about.story]),
     // How We Work defaults
     processTitle: language === 'en' ? 'How We Work' : 'Cum lucrăm',
     processStep1Title: language === 'en' ? 'Contact Us' : 'Ne contactezi',
@@ -143,9 +144,9 @@ export function AboutPage() {
     factoryLocation: 'Str. Bisericii nr. 5, Movilita, Romania',
     mapLatitude: '44.6316',
     mapLongitude: '26.4769',
-    heroImageLeft: [],
-    heroImageRight: [],
-    galleryImages: [],
+    heroImageLeft: mediaItems([MEDIA.about.before]),
+    heroImageRight: mediaItems([MEDIA.about.after]),
+    galleryImages: mediaItems(MEDIA.about.gallery),
   };
 
   // Initialize with defaults so the page renders INSTANTLY (no loading skeleton)

@@ -17,10 +17,10 @@ interface ModelPricesContextType {
 const ModelPricesContext = createContext<ModelPricesContextType | undefined>(undefined);
 
 const DEFAULT_PRICES: ModelPrices = {
-  blackStarBasePriceVat: "€20,000",
-  blackStarTurnkeyPriceVat: "€30,000",
-  bunkyBasePriceVat: "€14,520",
-  bunkyTurnkeyPriceVat: "€21,780"
+  blackStarBasePriceVat: "",
+  blackStarTurnkeyPriceVat: "€45,000",
+  bunkyBasePriceVat: "",
+  bunkyTurnkeyPriceVat: "€28,000"
 };
 
 export function ModelPricesProvider({ children }: { children: ReactNode }) {
