@@ -158,7 +158,7 @@ export function Section({ children, tone = "light", id, className = "", label }:
   const bg = { light: "bg-[#f5f5f5]", white: "bg-white", dark: "bg-[#171717]", stone: "bg-[#eeeeee]" }[tone];
   return (
     <section id={id} aria-label={label} className={`${bg} w-full scroll-mt-24 ${className}`}>
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36">{children}</div>
+      <div className="site-grid py-20 sm:py-28 lg:py-36">{children}</div>
     </section>
   );
 }

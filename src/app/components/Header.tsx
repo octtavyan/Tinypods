@@ -128,7 +128,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
   return (
     <header data-light="true" className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-black/10">
       <style>{LIGHT_CSS}</style>
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[40px] xl:px-[80px]">
+      <div className="site-grid">
         <div className="flex justify-between items-center py-3">
           {/* Logo */}
           <button

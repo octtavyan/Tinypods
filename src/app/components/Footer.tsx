@@ -69,7 +69,7 @@ export function Footer() {
 
   return (
     <footer className="bg-black w-full relative min-h-[427px] py-8 md:py-12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+      <div className="site-grid">
         <div className="relative">
           
           {/* Logo - Same as Hero Section */}

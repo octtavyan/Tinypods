@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
 import { SpecList, QuickFact, FACT_ICONS } from "./editorial/SpecBlocks";
 import { formatArea } from "./editorial/ui";
 import { buildDefaultModelDetailsContent, buildDefaultModelDetailsContentRo } from "../utils/model-defaults";
+import { AddonPicker } from "./editorial/AddonPicker";
+import configCopy from "../content/model-experience.json";
 import { ModelShowcase } from "./editorial/ModelShowcase";
 import { ModelEditorial, profileFor } from "./editorial/ModelEditorial";
 import { Header } from "./Header";
@@ -18,7 +20,7 @@ import { useModels, getModelName } from "../contexts/ModelsContext";
 import { Breadcrumbs } from "./editorial/Breadcrumbs";
 import { useSeo, breadcrumbLd } from "../utils/seo";
 import { fill, UI } from "../content/copy";
-import { ADDONS, ADDON_COPY, formatEur } from "../content/addons";
+import { ADDONS, formatEur } from "../content/addons";
 import { track } from "../utils/analytics";
 import { useRo } from "../utils/autoTranslate";
 import { resolveOffers, parsePrice } from "../utils/offers";
@@ -98,6 +100,10 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   // registry entry so both builtin and admin-added models route/highlight correctly.
   const registryModel = models.find((m) => m.slug === modelId || m.id === modelId);
   const [showContactModal, setShowContactModal] = useState(false);
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const cx = configCopy[locale];
+  const scrollConfigure = () => document.getElementById("configure")?.scrollIntoView({block:"start"});
+  const extrasTotal = ADDONS.filter(a=>selectedAddons.includes(a.id)).reduce((sum,a)=>sum+a.price,0);
   // Removed isLoading state - content displays immediately as it loads
   const [showConfigButton, setShowConfigButton] = useState(false);
   const [showFullscreenGallery, setShowFullscreenGallery] = useState(false);
@@ -148,8 +154,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const detailsText = techApproved ? scrubClaims(content.details) : safeDefaults.details;
   const offers = resolveOffers(content);
   const [pending,setPending] = useState(true);
-  const addonLang: "en" | "ro" = language === "ro" ? "ro" : "en";
-  const addonCopy = ADDON_COPY[addonLang];
+  
   const modelProfile0 = profileFor(slugForModel, registryModel?.descriptionEn || "");
   const T = useRo({ ui: UI, profile: { tagline: modelProfile0.tagline, layout: modelProfile0.layout, capacity: modelProfile0.capacity || "" } });
   const ui = T.ui;
@@ -373,7 +378,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       
       <div className="bg-white h-[84px]" aria-hidden />
       <main className="bg-white">
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 pt-8 sm:pt-12">
+        <div className="site-grid pt-8 sm:pt-12">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Models', href: '/models' }, { label: displayName }]} />
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-14 mt-9 lg:mt-14 mb-10 lg:mb-14">
             <div className="max-w-3xl">
@@ -385,17 +390,22 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                 <p className="text-[13px] text-[#666666]">{offers.turnkey ? (offers.turnkey.vat === 'included' ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl) : ui.turnkeyTitle}</p>
                 <p className="text-[26px] sm:text-[32px] leading-tight font-medium tracking-tight tabular-nums mt-1">{offers.turnkey ? offers.turnkey.price : pending ? localize(locale, "Loading price…", "Se încarcă prețul…") : ui.requestQuoteBlock}</p>
               </div>
-              <button onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); setShowContactModal(true); }} className="min-h-[52px] bg-[#171717] hover:bg-[#333333] text-white font-sans px-8 py-3 rounded-sm text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{ui.configureYours}</button>
+              <button onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); scrollConfigure(); }} className="min-h-[52px] bg-[#171717] hover:bg-[#333333] text-white font-sans px-8 py-3 rounded-sm text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{ui.configureYours}</button>
             </div>
           </div>
-          {showcaseImages.length ? (
+          <nav aria-label={displayName} className="flex flex-wrap gap-x-7 gap-y-3 pb-6 text-sm font-medium"><a href="#model-gallery" className="underline underline-offset-4">{ui.viewAll}</a><a href="#configure" className="underline underline-offset-4">{ui.configInclusions}</a><a href="#model-specs" className="underline underline-offset-4">{ui.keySpecs}</a></nav>
+        </div>
+        <div id="model-gallery" className="scroll-mt-24">
+        {showcaseImages.length ? (
             <ModelShowcase key={slugForModel} images={showcaseImages} alt={displayName + " – " + ui.viewAll} />
           ) : !cmsLoaded ? (
             <div aria-hidden className="aspect-[16/9] bg-[#f5f5f5] animate-pulse motion-reduce:animate-none" />
           ) : (
             <div className="aspect-[16/9] bg-[#f5f5f5] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>
           )}
-          <div className="py-20 sm:py-28 lg:py-36 lg:py-32">
+        </div>
+        <div className="site-grid">
+          <div className="py-14 sm:py-20 lg:py-24">
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-16">
               {[[ui.floorArea, formatArea(registryModel?.size)], [ui.dimensions, registryModel?.dimensions], [ui.layout, modelProfile.layout]].filter(([,v])=>v).map(([label,value])=>
                 <div key={label} className="border-t border-black/15 pt-5 lg:pt-7">
@@ -419,12 +429,36 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           )}
         </div>
 
+        <section id="configure" aria-label={ui.configInclusions} className="bg-[#f5f5f5] scroll-mt-28">
+          <div className="site-grid py-16 sm:py-24 lg:py-32">
+            <h2 className="text-[clamp(2rem,4vw,4rem)] leading-tight tracking-[-0.045em] font-medium mb-10 lg:mb-16">{cx.title} {displayName}</h2>
+            <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start gap-12 lg:gap-24">
+              <div>
+                {showcaseImages[0] && <img src={showcaseImages[0].url} alt={displayName} className="w-full aspect-[16/10] object-contain bg-[#ededed]" loading="lazy" decoding="async"/>}
+                <h3 className="mt-8 text-2xl font-medium">{ui.turnkeyTitle}</h3>
+                {offers.turnkey ? <><div className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3">{offers.turnkey.items.map(t=><div key={t} className="flex items-start gap-2 text-[15px] leading-relaxed"><Check aria-hidden className="mt-1 shrink-0 w-4 h-4"/>{t}</div>)}</div>{offers.scopeNote && <p className="mt-5 text-sm text-[#555555]">{offers.scopeNote}</p>}</> : <p className="mt-4">{ui.quoteBlockText}</p>}
+              </div>
+              <div className="bg-white p-5 sm:p-8 lg:p-10">
+                <p className="text-sm text-[#666666]">{offers.turnkey ? (offers.turnkey.vat === "included" ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl) : ui.turnkeyTitle}</p>
+                <p className="mt-2 text-[40px] font-medium tracking-tight">{offers.turnkey?.price || ui.requestQuoteBlock}</p>
+                <AddonPicker value={selectedAddons} onChange={setSelectedAddons} className="mt-8"/>
+                <div className="mt-8 border-t border-black/15 pt-5 flex flex-wrap items-center justify-between gap-3" aria-live="polite">
+                  <span className="text-sm text-[#555555]">{cx.extras}</span><strong className="text-xl font-medium">{formatEur(extrasTotal)}</strong>
+                  {offers.turnkey && parsePrice(offers.turnkey.price)?.currency === "EUR" && <><span className="w-full text-sm text-[#555555]">{cx.estimate}</span><strong className="text-3xl font-medium tracking-tight">{formatEur(Number(parsePrice(offers.turnkey.price)!.value)+extrasTotal)}</strong></>}
+                </div>
+                <p className="text-sm leading-relaxed text-[#555555] mt-4">{cx.note}</p>
+                <button type="button" onClick={()=>{track("quote_cta_click", {model:slugForModel,place:"configuration"});setShowContactModal(true);}} className="w-full text-white bg-[#171717] hover:bg-[#333333] py-4 px-5 mt-6 text-base font-medium rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2">{cx.cta}</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 7-9. Overview, ways to use, space planning */}
         <ModelEditorial part="intro" slug={slugForModel} name={displayName} size={registryModel?.size} dimensions={registryModel?.dimensions} description={registryModel?.descriptionEn} photos={showcaseImages.slice(3,5)} />
 
         {/* 9. Key technical specifications */}
-        <section aria-label={ui.keySpecs} className="bg-white">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36">
+        <section id="model-specs" aria-label={ui.keySpecs} className="bg-white scroll-mt-24">
+          <div className="site-grid py-20 sm:py-28 lg:py-36">
             <h2 className="font-sans text-[30px] sm:text-[44px] leading-tight tracking-tight font-medium mb-10 text-[#171717]">{ui.keySpecs}</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
               <div>
@@ -439,58 +473,9 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           </div>
         </section>
 
-        {/* 10. Configuration options and inclusions (only complete, approved offers) */}
-        <section aria-label={ui.configInclusions} className="bg-[#f5f5f5]">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36">
-            <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold text-[#171717] mb-8">{ui.configInclusions}</h2>
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-              <div>
-            {offers.turnkey ? (
-              <>
-                <article className="bg-white border border-[#171717]/10 rounded-sm p-6 sm:p-8">
-                  <h3 className="font-sans text-[22px] font-semibold text-[#171717]">{ui.turnkeyTitle}</h3>
-                  <p className="mt-1 font-sans text-[28px] font-semibold text-[#555555]">{offers.turnkey.price}</p>
-                  <p className="font-sans text-[14px] text-[#666666]">{offers.turnkey.vat === 'included' ? ui.vatIncluded : ui.vatExcluded}</p>
-                  <ul className="mt-5 space-y-2">
-                    {offers.turnkey.items.map((t) => (
-                      <li key={t} className="flex gap-2.5 font-sans text-[15px] text-[#555555]"><Check className="w-4 h-4 mt-1 shrink-0 text-[#737373]" aria-hidden />{t}</li>
-                    ))}
-                  </ul>
-                </article>
-                {offers.scopeNote && <p className="mt-4 font-sans text-[14px] text-[#555555]">{offers.scopeNote}</p>}
-              </>
-            ) : (
-              <p className="font-sans text-[16px] leading-[1.7] text-[#555555]">{ui.quoteBlockText}</p>
-            )}
-
-              </div>
-
-            {/* Optional extras: same prices on every model, listed separately from (and never included in) the Turnkey price */}
-            <div aria-labelledby="extras-title">
-              <h3 id="extras-title" className="font-sans text-[22px] sm:text-[26px] font-semibold text-[#171717]">{addonCopy.title}</h3>
-              <p className="mt-2 font-sans text-[15px] leading-[1.7] text-[#555555]">{addonCopy.intro}</p>
-              <ul className="mt-6 grid gap-4">
-                {ADDONS.map((a) => (
-                  <li key={a.id} className="bg-white border border-[#171717]/10 rounded-sm p-6">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h4 className="font-sans text-[18px] font-semibold text-[#171717]">{a.name[addonLang]}</h4>
-                      <p className="shrink-0 font-sans text-[18px] font-semibold text-[#555555]">+{formatEur(a.price)}</p>
-                    </div>
-                    {a.includes && (
-                      <p className="mt-2 font-sans text-[14px] text-[#555555]"><span className="text-[#666666]">{addonCopy.includes}: </span>{a.includes[addonLang].join(", ")}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <button onClick={() => setShowContactModal(true)} className="mt-6 min-h-[48px] rounded-xl bg-[#171717] hover:bg-[#333333] text-white font-sans px-7 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#555555]">{ui.configureYours}</button>
-            </div>
-            </div>
-          </div>
-        </section>
-
         {/* 11. Delivery / site planning note */}
         <section aria-label={ui.deliveryTitle} className="bg-white">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36 grid lg:grid-cols-2 gap-8">
+          <div className="site-grid py-20 sm:py-28 lg:py-36 grid lg:grid-cols-2 gap-8">
             <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold text-[#171717]">{ui.deliveryTitle}</h2>
             <p className="font-sans text-[16px] sm:text-[17px] leading-[1.7] text-[#555555]">{ui.deliveryNote}</p>
           </div>
@@ -505,7 +490,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
       
       {/* Mobile Sticky Configure Button - Shows only when scrolled, with proper spacing from WhatsApp */}
       <button
-        onClick={() => setShowContactModal(true)}
+        onClick={scrollConfigure}
         className={`md:hidden fixed bottom-6 left-4 right-[88px] z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
@@ -515,7 +500,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
 
       {/* Desktop Sticky Configure Button - Positioned above WhatsApp */}
       <button
-        onClick={() => setShowContactModal(true)}
+        onClick={scrollConfigure}
         className={`hidden md:block fixed bottom-24 right-6 z-50 bg-white hover:bg-gray-50 text-[#060606] font-sans font-medium text-[16px] py-4 px-6 rounded-[12px] shadow-[0_4px_20px_rgba(0,0,0,0.15)] border-2 border-[#060606]/10 hover:border-[#060606]/20 transition-all duration-300 hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-100 ${
           showConfigButton ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
@@ -529,6 +514,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         onClose={() => setShowContactModal(false)}
         preselectedModel={registryModel ? getModelName(registryModel, 'en') : displayName}
         preselectedConfig={undefined}
+        preselectedAddons={selectedAddons}
       />
 
       {/* Fullscreen Gallery Lightbox */}

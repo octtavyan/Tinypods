@@ -22,13 +22,13 @@ export function HowItWorksPage() {
       <Header currentPage="how-it-works" />
       <main>
         <section className="bg-white pt-32 pb-12 sm:pb-16">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
+          <div className="site-grid">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.howItWorks }]} />
             <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{h.headline}</h1>
             <P className="mt-8 max-w-2xl">{h.intro}</P>
           </div>
         </section>
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16"><img src={MEDIA.about.story} alt="" className="w-full aspect-[16/7] md:aspect-[21/8] object-cover" loading="eager" decoding="async" /></div>
+        <div className="site-grid"><img src={MEDIA.about.story} alt="" className="w-full aspect-[16/7] md:aspect-[21/8] object-cover" loading="eager" decoding="async" /></div>
         <Section tone="light" label="Process">
           <ol className="divide-y divide-[#171717]/12 border-y border-[#171717]/12">
             {h.steps.map((s, i) => (

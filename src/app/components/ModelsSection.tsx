@@ -18,7 +18,7 @@ export function ModelsSection(){
  const cardCopy=useRo({explore:HOME.cards.explore,note:HOME.cards.areaNote,desc:Object.fromEntries(Object.entries(MODEL_PROFILES).map(([id,p])=>[id,p.cardDescription])) as Record<string,string>});
  if(!enabledModels.length)return null;
  return <section className="w-full bg-white text-[#171717]" aria-labelledby="model-range">
-   <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-[80px] py-20 sm:py-28 lg:py-36">
+   <div className="site-grid py-20 sm:py-28 lg:py-36">
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-10 lg:mb-16">
       <div className="max-w-3xl"><h2 id="model-range" className="font-sans font-medium text-[clamp(2.1rem,4.2vw,4.5rem)] leading-[1.07] tracking-[-0.045em]">{t.heading}</h2><p className="mt-3 text-[#555555] text-base leading-relaxed max-w-xl">{t.catalogIntro}</p></div>
       <a href={"/models?lang="+locale} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo("/models");}} className="inline-flex items-center gap-2 shrink-0 self-start md:self-end underline underline-offset-4 font-medium text-sm focus-visible:outline-2 focus-visible:outline-[#171717] py-2">{t.compare}<ArrowUpRight className="w-4 h-4" aria-hidden /></a>

@@ -18,7 +18,7 @@ export function ConstructionPage() {
       <Header currentPage="construction" />
       <main>
         <section className="bg-white pt-32 pb-12 sm:pb-16">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[80px]">
+          <div className="site-grid">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.constructionLink }]} />
             <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{c.headline}</h1>
             <div className="mt-8 max-w-2xl space-y-4">{c.intro.map((t, i) => <P key={i} light>{t}</P>)}</div>
@@ -29,7 +29,7 @@ export function ConstructionPage() {
             </nav>
           </div>
         </section>
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16"><img src={MEDIA.about.before} alt="" className="w-full aspect-[16/7] md:aspect-[21/8] object-cover" loading="eager" decoding="async" /></div>
+        <div className="site-grid"><img src={MEDIA.about.before} alt="" className="w-full aspect-[16/7] md:aspect-[21/8] object-cover" loading="eager" decoding="async" /></div>
 
         {c.sections.map((s, i) => (
           <Section key={s.id} id={s.id} tone={i % 2 ? "white" : "light"} label={s.label}>

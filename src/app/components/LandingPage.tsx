@@ -67,7 +67,7 @@ function HeroTitle() {
   const t=visualCopy[locale];
   const {openQuote}=useQuote();
   return <div className="w-full bg-white pt-[105px] sm:pt-[124px] pb-7 sm:pb-10">
-    <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 grid lg:grid-cols-[1.6fr_1fr] gap-5 lg:gap-12 items-end">
+    <div className="site-grid grid lg:grid-cols-[1.6fr_1fr] gap-5 lg:gap-12 items-end">
       <h1 className="font-sans font-medium tracking-[-0.055em] text-[clamp(2.4rem,5.2vw,5.5rem)] leading-[1.04] text-[#171717]">{t.title}</h1>
       <div className="lg:pb-1"><p className="text-[16px] sm:text-[17px] leading-relaxed text-[#555555] max-w-lg">{t.intro}</p>
       <div className="mt-5 flex flex-wrap gap-3">

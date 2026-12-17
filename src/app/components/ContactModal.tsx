@@ -21,6 +21,7 @@ import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
+  preselectedAddons?: string[];
   preselectedModel?: string; // 'Black Star' or 'Bunkie'
   preselectedConfig?: string; // 'base' or 'turnkey'
   allowedModelIds?: string[];
@@ -33,6 +34,7 @@ export function ContactModal({
   onClose, 
   preselectedModel, 
   preselectedConfig,
+  preselectedAddons,
   allowedModelIds,
   imageOverrides,
   promoName,
@@ -47,7 +49,8 @@ export function ContactModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedModel, setSelectedModel] = useState<string>(preselectedId);
   const [selectedConfig, setSelectedConfig] = useState<string>("turnkey");
-  const [addons, setAddons] = useState<string[]>([]);
+  const [addons, setAddons] = useState<string[]>(preselectedAddons ?? []);
+  useEffect(() => { if (isOpen) setAddons(preselectedAddons ?? []); }, [isOpen, preselectedAddons]);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
   const [countrySearchQuery, setCountrySearchQuery] = useState<string>("");
   const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState<boolean>(false);

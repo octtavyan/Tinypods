@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+const f=p=>read(p,'utf8'), d=f('src/app/components/ModelDetailPage.tsx'), g=f('src/app/components/editorial/ModelShowcase.tsx');
+assert.ok(d.includes('id="configure"') && d.includes('preselectedAddons={selectedAddons}') && d.includes('AddonPicker value={selectedAddons}'));
+assert.ok(g.includes('object-contain') && !g.includes('active === 0 ? "object-cover"'));
+for(const x of ['Header','Footer','ModelDetailPage','ModelsSection','LandingPage']) assert.ok(f('src/app/components/'+x+'.tsx').includes('site-grid'));
+for(const x of ['ContactModal','ContactModalV2','ContactFormSwitch']) assert.ok(f('src/app/components/'+x+'.tsx').includes('preselectedAddons'));
+const copy=JSON.parse(f('src/app/content/model-experience.json'));
+for(const l of ['en','ro','sk','cs','pl'])assert.deepEqual(Object.keys(copy[l]),Object.keys(copy.en));
+assert.ok(d.includes('resolveOffers(content)') && d.includes('parsePrice(offers.turnkey.price)'));
+console.log('PASS shared grid, uncropped gallery, five locale configuration, approved price gate and handoff contract');

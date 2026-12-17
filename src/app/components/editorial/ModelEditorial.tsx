@@ -45,7 +45,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
           </div>
         </Section>
 
-        {photos.length > 0 && <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 pb-8 lg:pb-16 grid sm:grid-cols-2 gap-5 sm:gap-8">
+        {photos.length > 0 && <div className="site-grid pb-8 lg:pb-16 grid sm:grid-cols-2 gap-5 sm:gap-8">
           {photos.map((photo,i)=><img key={photo.url} src={photo.url} alt={name+" – "+ui.photoOf+" "+(i+4)} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />)}
         </div>}
         {p.bestUses.length > 0 && (

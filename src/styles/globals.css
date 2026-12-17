@@ -260,3 +260,9 @@ html {
 body, button, input, select, textarea { font-family: var(--font-sans); }
 [class*="font-['Manrope"], [class*="font-['Poppins"], [class*="font-['Inter"] { font-family: var(--font-sans) !important; }
 h1, h2, h3, h4 { font-family: var(--font-sans) !important; text-wrap: balance; }
+
+/* Shared reference line: header logo, public page headings, content and footer. */
+:root { --site-max: 1760px; --site-gutter: clamp(20px, 5vw, 88px); }
+.site-grid { box-sizing: border-box; width: 100%; max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-gutter); }
+.model-cover-stage { width: 100%; max-width: 1920px; margin-inline: auto; aspect-ratio: 16 / 10; background: #f3f3f3; }
+@media (max-width: 639px) { .model-cover-stage { height: auto; aspect-ratio: 4 / 3; } }

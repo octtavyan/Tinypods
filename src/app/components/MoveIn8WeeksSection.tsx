@@ -69,13 +69,13 @@ const MoveIn8WeeksSectionComponent = () => {
   return (
     <section className="bg-white w-full">
       <div className="flex flex-col items-center">
-        <div className="box-border w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-[80px] py-12 md:py-16 lg:py-[100px]">
+        <div className="site-grid py-12 md:py-16 lg:py-[100px]">
           {/* Header */}
           <div className="flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-[120px] items-start md:items-center justify-between mb-12 md:mb-16 lg:mb-[60px]">
-            <h2 className="font-['Manrope','Inter',sans-serif] font-semibold text-[#14171c] text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em] md:flex-1 min-w-0">
+            <h2 className="font-sans font-semibold text-[#14171c] text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em] md:flex-1 min-w-0">
               {content.heading}
             </h2>
-            <p className="font-['Inter',sans-serif] font-light text-[#737579] text-[14px] leading-[23.04px] w-full md:w-[340px] lg:w-[420px] md:shrink-0">
+            <p className="font-sans font-light text-[#737579] text-[14px] leading-[23.04px] w-full md:w-[340px] lg:w-[420px] md:shrink-0">
               {content.description}
             </p>
           </div>
@@ -96,10 +96,10 @@ const MoveIn8WeeksSectionComponent = () => {
             {/* Step 1 - Active */}
             <div className="relative">
               <div className="h-[2px] bg-[#06060b] w-full mb-4"></div>
-              <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[#06060b] text-[18px] md:text-[21px] mb-2">
+              <h3 className="font-sans font-medium text-[#06060b] text-[18px] md:text-[21px] mb-2">
                 {content.step1Title}
               </h3>
-              <p className="font-['Inter',sans-serif] font-normal text-[#06060b] text-[14px] leading-[18.2px]">
+              <p className="font-sans font-normal text-[#06060b] text-[14px] leading-[18.2px]">
                 {content.step1Description}
               </p>
             </div>
@@ -107,10 +107,10 @@ const MoveIn8WeeksSectionComponent = () => {
             {/* Step 2 - Inactive */}
             <div className="relative">
               <div className="h-px bg-[#999999] w-full mb-4"></div>
-              <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[#999999] text-[18px] md:text-[21px] mb-2">
+              <h3 className="font-sans font-medium text-[#999999] text-[18px] md:text-[21px] mb-2">
                 {content.step2Title}
               </h3>
-              <p className="font-['Inter',sans-serif] font-normal text-[#999999] text-[14px] leading-[18.2px]">
+              <p className="font-sans font-normal text-[#999999] text-[14px] leading-[18.2px]">
                 {content.step2Description}
               </p>
             </div>
@@ -118,10 +118,10 @@ const MoveIn8WeeksSectionComponent = () => {
             {/* Step 3 - Inactive */}
             <div className="relative">
               <div className="h-px bg-[#999999] w-full mb-4"></div>
-              <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-[#999999] text-[18px] md:text-[21px] mb-2">
+              <h3 className="font-sans font-medium text-[#999999] text-[18px] md:text-[21px] mb-2">
                 {content.step3Title}
               </h3>
-              <p className="font-['Inter',sans-serif] font-normal text-[#999999] text-[14px] leading-[18.2px]">
+              <p className="font-sans font-normal text-[#999999] text-[14px] leading-[18.2px]">
                 {content.step3Description}
               </p>
             </div>

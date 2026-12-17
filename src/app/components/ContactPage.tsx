@@ -211,7 +211,7 @@ export function ContactPage() {
 
       {/* Main Content */}
       <div className="pt-32 pb-16">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+        <div className="site-grid">
           {/* Page Title */}
           <div className="mb-12">
             <h1 className="font-sans font-medium text-[42px] sm:text-[52px] md:text-[62px] mb-4">

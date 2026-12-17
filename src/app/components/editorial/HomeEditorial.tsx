@@ -14,7 +14,7 @@ export function HomeEditorial() {
   const { locale } = useLanguage();
   const buyer = buyerCopy[locale];
   return <div className="w-full bg-white">
-    <section className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 py-20 lg:py-32" aria-label={h.difference.eyebrow}>
+    <section className="site-grid py-20 lg:py-32" aria-label={h.difference.eyebrow}>
       <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-24 items-center">
         <OptimizedImage src={MEDIA.about.mission} alt="" className="w-full aspect-[5/4] object-cover" loading="lazy" blurColor="#eeeeee" />
         <div className="max-w-lg">
@@ -25,7 +25,7 @@ export function HomeEditorial() {
       </div>
     </section>
     <section className="bg-[#f5f5f5] py-20 lg:py-32" aria-label={h.how.eyebrow}>
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16">
+      <div className="site-grid">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12 lg:mb-16">
           <H2>{h.how.headline}</H2>
           <TextLink href="/how-it-works">{h.how.cta}</TextLink>
@@ -44,7 +44,7 @@ export function HomeEditorial() {
         </div>
       </div>
     </section>
-    <section className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 py-20 lg:py-36">
+    <section className="site-grid py-20 lg:py-36">
       <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-24 items-center">
         <div className="max-w-lg">
           <H2>{h.final.headline}</H2>

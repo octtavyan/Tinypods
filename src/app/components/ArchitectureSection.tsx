@@ -62,15 +62,15 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
   return (
     <section className="bg-white w-full">
       <div className="flex flex-col items-center">
-        <div className="box-border w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-[80px] py-12 md:py-16 lg:py-[121px]">
+        <div className="site-grid py-12 md:py-16 lg:py-[121px]">
           <div className="flex flex-col gap-12 md:gap-16 lg:gap-[181px] items-start w-full">
             
             {/* Header */}
             <div className="flex flex-col md:flex-row items-start justify-between w-full gap-8">
-              <h2 className="font-['Manrope','Inter',sans-serif] font-semibold text-[#14171c] text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em]  md:flex-shrink-0 md:w-[650px]">
+              <h2 className="font-sans font-semibold text-[#14171c] text-[34px] sm:text-[44px] lg:text-[56px] leading-[1.08] tracking-[-0.02em]  md:flex-shrink-0 md:w-[650px]">
                 {content.heading}
               </h2>
-              <p className="font-['Inter',sans-serif] font-light text-[#737579] text-[14px] leading-[23.04px] md:w-[400px] md:flex-shrink-0 whitespace-pre-wrap">
+              <p className="font-sans font-light text-[#737579] text-[14px] leading-[23.04px] md:w-[400px] md:flex-shrink-0 whitespace-pre-wrap">
                 {content.description}
               </p>
             </div>
@@ -101,10 +101,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
               <div className="flex flex-col md:flex-row gap-8 md:gap-[53px] items-center justify-center w-full">
                 {/* Feature 1 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-black text-[18px] leading-[21.504px] whitespace-pre-wrap">
+                  <h3 className="font-sans font-medium text-black text-[18px] leading-[21.504px] whitespace-pre-wrap">
                     {content.feature1.title}
                   </h3>
-                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-sans font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature1.description}
                   </p>
                 </div>
@@ -114,10 +114,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
 
                 {/* Feature 2 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-black text-[18px] leading-[21.504px]">
+                  <h3 className="font-sans font-medium text-black text-[18px] leading-[21.504px]">
                     {content.feature2.title}
                   </h3>
-                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-sans font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature2.description}
                   </p>
                 </div>
@@ -127,10 +127,10 @@ const ArchitectureSectionComponent = ({ sectionName, defaultContent }: Architect
 
                 {/* Feature 3 */}
                 <div className="flex flex-col gap-[6px] text-center flex-1 max-w-[295px]">
-                  <h3 className="font-['Manrope','Inter',sans-serif] font-medium text-black text-[18px] leading-[21.504px]">
+                  <h3 className="font-sans font-medium text-black text-[18px] leading-[21.504px]">
                     {content.feature3.title}
                   </h3>
-                  <p className="font-['Inter',sans-serif] font-normal text-[#888888] text-[14px] leading-[21.504px]">
+                  <p className="font-sans font-normal text-[#888888] text-[14px] leading-[21.504px]">
                     {content.feature3.description}
                   </p>
                 </div>

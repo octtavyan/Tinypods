@@ -210,7 +210,7 @@ export function AboutPage() {
       <Header currentPage="about" />
       
       {/* Hero Section */}
-      <section className="pt-[140px] pb-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+      <section className="pt-[140px] pb-20 site-grid">
         <div className="mb-12">
           {content.heroTitle && (content.heroSubtitle ? (
             <p className="font-sans font-normal text-[14px] leading-[23.04px] text-[#171717] mb-4">
@@ -262,7 +262,7 @@ export function AboutPage() {
 
       {/* Gallery Section */}
       {content.galleryImages && content.galleryImages.length > 0 && (
-        <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+        <section className="py-20 site-grid">
           {content.galleryTitle && (
             <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] mb-8">
               {content.galleryTitle}
@@ -380,7 +380,7 @@ export function AboutPage() {
       {/* ═══════════════════════════════════════════════════════ */}
       {(content.missionTitle || content.missionDescription) && (
         <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+          <div className="site-grid">
             <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
               {/* Text Side */}
               <div>
@@ -454,7 +454,7 @@ export function AboutPage() {
       {/* ═══════════════════════════════════════════════════════ */}
       {(content.storyTitle || content.storyDescription) && (
         <section className="py-20 bg-[#f5f5f5]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+          <div className="site-grid">
             <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
               {/* Text Side */}
               <div className="order-2 md:order-1">
@@ -499,7 +499,7 @@ export function AboutPage() {
       {/* ═══════════════════════════════════════════════════════ */}
       {content.processTitle && (
         <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+          <div className="site-grid">
             <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] text-center mb-16">
               {content.processTitle}
             </h2>
@@ -544,7 +544,7 @@ export function AboutPage() {
       {/* Showroom & Factory Section */}
       {(content.showroomTitle || content.factoryDescription || content.mapLatitude) && (
         <section className="py-20 bg-[#f5f5f5]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-[80px]">
+          <div className="site-grid">
             {content.showroomTitle && (
               <h2 className="font-sans font-medium text-[40px] sm:text-[56px] leading-tight text-[#171717] mb-6">
                 {content.showroomTitle}

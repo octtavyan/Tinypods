@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { X, Check, ChevronRight, ChevronLeft, ArrowRight, Send } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { AddonPicker } from "./editorial/AddonPicker";
-import { summarizeAddons } from "../content/addons";
+import { ADDONS, formatEur, summarizeAddons } from "../content/addons";
 import { toast } from "sonner@2.0.3";
 import { sendConfigureRequest } from "../utils/send-email";
 import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
@@ -14,6 +14,7 @@ import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../
 interface ContactModalV2Props {
   isOpen: boolean;
   onClose: () => void;
+  preselectedAddons?: string[];
   preselectedModel?: string;
   preselectedConfig?: string;
   allowedModelIds?: string[];
@@ -28,6 +29,7 @@ export function ContactModalV2({
   onClose,
   preselectedModel,
   preselectedConfig,
+  preselectedAddons,
   allowedModelIds,
   imageOverrides,
   promoName,
@@ -44,7 +46,8 @@ export function ContactModalV2({
 
   const [selectedModel, setSelectedModel] = useState(preselectedId);
   const [selectedConfig, setSelectedConfig] = useState("turnkey");
-  const [addons, setAddons] = useState<string[]>([]);
+  const [addons, setAddons] = useState<string[]>(preselectedAddons ?? []);
+  useEffect(() => { if (isOpen) setAddons(preselectedAddons ?? []); }, [isOpen, preselectedAddons]);
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState({ name: false, email: false, phone: false });
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(DEFAULT_COUNTRY_CODE);
@@ -77,11 +80,11 @@ export function ContactModalV2({
   // If preselected model, skip to step 2
   useEffect(() => {
     if (isOpen && preselectedId) {
-      setStep(2);
+      setStep(preselectedAddons !== undefined ? 3 : 2);
     } else if (isOpen) {
       setStep(1);
     }
-  }, [isOpen, preselectedId]);
+  }, [isOpen, preselectedId, preselectedAddons]);
 
   const selected = models.find((m) => m.id === selectedModel);
   const modelImage = selected?.image || "";
@@ -278,6 +281,7 @@ export function ContactModalV2({
                   <p className="text-xs text-gray-600">
                     {t(locale, "Turnkey", "La cheie")}
                   </p>
+                  {addons.length > 0 && <p className="text-xs text-gray-600 mt-1">{ADDONS.filter(a=>addons.includes(a.id)).map(a=>t(locale,a.name.en,a.name.ro)+" ("+formatEur(a.price)+")").join(", ")}</p>}
                 </div>
               </div>
 

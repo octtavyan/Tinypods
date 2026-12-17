@@ -5,6 +5,7 @@ import { useSiteSettings } from "../contexts/SiteSettingsContext";
 interface ContactFormSwitchProps {
   isOpen: boolean;
   onClose: () => void;
+  preselectedAddons?: string[];
   preselectedModel?: string;
   preselectedConfig?: string;
   /** Restrict the model step to these model ids (empty/undefined = all enabled models). */
@@ -25,3 +26,4 @@ export function ContactFormSwitch(props: ContactFormSwitchProps) {
   // Default: form1 (classic)
   return <ContactModal {...props} />;
 }
+

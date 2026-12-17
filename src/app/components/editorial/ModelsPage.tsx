@@ -44,19 +44,18 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
   const price = PRICES[m.id];
   const path = "/model/" + m.slug;
   return (
-    <article className="min-w-0 flex flex-col gap-6 lg:gap-9">
+    <article className="min-w-0 grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] items-center gap-8 lg:gap-20 border-b border-black/10 pb-16 lg:pb-24">
       <a href={path+"?lang="+locale} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo(path);}} className="group block overflow-hidden bg-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={ui.explore+" "+name}>
-        {image ? <img src={image} alt={name} loading={index===0?"eager":"lazy"} decoding="async" className="w-full aspect-[4/3] object-cover group-hover:scale-[1.025] transition-transform duration-500 motion-reduce:transition-none"/> : <div className="aspect-[4/3] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>}
+        {image ? <img src={image} alt={name} loading={index===0?"eager":"lazy"} decoding="async" className="w-full aspect-[16/10] object-contain group-hover:scale-[1.025] transition-transform duration-500 motion-reduce:transition-none"/> : <div className="aspect-[16/10] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>}
       </a>
-      <div className="flex flex-col flex-1">
-        <h2 className={`${display} text-[36px] sm:text-[44px] font-medium tracking-[-0.045em] leading-tight text-[#171717]`}>{name}</h2>
+      <div className="flex flex-col min-w-0">
+        <h2 className={`${display} text-[40px] sm:text-[56px] lg:text-[68px] font-medium tracking-[-0.045em] leading-tight text-[#171717]`}>{name}</h2>
         <p className="mt-2 text-[17px] font-medium">{formatArea(m.size)} · {m.dimensions}</p>
         <p className="mt-4 text-[16px] leading-relaxed text-[#555555] max-w-md">{tp.tagline}</p>
         <p className="mt-4 text-[14px] text-[#666666]">{tp.layout}</p>
-        {price?.approved && price.amount && <div className="mt-auto pt-8"><p className="text-[13px] text-[#666666]">{visualCopy[locale].price}</p><p className="mt-1 text-[30px] font-medium tracking-tight tabular-nums">{price.amount}</p></div>}
+        {price?.approved && price.amount && <div className="mt-8 pt-6 border-t border-black/15"><p className="text-[13px] text-[#666666]">{visualCopy[locale].price}</p><p className="mt-1 text-[30px] font-medium tracking-tight tabular-nums">{price.amount}</p></div>}
         <div className="mt-7 flex flex-wrap items-center gap-4 lg:gap-6">
           <Btn href={path}>{ui.explore} {name}</Btn>
-          <TextLink onClick={() => openQuote(getModelName(m, "en"))}>{ui.requestQuote}</TextLink>
         </div>
       </div>
     </article>
@@ -91,7 +90,7 @@ export function ModelsPage() {
       <Header currentPage="models" />
       <main>
         <section className="bg-white pt-32 pb-14 sm:pb-20">
-          <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="site-grid">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: ui.models }]} />
             <h1 className={`${display} text-[#171717] font-medium tracking-[-0.025em] leading-[1.04] text-[40px] sm:text-[60px] lg:text-[80px] max-w-4xl`}>{page.title}</h1>
             <div className="mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"><P className="max-w-2xl">{page.intro}</P><a className="underline underline-offset-4 font-medium shrink-0" href="#compare-models">{ui.compareRange} ↓</a></div>
@@ -99,7 +98,7 @@ export function ModelsPage() {
         </section>
 
         <section className="bg-white pb-20 sm:pb-28 lg:pb-36" aria-label={ui.models}>
-          <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-20 xl:gap-x-12">
+          <div className="site-grid grid grid-cols-1 gap-y-16 lg:gap-y-24">
             {enabledModels.map((m, i) => <ModelRow key={m.id} m={m} index={i} ui={ui} />)}
           </div>
         </section>
