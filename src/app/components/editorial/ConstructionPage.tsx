@@ -1,3 +1,4 @@
+import { MaterialOverview } from "./ModelArchitecture";
 import { MEDIA } from "../../content/media";
 import { useRo } from "../../utils/autoTranslate";
 import { UI } from "../../content/copy";
@@ -31,6 +32,7 @@ export function ConstructionPage() {
         </section>
         <div className="site-grid"><img src={MEDIA.about.before} alt="" className="w-full aspect-[16/7] md:aspect-[21/8] object-cover" loading="eager" decoding="async" /></div>
 
+        <MaterialOverview/>
         {c.sections.map((s, i) => (
           <Section key={s.id} id={s.id} tone={i % 2 ? "white" : "light"} label={s.label}>
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">

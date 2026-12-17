@@ -1,3 +1,4 @@
+import { Footprint, useArchitectureCopy } from "./ModelArchitecture";
 import buyerCopy from "../../content/buyer-copy.json";
 import { useEffect, useState } from "react";
 import { Header } from "../Header";
@@ -38,6 +39,7 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
   const { language, locale } = useLanguage();
   const { openQuote } = useQuote();
   const name = getModelName(m, language);
+  const architecture = useArchitectureCopy();
   const images = useModelImages(m);
   const tp = useRo(profileFor(m.slug, getModelDescription(m, "en")) as any) as ReturnType<typeof profileFor>;
   const image = m.cardImageUrl?.trim() || images[0]?.url;
@@ -53,6 +55,7 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
         <p className="mt-2 text-[17px] font-medium">{formatArea(m.size)} · {m.dimensions}</p>
         <p className="mt-4 text-[16px] leading-relaxed text-[#555555] max-w-md">{tp.tagline}</p>
         <p className="mt-4 text-[14px] text-[#666666]">{tp.layout}</p>
+        {m.slug === "nova" && <p className="mt-3 text-sm text-[#555]">{architecture.concept}</p>}
         {price?.approved && price.amount && <div className="mt-8 pt-6 border-t border-black/15"><p className="text-[13px] text-[#666666]">{visualCopy[locale].price}</p><p className="mt-1 text-[30px] font-medium tracking-tight tabular-nums">{price.amount}</p></div>}
         <div className="mt-7 flex flex-wrap items-center gap-4 lg:gap-6">
           <Btn href={path}>{ui.explore} {name}</Btn>
@@ -66,6 +69,7 @@ export function ModelsPage() {
   const { enabledModels } = useModels();
   const { language, locale } = useLanguage();
   const buyer = buyerCopy[locale];
+  const architecture = useArchitectureCopy();
   const { openQuote } = useQuote();
   const T = useRo({
     page: MODELS_PAGE,
@@ -106,6 +110,7 @@ export function ModelsPage() {
         <Section tone="light" id="compare-models" label={ui.compareRange}>
           <Reveal><H2>{ui.compareRange}</H2></Reveal>
           <p className={`${body} mt-4 text-[14px] text-[#666666]`}>{ui.footprintNote}</p>
+          <div className="mt-10 max-w-3xl bg-white p-6 sm:p-10"><h3 className="font-medium text-xl mb-6">{architecture.compare}</h3><div className="grid gap-6">{enabledModels.map(m=><Footprint key={m.id} slug={m.slug} name={getModelName(m,language)} dimensions={m.dimensions} compact/>)}</div><p className="text-sm mt-4 text-[#555]">{architecture.note}</p></div>
           <p className={`${body} mt-1 text-[13px] text-[#666666] md:hidden`}>{ui.mobileScroll} →</p>
           <div className="mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label={ui.compareRange}>
             <table className="w-full min-w-[560px] text-left">

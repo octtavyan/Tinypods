@@ -5,6 +5,7 @@ import { SpecList, QuickFact, FACT_ICONS } from "./editorial/SpecBlocks";
 import { formatArea } from "./editorial/ui";
 import { buildDefaultModelDetailsContent, buildDefaultModelDetailsContentRo } from "../utils/model-defaults";
 import { AddonPicker } from "./editorial/AddonPicker";
+import { ModelArchitecture, useArchitectureCopy } from "./editorial/ModelArchitecture";
 import configCopy from "../content/model-experience.json";
 import { ModelShowcase } from "./editorial/ModelShowcase";
 import { ModelEditorial, profileFor } from "./editorial/ModelEditorial";
@@ -102,6 +103,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const [showContactModal, setShowContactModal] = useState(false);
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const cx = configCopy[locale];
+  const architecture = useArchitectureCopy();
   const scrollConfigure = () => document.getElementById("configure")?.scrollIntoView({block:"start"});
   const extrasTotal = ADDONS.filter(a=>selectedAddons.includes(a.id)).reduce((sum,a)=>sum+a.price,0);
   // Removed isLoading state - content displays immediately as it loads
@@ -393,7 +395,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
               <button onClick={() => { track("quote_cta_click", { model: slugForModel, place: "title" }); scrollConfigure(); }} className="min-h-[52px] bg-[#171717] hover:bg-[#333333] text-white font-sans px-8 py-3 rounded-sm text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{ui.configureYours}</button>
             </div>
           </div>
-          <nav aria-label={displayName} className="flex flex-wrap gap-x-7 gap-y-3 pb-6 text-sm font-medium"><a href="#model-gallery" className="underline underline-offset-4">{ui.viewAll}</a><a href="#configure" className="underline underline-offset-4">{ui.configInclusions}</a><a href="#model-specs" className="underline underline-offset-4">{ui.keySpecs}</a></nav>
+          <nav aria-label={displayName} className="flex flex-wrap gap-x-7 gap-y-3 pb-6 text-sm font-medium"><a href="#model-gallery" className="underline underline-offset-4">{ui.viewAll}</a><a href="#layout" className="underline underline-offset-4">{architecture.title}</a><a href="#configure" className="underline underline-offset-4">{ui.configInclusions}</a><a href="#model-specs" className="underline underline-offset-4">{ui.keySpecs}</a></nav>
         </div>
         <div id="model-gallery" className="scroll-mt-24">
         {showcaseImages.length ? (
@@ -404,6 +406,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             <div className="aspect-[16/9] bg-[#f5f5f5] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>
           )}
         </div>
+        {slugForModel === "nova" && <p className="site-grid pt-4 text-sm text-[#555]">{architecture.concept}</p>}
         <div className="site-grid">
           <div className="py-14 sm:py-20 lg:py-24">
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-16">
@@ -429,6 +432,8 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
           )}
         </div>
 
+        <ModelArchitecture slug={slugForModel} name={displayName} dimensions={registryModel?.dimensions} image={showcaseImages[1]?.url || showcaseImages[0]?.url} />
+
         <section id="configure" aria-label={ui.configInclusions} className="bg-[#f5f5f5] scroll-mt-28">
           <div className="site-grid py-16 sm:py-24 lg:py-32">
             <h2 className="text-[clamp(2rem,4vw,4rem)] leading-tight tracking-[-0.045em] font-medium mb-10 lg:mb-16">{cx.title} {displayName}</h2>
@@ -438,7 +443,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
                 <h3 className="mt-8 text-2xl font-medium">{ui.turnkeyTitle}</h3>
                 {offers.turnkey ? <><div className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3">{offers.turnkey.items.map(t=><div key={t} className="flex items-start gap-2 text-[15px] leading-relaxed"><Check aria-hidden className="mt-1 shrink-0 w-4 h-4"/>{t}</div>)}</div>{offers.scopeNote && <p className="mt-5 text-sm text-[#555555]">{offers.scopeNote}</p>}</> : <p className="mt-4">{ui.quoteBlockText}</p>}
               </div>
-              <div className="bg-white p-5 sm:p-8 lg:p-10">
+              <div className="bg-white p-5 sm:p-8 lg:p-10 lg:sticky lg:top-28">
                 <p className="text-sm text-[#666666]">{offers.turnkey ? (offers.turnkey.vat === "included" ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl) : ui.turnkeyTitle}</p>
                 <p className="mt-2 text-[40px] font-medium tracking-tight">{offers.turnkey?.price || ui.requestQuoteBlock}</p>
                 <AddonPicker value={selectedAddons} onChange={setSelectedAddons} className="mt-8"/>

@@ -1218,5 +1218,275 @@
     "sk": "Uvedené ceny sa pripočítajú k cene na kľúč a sú rovnaké pre všetky modely. Pri konfigurácii si vyberte požadované doplnky.",
     "cs": "Uvedené ceny se připočítávají k ceně na klíč a jsou stejné pro všechny modely. Při konfiguraci vyberte požadované doplňky.",
     "pl": "Podane ceny są doliczane do ceny pod klucz i jednakowe dla wszystkich modeli. Wybierz dodatki podczas konfiguracji."
+  },
+  "Guest accommodation / Private retreat / Compact living": {
+    "sk": "Ubytovanie hostí / Oddych / Kompaktné bývanie",
+    "cs": "Ubytování hostů / Odpočinek / Kompaktní bydlení",
+    "pl": "Zakwaterowanie gości / Wypoczynek / Kompaktowe mieszkanie"
+  },
+  "{name} measures {dims} externally and has a {area} external footprint. Its main level and dedicated sleeping loft create a compact layout for guest accommodation, a private retreat or selected compact-living projects. The final sleeping arrangement, interior equipment and completion level are confirmed in your quotation.": {
+    "sk": "{name} má vonkajšie rozmery {dims} a zastavanú plochu {area}. Hlavné podlažie a spacia galéria vytvárajú kompaktný priestor pre hostí, oddych alebo bývanie. Usporiadanie, zariadenie a rozsah dokončenia potvrdí ponuka.",
+    "cs": "{name} má vnější rozměry {dims} a zastavěnou plochu {area}. Hlavní podlaží a spací galerie tvoří kompaktní prostor pro hosty, odpočinek či bydlení. Uspořádání, vybavení a rozsah dokončení potvrdí nabídka.",
+    "pl": "{name} ma wymiary zewnętrzne {dims} i powierzchnię zabudowy {area}. Główna kondygnacja i antresola sypialna tworzą kompaktową przestrzeń dla gości, wypoczynku lub mieszkania. Układ, wyposażenie i zakres wykończenia potwierdzi oferta."
+  },
+  "A private retreat": {
+    "sk": "Súkromný úkryt",
+    "cs": "Soukromé útočiště",
+    "pl": "Prywatna przestrzeń do odpoczynku"
+  },
+  "Create a separate place to rest, read or spend time away from the main house. Select the interior finish and equipment around the way you plan to use the space.": {
+    "sk": "Vytvorte si miesto na oddych a čítanie mimo hlavného domu. Interiér a vybavenie zvoľte podľa využitia.",
+    "cs": "Vytvořte si místo k odpočinku a čtení mimo hlavní dům. Interiér a vybavení zvolte podle využití.",
+    "pl": "Stwórz miejsce do odpoczynku i czytania poza głównym domem. Wybierz wykończenie i wyposażenie zgodnie z przeznaczeniem."
+  },
+  "Add a separate guest space to a suitable property. Confirm the sleeping arrangement, bathroom and kitchen scope, utilities and local requirements before ordering.": {
+    "sk": "Vytvorte samostatný priestor pre hostí. Pred objednaním potvrďte lôžka, kúpeľňu, kuchyňu, prípojky a miestne požiadavky.",
+    "cs": "Vytvořte samostatný prostor pro hosty. Před objednáním potvrďte lůžka, koupelnu, kuchyň, přípojky a místní požadavky.",
+    "pl": "Stwórz osobną przestrzeń dla gości. Przed zamówieniem potwierdź układ sypialny, łazienkę, kuchnię, media i lokalne wymagania."
+  },
+  "A dedicated workspace": {
+    "sk": "Samostatná pracovňa",
+    "cs": "Samostatná pracovna",
+    "pl": "Osobna przestrzeń do pracy"
+  },
+  "Create separation between work and home. Confirm the furniture, storage, electrical points, lighting and comfort requirements for your intended use.": {
+    "sk": "Oddeľte prácu od bývania. Naplánujte nábytok, úložné priestory, zásuvky, osvetlenie a pohodlie.",
+    "cs": "Oddělte práci od bydlení. Naplánujte nábytek, úložné prostory, zásuvky, osvětlení a pohodlí.",
+    "pl": "Oddziel pracę od domu. Zaplanuj meble, przechowywanie, gniazdka, oświetlenie i komfort."
+  },
+  "A compact interior works best when circulation, storage, furniture and utilities are considered together. The approved {name} floor plan should show the main level and sleeping loft clearly.": {
+    "sk": "V kompaktnom interiéri treba zosúladiť pohyb, úložné priestory, nábytok a prípojky. Schválený pôdorys {name} zobrazí hlavné podlažie a spaciu galériu.",
+    "cs": "V kompaktním interiéru je třeba sladit pohyb, úložné prostory, nábytek a přípojky. Schválený půdorys {name} zobrazí hlavní podlaží a spací galerii.",
+    "pl": "W kompaktowym wnętrzu należy połączyć komunikację, przechowywanie, meble i instalacje. Zatwierdzony rzut {name} pokaże główną kondygnację i antresolę."
+  },
+  "{name} uses the Tinypods construction approach: a galvanized steel structural frame, closed-cell rigid polyurethane insulation and a durable exterior cladding system. The exact insulation thickness, window package, services and equipment are confirmed in the approved project specification.": {
+    "sk": "{name} využíva pozinkovaný oceľový rám, tuhú polyuretánovú izoláciu s uzavretými bunkami a odolný vonkajší obklad. Hrúbku izolácie, okná, inštalácie a vybavenie potvrdí schválená špecifikácia.",
+    "cs": "{name} využívá pozinkovaný ocelový rám, tuhou polyuretanovou izolaci s uzavřenými buňkami a odolný vnější obklad. Tloušťku izolace, okna, instalace a vybavení potvrdí schválená specifikace.",
+    "pl": "{name} wykorzystuje ocynkowaną ramę stalową, sztywną izolację poliuretanową zamkniętokomórkową i trwałą okładzinę zewnętrzną. Grubość izolacji, okna, instalacje i wyposażenie potwierdzi zatwierdzona specyfikacja."
+  },
+  "What is the external footprint of {name}?": {
+    "sk": "Aká je vonkajšia zastavaná plocha {name}?",
+    "cs": "Jaká je vnější zastavěná plocha {name}?",
+    "pl": "Jaka jest zewnętrzna powierzchnia zabudowy {name}?"
+  },
+  "{name} measures {dims} externally, giving it a {area} external footprint. This is not the net usable interior floor area.": {
+    "sk": "{name} má vonkajšie rozmery {dims} a zastavanú plochu {area}. Nejde o čistú úžitkovú plochu.",
+    "cs": "{name} má vnější rozměry {dims} a zastavěnou plochu {area}. Nejde o čistou užitnou plochu.",
+    "pl": "{name} ma wymiary zewnętrzne {dims} i powierzchnię zabudowy {area}. Nie jest to powierzchnia użytkowa netto."
+  },
+  "Does {name} have a sleeping loft?": {
+    "sk": "Má {name} spaciu galériu?",
+    "cs": "Má {name} spací galerii?",
+    "pl": "Czy {name} ma antresolę sypialną?"
+  },
+  "Yes. {name} has a main level and a dedicated sleeping loft. Refer to the approved floor plan for the layout and dimensions.": {
+    "sk": "Áno. {name} má hlavné podlažie a spaciu galériu. Rozmery a dispozíciu nájdete v schválenom pôdoryse.",
+    "cs": "Ano. {name} má hlavní podlaží a spací galerii. Rozměry a dispozici najdete ve schváleném půdorysu.",
+    "pl": "Tak. {name} ma główną kondygnację i antresolę sypialną. Wymiary i układ określa zatwierdzony rzut."
+  },
+  "Can {name} be used for guest accommodation?": {
+    "sk": "Je {name} vhodný na ubytovanie hostí?",
+    "cs": "Je {name} vhodný pro ubytování hostů?",
+    "pl": "Czy {name} nadaje się do zakwaterowania gości?"
+  },
+  "It can be configured for guest use, subject to the selected sleeping arrangement, bathroom and kitchen specification, utility connections and local requirements.": {
+    "sk": "Áno, podľa zvoleného usporiadania lôžok, kúpeľne, kuchyne, prípojok a miestnych požiadaviek.",
+    "cs": "Ano, podle zvoleného uspořádání lůžek, koupelny, kuchyně, přípojek a místních požadavků.",
+    "pl": "Tak, zależnie od układu sypialnego, łazienki, kuchni, mediów i lokalnych wymagań."
+  },
+  "What equipment is included?": {
+    "sk": "Aké vybavenie je zahrnuté?",
+    "cs": "Jaké vybavení je zahrnuto?",
+    "pl": "Co obejmuje wyposażenie?"
+  },
+  "Equipment depends on the selected configuration and completion level. Your quotation should list all included equipment and identify optional upgrades separately.": {
+    "sk": "Vybavenie závisí od konfigurácie a dokončenia. Ponuka uvedie zahrnuté položky a voliteľné doplnky samostatne.",
+    "cs": "Vybavení závisí na konfiguraci a dokončení. Nabídka uvede zahrnuté položky a volitelné doplňky samostatně.",
+    "pl": "Wyposażenie zależy od konfiguracji i wykończenia. Oferta osobno wymieni wyposażenie w cenie oraz dodatki."
+  },
+  "How much does {name} cost?": {
+    "sk": "Koľko stojí {name}?",
+    "cs": "Kolik stojí {name}?",
+    "pl": "Ile kosztuje {name}?"
+  },
+  "Pricing depends on the selected completion level, approved equipment, transport and site requirements. Request a quotation for the current price and itemised scope.": {
+    "sk": "Cena závisí od dokončenia, schváleného vybavenia, dopravy a podmienok pozemku. Vyžiadajte si aktuálnu položkovú ponuku.",
+    "cs": "Cena závisí na dokončení, schváleném vybavení, dopravě a podmínkách pozemku. Vyžádejte si aktuální položkovou nabídku.",
+    "pl": "Cena zależy od wykończenia, zatwierdzonego wyposażenia, transportu i warunków działki. Poproś o aktualną szczegółową ofertę."
+  },
+  "What do I need to prepare before delivery?": {
+    "sk": "Čo treba pripraviť pred dodaním?",
+    "cs": "Co je třeba připravit před dodáním?",
+    "pl": "Co przygotować przed dostawą?"
+  },
+  "Site access, ground support, lifting and positioning requirements, and utility connection points need to be assessed for your project. The agreed requirements will be documented before delivery.": {
+    "sk": "Treba posúdiť prístup, podložie, zdvíhanie, umiestnenie a prípojky. Dohodnuté požiadavky zdokumentujeme pred dodaním.",
+    "cs": "Je třeba posoudit přístup, podloží, zdvihání, umístění a přípojky. Dohodnuté požadavky zdokumentujeme před dodáním.",
+    "pl": "Należy ocenić dojazd, podłoże, podnoszenie, ustawienie i przyłącza. Uzgodnione wymagania zostaną udokumentowane przed dostawą."
+  },
+  "Guest accommodation, private retreat, compact living": {
+    "sk": "Ubytovanie hostí, oddych, kompaktné bývanie",
+    "cs": "Ubytování hostů, odpočinek, kompaktní bydlení",
+    "pl": "Zakwaterowanie gości, wypoczynek, kompaktowe mieszkanie"
+  },
+  "Garden office / Guest accommodation / Holiday retreat": {
+    "sk": "Záhradná pracovňa / Hostia / Rekreácia",
+    "cs": "Zahradní pracovna / Hosté / Rekreace",
+    "pl": "Biuro ogrodowe / Goście / Rekreacja"
+  },
+  "{name} measures {dims} externally and has a {area} external footprint. Its single-level layout is designed for projects such as a garden office, guest accommodation or a small holiday retreat. The approved configuration determines the interior equipment, insulation build-up and utility scope.": {
+    "sk": "{name} má vonkajšie rozmery {dims} a zastavanú plochu {area}. Jednopodlažná dispozícia je vhodná na záhradnú pracovňu, ubytovanie hostí alebo rekreáciu. Schválená konfigurácia určuje vybavenie, izoláciu a prípojky.",
+    "cs": "{name} má vnější rozměry {dims} a zastavěnou plochu {area}. Jednopodlažní dispozice je vhodná pro zahradní pracovnu, ubytování hostů či rekreaci. Schválená konfigurace určuje vybavení, izolaci a přípojky.",
+    "pl": "{name} ma wymiary zewnętrzne {dims} i powierzchnię zabudowy {area}. Jednopoziomowy układ służy jako biuro ogrodowe, miejsce dla gości lub wypoczynku. Zatwierdzona konfiguracja określa wyposażenie, izolację i media."
+  },
+  "A garden office": {
+    "sk": "Záhradná pracovňa",
+    "cs": "Zahradní pracovna",
+    "pl": "Biuro ogrodowe"
+  },
+  "Create a dedicated place for focused work, calls and creative projects. Plan furniture, storage, lighting and electrical points around your working day.": {
+    "sk": "Vytvorte si miesto na sústredenú prácu, hovory a tvorbu. Naplánujte nábytok, úložné priestory, svetlá a zásuvky podľa pracovného dňa.",
+    "cs": "Vytvořte si místo pro soustředěnou práci, hovory a tvorbu. Naplánujte nábytek, úložné prostory, světla a zásuvky podle pracovního dne.",
+    "pl": "Stwórz miejsce do skupionej pracy, rozmów i projektów. Zaplanuj meble, przechowywanie, oświetlenie i gniazdka pod kątem dnia pracy."
+  },
+  "Add a separate space for visitors to a suitable property. Confirm the sleeping arrangement, bathroom provision, utilities and local requirements.": {
+    "sk": "Vytvorte priestor pre návštevy. Potvrďte lôžka, kúpeľňu, prípojky a miestne požiadavky.",
+    "cs": "Vytvořte prostor pro návštěvy. Potvrďte lůžka, koupelnu, přípojky a místní požadavky.",
+    "pl": "Stwórz miejsce dla gości. Potwierdź układ sypialny, łazienkę, media i lokalne wymogi."
+  },
+  "A personal retreat": {
+    "sk": "Miesto pre seba",
+    "cs": "Místo pro sebe",
+    "pl": "Miejsce dla siebie"
+  },
+  "Create a quiet place to read, make, rest or spend time away from the main house. Select finishes and equipment around your intended use.": {
+    "sk": "Vytvorte si pokojné miesto na čítanie, tvorbu a oddych. Povrchy a vybavenie vyberte podľa využitia.",
+    "cs": "Vytvořte si klidné místo pro čtení, tvorbu a odpočinek. Povrchy a vybavení vyberte podle využití.",
+    "pl": "Stwórz spokojne miejsce do czytania, tworzenia i odpoczynku. Wybierz wykończenie i wyposażenie zgodnie z przeznaczeniem."
+  },
+  "In a compact footprint, circulation, storage, furniture and services need to work together.": {
+    "sk": "Na malej ploche treba zosúladiť pohyb, úložné priestory, nábytok a inštalácie.",
+    "cs": "Na malé ploše je třeba sladit pohyb, úložné prostory, nábytek a instalace.",
+    "pl": "Na małej powierzchni trzeba połączyć komunikację, przechowywanie, meble i instalacje."
+  },
+  "{name} uses the Tinypods construction approach: a galvanized steel structural frame, closed-cell rigid polyurethane insulation and a durable exterior finish. The insulation thickness for walls, roof and floor is confirmed in the approved {name} technical specification.": {
+    "sk": "{name} využíva pozinkovaný oceľový rám, tuhú polyuretánovú izoláciu s uzavretými bunkami a odolný vonkajší povrch. Hrúbku izolácie stien, strechy a podlahy potvrdzuje schválená špecifikácia {name}.",
+    "cs": "{name} využívá pozinkovaný ocelový rám, tuhou polyuretanovou izolaci s uzavřenými buňkami a odolný vnější povrch. Tloušťku izolace stěn, střechy a podlahy potvrzuje schválená specifikace {name}.",
+    "pl": "{name} wykorzystuje ocynkowaną ramę stalową, sztywną izolację poliuretanową zamkniętokomórkową i trwałe wykończenie zewnętrzne. Grubość izolacji ścian, dachu i podłogi określa zatwierdzona specyfikacja {name}."
+  },
+  "Is {name} single-level?": {
+    "sk": "Je {name} jednopodlažný?",
+    "cs": "Je {name} jednopodlažní?",
+    "pl": "Czy {name} jest jednopoziomowy?"
+  },
+  "Yes. {name} is a single-level model. Refer to the approved floor plan for its internal arrangement.": {
+    "sk": "Áno. {name} je jednopodlažný model. Vnútorné usporiadanie určuje schválený pôdorys.",
+    "cs": "Ano. {name} je jednopodlažní model. Vnitřní uspořádání určuje schválený půdorys.",
+    "pl": "Tak. {name} to model jednopoziomowy. Układ wnętrza określa zatwierdzony rzut."
+  },
+  "What can I use {name} for?": {
+    "sk": "Na čo môžem využiť {name}?",
+    "cs": "K čemu mohu využít {name}?",
+    "pl": "Do czego mogę używać {name}?"
+  },
+  "{name} is designed for uses such as a garden office, guest accommodation or a private retreat. The selected configuration should match the intended use.": {
+    "sk": "{name} je určený napríklad na pracovňu, ubytovanie hostí alebo oddych. Konfigurácia musí zodpovedať použitiu.",
+    "cs": "{name} je určen například pro pracovnu, ubytování hostů nebo odpočinek. Konfigurace musí odpovídat použití.",
+    "pl": "{name} może służyć jako biuro, miejsce dla gości lub wypoczynku. Konfiguracja powinna odpowiadać przeznaczeniu."
+  },
+  "How thick is the insulation?": {
+    "sk": "Aká je hrúbka izolácie?",
+    "cs": "Jaká je tloušťka izolace?",
+    "pl": "Jaka jest grubość izolacji?"
+  },
+  "The approved insulation thickness for the walls, roof and floor is confirmed in the {name} technical specification. Ask the Tinypods team to include these values in your project quotation.": {
+    "sk": "Hrúbku izolácie stien, strechy a podlahy určuje technická špecifikácia {name}. Vyžiadajte si tieto údaje v ponuke.",
+    "cs": "Tloušťku izolace stěn, střechy a podlahy určuje technická specifikace {name}. Vyžádejte si tyto údaje v nabídce.",
+    "pl": "Grubość izolacji ścian, dachu i podłogi określa specyfikacja techniczna {name}. Poproś o te wartości w ofercie."
+  },
+  "Can {name} be used all year?": {
+    "sk": "Dá sa {name} používať celý rok?",
+    "cs": "Lze {name} používat celý rok?",
+    "pl": "Czy {name} można używać cały rok?"
+  },
+  "Year-round suitability depends on the complete building specification, including insulation build-up, windows, ventilation, heating and cooling, site conditions and local climate. Ask the team to confirm the right configuration for your location.": {
+    "sk": "Celoročné využitie závisí od kompletnej špecifikácie, izolácie, okien, vetrania, kúrenia, chladenia, podmienok pozemku a klímy. Konfiguráciu pre vašu lokalitu potvrďte s tímom.",
+    "cs": "Celoroční využití závisí na kompletní specifikaci, izolaci, oknech, větrání, vytápění, chlazení, podmínkách pozemku a klimatu. Konfiguraci pro vaši lokalitu potvrďte s týmem.",
+    "pl": "Całoroczne użytkowanie zależy od pełnej specyfikacji, izolacji, okien, wentylacji, ogrzewania, chłodzenia, działki i klimatu. Uzgodnij konfigurację dla swojej lokalizacji z zespołem."
+  },
+  "Pricing depends on the selected completion level, equipment, transport and site requirements. Request a quotation for the current price and itemised scope.": {
+    "sk": "Cena závisí od dokončenia, vybavenia, dopravy a podmienok pozemku. Vyžiadajte si aktuálnu položkovú ponuku.",
+    "cs": "Cena závisí na dokončení, vybavení, dopravě a podmínkách pozemku. Vyžádejte si aktuální položkovou nabídku.",
+    "pl": "Cena zależy od wykończenia, wyposażenia, transportu i warunków działki. Poproś o aktualną szczegółową ofertę."
+  },
+  "Garden office, guest accommodation, holiday retreat": {
+    "sk": "Záhradná pracovňa, hostia, rekreácia",
+    "cs": "Zahradní pracovna, hosté, rekreace",
+    "pl": "Biuro ogrodowe, goście, rekreacja"
+  },
+  "Longer stays / Family accommodation": {
+    "sk": "Dlhšie pobyty / Rodinné ubytovanie",
+    "cs": "Delší pobyty / Rodinné ubytování",
+    "pl": "Dłuższe pobyty / Zakwaterowanie rodzin"
+  },
+  "{name} measures {dims} externally and has a {area} external footprint. Its single-level layout is positioned for longer stays and family accommodation. The final sleeping arrangement, kitchen and bathroom specification, equipment and completion level are confirmed in your quotation.": {
+    "sk": "{name} má vonkajšie rozmery {dims} a zastavanú plochu {area}. Jednopodlažný návrh je určený na dlhšie pobyty a rodinné ubytovanie. Lôžka, kuchyňa, kúpeľňa, vybavenie a dokončenie sa potvrdia v ponuke.",
+    "cs": "{name} má vnější rozměry {dims} a zastavěnou plochu {area}. Jednopodlažní návrh je určen pro delší pobyty a rodinné ubytování. Lůžka, kuchyň, koupelna, vybavení a dokončení se potvrdí v nabídce.",
+    "pl": "{name} ma wymiary zewnętrzne {dims} i powierzchnię zabudowy {area}. Jednopoziomowy projekt przeznaczony jest na dłuższe pobyty i zakwaterowanie rodzin. Układ sypialny, kuchnia, łazienka, wyposażenie i wykończenie zostaną potwierdzone w ofercie."
+  },
+  "Plan a compact space around daily routines and the equipment needed for comfortable use. Year-round suitability depends on the complete specification and local conditions.": {
+    "sk": "Naplánujte priestor podľa každodenných potrieb. Celoročná vhodnosť závisí od kompletnej špecifikácie a miestnych podmienok.",
+    "cs": "Naplánujte prostor podle každodenních potřeb. Celoroční vhodnost závisí na kompletní specifikaci a místních podmínkách.",
+    "pl": "Zaplanuj przestrzeń zgodnie z codziennymi potrzebami. Całoroczna przydatność zależy od pełnej specyfikacji i lokalnych warunków."
+  },
+  "The approved layout can be configured around the intended sleeping arrangement and the number of people who will use the space.": {
+    "sk": "Schválená dispozícia sa môže prispôsobiť lôžkam a počtu používateľov.",
+    "cs": "Schválenou dispozici lze přizpůsobit lůžkům a počtu uživatelů.",
+    "pl": "Zatwierdzony układ można dostosować do miejsc do spania i liczby użytkowników."
+  },
+  "A flexible second home": {
+    "sk": "Flexibilný druhý domov",
+    "cs": "Flexibilní druhý domov",
+    "pl": "Elastyczny drugi dom"
+  },
+  "Create a base for longer weekends or seasonal stays. Select equipment and finishes around how you expect to use {name}.": {
+    "sk": "Vytvorte si základňu na dlhšie víkendy alebo sezónne pobyty. Povrchy a vybavenie vyberte podľa využitia {name}.",
+    "cs": "Vytvořte si základnu pro delší víkendy nebo sezónní pobyty. Povrchy a vybavení zvolte podle využití {name}.",
+    "pl": "Stwórz bazę na dłuższe weekendy lub pobyty sezonowe. Dobierz wyposażenie i wykończenie do sposobu użytkowania {name}."
+  },
+  "{name}'s {area} external footprint gives the project more room to arrange sleeping, living, kitchen, bathroom and storage functions.": {
+    "sk": "Vonkajšia plocha {name} s rozlohou {area} poskytuje viac priestoru na spanie, bývanie, kuchyňu, kúpeľňu a úložné priestory.",
+    "cs": "Vnější plocha {name} o rozloze {area} poskytuje více prostoru pro spaní, bydlení, kuchyň, koupelnu a úložné prostory.",
+    "pl": "Powierzchnia zabudowy {name} wynosząca {area} daje więcej miejsca na spanie, salon, kuchnię, łazienkę i przechowywanie."
+  },
+  "{name} follows the Tinypods construction approach, using a galvanized steel structural frame, closed-cell rigid polyurethane insulation and a durable metal exterior cladding system. The insulation thickness, windows, services and equipment are confirmed in the approved {name} technical specification.": {
+    "sk": "{name} využíva pozinkovaný oceľový rám, tuhú polyuretánovú izoláciu s uzavretými bunkami a odolný kovový obklad. Hrúbku izolácie, okná, inštalácie a vybavenie určuje schválená špecifikácia {name}.",
+    "cs": "{name} využívá pozinkovaný ocelový rám, tuhou polyuretanovou izolaci s uzavřenými buňkami a odolný kovový obklad. Tloušťku izolace, okna, instalace a vybavení určuje schválená specifikace {name}.",
+    "pl": "{name} wykorzystuje ocynkowaną ramę stalową, sztywną izolację poliuretanową zamkniętokomórkową i trwałą okładzinę metalową. Grubość izolacji, okna, instalacje i wyposażenie określa zatwierdzona specyfikacja {name}."
+  },
+  "Is {name} suitable for year-round living?": {
+    "sk": "Je {name} vhodný na celoročné bývanie?",
+    "cs": "Je {name} vhodný pro celoroční bydlení?",
+    "pl": "Czy {name} nadaje się do całorocznego mieszkania?"
+  },
+  "Year-round suitability depends on the complete building and equipment specification, local climate, site conditions and utility provision. Ask the team to confirm the specification for your location.": {
+    "sk": "Celoročná vhodnosť závisí od kompletnej špecifikácie, klímy, pozemku a prípojok. Potvrďte vhodnú špecifikáciu pre vašu lokalitu.",
+    "cs": "Celoroční vhodnost závisí na kompletní specifikaci, klimatu, pozemku a přípojkách. Potvrďte vhodnou specifikaci pro vaši lokalitu.",
+    "pl": "Całoroczna przydatność zależy od pełnej specyfikacji, klimatu, działki i mediów. Uzgodnij właściwą specyfikację dla swojej lokalizacji."
+  },
+  "Can {name} be used for family Airbnb accommodation?": {
+    "sk": "Dá sa {name} využiť na rodinné ubytovanie Airbnb?",
+    "cs": "Lze {name} využít pro rodinné ubytování Airbnb?",
+    "pl": "Czy {name} nadaje się do rodzinnego zakwaterowania Airbnb?"
+  },
+  "{name} may suit family accommodation, subject to the approved sleeping arrangement, kitchen and bathroom specification, utility provision and local accommodation requirements.": {
+    "sk": "{name} môže byť vhodný podľa schválených lôžok, kuchyne, kúpeľne, prípojok a miestnych požiadaviek na ubytovanie.",
+    "cs": "{name} může být vhodný podle schválených lůžek, kuchyně, koupelny, přípojek a místních požadavků na ubytování.",
+    "pl": "{name} może się sprawdzić zależnie od zatwierdzonego układu sypialnego, kuchni, łazienki, mediów i lokalnych wymogów zakwaterowania."
+  },
+  "Longer stays, family accommodation": {
+    "sk": "Dlhšie pobyty, rodinné ubytovanie",
+    "cs": "Delší pobyty, rodinné ubytování",
+    "pl": "Dłuższe pobyty, zakwaterowanie rodzin"
   }
 }
