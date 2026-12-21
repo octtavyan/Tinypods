@@ -1,3 +1,4 @@
+import { MEDIA } from "../content/media";
 import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Check, X, Expand } from "lucide-react";
@@ -176,7 +177,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     title: fill(seoProfile.seoTitle, seoVars),
     description: fill(seoProfile.seoDescription, seoVars),
     path: `/model/${slugForModel}`,
-    image: galleryImages[0]?.url,
+    image: registryModel?.cardImageUrl || galleryImages[0]?.url,
     jsonLd: [
       breadcrumbLd([{ name: "Home", path: "/" }, { name: "Models", path: "/models" }, { name: seoName }]),
       // Product/Offer markup only for a complete, approved, publicly visible price (never assumed availability or reviews).
@@ -186,7 +187,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
             name: `${seoName} (${offers.turnkey.title})`,
             description: fill(seoProfile.seoDescription, seoVars),
             brand: { "@type": "Brand", name: "Tinypods" },
-            ...(galleryImages[0]?.url ? { image: [galleryImages[0].url] } : {}),
+            ...((registryModel?.cardImageUrl || galleryImages[0]?.url) ? { image: [registryModel?.cardImageUrl || galleryImages[0].url] } : {}),
             offers: {
               "@type": "Offer",
               url: `https://www.tinypods.ro/model/${slugForModel}`,
@@ -202,12 +203,9 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
   const displayName = registryModel ? getModelName(registryModel, language) : content.name;
   const leadPhoto = registryModel?.cardImageUrl?.trim();
   const cardPhoto = leadPhoto ? [{id:"model-cover",url:leadPhoto,filename:"",type:"image"}] : [];
-  // Black Star's original portrait card already cuts off part of the building.
-  // Lead with the verified 1920 × 1080 exterior from its own Cloudinary gallery.
-  const blackStarCover = {id:"black-star-landscape-cover",url:"https://res.cloudinary.com/driv1havv/image/upload/v1781777311/weeghwz8pf7mxqm5hg8w.webp",filename:"Black Star exterior at dusk",type:"image"};
-  const showcaseImages = (slugForModel === "black-star"
-    ? [blackStarCover, ...galleryImages, ...cardPhoto]
-    : [...cardPhoto, ...galleryImages])
+  // Every listing, gallery and configurator uses the same catalog cover.
+  const legacyPhoto = slugForModel === "black-star" ? [{id:"black-star-legacy-card",url:MEDIA.blackStarLegacyCard,filename:"",type:"image"}] : [];
+  const showcaseImages = [...cardPhoto, ...galleryImages, ...legacyPhoto]
     .filter((image,index,list)=>image.url && list.findIndex(item=>item.url===image.url)===index);
 
   
@@ -405,7 +403,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
         </div>
         <div id="model-gallery" className="scroll-mt-24">
         {showcaseImages.length ? (
-            <ModelShowcase key={slugForModel} images={showcaseImages} alt={displayName + " – " + ui.viewAll} wideCover={slugForModel === "black-star"} />
+            <ModelShowcase key={slugForModel} images={showcaseImages} alt={displayName + " – " + ui.viewAll} wideCover />
           ) : !cmsLoaded ? (
             <div aria-hidden className="aspect-[16/9] bg-[#f5f5f5] animate-pulse motion-reduce:animate-none" />
           ) : (
@@ -538,3 +536,4 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     </div>
   );
 }
+

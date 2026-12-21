@@ -9,3 +9,10 @@ assert.ok(show.includes('FullscreenGallery') && show.includes('aria-pressed=') &
 assert.ok(catalog.includes('enabledModels.map') && catalog.includes('price?.approved') && catalog.includes('ui.compareRange'));
 const copy=JSON.parse(f('src/app/content/visual-copy.json')); for(const lang of ['en','ro','sk','cs','pl'])assert.ok(copy[lang].next&&copy[lang].previous&&copy[lang].price);
 console.log('PASS model-specific visual gallery, fullscreen and keyboard labels, approved price/quote path, comparison and five-language navigation');
+const media=f('src/app/content/media.ts'), registry=f('src/app/content/catalog.ts'), home=f('src/app/components/ModelsSection.tsx');
+assert.ok(media.includes('"blackStarCard": "https://res.cloudinary.com/driv1havv/image/upload/v1781777311/weeghwz8pf7mxqm5hg8w.webp"'));
+assert.ok(registry.includes('cardImageUrl:MEDIA.blackStarCard'));
+assert.ok(detail.includes('const showcaseImages = [...cardPhoto, ...galleryImages, ...legacyPhoto]'));
+assert.ok(home.includes('objectFit="contain"'));
+assert.ok(catalog.includes('aria-pressed={view===v}') && catalog.includes('useState<"cards"|"list">("cards")'));
+console.log('PASS unified Black Star cover, uncropped home cards, responsive card/list switch');

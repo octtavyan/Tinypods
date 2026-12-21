@@ -1,3 +1,4 @@
+import { LayoutGrid, Rows3 } from "lucide-react";
 import { Footprint, useArchitectureCopy } from "./ModelArchitecture";
 import buyerCopy from "../../content/buyer-copy.json";
 import { useEffect, useState } from "react";
@@ -35,7 +36,7 @@ function useModelImages(m: ModelEntry): MosaicImage[] {
   return m.cardImageUrl ? [{ id: "card", url: m.cardImageUrl, filename: "", type: "image" }] : [];
 }
 
-function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof UI }) {
+function ModelRow({ m, index, ui, compact }: { m: ModelEntry; index: number; ui: typeof UI; compact: boolean }) {
   const { language, locale } = useLanguage();
   const { openQuote } = useQuote();
   const name = getModelName(m, language);
@@ -46,18 +47,18 @@ function ModelRow({ m, index, ui }: { m: ModelEntry; index: number; ui: typeof U
   const price = PRICES[m.id];
   const path = "/model/" + m.slug;
   return (
-    <article className="min-w-0 grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] items-center gap-8 lg:gap-20 border-b border-black/10 pb-16 lg:pb-24">
+    <article data-model-slug={m.slug} className={compact ? "min-w-0 flex flex-col gap-5 border-b border-black/15 pb-6" : "min-w-0 grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] items-center gap-5 lg:gap-20 border-b border-black/10 pb-8 lg:pb-16"}>
       <a href={path+"?lang="+locale} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo(path);}} className="group block overflow-hidden bg-[#f5f5f5] focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={ui.explore+" "+name}>
-        {image ? <img src={image} alt={name} loading={index===0?"eager":"lazy"} decoding="async" className="w-full aspect-[16/10] object-contain group-hover:scale-[1.025] transition-transform duration-500 motion-reduce:transition-none"/> : <div className="aspect-[16/10] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>}
+        {image ? <img src={image} alt={name} loading={index===0?"eager":"lazy"} decoding="async" className="w-full aspect-[16/10] object-contain"/> : <div className="aspect-[16/10] flex items-center justify-center text-[#666666]">{ui.photoSoon}</div>}
       </a>
-      <div className="flex flex-col min-w-0">
-        <h2 className={`${display} text-[40px] sm:text-[56px] lg:text-[68px] font-medium tracking-[-0.045em] leading-tight text-[#171717]`}>{name}</h2>
+      <div className="flex flex-col min-w-0 flex-1">
+        <h2 className={`${display} ${compact ? "text-[28px] sm:text-[32px]" : "text-[36px] sm:text-[56px] lg:text-[68px]"} font-medium tracking-[-0.045em] leading-tight text-[#171717]`}>{name}</h2>
         <p className="mt-2 text-[17px] font-medium">{formatArea(m.size)} · {m.dimensions}</p>
         <p className="mt-4 text-[16px] leading-relaxed text-[#555555] max-w-md">{tp.tagline}</p>
-        <p className="mt-4 text-[14px] text-[#666666]">{tp.layout}</p>
+        {!compact && <p className="mt-4 text-[14px] text-[#666666]">{tp.layout}</p>}
         {m.slug === "nova" && <p className="mt-3 text-sm text-[#555]">{architecture.concept}</p>}
-        {price?.approved && price.amount && <div className="mt-8 pt-6 border-t border-black/15"><p className="text-[13px] text-[#666666]">{visualCopy[locale].price}</p><p className="mt-1 text-[30px] font-medium tracking-tight tabular-nums">{price.amount}</p></div>}
-        <div className="mt-7 flex flex-wrap items-center gap-4 lg:gap-6">
+        {price?.approved && price.amount && <div className={compact ? "mt-auto pt-5" : "mt-8 pt-6 border-t border-black/15"}><p className="text-[13px] text-[#666666]">{visualCopy[locale].price}</p><p className="mt-1 text-[30px] font-medium tracking-tight tabular-nums">{price.amount}</p></div>}
+        <div className="mt-5 flex flex-wrap items-center gap-4 lg:gap-6">
           <Btn href={path}>{ui.explore} {name}</Btn>
         </div>
       </div>
@@ -69,6 +70,8 @@ export function ModelsPage() {
   const { enabledModels } = useModels();
   const { language, locale } = useLanguage();
   const buyer = buyerCopy[locale];
+  const [view,setView] = useState<"cards"|"list">("cards");
+  const layoutLabels = {en:["Card view","List view"],ro:["Vizualizare carduri","Vizualizare listă"],sk:["Karty","Zoznam"],cs:["Karty","Seznam"],pl:["Karty","Lista"]}[locale];
   const architecture = useArchitectureCopy();
   const { openQuote } = useQuote();
   const T = useRo({
@@ -101,9 +104,14 @@ export function ModelsPage() {
           </div>
         </section>
 
-        <section className="bg-white pb-20 sm:pb-28 lg:pb-36" aria-label={ui.models}>
-          <div className="site-grid grid grid-cols-1 gap-y-16 lg:gap-y-24">
-            {enabledModels.map((m, i) => <ModelRow key={m.id} m={m} index={i} ui={ui} />)}
+        <section className="bg-white pb-10 sm:pb-20 lg:pb-36" aria-label={ui.models}>
+          <div className="site-grid flex justify-end pb-5">
+            <div className="inline-flex border border-black/20 rounded-sm p-1 gap-1">
+              {(["cards","list"] as const).map((v,i)=>{const Icon=i===0?LayoutGrid:Rows3;return <button key={v} type="button" aria-pressed={view===v} onClick={()=>setView(v)} className={`inline-flex items-center gap-2 min-h-11 px-3 text-sm font-medium rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${view===v?"bg-[#171717] text-white":"text-[#171717] hover:bg-[#f5f5f5]"}`}><Icon className="w-4 h-4" aria-hidden="true"/>{layoutLabels[i]}</button>})}
+            </div>
+          </div>
+          <div className={`site-grid grid ${view==="cards"?"grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-10":"grid-cols-1 gap-y-10 lg:gap-y-16"}`}>
+            {enabledModels.map((m, i) => <ModelRow key={m.id} m={m} index={i} ui={ui} compact={view==="cards"} />)}
           </div>
         </section>
 
@@ -153,5 +161,6 @@ export function ModelsPage() {
     </div>
   );
 }
+
 
 

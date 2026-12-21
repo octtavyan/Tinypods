@@ -119,7 +119,7 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
           <div className="grid sm:grid-cols-2 gap-8 lg:gap-12">
             {related.map((m) => (
               <Reveal key={m.id} className="border-b border-black/15 pb-6">
-                {m.cardImageUrl && <img src={m.cardImageUrl} alt={getModelName(m, language)} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover mb-5"/>}
+                {m.cardImageUrl && <img src={m.cardImageUrl} alt={getModelName(m, language)} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-contain bg-[#f5f5f5] mb-5"/>}
                 <h3 className={`${display} text-[24px] font-semibold text-[#171717]`}>{getModelName(m, language)}</h3>
                 <p className={`${body} mt-1 text-[14px] text-[#666666]`}>{formatArea(m.size)} · {m.dimensions}</p>
                 <div className="mt-4"><TextLink href={`/model/${m.slug}`}>{ui.explore} {getModelName(m, language)}</TextLink></div>
@@ -142,5 +142,6 @@ export function ModelEditorial({ part, slug, name, size, dimensions, description
     </div>
   );
 }
+
 
 

@@ -83,7 +83,9 @@ export const MEDIA = {
     "mission": "https://res.cloudinary.com/driv1havv/image/upload/v1781777304/x2mmwijooslgo6xhake6.webp",
     "story": "https://res.cloudinary.com/driv1havv/image/upload/v1781777313/h3oi7ytfuq1na1uudukl.webp"
   },
-  "blackStarCard": "https://res.cloudinary.com/driv1havv/image/upload/v1790334025/tpxatomruxenjkpmtjfc.webp",
+  "blackStarCard": "https://res.cloudinary.com/driv1havv/image/upload/v1781777311/weeghwz8pf7mxqm5hg8w.webp",
+  "blackStarLegacyCard": "https://res.cloudinary.com/driv1havv/image/upload/v1790334025/tpxatomruxenjkpmtjfc.webp",
   "bunkieCard": "https://res.cloudinary.com/driv1havv/image/upload/v1781777275/wic5duamlvfprgduubod.webp"
 };
 export const mediaItems = (urls:string[]) => urls.map((url,i)=>({id:url, url, filename:url.split('/').pop()||'image.webp',type:'image/webp'}));
+
