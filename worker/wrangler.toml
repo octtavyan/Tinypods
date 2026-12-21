@@ -3,6 +3,8 @@ main = "enquiry.mjs"
 compatibility_date = "2026-12-17"
 workers_dev = true
 preview_urls = false
+# Runtime secrets and sender variables are configured securely in Cloudflare.
+keep_vars = true
 
 [[durable_objects.bindings]]
 name = "RECEIPTS"
