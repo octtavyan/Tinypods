@@ -40,7 +40,7 @@ const CONTACT_COPY = {
   privacy: "Privacy Policy",
   submit: "Send enquiry",
   sending: "Sending...",
-  success: "Thank you. Your enquiry has been received and saved. The Tinypods team will review your project details and get back to you.",
+  success: "Thank you. Your enquiry has been sent. The Tinypods team will review your project details and get back to you.",
   error: "We could not send your enquiry. Please check the required fields and try again, or contact us by phone or email.",
   microcopy: "Your details are used to respond to this enquiry in accordance with the Privacy Policy.",
   required: "required",
@@ -499,7 +499,7 @@ export function ContactPage() {
                 </div>
 
                 <div aria-live="polite" role="status" className="min-h-[1px]">
-                  {sent && <p className="text-green-700 text-sm">{ct.success}</p>}
+                  {sent && <p className="text-green-700 text-sm">{({en:"Thank you. Your enquiry has been sent. We’ll review your project and get back to you.",ro:"Mulțumim! Solicitarea a fost trimisă. Vom analiza proiectul și vă vom contacta.",cs:"Děkujeme. Poptávka byla odeslána. Projdeme váš projekt a ozveme se vám.",sk:"Ďakujeme. Dopyt bol odoslaný. Pozrieme sa na váš projekt a ozveme sa vám.",pl:"Dziękujemy. Zapytanie zostało wysłane. Zapoznamy się z projektem i skontaktujemy się z Tobą."} as Record<string,string>)[locale] || "Your enquiry has been sent."}</p>}
                 </div>
                 <div role="alert">
                   {formError && <p className="text-red-700 text-sm">{formError}</p>}
