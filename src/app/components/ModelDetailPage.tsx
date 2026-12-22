@@ -445,7 +445,7 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
               <div>
                 {showcaseImages[0] && <img src={showcaseImages[0].url} alt={displayName} className="w-full aspect-[16/10] object-contain bg-[#ededed]" loading="lazy" decoding="async"/>}
                 <h3 className="mt-8 text-2xl font-medium">{ui.turnkeyTitle}</h3>
-                {offers.turnkey ? <><div className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3">{offers.turnkey.items.map(t=><div key={t} className="flex items-start gap-2 text-[15px] leading-relaxed"><Check aria-hidden className="mt-1 shrink-0 w-4 h-4"/>{t}</div>)}</div>{offers.scopeNote && <p className="mt-5 text-sm text-[#555555]">{offers.scopeNote}</p>}</> : <p className="mt-4">{ui.quoteBlockText}</p>}
+                {offers.turnkey ? <><div className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3">{offers.turnkey.items.map(t=><div key={t} className="flex items-start gap-2 text-[15px] leading-relaxed"><Check aria-hidden className="mt-1 shrink-0 w-4 h-4"/>{localize(locale,t)}</div>)}</div>{offers.scopeNote && <p className="mt-5 text-sm text-[#555555]">{localize(locale,offers.scopeNote)}</p>}</> : <p className="mt-4">{ui.quoteBlockText}</p>}
               </div>
               <div className="bg-white p-5 sm:p-8 lg:p-10 lg:sticky lg:top-28">
                 <p className="text-sm text-[#666666]">{offers.turnkey ? (offers.turnkey.vat === "included" ? ui.turnkeyPriceIncl : ui.turnkeyPriceExcl) : ui.turnkeyTitle}</p>
@@ -536,4 +536,5 @@ export function ModelDetailPage({ modelId }: ModelDetailPageProps) {
     </div>
   );
 }
+
 

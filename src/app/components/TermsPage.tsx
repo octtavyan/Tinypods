@@ -18,7 +18,7 @@ export function TermsPage() {
   // Default fallback content
   const defaultContent: TermsContent = {
     title: localize(locale, 'Terms & Conditions', 'Termeni și Condiții'),
-    intro: language === 'en' 
+    intro: locale !== 'ro' 
       ? `Terms and Conditions of Use
 
 Last updated: January 2025
@@ -113,10 +113,14 @@ Acești Termeni și Condiții sunt guvernați de legislația română. Orice dis
 Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să ne contactați la hello@tinypods.ro.`
   };
 
+  if (locale !== "en" && locale !== "ro" && defaultContent.intro) {
+    defaultContent.intro = defaultContent.intro.split("\n").map(line=>localize(locale,line)).join("\n");
+  }
   // Initialize with defaults — renders INSTANTLY, CMS data upgrades in background
   const [content, setContent] = useState<TermsContent>(defaultContent);
 
   useEffect(() => {
+    setContent(defaultContent);
     const loadContent = async () => {
       try {
         const sectionData = await getSection("terms-page", "Terms Section");
@@ -125,14 +129,14 @@ Pentru orice întrebări privind acești Termeni și Condiții, vă rugăm să n
           const localizedContent = getLocalizedContent(sectionData, language);
           setContent(localizedContent as TermsContent);
         }
-        // If no CMS data, defaults are already showing
+        else setContent(defaultContent);
       } catch (err) {
         // Defaults are already showing
       }
     };
     
     loadContent();
-  }, [language]);
+  }, [language, locale]);
 
   return (
     <div className="min-h-screen bg-[#060606] flex flex-col">

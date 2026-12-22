@@ -9,7 +9,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { toast } from "sonner@2.0.3";
 import { sendContactMessage } from "../utils/send-email";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
+import { countryName, COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
 import { getSection, getLocalizedContent } from "../utils/cms-data";
 import { ContactFormSwitch } from "./ContactFormSwitch";
 import { useSiteSettings } from "../contexts/SiteSettingsContext";
@@ -405,6 +405,7 @@ export function ContactPage() {
                         {COUNTRY_PHONE_CODES.filter(country => 
                           country.name.toLowerCase().includes(countrySearchQuery.toLowerCase()) ||
                           country.nameRo.toLowerCase().includes(countrySearchQuery.toLowerCase()) ||
+                          countryName(country,locale).toLowerCase().includes(countrySearchQuery.toLowerCase()) ||
                           country.dialCode.includes(countrySearchQuery)
                         ).map((country) => (
                           <SelectItem key={country.code} value={country.code}>
@@ -412,7 +413,7 @@ export function ContactPage() {
                               <span>{country.flag}</span>
                               <span>{country.dialCode}</span>
                               <span className="text-xs text-gray-500">
-                                {language === 'en' ? country.name : country.nameRo}
+                                {countryName(country,locale)}
                               </span>
                             </span>
                           </SelectItem>
@@ -551,6 +552,7 @@ export function ContactPage() {
     </div>
   );
 }
+
 
 
 

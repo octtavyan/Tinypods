@@ -21,7 +21,7 @@
     "location": "Delivery country / town",
     "message": "Tell us about your project (optional)",
     "privacy": "I have read the privacy policy",
-    "privacyLink": "Privacy policy (English)",
+    "privacyLink": "Privacy policy",
     "submit": "Request my quotation",
     "sending": "Sending…",
     "success": "Your request has been received.",
@@ -70,7 +70,7 @@
     "location": "Țara / localitatea de livrare",
     "message": "Descrie proiectul tău (opțional)",
     "privacy": "Am citit politica de confidențialitate",
-    "privacyLink": "Politica de confidențialitate (română)",
+    "privacyLink": "Politica de confidențialitate",
     "submit": "Solicită oferta mea",
     "sending": "Se trimite…",
     "success": "Cererea ta a fost primită.",
@@ -119,7 +119,7 @@
     "location": "Krajina / miesto dodania",
     "message": "Opíšte svoj projekt (nepovinné)",
     "privacy": "Prečítal(a) som si zásady ochrany osobných údajov",
-    "privacyLink": "Zásady ochrany osobných údajov (anglicky)",
+    "privacyLink": "Zásady ochrany osobných údajov",
     "submit": "Vyžiadať ponuku",
     "sending": "Odosiela sa…",
     "success": "Vašu žiadosť sme prijali.",
@@ -168,7 +168,7 @@
     "location": "Země / místo dodání",
     "message": "Popište svůj projekt (nepovinné)",
     "privacy": "Přečetl(a) jsem si zásady ochrany osobních údajů",
-    "privacyLink": "Zásady ochrany osobních údajů (anglicky)",
+    "privacyLink": "Zásady ochrany osobních údajů",
     "submit": "Vyžádat nabídku",
     "sending": "Odesílá se…",
     "success": "Vaši žádost jsme přijali.",
@@ -217,7 +217,7 @@
     "location": "Kraj / miejscowość dostawy",
     "message": "Opisz swój projekt (opcjonalnie)",
     "privacy": "Zapoznałem(-am) się z polityką prywatności",
-    "privacyLink": "Polityka prywatności (po angielsku)",
+    "privacyLink": "Polityka prywatności",
     "submit": "Poproś o ofertę",
     "sending": "Wysyłanie…",
     "success": "Otrzymaliśmy Twoje zapytanie.",
@@ -245,3 +245,4 @@
     "cookie": "Ustawienia plików cookie"
   }
 }
+

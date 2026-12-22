@@ -1,3 +1,5 @@
+import { useLanguage } from "../../contexts/LanguageContext";
+import { localize } from "../../utils/siteLocale";
 import { Ruler, Move, Users, Home, Layers, Tag, Thermometer, Snowflake, AppWindow, Zap, Droplets, Sofa, Flame, Check, Factory, Truck, KeyRound, type LucideIcon } from "lucide-react";
 import { display, body } from "./ui";
 
@@ -18,17 +20,18 @@ export function iconFor(text: string): LucideIcon {
 
 /** Splits CMS spec text ("Title - description" blocks separated by blank lines) into icon rows. */
 export function SpecList({ text, hideInsulationThickness = false }: { text: string; hideInsulationThickness?: boolean }) {
+  const { locale } = useLanguage();
   // Insulation thickness conflicts for some models until engineering confirms it: show a pointer to the project specification instead.
   const redact = (b: string) => hideInsulationThickness && /insulation|izola/i.test(b)
-    ? b.replace(/\b\d+([.,]\d+)?\s?cm\b/gi, "").replace(/\s{2,}/g, " ").replace(/^\s*/, "").replace(/(closed cell\)|closed-cell\))?/i, "$1") + " Thickness: see project specification."
+    ? b.replace(/\b\d+([.,]\d+)?\s?cm\b/gi, "").replace(/\s{2,}/g, " ").replace(/^\s*/, "").replace(/(closed cell\)|closed-cell\))?/i, "$1") 
     : b;
   const blocks = (text || "").split(/\n\s*\n/).map((b) => redact(b.trim())).filter(Boolean);
   return (
     <ul className="divide-y divide-[#171717]/10 border-y border-[#171717]/10">
       {blocks.map((b, i) => {
         const m = b.match(/^(.{2,70}?)\s[-–—]\s([\s\S]+)$/);
-        const title = m ? m[1] : "";
-        const desc = m ? m[2] : b;
+        const title = m ? localize(locale,m[1]).replace(/external footprint/g, localize(locale,"external footprint","suprafață exterioară")) : "";
+        const desc = localize(locale,m ? m[2] : b).replace(/external footprint/g, localize(locale,"external footprint","suprafață exterioară"));
         const Icon = iconFor(b);
         return (
           <li key={i} className="flex gap-4 py-5">
@@ -58,4 +61,5 @@ export function QuickFact({ icon: Icon, label, value }: { icon: LucideIcon; labe
 }
 export const FACT_ICONS = { Ruler, Move, Users, Home, Tag };
 export const STEP_ICONS = [Factory, Truck, KeyRound];
+
 

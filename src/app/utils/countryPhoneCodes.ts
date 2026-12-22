@@ -86,3 +86,8 @@ export const getCountryByCode = (code: string): CountryPhoneData | undefined => 
 export const getCountryByDialCode = (dialCode: string): CountryPhoneData | undefined => {
   return COUNTRY_PHONE_CODES.find(country => country.dialCode === dialCode);
 };
+
+
+export function countryName(country: CountryPhoneData, locale: string): string {
+  try { return new Intl.DisplayNames([locale], {type:"region"}).of(country.code) || country.name; } catch { return locale === "ro" ? country.nameRo : country.name; }
+}

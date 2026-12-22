@@ -18,7 +18,7 @@ export function PrivacyPage() {
   // Default fallback content
   const defaultContent: PrivacyContent = {
     title: localize(locale, 'Privacy Policy', 'Politica de Confidențialitate'),
-    intro: language === 'en'
+    intro: locale !== 'ro'
       ? `Privacy Policy
 
 Last updated: January 2025
@@ -169,10 +169,14 @@ Putem actualiza această Politică de Confidențialitate din când în când. Or
 Pentru orice întrebări despre această Politică de Confidențialitate, vă rugăm să ne contactați la hello@tinypods.ro.`
   };
 
+  if (locale !== "en" && locale !== "ro" && defaultContent.intro) {
+    defaultContent.intro = defaultContent.intro.split("\n").map(line=>localize(locale,line)).join("\n");
+  }
   // Initialize with defaults — renders INSTANTLY, CMS data upgrades in background
   const [content, setContent] = useState<PrivacyContent>(defaultContent);
 
   useEffect(() => {
+    setContent(defaultContent);
     const loadContent = async () => {
       try {
         const sectionData = await getSection("privacy-page", "Privacy Section");
@@ -182,14 +186,14 @@ Pentru orice întrebări despre această Politică de Confidențialitate, vă ru
           const localizedContent = getLocalizedContent(sectionData, language);
           setContent(localizedContent as PrivacyContent);
         }
-        // If no CMS data, defaults are already showing
+        else setContent(defaultContent);
       } catch (err) {
         // Defaults are already showing
       }
     };
     
     loadContent();
-  }, [language]);
+  }, [language, locale]);
 
   return (
     <div className="min-h-screen bg-[#060606] flex flex-col">

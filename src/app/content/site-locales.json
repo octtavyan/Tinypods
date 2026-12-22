@@ -110,9 +110,9 @@
     "pl": "Wysyłanie…"
   },
   "Your request has been received.": {
-    "sk": "Vašu žiadosť sme prijali.",
-    "cs": "Vaši žádost jsme přijali.",
-    "pl": "Otrzymaliśmy Twoje zapytanie."
+    "sk": "Vaša žiadosť bola prijatá.",
+    "cs": "Vaše žádost byla přijata.",
+    "pl": "Otrzymaliśmy Twoje zgłoszenie."
   },
   "Delivery could not be confirmed. Please retry with the same details.": {
     "sk": "Doručenie sa nepodarilo potvrdiť. Skúste znova s rovnakými údajmi.",
@@ -140,38 +140,38 @@
     "pl": "Zobacz wszystkie zdjęcia"
   },
   "Metal chassis and walls": {
-    "sk": "Kovový rám a steny",
-    "cs": "Kovový rám a stěny",
+    "sk": "Kovový podvozok a steny",
+    "cs": "Kovový podvozek a stěny",
     "pl": "Metalowe podwozie i ściany"
   },
   "Closed-cell foam insulation": {
-    "sk": "Izolácia s uzavretými bunkami",
-    "cs": "Izolace s uzavřenými buňkami",
-    "pl": "Izolacja zamkniętokomórkowa"
+    "sk": "Penová izolácia s uzavretými bunkami",
+    "cs": "Pěnová izolace s uzavřenými buňkami",
+    "pl": "Izolacja z pianki zamkniętokomórkowej"
   },
   "Electrical and plumbing": {
-    "sk": "Elektroinštalácia a rozvody vody",
-    "cs": "Elektroinstalace a rozvody vody",
-    "pl": "Instalacje elektryczne i wodno-kanalizacyjne"
+    "sk": "Elektroinštalácia a vodoinštalácia",
+    "cs": "Elektroinstalace a vodoinstalace",
+    "pl": "Instalacja elektryczna i wodno-kanalizacyjna"
   },
   "Triple-pane anti-reflective windows": {
-    "sk": "Trojsklá s antireflexnou úpravou",
-    "cs": "Trojskla s antireflexní úpravou",
-    "pl": "Szyby trzyszybowe z powłoką antyrefleksyjną"
+    "sk": "Okná s trojsklom a antireflexnou úpravou",
+    "cs": "Okna s trojsklem a antireflexní úpravou",
+    "pl": "Okna trzyszybowe z powłoką antyrefleksyjną"
   },
   "OSB interior finish": {
-    "sk": "Interiérový OSB povrch",
-    "cs": "Interiérový OSB povrch",
+    "sk": "Vnútorný povrch z OSB",
+    "cs": "Vnitřní povrch z OSB",
     "pl": "Wykończenie wewnętrzne OSB"
   },
   "Fully equipped bathroom": {
-    "sk": "Plne vybavená kúpeľňa",
-    "cs": "Plně vybavená koupelna",
+    "sk": "Kompletne vybavená kúpeľňa",
+    "cs": "Kompletně vybavená koupelna",
     "pl": "W pełni wyposażona łazienka"
   },
   "MDF walls": {
-    "sk": "MDF steny",
-    "cs": "MDF stěny",
+    "sk": "Steny z MDF",
+    "cs": "Stěny z MDF",
     "pl": "Ściany MDF"
   },
   "Wi-Fi AC and boiler": {
@@ -180,8 +180,8 @@
     "pl": "Klimatyzacja i bojler z Wi-Fi"
   },
   "Interior/exterior lights and outlets": {
-    "sk": "Vnútorné a vonkajšie svetlá a zásuvky",
-    "cs": "Vnitřní a venkovní osvětlení a zásuvky",
+    "sk": "Vnútorné a vonkajšie svietidlá a zásuvky",
+    "cs": "Vnitřní a venkovní svítidla a zásuvky",
     "pl": "Oświetlenie i gniazda wewnętrzne i zewnętrzne"
   },
   "Laminate floors": {
@@ -1175,8 +1175,8 @@
     "pl": "Powiedz nam, gdzie chcesz ustawić Tinypod i jak zamierzasz z niego korzystać. Pomożemy porównać modele i przygotować ofertę dla Twojego projektu."
   },
   "Area is calculated from the building's external dimensions. It is not the net usable interior floor area.": {
-    "sk": "Plocha sa vypočítava z vonkajších rozmerov stavby. Nejde o čistú úžitkovú plochu interiéru.",
-    "cs": "Plocha se počítá z vnějších rozměrů stavby. Nejde o čistou užitnou plochu interiéru.",
+    "sk": "Plocha sa vypočíta z vonkajších rozmerov budovy. Nejde o čistú vnútornú úžitkovú plochu.",
+    "cs": "Plocha se vypočítá z vnějších rozměrů budovy. Nejde o čistou vnitřní užitnou plochu.",
     "pl": "Powierzchnia jest obliczana z wymiarów zewnętrznych budynku. Nie jest to wewnętrzna powierzchnia użytkowa netto."
   },
   "Areas are calculated from the buildings’ external dimensions. They are not net usable interior floor areas.": {
@@ -1553,5 +1553,1475 @@
     "sk": "Terasa",
     "cs": "Terasa",
     "pl": "Taras"
+  },
+  "Modular Home Construction & Insulation | Tinypods Romania": {
+    "sk": "Konštrukcia a izolácia modulárnych domov | Tinypods Rumunsko",
+    "cs": "Konstrukce a izolace modulárních domů | Tinypods Rumunsko",
+    "pl": "Konstrukcja i izolacja domów modułowych | Tinypods Rumunia"
+  },
+  "Learn how Tinypods modular buildings are constructed, including galvanized steel framing, closed-cell polyurethane insulation, exterior cladding, windows and chassis.": {
+    "sk": "Zistite, ako sa stavajú modulárne domy Tinypods: pozinkovaná oceľová konštrukcia, polyuretánová izolácia s uzavretými bunkami, vonkajší obklad, okná a podvozok.",
+    "cs": "Zjistěte, jak se staví modulární domy Tinypods: pozinkovaná ocelová konstrukce, polyuretanová izolace s uzavřenými buňkami, vnější obklad, okna a podvozek.",
+    "pl": "Dowiedz się, jak powstają domy modułowe Tinypods: ocynkowana konstrukcja stalowa, izolacja poliuretanowa zamkniętokomórkowa, okładzina zewnętrzna, okna i podwozie."
+  },
+  "THE TINYPODS SYSTEM": {
+    "sk": "SYSTÉM TINYPODS",
+    "cs": "SYSTÉM TINYPODS",
+    "pl": "SYSTEM TINYPODS"
+  },
+  "Good design starts with what you cannot see.": {
+    "sk": "Dobrý dizajn začína tým, čo nevidíte.",
+    "cs": "Dobrý design začíná tím, co nevidíte.",
+    "pl": "Dobry projekt zaczyna się od tego, czego nie widać."
+  },
+  "A comfortable modular space depends on more than its appearance. The structure, insulation, exterior protection, windows and service planning all play a part in how the building performs over time.": {
+    "sk": "Pohodlný modulárny priestor závisí od viac než len jeho vzhľadu. Konštrukcia, izolácia, vonkajšia ochrana, okná a plánovanie inštalácií ovplyvňujú fungovanie budovy v čase.",
+    "cs": "Pohodlný modulární prostor závisí na více než jen jeho vzhledu. Konstrukce, izolace, vnější ochrana, okna a plánování instalací ovlivňují fungování budovy v čase.",
+    "pl": "Komfortowa przestrzeń modułowa zależy nie tylko od wyglądu. Konstrukcja, izolacja, ochrona zewnętrzna, okna i planowanie instalacji wpływają na funkcjonowanie budynku w czasie."
+  },
+  "Tinypods brings these elements together in a compact construction system designed for practical use. The final specification is confirmed for each model and project.": {
+    "sk": "Tinypods spája tieto prvky do kompaktného konštrukčného systému na praktické využitie. Konečná špecifikácia sa potvrdzuje pre každý model a projekt.",
+    "cs": "Tinypods spojuje tyto prvky do kompaktního konstrukčního systému pro praktické využití. Konečná specifikace se potvrzuje pro každý model a projekt.",
+    "pl": "Tinypods łączy te elementy w kompaktowy system konstrukcyjny do praktycznego użytkowania. Ostateczna specyfikacja jest potwierdzana dla każdego modelu i projektu."
+  },
+  "Structure": {
+    "sk": "Konštrukcia",
+    "cs": "Konstrukce",
+    "pl": "Konstrukcja"
+  },
+  "A galvanized steel framework.": {
+    "sk": "Pozinkovaná oceľová konštrukcia.",
+    "cs": "Pozinkovaná ocelová konstrukce.",
+    "pl": "Ocynkowana konstrukcja stalowa."
+  },
+  "The Tinypods structural system uses galvanized steel profiles. The frame provides the building's structural skeleton and supports the walls, roof and integrated components.": {
+    "sk": "Konštrukčný systém Tinypods využíva pozinkované oceľové profily. Rám tvorí nosnú kostru budovy a podopiera steny, strechu a integrované komponenty.",
+    "cs": "Konstrukční systém Tinypods využívá pozinkované ocelové profily. Rám tvoří nosnou kostru budovy a podpírá stěny, střechu a integrované komponenty.",
+    "pl": "System konstrukcyjny Tinypods wykorzystuje ocynkowane profile stalowe. Rama stanowi szkielet nośny budynku i podpiera ściany, dach oraz zintegrowane elementy."
+  },
+  "Galvanized protection helps resist corrosion. The final structural design must be appropriate for the selected model, loads, transport conditions and installation site.": {
+    "sk": "Pozinkovanie pomáha chrániť pred koróziou. Konečný návrh konštrukcie musí zodpovedať modelu, zaťaženiu, podmienkam prepravy a miestu inštalácie.",
+    "cs": "Pozinkování pomáhá chránit před korozí. Konečný návrh konstrukce musí odpovídat modelu, zatížení, přepravním podmínkám a místu instalace.",
+    "pl": "Ocynkowanie pomaga chronić przed korozją. Ostateczny projekt konstrukcji musi odpowiadać modelowi, obciążeniom, warunkom transportu i miejscu montażu."
+  },
+  "Steel frame": {
+    "sk": "Oceľový rám",
+    "cs": "Ocelový rám",
+    "pl": "Rama stalowa"
+  },
+  "1.4 mm galvanized steel, per the current Tinypods specification.": {
+    "sk": "Pozinkovaná oceľ 1,4 mm podľa aktuálnej špecifikácie Tinypods.",
+    "cs": "Pozinkovaná ocel 1,4 mm podle aktuální specifikace Tinypods.",
+    "pl": "Ocynkowana stal 1,4 mm zgodnie z aktualną specyfikacją Tinypods."
+  },
+  "Insulation": {
+    "sk": "Izolácia",
+    "cs": "Izolace",
+    "pl": "Izolacja"
+  },
+  "A continuous layer of closed-cell insulation.": {
+    "sk": "Súvislá vrstva izolácie s uzavretými bunkami.",
+    "cs": "Souvislá vrstva izolace s uzavřenými buňkami.",
+    "pl": "Ciągła warstwa izolacji zamkniętokomórkowej."
+  },
+  "Tinypods uses closed-cell rigid polyurethane foam insulation. The thickness of wall, roof and floor insulation can differ between models and is confirmed in the technical documentation for your selected unit.": {
+    "sk": "Tinypods používa tuhú polyuretánovú penu s uzavretými bunkami. Hrúbka izolácie stien, strechy a podlahy sa môže líšiť podľa modelu a potvrdzuje sa v technickej dokumentácii vybranej jednotky.",
+    "cs": "Tinypods používá tuhou polyuretanovou pěnu s uzavřenými buňkami. Tloušťka izolace stěn, střechy a podlahy se může lišit podle modelu a potvrzuje se v technické dokumentaci vybrané jednotky.",
+    "pl": "Tinypods stosuje sztywną piankę poliuretanową zamkniętokomórkową. Grubość izolacji ścian, dachu i podłogi może się różnić w zależności od modelu i jest potwierdzana w dokumentacji technicznej wybranej jednostki."
+  },
+  "The material has an approximate thermal conductivity of 0.021 W/(m·K), subject to the supplier specification. This is a material property, not a U-value or a whole-building energy rating. Actual building performance depends on the complete assembly, including joints, windows, doors, roof, floor, ventilation and installation quality.": {
+    "sk": "Materiál má približnú tepelnú vodivosť 0,021 W/(m·K) podľa špecifikácie dodávateľa. Ide o vlastnosť materiálu, nie hodnotu U ani energetické hodnotenie celej budovy. Skutočné vlastnosti budovy závisia od celej skladby vrátane spojov, okien, dverí, strechy, podlahy, vetrania a kvality montáže.",
+    "cs": "Materiál má přibližnou tepelnou vodivost 0,021 W/(m·K) podle specifikace dodavatele. Jde o vlastnost materiálu, nikoli hodnotu U ani energetické hodnocení celé budovy. Skutečné vlastnosti budovy závisí na celé skladbě včetně spojů, oken, dveří, střechy, podlahy, větrání a kvality montáže.",
+    "pl": "Materiał ma przybliżony współczynnik przewodzenia ciepła 0,021 W/(m·K), zgodnie ze specyfikacją dostawcy. Jest to właściwość materiału, a nie współczynnik U ani ocena energetyczna całego budynku. Rzeczywiste właściwości budynku zależą od całej przegrody, w tym połączeń, okien, drzwi, dachu, podłogi, wentylacji i jakości montażu."
+  },
+  "Approximate density": {
+    "sk": "Približná hustota",
+    "cs": "Přibližná hustota",
+    "pl": "Przybliżona gęstość"
+  },
+  "Approximate thermal conductivity": {
+    "sk": "Približná tepelná vodivosť",
+    "cs": "Přibližná tepelná vodivost",
+    "pl": "Przybliżona przewodność cieplna"
+  },
+  "Installed thickness": {
+    "sk": "Hrúbka izolácie",
+    "cs": "Tloušťka izolace",
+    "pl": "Grubość izolacji"
+  },
+  "Confirmed per model and building element": {
+    "sk": "Potvrdená podľa modelu a stavebného prvku",
+    "cs": "Potvrzená podle modelu a stavebního prvku",
+    "pl": "Potwierdzana dla danego modelu i elementu budynku"
+  },
+  "Exterior": {
+    "sk": "Exteriér",
+    "cs": "Exteriér",
+    "pl": "Elewacja"
+  },
+  "A durable metal finish.": {
+    "sk": "Odolná kovová povrchová úprava.",
+    "cs": "Odolná kovová povrchová úprava.",
+    "pl": "Trwałe metalowe wykończenie."
+  },
+  "The specified exterior cladding option includes the Novatik METAL CLICK / CLICK S Mat system. Its layered steel construction combines a ZnMg protective coating and a polyester-mat finish. The exact product, colour and finish are confirmed for each project.": {
+    "sk": "Špecifikovaný vonkajší obklad zahŕňa systém Novatik METAL CLICK / CLICK S Mat. Vrstvená oceľ kombinuje ochranný povlak ZnMg a matnú polyesterovú úpravu. Presný produkt, farba a povrch sa potvrdzujú pre každý projekt.",
+    "cs": "Specifikovaný vnější obklad zahrnuje systém Novatik METAL CLICK / CLICK S Mat. Vrstvená ocel kombinuje ochranný povlak ZnMg a matnou polyesterovou úpravu. Přesný výrobek, barva a povrch se potvrzují pro každý projekt.",
+    "pl": "Przewidziana okładzina zewnętrzna obejmuje system Novatik METAL CLICK / CLICK S Mat. Warstwowa stal łączy powłokę ochronną ZnMg z matowym wykończeniem poliestrowym. Dokładny produkt, kolor i wykończenie są potwierdzane dla każdego projektu."
+  },
+  "Windows": {
+    "sk": "Okná",
+    "cs": "Okna",
+    "pl": "Okna"
+  },
+  "Bring the outside into the room.": {
+    "sk": "Pustite prírodu dovnútra.",
+    "cs": "Pusťte přírodu dovnitř.",
+    "pl": "Wpuść naturę do wnętrza."
+  },
+  "Windows influence daylight, views, ventilation and the feeling of space. Tinypods uses premium window and glazing solutions, with exact profiles, glass build-up, opening types and dimensions defined by the selected model and configuration.": {
+    "sk": "Okná ovplyvňujú denné svetlo, výhľad, vetranie a pocit priestoru. Tinypods využíva prémiové okná a zasklenie; presné profily, skladba skla, typy otvárania a rozmery závisia od modelu a konfigurácie.",
+    "cs": "Okna ovlivňují denní světlo, výhled, větrání a pocit prostoru. Tinypods využívá prémiová okna a zasklení; přesné profily, skladba skla, typy otevírání a rozměry závisí na modelu a konfiguraci.",
+    "pl": "Okna wpływają na światło dzienne, widoki, wentylację i poczucie przestrzeni. Tinypods stosuje wysokiej klasy okna i przeszklenia; dokładne profile, budowa szyb, typ otwierania i wymiary zależą od modelu i konfiguracji."
+  },
+  "Chassis": {
+    "sk": "Podvozok",
+    "cs": "Podvozek",
+    "pl": "Podwozie"
+  },
+  "A modular building needs a considered base.": {
+    "sk": "Modulárna budova potrebuje premyslený základ.",
+    "cs": "Modulární budova potřebuje promyšlený základ.",
+    "pl": "Budynek modułowy wymaga przemyślanej podstawy."
+  },
+  "Tinypods uses an independent chassis as part of its construction approach. The support and placement solution must be selected according to the building, ground conditions, local requirements and intended use.": {
+    "sk": "Tinypods používa samostatný podvozok ako súčasť konštrukcie. Riešenie podopretia a umiestnenia musí zodpovedať budove, terénu, miestnym požiadavkám a účelu využitia.",
+    "cs": "Tinypods používá samostatný podvozek jako součást konstrukce. Řešení podepření a umístění musí odpovídat budově, terénu, místním požadavkům a účelu využití.",
+    "pl": "Tinypods wykorzystuje niezależne podwozie jako element konstrukcji. Rozwiązanie podparcia i posadowienia musi odpowiadać budynkowi, warunkom gruntu, przepisom lokalnym i przeznaczeniu."
+  },
+  "Ground screws or other support solutions may be considered where appropriate, subject to a site and engineering assessment. The exact foundation solution is not universal.": {
+    "sk": "Zemné skrutky alebo iné riešenia podopretia možno zvážiť podľa vhodnosti na základe posúdenia pozemku a technického návrhu. Presné riešenie základov nie je univerzálne.",
+    "cs": "Zemní vruty nebo jiná řešení podepření lze zvážit podle vhodnosti na základě posouzení pozemku a technického návrhu. Přesné řešení základů není univerzální.",
+    "pl": "Śruby gruntowe lub inne sposoby podparcia można rozważyć w zależności od warunków terenu i oceny technicznej. Nie istnieje jedno uniwersalne rozwiązanie fundamentowe."
+  },
+  "Know what your specification means.": {
+    "sk": "Porozumejte svojej špecifikácii.",
+    "cs": "Porozumějte své specifikaci.",
+    "pl": "Zrozum swoją specyfikację."
+  },
+  "Your quotation should identify the selected model, dimensions, external footprint, structure, insulation, exterior finish, windows, services, equipment, completion level, transport and placement scope. Ask for the technical specification before confirming your order.": {
+    "sk": "Cenová ponuka by mala uvádzať model, rozmery, vonkajšiu plochu, konštrukciu, izoláciu, vonkajší povrch, okná, inštalácie, vybavenie, rozsah dokončenia, prepravu a umiestnenie. Pred potvrdením objednávky si vyžiadajte technickú špecifikáciu.",
+    "cs": "Cenová nabídka by měla uvádět model, rozměry, vnější plochu, konstrukci, izolaci, vnější povrch, okna, instalace, vybavení, rozsah dokončení, přepravu a umístění. Před potvrzením objednávky si vyžádejte technickou specifikaci.",
+    "pl": "Wycena powinna zawierać model, wymiary, powierzchnię zewnętrzną, konstrukcję, izolację, wykończenie zewnętrzne, okna, instalacje, wyposażenie, zakres wykończenia, transport i posadowienie. Przed potwierdzeniem zamówienia poproś o specyfikację techniczną."
+  },
+  "Ask for the technical specification": {
+    "sk": "Vyžiadajte si technickú špecifikáciu",
+    "cs": "Vyžádejte si technickou specifikaci",
+    "pl": "Poproś o specyfikację techniczną"
+  },
+  "Models and sizes": {
+    "sk": "Modely a rozmery",
+    "cs": "Modely a rozměry",
+    "pl": "Modele i wymiary"
+  },
+  "What does external footprint mean?": {
+    "sk": "Čo znamená vonkajšia plocha?",
+    "cs": "Co znamená vnější plocha?",
+    "pl": "Co oznacza powierzchnia zewnętrzna?"
+  },
+  "The area shown for each model is calculated from the building's external dimensions (length × width). It is not the net usable interior floor area.": {
+    "sk": "Plocha každého modelu sa vypočíta z vonkajších rozmerov (dĺžka × šírka). Nejde o čistú vnútornú úžitkovú plochu.",
+    "cs": "Plocha každého modelu se vypočítá z vnějších rozměrů (délka × šířka). Nejde o čistou vnitřní užitnou plochu.",
+    "pl": "Powierzchnia każdego modelu jest obliczana z wymiarów zewnętrznych (długość × szerokość). Nie jest to wewnętrzna powierzchnia użytkowa netto."
+  },
+  "What are the dimensions of each Tinypods model?": {
+    "sk": "Aké sú rozmery modelov Tinypods?",
+    "cs": "Jaké jsou rozměry modelů Tinypods?",
+    "pl": "Jakie są wymiary modeli Tinypods?"
+  },
+  "Black Star measures 3.2 × 7.5 m externally (24 m² external footprint) and has a main level with a sleeping loft. Bunkie measures 3.2 × 6 m (19.2 m²) on a single level. Nova measures 3.2 × 10 m (32 m²) on a single level.": {
+    "sk": "Black Star má vonkajšie rozmery 3,2 × 7,5 m (24 m²) a hlavné podlažie s priestorom na spanie v mezonete. Bunkie má 3,2 × 6 m (19,2 m²) na jednom podlaží. Nova má 3,2 × 10 m (32 m²) na jednom podlaží.",
+    "cs": "Black Star má vnější rozměry 3,2 × 7,5 m (24 m²) a hlavní podlaží se spacím loftem. Bunkie má 3,2 × 6 m (19,2 m²) na jednom podlaží. Nova má 3,2 × 10 m (32 m²) na jednom podlaží.",
+    "pl": "Black Star ma wymiary zewnętrzne 3,2 × 7,5 m (24 m²), parter i antresolę sypialną. Bunkie ma 3,2 × 6 m (19,2 m²) na jednym poziomie. Nova ma 3,2 × 10 m (32 m²) na jednym poziomie."
+  },
+  "Which model has a sleeping loft?": {
+    "sk": "Ktorý model má priestor na spanie v mezonete?",
+    "cs": "Který model má spací loft?",
+    "pl": "Który model ma antresolę sypialną?"
+  },
+  "Black Star has a dedicated sleeping loft. Bunkie and Nova are single-level models.": {
+    "sk": "Black Star má samostatný priestor na spanie v mezonete. Bunkie a Nova sú jednopodlažné modely.",
+    "cs": "Black Star má samostatný spací loft. Bunkie a Nova jsou jednopodlažní modely.",
+    "pl": "Black Star ma wydzieloną antresolę sypialną. Bunkie i Nova to modele jednopoziomowe."
+  },
+  "General": {
+    "sk": "Všeobecné otázky",
+    "cs": "Obecné otázky",
+    "pl": "Informacje ogólne"
+  },
+  "What is a Tinypod?": {
+    "sk": "Čo je Tinypod?",
+    "cs": "Co je Tinypod?",
+    "pl": "Czym jest Tinypod?"
+  },
+  "A Tinypod is a compact modular building designed for uses such as working, guest accommodation or compact living. Explore the current models to compare their footprints and layouts.": {
+    "sk": "Tinypod je kompaktná modulárna budova na prácu, ubytovanie hostí alebo kompaktné bývanie. Preskúmajte súčasné modely a porovnajte ich plochy a dispozície.",
+    "cs": "Tinypod je kompaktní modulární budova pro práci, ubytování hostů nebo kompaktní bydlení. Prozkoumejte současné modely a porovnejte jejich plochy a dispozice.",
+    "pl": "Tinypod to kompaktowy budynek modułowy do pracy, zakwaterowania gości lub kompaktowego mieszkania. Poznaj aktualne modele, aby porównać powierzchnie i układy."
+  },
+  "How do I choose the right model?": {
+    "sk": "Ako si vybrať správny model?",
+    "cs": "Jak vybrat správný model?",
+    "pl": "Jak wybrać odpowiedni model?"
+  },
+  "Start with the intended use, the number of people who will use the space, the equipment required and the available site. Compare the models or contact the team for guidance.": {
+    "sk": "Začnite účelom využitia, počtom používateľov, požadovaným vybavením a dostupným pozemkom. Porovnajte modely alebo sa poraďte s nami.",
+    "cs": "Začněte účelem využití, počtem uživatelů, požadovaným vybavením a dostupným pozemkem. Porovnejte modely nebo se s námi poraďte.",
+    "pl": "Zacznij od przeznaczenia, liczby użytkowników, potrzebnego wyposażenia i dostępnej działki. Porównaj modele lub skontaktuj się z nami."
+  },
+  "Can I customise the interior?": {
+    "sk": "Môžem upraviť interiér?",
+    "cs": "Mohu upravit interiér?",
+    "pl": "Czy mogę dostosować wnętrze?"
+  },
+  "Selected finishes, equipment and configuration details may be adapted depending on the model and technical constraints. Available options are confirmed in your proposal.": {
+    "sk": "Vybrané povrchy, vybavenie a detaily konfigurácie možno prispôsobiť podľa modelu a technických obmedzení. Dostupné možnosti sa potvrdia v ponuke.",
+    "cs": "Vybrané povrchy, vybavení a detaily konfigurace lze přizpůsobit podle modelu a technických omezení. Dostupné možnosti se potvrdí v nabídce.",
+    "pl": "Wybrane wykończenia, wyposażenie i elementy konfiguracji można dostosować zależnie od modelu i ograniczeń technicznych. Dostępne opcje potwierdzimy w ofercie."
+  },
+  "What is the structure made from?": {
+    "sk": "Z čoho je konštrukcia?",
+    "cs": "Z čeho je konstrukce?",
+    "pl": "Z czego wykonana jest konstrukcja?"
+  },
+  "Tinypods uses a galvanized steel structural frame. The detailed structural specification is confirmed for the selected model.": {
+    "sk": "Tinypods používa nosný rám z pozinkovanej ocele. Podrobná konštrukčná špecifikácia sa potvrdzuje pre zvolený model.",
+    "cs": "Tinypods používá nosný rám z pozinkované oceli. Podrobná konstrukční specifikace se potvrzuje pro vybraný model.",
+    "pl": "Tinypods stosuje ramę nośną ze stali ocynkowanej. Szczegółowa specyfikacja konstrukcji jest potwierdzana dla wybranego modelu."
+  },
+  "What insulation does Tinypods use?": {
+    "sk": "Akú izoláciu používa Tinypods?",
+    "cs": "Jakou izolaci používá Tinypods?",
+    "pl": "Jaką izolację stosuje Tinypods?"
+  },
+  "Tinypods uses closed-cell rigid polyurethane foam. Its approximate material thermal conductivity is 0.021 W/(m·K). This is a material value, not a whole-building energy rating.": {
+    "sk": "Tinypods používa tuhú polyuretánovú penu s uzavretými bunkami. Približná tepelná vodivosť materiálu je 0,021 W/(m·K). Ide o vlastnosť materiálu, nie energetické hodnotenie celej budovy.",
+    "cs": "Tinypods používá tuhou polyuretanovou pěnu s uzavřenými buňkami. Přibližná tepelná vodivost materiálu je 0,021 W/(m·K). Jde o vlastnost materiálu, nikoli energetické hodnocení celé budovy.",
+    "pl": "Tinypods stosuje sztywną piankę poliuretanową zamkniętokomórkową. Przybliżona przewodność cieplna materiału wynosi 0,021 W/(m·K). To właściwość materiału, a nie ocena energetyczna całego budynku."
+  },
+  "Installed thickness can differ by model and by building element (wall, roof and floor). The approved project specification for your selected unit identifies the exact values.": {
+    "sk": "Hrúbka izolácie sa môže líšiť podľa modelu a prvku (stena, strecha, podlaha). Presné hodnoty určuje schválená špecifikácia vybranej jednotky.",
+    "cs": "Tloušťka izolace se může lišit podle modelu a prvku (stěna, střecha, podlaha). Přesné hodnoty určuje schválená specifikace vybrané jednotky.",
+    "pl": "Grubość izolacji może się różnić zależnie od modelu i elementu (ściana, dach, podłoga). Dokładne wartości określa zatwierdzona specyfikacja wybranej jednostki."
+  },
+  "Can a Tinypod be used all year?": {
+    "sk": "Dá sa Tinypod využívať celoročne?",
+    "cs": "Dá se Tinypod využívat celoročně?",
+    "pl": "Czy można korzystać z Tinypoda przez cały rok?"
+  },
+  "Year-round suitability depends on the complete specification, including insulation build-up, windows, ventilation, heating and cooling equipment, site conditions and local climate. Ask us to confirm the right configuration for your location.": {
+    "sk": "Celoročné využitie závisí od celej špecifikácie vrátane izolácie, okien, vetrania, vykurovania a chladenia, podmienok pozemku a miestneho podnebia. Radi potvrdíme vhodnú konfiguráciu pre vašu lokalitu.",
+    "cs": "Celoroční využití závisí na celé specifikaci včetně izolace, oken, větrání, vytápění a chlazení, podmínek pozemku a místního klimatu. Rádi potvrdíme vhodnou konfiguraci pro vaši lokalitu.",
+    "pl": "Możliwość użytkowania całorocznego zależy od pełnej specyfikacji, w tym izolacji, okien, wentylacji, ogrzewania i chłodzenia, warunków działki i lokalnego klimatu. Skontaktuj się z nami, aby potwierdzić odpowiednią konfigurację."
+  },
+  "What are the window thermal performance values?": {
+    "sk": "Aké sú tepelné parametre okien?",
+    "cs": "Jaké jsou tepelné parametry oken?",
+    "pl": "Jakie są parametry cieplne okien?"
+  },
+  "Window thermal performance (Uw) is a property of the complete window element and depends on its size and configuration. Refer to the supplier datasheet in your technical documentation for the values that apply to your windows.": {
+    "sk": "Tepelný parameter okna (Uw) je vlastnosť celého okna a závisí od rozmerov a konfigurácie. Príslušné hodnoty nájdete v technickom liste dodávateľa.",
+    "cs": "Tepelný parametr okna (Uw) je vlastnost celého okna a závisí na rozměrech a konfiguraci. Příslušné hodnoty najdete v technickém listu dodavatele.",
+    "pl": "Współczynnik przenikania ciepła okna (Uw) dotyczy całego okna i zależy od jego wymiarów i konfiguracji. Właściwe wartości znajdziesz w karcie technicznej dostawcy."
+  },
+  "What exterior cladding is available?": {
+    "sk": "Aký vonkajší obklad je dostupný?",
+    "cs": "Jaký vnější obklad je dostupný?",
+    "pl": "Jaka okładzina zewnętrzna jest dostępna?"
+  },
+  "The specified cladding option includes Novatik METAL CLICK / CLICK S Mat. Available products, colours and finishes are confirmed for the selected model.": {
+    "sk": "Špecifikovaný obklad zahŕňa Novatik METAL CLICK / CLICK S Mat. Dostupné produkty, farby a povrchy sa potvrdia pre zvolený model.",
+    "cs": "Specifikovaný obklad zahrnuje Novatik METAL CLICK / CLICK S Mat. Dostupné výrobky, barvy a povrchy se potvrdí pro vybraný model.",
+    "pl": "Przewidziana okładzina obejmuje Novatik METAL CLICK / CLICK S Mat. Dostępne produkty, kolory i wykończenia są potwierdzane dla wybranego modelu."
+  },
+  "Can I choose the window arrangement?": {
+    "sk": "Môžem si zvoliť rozmiestnenie okien?",
+    "cs": "Mohu si zvolit rozmístění oken?",
+    "pl": "Czy mogę wybrać układ okien?"
+  },
+  "Window arrangements are part of the selected model and configuration. Exact profiles, glazing and opening types should be confirmed in the technical specification.": {
+    "sk": "Rozmiestnenie okien vychádza z modelu a konfigurácie. Presné profily, zasklenie a typy otvárania sa potvrdia v technickej špecifikácii.",
+    "cs": "Rozmístění oken vychází z modelu a konfigurace. Přesné profily, zasklení a typy otevírání se potvrdí v technické specifikaci.",
+    "pl": "Układ okien jest częścią modelu i konfiguracji. Dokładne profile, przeszklenia i sposoby otwierania należy potwierdzić w specyfikacji technicznej."
+  },
+  "Equipment": {
+    "sk": "Vybavenie",
+    "cs": "Vybavení",
+    "pl": "Wyposażenie"
+  },
+  "Is a kitchen included?": {
+    "sk": "Je kuchyňa zahrnutá?",
+    "cs": "Je kuchyň zahrnuta?",
+    "pl": "Czy kuchnia jest w cenie?"
+  },
+  "Kitchen inclusion depends on the selected configuration. Your quotation should list the kitchen equipment and connections included.": {
+    "sk": "Zahrnutie kuchyne závisí od konfigurácie. Ponuka by mala uvádzať zahrnuté kuchynské vybavenie a prípojky.",
+    "cs": "Zahrnutí kuchyně závisí na konfiguraci. Nabídka by měla uvádět zahrnuté kuchyňské vybavení a přípojky.",
+    "pl": "Kuchnia zależy od wybranej konfiguracji. Wycena powinna wymieniać uwzględnione wyposażenie kuchni i przyłącza."
+  },
+  "Is a bathroom included?": {
+    "sk": "Je kúpeľňa zahrnutá?",
+    "cs": "Je koupelna zahrnuta?",
+    "pl": "Czy łazienka jest w cenie?"
+  },
+  "Bathroom inclusion depends on the selected model and completion level. Ask for an itemised list of sanitary equipment and connections.": {
+    "sk": "Zahrnutie kúpeľne závisí od modelu a úrovne dokončenia. Vyžiadajte si podrobný zoznam sanitárneho vybavenia a prípojok.",
+    "cs": "Zahrnutí koupelny závisí na modelu a úrovni dokončení. Vyžádejte si podrobný seznam sanitárního vybavení a přípojek.",
+    "pl": "Łazienka zależy od modelu i zakresu wykończenia. Poproś o szczegółową listę wyposażenia sanitarnego i przyłączy."
+  },
+  "Is heating and cooling included?": {
+    "sk": "Je zahrnuté vykurovanie a chladenie?",
+    "cs": "Je zahrnuto vytápění a chlazení?",
+    "pl": "Czy ogrzewanie i chłodzenie są w cenie?"
+  },
+  "Heating and cooling equipment should be confirmed in the quotation. Requirements depend on the model, intended use and location.": {
+    "sk": "Vykurovacie a chladiace zariadenia sa potvrdzujú v ponuke. Požiadavky závisia od modelu, účelu a lokality.",
+    "cs": "Vytápěcí a chladicí zařízení se potvrzují v nabídce. Požadavky závisí na modelu, účelu a lokalitě.",
+    "pl": "Urządzenia grzewcze i chłodzące należy potwierdzić w wycenie. Wymagania zależą od modelu, przeznaczenia i lokalizacji."
+  },
+  "Are smart-home features available?": {
+    "sk": "Sú dostupné inteligentné funkcie domácnosti?",
+    "cs": "Jsou dostupné chytré funkce domácnosti?",
+    "pl": "Czy dostępne są funkcje inteligentnego domu?"
+  },
+  "Selected smart features may be available depending on the configuration. Discuss your requirements with the Tinypods team.": {
+    "sk": "Vybrané inteligentné funkcie môžu byť dostupné podľa konfigurácie. Prediskutujte požiadavky s tímom Tinypods.",
+    "cs": "Vybrané chytré funkce mohou být dostupné podle konfigurace. Proberte požadavky s týmem Tinypods.",
+    "pl": "Wybrane inteligentne funkcje mogą być dostępne zależnie od konfiguracji. Omów wymagania z zespołem Tinypods."
+  },
+  "Delivery and placement": {
+    "sk": "Dodanie a umiestnenie",
+    "cs": "Dodání a umístění",
+    "pl": "Dostawa i posadowienie"
+  },
+  "How long does production and delivery take?": {
+    "sk": "Ako dlho trvá výroba a dodanie?",
+    "cs": "Jak dlouho trvá výroba a dodání?",
+    "pl": "Ile trwa produkcja i dostawa?"
+  },
+  "Timing depends on the selected model, specification, production schedule, transport route and site readiness. Your proposal will include the current estimated schedule.": {
+    "sk": "Termín závisí od modelu, špecifikácie, výrobného plánu, prepravnej trasy a pripravenosti pozemku. Ponuka bude obsahovať aktuálny odhad harmonogramu.",
+    "cs": "Termín závisí na modelu, specifikaci, výrobním plánu, přepravní trase a připravenosti pozemku. Nabídka bude obsahovat aktuální odhad harmonogramu.",
+    "pl": "Termin zależy od modelu, specyfikacji, harmonogramu produkcji, trasy transportu i przygotowania działki. Oferta zawiera aktualny przewidywany harmonogram."
+  },
+  "Can you deliver outside Romania?": {
+    "sk": "Dodávate aj mimo Rumunska?",
+    "cs": "Dodáváte i mimo Rumunsko?",
+    "pl": "Czy dostarczacie poza Rumunię?"
+  },
+  "Delivery outside Romania may be possible depending on the destination, route, regulations and transport requirements. Share your location so this can be assessed.": {
+    "sk": "Dodanie mimo Rumunska môže byť možné podľa cieľa, trasy, predpisov a prepravných požiadaviek. Oznámte nám lokalitu na posúdenie.",
+    "cs": "Dodání mimo Rumunsko může být možné podle cíle, trasy, předpisů a přepravních požadavků. Sdělte nám lokalitu k posouzení.",
+    "pl": "Dostawa poza Rumunię może być możliwa zależnie od miejsca, trasy, przepisów i wymagań transportowych. Podaj lokalizację do oceny."
+  },
+  "What should I prepare before delivery?": {
+    "sk": "Čo pripraviť pred dodaním?",
+    "cs": "Co připravit před dodáním?",
+    "pl": "Co przygotować przed dostawą?"
+  },
+  "Typically, the access route, support and placement solution, and utility connection points need to be planned. Exact requirements depend on the project and are agreed in the technical documentation.": {
+    "sk": "Obvykle je potrebné naplánovať prístupovú cestu, podopretie a umiestnenie a body pripojenia inžinierskych sietí. Presné požiadavky závisia od projektu a dohodnú sa v technickej dokumentácii.",
+    "cs": "Obvykle je třeba naplánovat přístupovou cestu, podepření a umístění a body připojení sítí. Přesné požadavky závisí na projektu a dohodnou se v technické dokumentaci.",
+    "pl": "Zwykle należy zaplanować drogę dojazdową, podparcie i posadowienie oraz punkty przyłączenia mediów. Dokładne wymagania zależą od projektu i są uzgadniane w dokumentacji technicznej."
+  },
+  "Can the building be transported to my property?": {
+    "sk": "Dá sa budova dopraviť na môj pozemok?",
+    "cs": "Dá se budova dopravit na můj pozemek?",
+    "pl": "Czy budynek można dostarczyć na moją działkę?"
+  },
+  "Delivery feasibility depends on the destination, route, building dimensions and weight, access and lifting requirements. Share your location so these details can be assessed.": {
+    "sk": "Realizovateľnosť dodania závisí od cieľa, trasy, rozmerov a hmotnosti budovy, prístupu a požiadaviek na zdvíhanie. Oznámte nám lokalitu na posúdenie.",
+    "cs": "Proveditelnost dodání závisí na cíli, trase, rozměrech a hmotnosti budovy, přístupu a požadavcích na zdvihání. Sdělte nám lokalitu k posouzení.",
+    "pl": "Możliwość dostawy zależy od miejsca, trasy, wymiarów i masy budynku, dojazdu oraz wymagań podnoszenia. Podaj lokalizację do oceny."
+  },
+  "What foundation or support is required?": {
+    "sk": "Aké základy alebo podopretie sú potrebné?",
+    "cs": "Jaké základy nebo podepření jsou potřeba?",
+    "pl": "Jakie fundamenty lub podparcie są wymagane?"
+  },
+  "The building requires an appropriate support and placement solution. Ground screws or other systems may be considered depending on the site and engineering requirements.": {
+    "sk": "Budova vyžaduje vhodné riešenie podopretia a umiestnenia. Zemné skrutky alebo iné systémy možno zvážiť podľa pozemku a technických požiadaviek.",
+    "cs": "Budova vyžaduje vhodné řešení podepření a umístění. Zemní vruty nebo jiné systémy lze zvážit podle pozemku a technických požadavků.",
+    "pl": "Budynek wymaga odpowiedniego podparcia i posadowienia. Śruby gruntowe lub inne systemy można rozważyć zależnie od terenu i wymagań technicznych."
+  },
+  "Do I need a building permit?": {
+    "sk": "Potrebujem stavebné povolenie?",
+    "cs": "Potřebuji stavební povolení?",
+    "pl": "Czy potrzebuję pozwolenia na budowę?"
+  },
+  "Requirements depend on the location, land status, building configuration and intended use. Check with the relevant local authority and qualified local professionals before ordering.": {
+    "sk": "Požiadavky závisia od lokality, stavu pozemku, konfigurácie a účelu budovy. Pred objednaním sa informujte na príslušnom miestnom úrade a u kvalifikovaných odborníkov.",
+    "cs": "Požadavky závisí na lokalitě, stavu pozemku, konfiguraci a účelu budovy. Před objednáním se informujte na příslušném místním úřadě a u kvalifikovaných odborníků.",
+    "pl": "Wymagania zależą od lokalizacji, statusu gruntu, konfiguracji i przeznaczenia budynku. Przed zamówieniem skonsultuj się z właściwym urzędem i wykwalifikowanymi specjalistami."
+  },
+  "Can I relocate my Tinypod later?": {
+    "sk": "Môžem svoj Tinypod neskôr premiestniť?",
+    "cs": "Mohu svůj Tinypod později přemístit?",
+    "pl": "Czy mogę później przenieść swój Tinypod?"
+  },
+  "Relocation may be possible depending on the model, chassis, transport configuration, route and site access. It should be assessed for the specific project.": {
+    "sk": "Premiestnenie môže byť možné podľa modelu, podvozku, prepravnej konfigurácie, trasy a prístupu. Posudzuje sa individuálne.",
+    "cs": "Přemístění může být možné podle modelu, podvozku, přepravní konfigurace, trasy a přístupu. Posuzuje se individuálně.",
+    "pl": "Przeniesienie może być możliwe zależnie od modelu, podwozia, konfiguracji transportowej, trasy i dojazdu. Wymaga indywidualnej oceny."
+  },
+  "Pricing and ordering": {
+    "sk": "Ceny a objednávanie",
+    "cs": "Ceny a objednávání",
+    "pl": "Ceny i zamówienia"
+  },
+  "Are transport and placement included in the price?": {
+    "sk": "Sú preprava a umiestnenie zahrnuté v cene?",
+    "cs": "Jsou přeprava a umístění zahrnuty v ceně?",
+    "pl": "Czy transport i posadowienie są w cenie?"
+  },
+  "Your quotation states clearly whether VAT, transport, crane or placement, site preparation and utility connections are included. Do not assume these are covered unless they are listed.": {
+    "sk": "Ponuka jasne uvádza, či zahŕňa DPH, prepravu, žeriav alebo umiestnenie, prípravu pozemku a prípojky. Nepredpokladajte, že sú zahrnuté, ak nie sú uvedené.",
+    "cs": "Nabídka jasně uvádí, zda zahrnuje DPH, přepravu, jeřáb nebo umístění, přípravu pozemku a přípojky. Nepředpokládejte, že jsou zahrnuty, pokud nejsou uvedeny.",
+    "pl": "Wycena jasno określa, czy obejmuje VAT, transport, dźwig lub posadowienie, przygotowanie działki i przyłącza. Nie zakładaj, że są uwzględnione, jeśli nie zostały wymienione."
+  },
+  "What warranty do I receive?": {
+    "sk": "Akú záruku dostanem?",
+    "cs": "Jakou záruku dostanu?",
+    "pl": "Jaką gwarancję otrzymam?"
+  },
+  "Warranty scope, duration and exclusions are specified in your contract and technical documentation. Supplier warranties on individual components can differ from the warranty on the building as a whole.": {
+    "sk": "Rozsah, trvanie a výluky záruky sú uvedené v zmluve a technickej dokumentácii. Záruky dodávateľov na jednotlivé komponenty sa môžu líšiť od záruky na celú budovu.",
+    "cs": "Rozsah, trvání a výluky záruky jsou uvedeny ve smlouvě a technické dokumentaci. Záruky dodavatelů na jednotlivé komponenty se mohou lišit od záruky na celou budovu.",
+    "pl": "Zakres, czas trwania i wyłączenia gwarancji określa umowa i dokumentacja techniczna. Gwarancje dostawców poszczególnych komponentów mogą różnić się od gwarancji na cały budynek."
+  },
+  "What are the payment terms?": {
+    "sk": "Aké sú platobné podmienky?",
+    "cs": "Jaké jsou platební podmínky?",
+    "pl": "Jakie są warunki płatności?"
+  },
+  "Payment stages and the validity period of a quotation are set out in your quotation and contract.": {
+    "sk": "Etapy platieb a platnosť cenovej ponuky sú uvedené v ponuke a zmluve.",
+    "cs": "Etapy plateb a platnost cenové nabídky jsou uvedeny v nabídce a smlouvě.",
+    "pl": "Etapy płatności i okres ważności wyceny określa oferta i umowa."
+  },
+  "How much does a Tinypod cost?": {
+    "sk": "Koľko stojí Tinypod?",
+    "cs": "Kolik stojí Tinypod?",
+    "pl": "Ile kosztuje Tinypod?"
+  },
+  "Pricing depends on the model, completion level, selected equipment, finishes, transport and placement requirements. Contact us for a tailored quotation.": {
+    "sk": "Cena závisí od modelu, úrovne dokončenia, vybavenia, povrchov, prepravy a umiestnenia. Kontaktujte nás pre individuálnu ponuku.",
+    "cs": "Cena závisí na modelu, úrovni dokončení, vybavení, površích, přepravě a umístění. Kontaktujte nás pro individuální nabídku.",
+    "pl": "Cena zależy od modelu, zakresu wykończenia, wyposażenia, materiałów, transportu i posadowienia. Skontaktuj się z nami po indywidualną wycenę."
+  },
+  "What should be included in my quotation?": {
+    "sk": "Čo má obsahovať cenová ponuka?",
+    "cs": "Co má obsahovat cenová nabídka?",
+    "pl": "Co powinna zawierać wycena?"
+  },
+  "The quotation should list the building specification, included equipment, optional items, transport, placement, utility connections and any exclusions.": {
+    "sk": "Ponuka má uvádzať špecifikáciu budovy, zahrnuté vybavenie, voliteľné položky, prepravu, umiestnenie, prípojky a prípadné výluky.",
+    "cs": "Nabídka má uvádět specifikaci budovy, zahrnuté vybavení, volitelné položky, přepravu, umístění, přípojky a případné výluky.",
+    "pl": "Wycena powinna zawierać specyfikację budynku, wyposażenie, elementy opcjonalne, transport, posadowienie, przyłącza i ewentualne wyłączenia."
+  },
+  "How do I get started?": {
+    "sk": "Ako začať?",
+    "cs": "Jak začít?",
+    "pl": "Od czego zacząć?"
+  },
+  "Contact us with your preferred model, location and intended use. We will help define the next steps.": {
+    "sk": "Kontaktujte nás s preferovaným modelom, lokalitou a účelom využitia. Pomôžeme vám určiť ďalšie kroky.",
+    "cs": "Kontaktujte nás s preferovaným modelem, lokalitou a účelem využití. Pomůžeme vám určit další kroky.",
+    "pl": "Skontaktuj się z nami, podając preferowany model, lokalizację i przeznaczenie. Pomożemy określić kolejne kroki."
+  },
+  "How Tinypods Modular Homes Are Configured and Delivered": {
+    "sk": "Ako sa konfigurujú a dodávajú modulárne domy Tinypods",
+    "cs": "Jak se konfigurují a dodávají modulární domy Tinypods",
+    "pl": "Jak konfiguruje się i dostarcza domy modułowe Tinypods"
+  },
+  "Understand the Tinypods process, from model selection and specification to site preparation, off-site production, delivery and placement.": {
+    "sk": "Spoznajte proces Tinypods od výberu modelu a špecifikácie po prípravu pozemku, výrobu mimo pozemku, dodanie a umiestnenie.",
+    "cs": "Poznejte proces Tinypods od výběru modelu a specifikace po přípravu pozemku, výrobu mimo pozemek, dodání a umístění.",
+    "pl": "Poznaj proces Tinypods od wyboru modelu i specyfikacji po przygotowanie działki, produkcję poza placem budowy, dostawę i posadowienie."
+  },
+  "From the first conversation to a space of your own.": {
+    "sk": "Od prvého rozhovoru až po vlastný priestor.",
+    "cs": "Od prvního rozhovoru až po vlastní prostor.",
+    "pl": "Od pierwszej rozmowy do własnej przestrzeni."
+  },
+  "A modular project should feel clear from the beginning. We help you choose a model, define the configuration and understand what is required to deliver and position it at your site.": {
+    "sk": "Modulárny projekt má byť jasný od začiatku. Pomôžeme vybrať model, definovať konfiguráciu a pochopiť požiadavky na dodanie a umiestnenie.",
+    "cs": "Modulární projekt má být jasný od začátku. Pomůžeme vybrat model, definovat konfiguraci a pochopit požadavky na dodání a umístění.",
+    "pl": "Projekt modułowy powinien być przejrzysty od początku. Pomożemy wybrać model, określić konfigurację i zrozumieć wymagania dostawy i posadowienia."
+  },
+  "Start with your idea": {
+    "sk": "Začnite svojím nápadom",
+    "cs": "Začněte svým nápadem",
+    "pl": "Zacznij od pomysłu"
+  },
+  "Tell us what you need: a garden office, guest accommodation, a compact home or something more specific. Share your preferred model, location and intended use.": {
+    "sk": "Povedzte nám, čo potrebujete: záhradnú kanceláriu, ubytovanie hostí, kompaktný dom alebo niečo iné. Uveďte model, lokalitu a účel využitia.",
+    "cs": "Řekněte nám, co potřebujete: zahradní kancelář, ubytování hostů, kompaktní dům nebo něco jiného. Uveďte model, lokalitu a účel využití.",
+    "pl": "Powiedz nam, czego potrzebujesz: biura ogrodowego, miejsca dla gości, kompaktowego domu lub innego rozwiązania. Podaj model, lokalizację i przeznaczenie."
+  },
+  "Compare the models. We will help you understand the differences in external footprint, layout and available configuration.": {
+    "sk": "Porovnajte modely. Pomôžeme pochopiť rozdiely vo vonkajšej ploche, dispozícii a dostupnej konfigurácii.",
+    "cs": "Porovnejte modely. Pomůžeme pochopit rozdíly ve vnější ploše, dispozici a dostupné konfiguraci.",
+    "pl": "Porównaj modele. Pomożemy zrozumieć różnice w powierzchni zewnętrznej, układzie i dostępnych konfiguracjach."
+  },
+  "Define the specification": {
+    "sk": "Definujte špecifikáciu",
+    "cs": "Definujte specifikaci",
+    "pl": "Określ specyfikację"
+  },
+  "Discuss the layout, finishes, windows, equipment, utilities and available customisation options. The final specification should be documented before the order is confirmed.": {
+    "sk": "Prediskutujte dispozíciu, povrchy, okná, vybavenie, siete a možnosti úprav. Konečná špecifikácia má byť zdokumentovaná pred potvrdením objednávky.",
+    "cs": "Proberte dispozici, povrchy, okna, vybavení, sítě a možnosti úprav. Konečná specifikace má být zdokumentována před potvrzením objednávky.",
+    "pl": "Omów układ, wykończenie, okna, wyposażenie, media i opcje personalizacji. Ostateczna specyfikacja powinna zostać udokumentowana przed potwierdzeniem zamówienia."
+  },
+  "Receive a proposal that identifies the selected model, included items, optional upgrades, transport assumptions, site requirements, price and estimated schedule.": {
+    "sk": "Dostanete ponuku s modelom, zahrnutými položkami, voliteľnými úpravami, predpokladmi prepravy, požiadavkami pozemku, cenou a odhadom termínu.",
+    "cs": "Obdržíte nabídku s modelem, zahrnutými položkami, volitelnými úpravami, předpoklady přepravy, požadavky pozemku, cenou a odhadem termínu.",
+    "pl": "Otrzymasz ofertę z modelem, uwzględnionymi elementami, opcjami, założeniami transportu, wymaganiami działki, ceną i przewidywanym terminem."
+  },
+  "Prepare the site": {
+    "sk": "Pripravte pozemok",
+    "cs": "Připravte pozemek",
+    "pl": "Przygotuj działkę"
+  },
+  "Prepare access, ground support and utility connection points according to the agreed technical documentation. Check required permissions with the relevant local authorities and qualified professionals.": {
+    "sk": "Pripravte prístup, podopretie a prípojky podľa dohodnutej technickej dokumentácie. Potrebné povolenia overte u príslušných úradov a kvalifikovaných odborníkov.",
+    "cs": "Připravte přístup, podepření a přípojky podle dohodnuté technické dokumentace. Potřebná povolení ověřte u příslušných úřadů a kvalifikovaných odborníků.",
+    "pl": "Przygotuj dojazd, podparcie i przyłącza zgodnie z uzgodnioną dokumentacją techniczną. Sprawdź wymagane pozwolenia we właściwych urzędach i u specjalistów."
+  },
+  "Production and quality checks": {
+    "sk": "Výroba a kontrola kvality",
+    "cs": "Výroba a kontrola kvality",
+    "pl": "Produkcja i kontrola jakości"
+  },
+  "Your Tinypod is manufactured to the agreed specification. Production milestones and checks are communicated as part of the project.": {
+    "sk": "Váš Tinypod sa vyrába podľa dohodnutej špecifikácie. Výrobné míľniky a kontroly sa komunikujú v rámci projektu.",
+    "cs": "Váš Tinypod se vyrábí podle dohodnuté specifikace. Výrobní milníky a kontroly se komunikují v rámci projektu.",
+    "pl": "Twój Tinypod jest produkowany według uzgodnionej specyfikacji. Informujemy o etapach produkcji i kontrolach w ramach projektu."
+  },
+  "Transport and positioning are planned around the building's dimensions, weight, route, lifting method and site access. The quotation should clearly identify what is included.": {
+    "sk": "Preprava a umiestnenie sa plánujú podľa rozmerov, hmotnosti, trasy, spôsobu zdvíhania a prístupu. Ponuka má jasne uvádzať, čo zahŕňa.",
+    "cs": "Přeprava a umístění se plánují podle rozměrů, hmotnosti, trasy, způsobu zdvihání a přístupu. Nabídka má jasně uvádět, co zahrnuje.",
+    "pl": "Transport i posadowienie planuje się według wymiarów, masy, trasy, sposobu podnoszenia i dojazdu. Wycena powinna jasno określać zakres."
+  },
+  "Handover": {
+    "sk": "Odovzdanie",
+    "cs": "Předání",
+    "pl": "Przekazanie"
+  },
+  "Review the completed building and agreed scope. Receive the relevant handover information and guidance for the selected equipment and finishes.": {
+    "sk": "Skontrolujte dokončenú budovu a dohodnutý rozsah. Dostanete príslušné informácie o odovzdaní a pokyny k vybaveniu a povrchom.",
+    "cs": "Zkontrolujte dokončenou budovu a dohodnutý rozsah. Obdržíte příslušné informace o předání a pokyny k vybavení a povrchům.",
+    "pl": "Sprawdź ukończony budynek i uzgodniony zakres. Otrzymasz informacje dotyczące odbioru oraz wskazówki dotyczące wyposażenia i wykończenia."
+  },
+  "Let's discuss your project.": {
+    "sk": "Prediskutujme váš projekt.",
+    "cs": "Proberme váš projekt.",
+    "pl": "Porozmawiajmy o Twoim projekcie."
+  },
+  "What we need from you": {
+    "sk": "Čo od vás potrebujeme",
+    "cs": "Co od vás potřebujeme",
+    "pl": "Czego od Ciebie potrzebujemy"
+  },
+  "Delivery address and access route, including any constraints.": {
+    "sk": "Adresa dodania a prístupová cesta vrátane obmedzení.",
+    "cs": "Adresa dodání a přístupová cesta včetně omezení.",
+    "pl": "Adres dostawy i droga dojazdowa wraz z ograniczeniami."
+  },
+  "Your intended use for the building.": {
+    "sk": "Plánované využitie budovy.",
+    "cs": "Plánované využití budovy.",
+    "pl": "Planowane przeznaczenie budynku."
+  },
+  "Utility availability at the site.": {
+    "sk": "Dostupnosť inžinierskych sietí na pozemku.",
+    "cs": "Dostupnost inženýrských sítí na pozemku.",
+    "pl": "Dostępność mediów na działce."
+  },
+  "Preferred model and completion level.": {
+    "sk": "Preferovaný model a úroveň dokončenia.",
+    "cs": "Preferovaný model a úroveň dokončení.",
+    "pl": "Preferowany model i zakres wykończenia."
+  },
+  "Any local permission checks already completed.": {
+    "sk": "Už vykonané overenia miestnych povolení.",
+    "cs": "Již provedená ověření místních povolení.",
+    "pl": "Przeprowadzone już sprawdzenie lokalnych pozwoleń."
+  },
+  "What is not automatically included?": {
+    "sk": "Čo nie je automaticky zahrnuté?",
+    "cs": "Co není automaticky zahrnuto?",
+    "pl": "Co nie jest automatycznie wliczone?"
+  },
+  "Permits, site preparation, support works, crane or placement, external utility connections and transport are included only when your quotation lists them. Check the scope of your quotation before ordering.": {
+    "sk": "Povolenia, príprava pozemku, podporné práce, žeriav alebo umiestnenie, vonkajšie prípojky a preprava sú zahrnuté len vtedy, ak sú uvedené v ponuke. Pred objednaním skontrolujte rozsah ponuky.",
+    "cs": "Povolení, příprava pozemku, podpůrné práce, jeřáb nebo umístění, vnější přípojky a přeprava jsou zahrnuty jen tehdy, pokud jsou uvedeny v nabídce. Před objednáním zkontrolujte rozsah nabídky.",
+    "pl": "Pozwolenia, przygotowanie działki, podparcie, dźwig lub posadowienie, zewnętrzne przyłącza i transport są wliczone tylko wtedy, gdy podano je w wycenie. Sprawdź zakres oferty przed zamówieniem."
+  },
+  "Tinypods | Modern Modular Tiny Homes": {
+    "sk": "Tinypods | Moderné modulárne minidomy",
+    "cs": "Tinypods | Moderní modulární minidomy",
+    "pl": "Tinypods | Nowoczesne domy modułowe"
+  },
+  "Discover Tinypods modular homes. Explore compact spaces built around contemporary design, steel construction and closed-cell insulation.": {
+    "sk": "Objavte modulárne domy Tinypods. Kompaktné priestory s moderným dizajnom, oceľovou konštrukciou a izoláciou s uzavretými bunkami.",
+    "cs": "Objevte modulární domy Tinypods. Kompaktní prostory s moderním designem, ocelovou konstrukcí a izolací s uzavřenými buňkami.",
+    "pl": "Odkryj domy modułowe Tinypods. Kompaktowe przestrzenie o nowoczesnym designie, konstrukcji stalowej i izolacji zamkniętokomórkowej."
+  },
+  "Explore Tinypods Models | Black Star, Bunkie & Nova": {
+    "sk": "Objavte modely Tinypods | Black Star, Bunkie a Nova",
+    "cs": "Objevte modely Tinypods | Black Star, Bunkie a Nova",
+    "pl": "Poznaj modele Tinypods | Black Star, Bunkie i Nova"
+  },
+  "Compare the Tinypods range of compact modular spaces. Find a model for work, guests or living.": {
+    "sk": "Porovnajte kompaktné modulárne priestory Tinypods. Nájdite model na prácu, hostí alebo bývanie.",
+    "cs": "Porovnejte kompaktní modulární prostory Tinypods. Najděte model pro práci, hosty nebo bydlení.",
+    "pl": "Porównaj kompaktowe przestrzenie modułowe Tinypods. Znajdź model do pracy, dla gości lub do mieszkania."
+  },
+  "About Tinypods | Thoughtful Modular Living": {
+    "sk": "O Tinypods | Premyslené modulárne bývanie",
+    "cs": "O Tinypods | Promyšlené modulární bydlení",
+    "pl": "O Tinypods | Przemyślane domy modułowe"
+  },
+  "Discover the Tinypods approach to compact modular spaces, practical design, construction and contemporary living.": {
+    "sk": "Objavte prístup Tinypods ku kompaktným modulárnym priestorom, praktickému dizajnu, konštrukcii a modernému bývaniu.",
+    "cs": "Objevte přístup Tinypods ke kompaktním modulárním prostorům, praktickému designu, konstrukci a modernímu bydlení.",
+    "pl": "Poznaj podejście Tinypods do kompaktowych przestrzeni modułowych, praktycznego designu, konstrukcji i nowoczesnego mieszkania."
+  },
+  "{name} {area} Modular Tiny Home with Sleeping Loft | Tinypods": {
+    "sk": "{name} {area} Modulárny minidom s priestorom na spanie v mezonete | Tinypods",
+    "cs": "{name} {area} Modulární minidům se spacím loftem | Tinypods",
+    "pl": "{name} {area} Dom modułowy z antresolą sypialną | Tinypods"
+  },
+  "Explore the Tinypods {name}, a {dims} modular tiny home with a {area} external footprint and dedicated sleeping loft. View layouts, specifications and configurations.": {
+    "sk": "Objavte Tinypods {name}, modulárny minidom s rozmermi {dims}, vonkajšou plochou {area} a priestorom na spanie v mezonete. Pozrite si dispozície, špecifikácie a konfigurácie.",
+    "cs": "Objevte Tinypods {name}, modulární minidům o rozměrech {dims}, vnější ploše {area} a spacím loftu. Prohlédněte si dispozice, specifikace a konfigurace.",
+    "pl": "Poznaj Tinypods {name}, dom modułowy o wymiarach {dims}, powierzchni zewnętrznej {area} i antresoli sypialnej. Zobacz układy, specyfikacje i konfiguracje."
+  },
+  "{name} {area} Single-Level Modular Tiny Home | Tinypods": {
+    "sk": "{name} {area} Jednopodlažný modulárny minidom | Tinypods",
+    "cs": "{name} {area} Jednopodlažní modulární minidům | Tinypods",
+    "pl": "{name} {area} Jednopoziomowy dom modułowy | Tinypods"
+  },
+  "Discover {name} by Tinypods: a single-level modular building measuring {dims}, with a {area} external footprint. Explore its layout and available configurations.": {
+    "sk": "Objavte {name} od Tinypods: jednopodlažná modulárna budova s rozmermi {dims} a vonkajšou plochou {area}. Preskúmajte dispozíciu a dostupné konfigurácie.",
+    "cs": "Objevte {name} od Tinypods: jednopodlažní modulární budova o rozměrech {dims} a vnější ploše {area}. Prozkoumejte dispozici a dostupné konfigurace.",
+    "pl": "Poznaj {name} od Tinypods: jednopoziomowy budynek modułowy o wymiarach {dims} i powierzchni zewnętrznej {area}. Zobacz układ i dostępne konfiguracje."
+  },
+  "{name} {area} Modular Tiny Home | Tinypods": {
+    "sk": "{name} {area} Modulárny minidom | Tinypods",
+    "cs": "{name} {area} Modulární minidům | Tinypods",
+    "pl": "{name} {area} Dom modułowy | Tinypods"
+  },
+  "Explore {name} by Tinypods, a {dims} single-level modular home with a {area} external footprint, designed for longer stays and family accommodation.": {
+    "sk": "Objavte Tinypods {name}, jednopodlažný modulárny dom s rozmermi {dims} a vonkajšou plochou {area} na dlhšie pobyty a rodinné ubytovanie.",
+    "cs": "Objevte Tinypods {name}, jednopodlažní modulární dům o rozměrech {dims} a vnější ploše {area} pro delší pobyty a rodinné ubytování.",
+    "pl": "Poznaj Tinypods {name}, jednopoziomowy dom modułowy o wymiarach {dims} i powierzchni zewnętrznej {area}, przeznaczony na dłuższe pobyty i zakwaterowanie rodzin."
+  },
+  "The system": {
+    "sk": "Systém",
+    "cs": "Systém",
+    "pl": "System"
+  },
+  "Construction & materials": {
+    "sk": "Konštrukcia a materiály",
+    "cs": "Konstrukce a materiály",
+    "pl": "Konstrukcja i materiały"
+  },
+  "About": {
+    "sk": "O modeli",
+    "cs": "O modelu",
+    "pl": "O modelu"
+  },
+  "Insulation values are material properties, not a whole-building energy rating.": {
+    "sk": "Hodnoty izolácie sú vlastnosti materiálu, nie energetické hodnotenie celej budovy.",
+    "cs": "Hodnoty izolace jsou vlastnosti materiálu, nikoli energetické hodnocení celé budovy.",
+    "pl": "Parametry izolacji to właściwości materiału, a nie ocena energetyczna całego budynku."
+  },
+  "external footprint": {
+    "sk": "vonkajšia plocha",
+    "cs": "vnější plocha",
+    "pl": "powierzchnia zewnętrzna"
+  },
+  "Galvanized steel structural frame (1.4 mm, according to the current Tinypods specification). Final structural details are confirmed in the project specification.": {
+    "sk": "Nosný rám z pozinkovanej ocele (1,4 mm podľa aktuálnej špecifikácie Tinypods). Konečné detaily konštrukcie sa potvrdzujú v projektovej špecifikácii.",
+    "cs": "Nosný rám z pozinkované oceli (1,4 mm podle aktuální specifikace Tinypods). Konečné detaily konstrukce se potvrzují v projektové specifikaci.",
+    "pl": "Rama nośna ze stali ocynkowanej (1,4 mm zgodnie z aktualną specyfikacją Tinypods). Ostateczne detale konstrukcyjne są potwierdzane w specyfikacji projektu."
+  },
+  "Closed-cell polyurethane insulation": {
+    "sk": "Polyuretánová izolácia s uzavretými bunkami",
+    "cs": "Polyuretanová izolace s uzavřenými buňkami",
+    "pl": "Izolacja poliuretanowa zamkniętokomórkowa"
+  },
+  "Rigid closed-cell foam, approximate density 30-40 kg/m3 and thermal conductivity of about 0.021 W/(m.K) (material value, not a whole-building rating). Thickness for walls, roof and floor is confirmed per model in the project specification.": {
+    "sk": "Tuhá pena s uzavretými bunkami, približná hustota 30–40 kg/m³ a tepelná vodivosť približne 0,021 W/(m·K) (vlastnosť materiálu, nie hodnotenie celej budovy). Hrúbka stien, strechy a podlahy sa potvrdzuje v projektovej špecifikácii modelu.",
+    "cs": "Tuhá pěna s uzavřenými buňkami, přibližná hustota 30–40 kg/m³ a tepelná vodivost přibližně 0,021 W/(m·K) (vlastnost materiálu, nikoli hodnocení celé budovy). Tloušťka stěn, střechy a podlahy se potvrzuje v projektové specifikaci modelu.",
+    "pl": "Sztywna pianka zamkniętokomórkowa, przybliżona gęstość 30–40 kg/m³ i przewodność cieplna około 0,021 W/(m·K) (właściwość materiału, nie ocena całego budynku). Grubość ścian, dachu i podłogi jest potwierdzana w specyfikacji projektu dla danego modelu."
+  },
+  "Equipment and finishes": {
+    "sk": "Vybavenie a povrchové úpravy",
+    "cs": "Vybavení a povrchové úpravy",
+    "pl": "Wyposażenie i wykończenie"
+  },
+  "Windows, heating and cooling, ventilation, kitchen, bathroom and interior finishes depend on the selected configuration. Standard and optional items are listed in your quotation.": {
+    "sk": "Okná, vykurovanie a chladenie, vetranie, kuchyňa, kúpeľňa a vnútorné povrchy závisia od konfigurácie. Štandardné a voliteľné položky sú uvedené v ponuke.",
+    "cs": "Okna, vytápění a chlazení, větrání, kuchyň, koupelna a vnitřní povrchy závisí na konfiguraci. Standardní a volitelné položky jsou uvedeny v nabídce.",
+    "pl": "Okna, ogrzewanie i chłodzenie, wentylacja, kuchnia, łazienka i wykończenie wnętrz zależą od konfiguracji. Elementy standardowe i opcjonalne są wymienione w wycenie."
+  },
+  "Contact us on WhatsApp": {
+    "sk": "Kontaktujte nás cez WhatsApp",
+    "cs": "Kontaktujte nás přes WhatsApp",
+    "pl": "Skontaktuj się z nami przez WhatsApp"
+  },
+  "Let's talk about your Tinypod.": {
+    "sk": "Porozprávajme sa o vašom Tinypode.",
+    "cs": "Promluvme si o vašem Tinypodu.",
+    "pl": "Porozmawiajmy o Twoim Tinypodzie."
+  },
+  "Tell us a little about your project. Share the model you are interested in, where you plan to place it and how you intend to use it. Our team will use these details to prepare the next steps.": {
+    "sk": "Povedzte nám o svojom projekte. Uveďte model, miesto umiestnenia a účel využitia. Náš tím využije tieto údaje na prípravu ďalších krokov.",
+    "cs": "Řekněte nám o svém projektu. Uveďte model, místo umístění a účel využití. Náš tým využije tyto údaje k přípravě dalších kroků.",
+    "pl": "Opowiedz nam o swoim projekcie. Podaj interesujący Cię model, miejsce posadowienia i przeznaczenie. Nasz zespół wykorzysta te informacje do przygotowania dalszych kroków."
+  },
+  "Phone number": {
+    "sk": "Telefónne číslo",
+    "cs": "Telefonní číslo",
+    "pl": "Numer telefonu"
+  },
+  "Preferred model": {
+    "sk": "Preferovaný model",
+    "cs": "Preferovaný model",
+    "pl": "Preferowany model"
+  },
+  "Delivery location": {
+    "sk": "Miesto dodania",
+    "cs": "Místo dodání",
+    "pl": "Miejsce dostawy"
+  },
+  "Tell us about your project": {
+    "sk": "Povedzte nám o svojom projekte",
+    "cs": "Řekněte nám o svém projektu",
+    "pl": "Opowiedz o swoim projekcie"
+  },
+  "Not sure yet": {
+    "sk": "Ešte neviem",
+    "cs": "Zatím nevím",
+    "pl": "Jeszcze nie wiem"
+  },
+  "I agree that Tinypods may use my details to reply to this enquiry, as described in the ": {
+    "sk": "Súhlasím, aby Tinypods použil moje údaje na odpoveď na tento dopyt podľa ",
+    "cs": "Souhlasím, aby Tinypods použil mé údaje k odpovědi na tento dotaz podle ",
+    "pl": "Zgadzam się na wykorzystanie moich danych przez Tinypods w celu odpowiedzi na zapytanie, zgodnie z dokumentem "
+  },
+  "Send enquiry": {
+    "sk": "Odoslať dopyt",
+    "cs": "Odeslat dotaz",
+    "pl": "Wyślij zapytanie"
+  },
+  "Thank you. Your enquiry has been sent. The Tinypods team will review your project details and get back to you.": {
+    "sk": "Ďakujeme. Váš dopyt bol odoslaný. Tím Tinypods posúdi údaje o projekte a ozve sa vám.",
+    "cs": "Děkujeme. Váš dotaz byl odeslán. Tým Tinypods posoudí údaje o projektu a ozve se vám.",
+    "pl": "Dziękujemy. Twoje zapytanie zostało wysłane. Zespół Tinypods zapozna się z projektem i skontaktuje się z Tobą."
+  },
+  "We could not send your enquiry. Please check the required fields and try again, or contact us by phone or email.": {
+    "sk": "Dopyt sa nepodarilo odoslať. Skontrolujte povinné polia a skúste znova alebo nás kontaktujte telefonicky či e-mailom.",
+    "cs": "Dotaz se nepodařilo odeslat. Zkontrolujte povinná pole a zkuste znovu nebo nás kontaktujte telefonicky či e-mailem.",
+    "pl": "Nie udało się wysłać zapytania. Sprawdź wymagane pola i spróbuj ponownie lub skontaktuj się z nami telefonicznie albo e-mailem."
+  },
+  "Your details are used to respond to this enquiry in accordance with the Privacy Policy.": {
+    "sk": "Vaše údaje sa používajú na odpoveď na tento dopyt v súlade so zásadami ochrany súkromia.",
+    "cs": "Vaše údaje se používají k odpovědi na tento dotaz v souladu se zásadami ochrany soukromí.",
+    "pl": "Twoje dane są wykorzystywane do odpowiedzi na zapytanie zgodnie z polityką prywatności."
+  },
+  "required": {
+    "sk": "povinné",
+    "cs": "povinné",
+    "pl": "wymagane"
+  },
+  "Please enter your name.": {
+    "sk": "Zadajte svoje meno.",
+    "cs": "Zadejte své jméno.",
+    "pl": "Wpisz swoje imię i nazwisko."
+  },
+  "Please enter a valid email address.": {
+    "sk": "Zadajte platnú e-mailovú adresu.",
+    "cs": "Zadejte platnou e-mailovou adresu.",
+    "pl": "Wpisz poprawny adres e-mail."
+  },
+  "Please enter a valid phone number (6 to 15 digits).": {
+    "sk": "Zadajte platné telefónne číslo (6 až 15 číslic).",
+    "cs": "Zadejte platné telefonní číslo (6 až 15 číslic).",
+    "pl": "Wpisz poprawny numer telefonu (od 6 do 15 cyfr)."
+  },
+  "Please confirm the privacy consent to send your enquiry.": {
+    "sk": "Na odoslanie dopytu potvrďte súhlas s ochranou súkromia.",
+    "cs": "Pro odeslání dotazu potvrďte souhlas se zpracováním údajů.",
+    "pl": "Potwierdź zgodę dotyczącą prywatności, aby wysłać zapytanie."
+  },
+  "Please tell us about your project.": {
+    "sk": "Povedzte nám o svojom projekte.",
+    "cs": "Řekněte nám o svém projektu.",
+    "pl": "Opowiedz nam o swoim projekcie."
+  },
+  "Modular tiny home FAQs": {
+    "sk": "Časté otázky o modulárnych minidomoch",
+    "cs": "Časté otázky o modulárních minidomech",
+    "pl": "Najczęstsze pytania o małe domy modułowe"
+  },
+  "Answers about model dimensions, construction, equipment, pricing, delivery and site preparation.": {
+    "sk": "Odpovede na otázky o rozmeroch, konštrukcii, vybavení, cenách, dodaní a príprave pozemku.",
+    "cs": "Odpovědi na otázky o rozměrech, konstrukci, vybavení, cenách, dodání a přípravě pozemku.",
+    "pl": "Odpowiedzi na pytania o wymiary, konstrukcję, wyposażenie, ceny, dostawę i przygotowanie działki."
+  },
+  "Still have a question?": {
+    "sk": "Máte ďalšiu otázku?",
+    "cs": "Máte další otázku?",
+    "pl": "Masz jeszcze pytanie?"
+  },
+  "Tell us about your project and we will help you find the right model and configuration.": {
+    "sk": "Povedzte nám o projekte a pomôžeme vybrať správny model a konfiguráciu.",
+    "cs": "Řekněte nám o projektu a pomůžeme vybrat správný model a konfiguraci.",
+    "pl": "Opowiedz o projekcie, a pomożemy wybrać odpowiedni model i konfigurację."
+  },
+  "Contact us": {
+    "sk": "Kontaktujte nás",
+    "cs": "Kontaktujte nás",
+    "pl": "Skontaktuj się z nami"
+  },
+  "This page could not be found.": {
+    "sk": "Táto stránka sa nenašla.",
+    "cs": "Tato stránka nebyla nalezena.",
+    "pl": "Nie znaleziono tej strony."
+  },
+  "The address may have changed or the page no longer exists. Explore the models or return to the homepage.": {
+    "sk": "Adresa sa mohla zmeniť alebo stránka už neexistuje. Pozrite si modely alebo sa vráťte na úvodnú stránku.",
+    "cs": "Adresa se mohla změnit nebo stránka již neexistuje. Prohlédněte si modely nebo se vraťte na úvodní stránku.",
+    "pl": "Adres mógł się zmienić lub strona już nie istnieje. Zobacz modele lub wróć na stronę główną."
+  },
+  "Back to homepage": {
+    "sk": "Späť na úvodnú stránku",
+    "cs": "Zpět na úvodní stránku",
+    "pl": "Powrót do strony głównej"
+  },
+  "Thickness: see project specification.": {
+    "sk": "Hrúbka: pozri špecifikáciu projektu.",
+    "cs": "Tloušťka: viz specifikace projektu.",
+    "pl": "Grubość: zobacz specyfikację projektu."
+  },
+  "Breadcrumb": {
+    "sk": "Navigačná cesta",
+    "cs": "Navigační cesta",
+    "pl": "Ścieżka nawigacji"
+  },
+  "Zoom out": {
+    "sk": "Oddialiť",
+    "cs": "Oddálit",
+    "pl": "Pomniejsz"
+  },
+  "Zoom in": {
+    "sk": "Priblížiť",
+    "cs": "Přiblížit",
+    "pl": "Powiększ"
+  },
+  "Reset zoom": {
+    "sk": "Obnoviť priblíženie",
+    "cs": "Obnovit přiblížení",
+    "pl": "Resetuj powiększenie"
+  },
+  "Close gallery": {
+    "sk": "Zavrieť galériu",
+    "cs": "Zavřít galerii",
+    "pl": "Zamknij galerię"
+  },
+  "Previous image": {
+    "sk": "Predchádzajúci obrázok",
+    "cs": "Předchozí obrázek",
+    "pl": "Poprzednie zdjęcie"
+  },
+  "Next image": {
+    "sk": "Ďalší obrázok",
+    "cs": "Další obrázek",
+    "pl": "Następne zdjęcie"
+  },
+  "Image": {
+    "sk": "Obrázok",
+    "cs": "Obrázek",
+    "pl": "Zdjęcie"
+  },
+  "Thumbnail": {
+    "sk": "Miniatúra",
+    "cs": "Miniatura",
+    "pl": "Miniatura"
+  },
+  "Sign the Contract": {
+    "sk": "Podpíšte zmluvu",
+    "cs": "Podepište smlouvu",
+    "pl": "Podpisz umowę"
+  },
+  "Prepare the Site": {
+    "sk": "Pripravte pozemok",
+    "cs": "Připravte pozemek",
+    "pl": "Przygotuj działkę"
+  },
+  "We Build Your Tiny Home": {
+    "sk": "Vyrobíme váš minidom",
+    "cs": "Vyrobíme váš minidům",
+    "pl": "Zbudujemy Twój mały dom"
+  },
+  "We Deliver Your Tiny Home": {
+    "sk": "Dodáme váš minidom",
+    "cs": "Dodáme váš minidům",
+    "pl": "Dostarczymy Twój mały dom"
+  },
+  "Finalize the Order": {
+    "sk": "Dokončíme objednávku",
+    "cs": "Dokončíme objednávku",
+    "pl": "Finalizujemy zamówienie"
+  },
+  "TINYPODS Factory": {
+    "sk": "Výrobný závod TINYPODS",
+    "cs": "Výrobní závod TINYPODS",
+    "pl": "Fabryka TINYPODS"
+  },
+  "Come and see our models in person. Our showroom is open for visits by appointment.": {
+    "sk": "Príďte si naše modely pozrieť osobne. Showroom môžete navštíviť po dohode.",
+    "cs": "Přijďte si naše modely prohlédnout osobně. Showroom můžete navštívit po domluvě.",
+    "pl": "Zobacz nasze modele osobiście. Showroom można odwiedzić po wcześniejszym umówieniu."
+  },
+  "If you are interested in visiting us, please contact us at: ": {
+    "sk": "Ak nás chcete navštíviť, kontaktujte nás na: ",
+    "cs": "Pokud nás chcete navštívit, kontaktujte nás na: ",
+    "pl": "Jeśli chcesz nas odwiedzić, skontaktuj się z nami pod numerem: "
+  },
+  "TINYPODS is a Romanian company designing and manufacturing compact modular buildings for work, guest accommodation and modern living. We combine contemporary design with a steel-frame construction system and an insulated envelope.": {
+    "sk": "TINYPODS je rumunská spoločnosť, ktorá navrhuje a vyrába kompaktné modulárne budovy na prácu, ubytovanie hostí a moderné bývanie. Spájame moderný dizajn s oceľovou rámovou konštrukciou a izolovaným plášťom.",
+    "cs": "TINYPODS je rumunská společnost, která navrhuje a vyrábí kompaktní modulární budovy pro práci, ubytování hostů a moderní bydlení. Spojujeme moderní design s ocelovou rámovou konstrukcí a izolovaným pláštěm.",
+    "pl": "TINYPODS to rumuńska firma projektująca i produkująca kompaktowe budynki modułowe do pracy, zakwaterowania gości i nowoczesnego mieszkania. Łączymy współczesny design ze stalową konstrukcją ramową i izolowaną obudową."
+  },
+  "Our aim is to make compact modular buildings easier to understand, configure and place: clear specifications, practical design and a transparent process from the first conversation to handover.": {
+    "sk": "Naším cieľom je zjednodušiť výber, konfiguráciu a umiestnenie kompaktných modulárnych budov: jasné špecifikácie, praktický dizajn a transparentný proces od prvého rozhovoru po odovzdanie.",
+    "cs": "Naším cílem je zjednodušit výběr, konfiguraci a umístění kompaktních modulárních budov: jasné specifikace, praktický design a transparentní proces od první konverzace po předání.",
+    "pl": "Naszym celem jest ułatwienie zrozumienia, konfiguracji i posadowienia kompaktowych budynków modułowych: jasne specyfikacje, praktyczny design i przejrzysty proces od pierwszej rozmowy do przekazania."
+  },
+  "Support and placement depend on the project and the site. Options such as ground screws, anchored posts or concrete bases are assessed according to ground conditions, local requirements and the selected model. Utility connection points are also planned at this stage.": {
+    "sk": "Podopretie a umiestnenie závisia od projektu a pozemku. Zemné skrutky, kotvené stĺpy alebo betónové základy sa posudzujú podľa podmienok pôdy, miestnych požiadaviek a modelu. V tejto fáze sa plánujú aj prípojky.",
+    "cs": "Podepření a umístění závisí na projektu a pozemku. Zemní vruty, kotvené sloupky nebo betonové základy se posuzují podle podmínek půdy, místních požadavků a modelu. V této fázi se plánují i přípojky.",
+    "pl": "Podparcie i posadowienie zależą od projektu i działki. Śruby gruntowe, kotwione słupy lub podstawy betonowe ocenia się według warunków gruntu, wymagań lokalnych i modelu. Na tym etapie planuje się również przyłącza."
+  },
+  "Production and delivery timing depends on the selected model, specification, production schedule, destination and site readiness. Your proposal will include the current estimated schedule.": {
+    "sk": "Termín výroby a dodania závisí od zvoleného modelu, špecifikácie, výrobného plánu, cieľa a pripravenosti pozemku. Ponuka bude obsahovať aktuálny odhad harmonogramu.",
+    "cs": "Termín výroby a dodání závisí na vybraném modelu, specifikaci, výrobním plánu, cíli a připravenosti pozemku. Nabídka bude obsahovat aktuální odhad harmonogramu.",
+    "pl": "Termin produkcji i dostawy zależy od modelu, specyfikacji, harmonogramu produkcji, miejsca docelowego i przygotowania działki. Oferta zawiera aktualny przewidywany harmonogram."
+  },
+  "We hand over the building and provide the agreed documentation. Warranty scope and terms are specified in your contract and technical documentation.": {
+    "sk": "Odovzdáme budovu a dohodnutú dokumentáciu. Rozsah a podmienky záruky sú uvedené v zmluve a technickej dokumentácii.",
+    "cs": "Předáme budovu a dohodnutou dokumentaci. Rozsah a podmínky záruky jsou uvedeny ve smlouvě a technické dokumentaci.",
+    "pl": "Przekazujemy budynek i uzgodnioną dokumentację. Zakres i warunki gwarancji określa umowa i dokumentacja techniczna."
+  },
+  "We'll design your tiny home just the way you like it. We start by offering plans for architecture and electricity, but please note that this service has a fee. Once this fee is accepted, we'll provide images showing the final design of your tiny home. When you're happy with the project, construction begins.": {
+    "sk": "Navrhneme váš minidom podľa vašich predstáv. Začíname architektonickými a elektrickými plánmi; táto služba je spoplatnená. Po odsúhlasení poplatku poskytneme vizualizácie konečného návrhu. Keď budete s projektom spokojní, začne výstavba.",
+    "cs": "Navrhneme váš minidům podle vašich představ. Začínáme architektonickými a elektrickými plány; tato služba je zpoplatněna. Po odsouhlasení poplatku poskytneme vizualizace konečného návrhu. Až budete s projektem spokojeni, začne výstavba.",
+    "pl": "Zaprojektujemy mały dom zgodnie z Twoimi potrzebami. Zaczynamy od planów architektonicznych i elektrycznych; usługa jest płatna. Po zaakceptowaniu opłaty przedstawimy wizualizacje ostatecznego projektu. Po Twojej akceptacji rozpocznie się budowa."
+  },
+  "After we have finalized all aspects of your project and have reached a consensus on the concept, we will provide the purchase contract for review and signing. Upon signing, you'll make an initial payment of 50%, and we will begin production of your home.": {
+    "sk": "Po dokončení všetkých aspektov projektu a dohode o koncepte poskytneme kúpnu zmluvu na kontrolu a podpis. Pri podpise uhradíte zálohu 50 % a začneme výrobu domu.",
+    "cs": "Po dokončení všech aspektů projektu a dohodě o konceptu poskytneme kupní smlouvu ke kontrole a podpisu. Při podpisu uhradíte zálohu 50 % a zahájíme výrobu domu.",
+    "pl": "Po ustaleniu wszystkich aspektów projektu i uzgodnieniu koncepcji przedstawimy umowę zakupu do sprawdzenia i podpisania. Przy podpisaniu wpłacisz zaliczkę 50%, a my rozpoczniemy produkcję domu."
+  },
+  "We start building the tiny house according to your wishes. During this process, you'll receive regular updates about your project through photos and videos.": {
+    "sk": "Začneme vyrábať minidom podľa vašich predstáv. Počas procesu budete dostávať pravidelné informácie o projekte prostredníctvom fotografií a videí.",
+    "cs": "Začneme vyrábět minidům podle vašich představ. Během procesu budete dostávat pravidelné informace o projektu prostřednictvím fotografií a videí.",
+    "pl": "Rozpoczniemy budowę małego domu zgodnie z Twoimi oczekiwaniami. W trakcie procesu będziesz otrzymywać regularne informacje o projekcie w formie zdjęć i filmów."
+  },
+  "Terms and Conditions of Use": {
+    "sk": "Podmienky používania",
+    "cs": "Podmínky používání",
+    "pl": "Warunki korzystania"
+  },
+  "Last updated: January 2025": {
+    "sk": "Posledná aktualizácia: január 2025",
+    "cs": "Poslední aktualizace: leden 2025",
+    "pl": "Ostatnia aktualizacja: styczeń 2025"
+  },
+  "1. GENERAL PROVISIONS": {
+    "sk": "1. VŠEOBECNÉ USTANOVENIA",
+    "cs": "1. OBECNÁ USTANOVENÍ",
+    "pl": "1. POSTANOWIENIA OGÓLNE"
+  },
+  "These Terms and Conditions govern the use of the TINYPODS website and the purchase of modular homes manufactured by TINYPODS S.R.L.": {
+    "sk": "Tieto podmienky upravujú používanie webu TINYPODS a nákup modulárnych domov vyrobených spoločnosťou TINYPODS S.R.L.",
+    "cs": "Tyto podmínky upravují používání webu TINYPODS a nákup modulárních domů vyrobených společností TINYPODS S.R.L.",
+    "pl": "Niniejsze warunki regulują korzystanie ze strony TINYPODS oraz zakup domów modułowych produkowanych przez TINYPODS S.R.L."
+  },
+  "By accessing this website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please do not use our website.": {
+    "sk": "Vstupom na tento web súhlasíte s týmito podmienkami. Ak s niektorou časťou nesúhlasíte, nepoužívajte náš web.",
+    "cs": "Vstupem na tento web souhlasíte s těmito podmínkami. Pokud s některou částí nesouhlasíte, nepoužívejte náš web.",
+    "pl": "Wchodząc na tę stronę, akceptujesz niniejsze warunki. Jeśli nie zgadzasz się z którąkolwiek ich częścią, nie korzystaj z naszej strony."
+  },
+  "2. COMPANY INFORMATION": {
+    "sk": "2. INFORMÁCIE O SPOLOČNOSTI",
+    "cs": "2. INFORMACE O SPOLEČNOSTI",
+    "pl": "2. INFORMACJE O FIRMIE"
+  },
+  "Company: TINYPODS S.R.L": {
+    "sk": "Spoločnosť: TINYPODS S.R.L",
+    "cs": "Společnost: TINYPODS S.R.L",
+    "pl": "Firma: TINYPODS S.R.L"
+  },
+  "VAT: 50508421": {
+    "sk": "IČ DPH: 50508421",
+    "cs": "DIČ: 50508421",
+    "pl": "VAT: 50508421"
+  },
+  "Address: Str. Bisericii nr. 5, Movilita, Romania": {
+    "sk": "Adresa: Str. Bisericii nr. 5, Movilita, Rumunsko",
+    "cs": "Adresa: Str. Bisericii nr. 5, Movilita, Rumunsko",
+    "pl": "Adres: Str. Bisericii nr. 5, Movilita, Rumunia"
+  },
+  "Email: hello@tinypods.ro": {
+    "sk": "E-mail: hello@tinypods.ro",
+    "cs": "E-mail: hello@tinypods.ro",
+    "pl": "E-mail: hello@tinypods.ro"
+  },
+  "Phone: +40 752 109 002": {
+    "sk": "Telefón: +40 752 109 002",
+    "cs": "Telefon: +40 752 109 002",
+    "pl": "Telefon: +40 752 109 002"
+  },
+  "3. PRODUCTS AND SERVICES": {
+    "sk": "3. PRODUKTY A SLUŽBY",
+    "cs": "3. PRODUKTY A SLUŽBY",
+    "pl": "3. PRODUKTY I USŁUGI"
+  },
+  "TINYPODS manufactures and sells modular homes. All prices displayed on the website include VAT unless otherwise stated. Product specifications, images, and descriptions are provided for informational purposes and may be subject to minor variations.": {
+    "sk": "TINYPODS vyrába a predáva modulárne domy. Všetky ceny na webe zahŕňajú DPH, ak nie je uvedené inak. Špecifikácie, obrázky a opisy sú informačné a môžu sa mierne líšiť.",
+    "cs": "TINYPODS vyrábí a prodává modulární domy. Všechny ceny na webu zahrnují DPH, není-li uvedeno jinak. Specifikace, obrázky a popisy jsou informativní a mohou se mírně lišit.",
+    "pl": "TINYPODS produkuje i sprzedaje domy modułowe. Wszystkie ceny na stronie zawierają VAT, chyba że podano inaczej. Specyfikacje, zdjęcia i opisy mają charakter informacyjny i mogą nieznacznie się różnić."
+  },
+  "4. ORDERING AND PAYMENT": {
+    "sk": "4. OBJEDNÁVKY A PLATBY",
+    "cs": "4. OBJEDNÁVKY A PLATBY",
+    "pl": "4. ZAMÓWIENIA I PŁATNOŚCI"
+  },
+  "Orders can be placed through our website contact form or by contacting us directly. A deposit is required to confirm your order. Payment terms and delivery schedules will be agreed upon in the sales contract.": {
+    "sk": "Objednávky je možné zadať cez kontaktný formulár alebo priamym kontaktom. Na potvrdenie objednávky je potrebná záloha. Platobné podmienky a termíny dodania budú dohodnuté v kúpnej zmluve.",
+    "cs": "Objednávky lze zadat přes kontaktní formulář nebo přímým kontaktem. K potvrzení objednávky je nutná záloha. Platební podmínky a termíny dodání budou dohodnuty v kupní smlouvě.",
+    "pl": "Zamówienia można składać przez formularz kontaktowy lub bezpośrednio. Potwierdzenie zamówienia wymaga zaliczki. Warunki płatności i harmonogram dostawy zostaną uzgodnione w umowie sprzedaży."
+  },
+  "5. DELIVERY": {
+    "sk": "5. DODANIE",
+    "cs": "5. DODÁNÍ",
+    "pl": "5. DOSTAWA"
+  },
+  "Delivery times are estimates and may vary depending on production schedules and logistics. Standard delivery includes transport to your location and placement on prepared ground screws or foundation.": {
+    "sk": "Termíny dodania sú odhadované a môžu sa líšiť podľa výroby a logistiky. Štandardné dodanie zahŕňa prepravu na miesto a umiestnenie na pripravené zemné skrutky alebo základ.",
+    "cs": "Termíny dodání jsou odhadované a mohou se lišit podle výroby a logistiky. Standardní dodání zahrnuje přepravu na místo a umístění na připravené zemní vruty nebo základ.",
+    "pl": "Terminy dostaw są szacunkowe i mogą się różnić zależnie od produkcji i logistyki. Standardowa dostawa obejmuje transport na miejsce i posadowienie na przygotowanych śrubach gruntowych lub fundamencie."
+  },
+  "6. WARRANTY": {
+    "sk": "6. ZÁRUKA",
+    "cs": "6. ZÁRUKA",
+    "pl": "6. GWARANCJA"
+  },
+  "All TINYPODS modular homes come with a structural warranty. Specific warranty terms will be detailed in your purchase contract.": {
+    "sk": "Všetky modulárne domy TINYPODS majú záruku na konštrukciu. Konkrétne podmienky záruky sú uvedené v kúpnej zmluve.",
+    "cs": "Všechny modulární domy TINYPODS mají záruku na konstrukci. Konkrétní podmínky záruky jsou uvedeny v kupní smlouvě.",
+    "pl": "Wszystkie domy modułowe TINYPODS są objęte gwarancją konstrukcyjną. Szczegółowe warunki gwarancji zostaną określone w umowie zakupu."
+  },
+  "7. LIMITATION OF LIABILITY": {
+    "sk": "7. OBMEDZENIE ZODPOVEDNOSTI",
+    "cs": "7. OMEZENÍ ODPOVĚDNOSTI",
+    "pl": "7. OGRANICZENIE ODPOWIEDZIALNOŚCI"
+  },
+  "TINYPODS shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or services.": {
+    "sk": "TINYPODS nezodpovedá za nepriame, náhodné ani následné škody vzniknuté používaním našich produktov alebo služieb.",
+    "cs": "TINYPODS neodpovídá za nepřímé, náhodné ani následné škody vzniklé používáním našich produktů nebo služeb.",
+    "pl": "TINYPODS nie ponosi odpowiedzialności za szkody pośrednie, przypadkowe ani następcze wynikające z korzystania z naszych produktów lub usług."
+  },
+  "8. GOVERNING LAW": {
+    "sk": "8. ROZHODNÉ PRÁVO",
+    "cs": "8. ROZHODNÉ PRÁVO",
+    "pl": "8. PRAWO WŁAŚCIWE"
+  },
+  "These Terms and Conditions are governed by Romanian law. Any disputes shall be resolved in the competent courts of Romania.": {
+    "sk": "Tieto podmienky sa riadia rumunským právom. Spory riešia príslušné súdy v Rumunsku.",
+    "cs": "Tyto podmínky se řídí rumunským právem. Spory řeší příslušné soudy v Rumunsku.",
+    "pl": "Niniejsze warunki podlegają prawu rumuńskiemu. Spory rozstrzygają właściwe sądy w Rumunii."
+  },
+  "9. CONTACT": {
+    "sk": "9. KONTAKT",
+    "cs": "9. KONTAKT",
+    "pl": "9. KONTAKT"
+  },
+  "For any questions regarding these Terms and Conditions, please contact us at hello@tinypods.ro.": {
+    "sk": "Otázky týkajúce sa podmienok posielajte na hello@tinypods.ro.",
+    "cs": "Dotazy týkající se podmínek posílejte na hello@tinypods.ro.",
+    "pl": "Pytania dotyczące warunków kieruj na hello@tinypods.ro."
+  },
+  "1. INTRODUCTION": {
+    "sk": "1. ÚVOD",
+    "cs": "1. ÚVOD",
+    "pl": "1. WPROWADZENIE"
+  },
+  "TINYPODS S.R.L (\"we\", \"us\", or \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or interact with our services.": {
+    "sk": "TINYPODS S.R.L („my“, „nás“ alebo „naše“) sa zaväzuje chrániť vaše súkromie. Tieto zásady vysvetľujú, ako zhromažďujeme, používame a chránime vaše osobné údaje pri návšteve webu alebo využívaní služieb.",
+    "cs": "TINYPODS S.R.L („my“, „nás“ nebo „naše“) se zavazuje chránit vaše soukromí. Tyto zásady vysvětlují, jak shromažďujeme, používáme a chráníme vaše osobní údaje při návštěvě webu nebo využívání služeb.",
+    "pl": "TINYPODS S.R.L („my”, „nas” lub „nasze”) zobowiązuje się chronić Twoją prywatność. Niniejsza polityka wyjaśnia, jak zbieramy, wykorzystujemy i chronimy dane osobowe podczas odwiedzania strony lub korzystania z usług."
+  },
+  "2. DATA CONTROLLER": {
+    "sk": "2. PREVÁDZKOVATEĽ ÚDAJOV",
+    "cs": "2. SPRÁVCE ÚDAJŮ",
+    "pl": "2. ADMINISTRATOR DANYCH"
+  },
+  "3. INFORMATION WE COLLECT": {
+    "sk": "3. ÚDAJE, KTORÉ ZHROMAŽĎUJEME",
+    "cs": "3. ÚDAJE, KTERÉ SHROMAŽĎUJEME",
+    "pl": "3. ZBIERANE INFORMACJE"
+  },
+  "We may collect the following types of information:": {
+    "sk": "Môžeme zhromažďovať tieto typy údajov:",
+    "cs": "Můžeme shromažďovat tyto typy údajů:",
+    "pl": "Możemy zbierać następujące rodzaje danych:"
+  },
+  "- Contact information (name, email, phone and project details) when you submit an enquiry. It is sent through Cloudflare Email Service to our business inbox; this site does not store a lead database.": {
+    "sk": "- Kontaktné údaje (meno, e-mail, telefón a údaje projektu) pri odoslaní dopytu. Odosielajú sa cez Cloudflare Email Service do našej firemnej schránky; web neuchováva databázu dopytov.",
+    "cs": "- Kontaktní údaje (jméno, e-mail, telefon a údaje projektu) při odeslání dotazu. Odesílají se přes Cloudflare Email Service do naší firemní schránky; web neuchovává databázi poptávek.",
+    "pl": "- Dane kontaktowe (imię i nazwisko, e-mail, telefon i szczegóły projektu) przy wysyłaniu zapytania. Są przesyłane przez Cloudflare Email Service do naszej firmowej skrzynki; strona nie przechowuje bazy kontaktów."
+  },
+  "- Technical data (IP address, browser type, device information) through cookies and analytics": {
+    "sk": "- Technické údaje (IP adresa, typ prehliadača, informácie o zariadení) prostredníctvom cookies a analytiky",
+    "cs": "- Technické údaje (IP adresa, typ prohlížeče, informace o zařízení) prostřednictvím cookies a analytiky",
+    "pl": "- Dane techniczne (adres IP, typ przeglądarki, informacje o urządzeniu) za pośrednictwem cookies i analityki"
+  },
+  "- Communication preferences": {
+    "sk": "- Preferencie komunikácie",
+    "cs": "- Preference komunikace",
+    "pl": "- Preferencje komunikacyjne"
+  },
+  "4. HOW WE USE YOUR INFORMATION": {
+    "sk": "4. AKO POUŽÍVAME VAŠE ÚDAJE",
+    "cs": "4. JAK POUŽÍVÁME VAŠE ÚDAJE",
+    "pl": "4. JAK WYKORZYSTUJEMY TWOJE DANE"
+  },
+  "We use your personal information to:": {
+    "sk": "Osobné údaje používame na:",
+    "cs": "Osobní údaje používáme k:",
+    "pl": "Wykorzystujemy dane osobowe w celu:"
+  },
+  "- Respond to your inquiries and provide customer support": {
+    "sk": "- Odpovede na dopyty a zákaznícku podporu",
+    "cs": "- Odpovědi na dotazy a zákaznickou podporu",
+    "pl": "- Odpowiadania na zapytania i obsługi klienta"
+  },
+  "- Process orders and deliver our products": {
+    "sk": "- Spracovanie objednávok a dodanie produktov",
+    "cs": "- Zpracování objednávek a dodání produktů",
+    "pl": "- Realizacji zamówień i dostawy produktów"
+  },
+  "- Send you relevant communications about our products and services": {
+    "sk": "- Zasielanie relevantných informácií o produktoch a službách",
+    "cs": "- Zasílání relevantních informací o produktech a službách",
+    "pl": "- Przesyłania istotnych informacji o produktach i usługach"
+  },
+  "- Improve our website and user experience": {
+    "sk": "- Zlepšenie webu a používateľskej skúsenosti",
+    "cs": "- Zlepšení webu a uživatelské zkušenosti",
+    "pl": "- Udoskonalania strony i doświadczenia użytkownika"
+  },
+  "- Comply with legal obligations": {
+    "sk": "- Plnenie zákonných povinností",
+    "cs": "- Plnění zákonných povinností",
+    "pl": "- Wypełniania obowiązków prawnych"
+  },
+  "5. LEGAL BASIS FOR PROCESSING": {
+    "sk": "5. PRÁVNY ZÁKLAD SPRACÚVANIA",
+    "cs": "5. PRÁVNÍ ZÁKLAD ZPRACOVÁNÍ",
+    "pl": "5. PODSTAWA PRAWNA PRZETWARZANIA"
+  },
+  "We process your personal data based on:": {
+    "sk": "Osobné údaje spracúvame na základe:",
+    "cs": "Osobní údaje zpracováváme na základě:",
+    "pl": "Przetwarzamy dane osobowe na podstawie:"
+  },
+  "- Your consent (for marketing communications)": {
+    "sk": "- Vášho súhlasu (marketingová komunikácia)",
+    "cs": "- Vašeho souhlasu (marketingová komunikace)",
+    "pl": "- Twojej zgody (komunikacja marketingowa)"
+  },
+  "- Performance of a contract (for order processing)": {
+    "sk": "- Plnenia zmluvy (spracovanie objednávky)",
+    "cs": "- Plnění smlouvy (zpracování objednávky)",
+    "pl": "- Wykonania umowy (realizacja zamówień)"
+  },
+  "- Legitimate interest (for improving our services)": {
+    "sk": "- Oprávneného záujmu (zlepšovanie služieb)",
+    "cs": "- Oprávněného zájmu (zlepšování služeb)",
+    "pl": "- Uzasadnionego interesu (doskonalenie usług)"
+  },
+  "- Legal obligation (for tax and regulatory compliance)": {
+    "sk": "- Zákonnej povinnosti (daňové a regulačné požiadavky)",
+    "cs": "- Zákonné povinnosti (daňové a regulační požadavky)",
+    "pl": "- Obowiązku prawnego (zgodność podatkowa i regulacyjna)"
+  },
+  "6. DATA SHARING": {
+    "sk": "6. ZDIEĽANIE ÚDAJOV",
+    "cs": "6. SDÍLENÍ ÚDAJŮ",
+    "pl": "6. UDOSTĘPNIANIE DANYCH"
+  },
+  "We do not sell your personal information. We may share your data with:": {
+    "sk": "Vaše osobné údaje nepredávame. Môžeme ich zdieľať s:",
+    "cs": "Vaše osobní údaje neprodáváme. Můžeme je sdílet s:",
+    "pl": "Nie sprzedajemy Twoich danych osobowych. Możemy je udostępniać:"
+  },
+  "- Service providers who help us operate our business": {
+    "sk": "- Poskytovateľmi služieb, ktorí nám pomáhajú prevádzkovať podnik",
+    "cs": "- Poskytovateli služeb, kteří nám pomáhají provozovat podnik",
+    "pl": "- Dostawcom usług wspierającym naszą działalność"
+  },
+  "- Legal authorities when required by law": {
+    "sk": "- Príslušnými orgánmi, ak to vyžaduje zákon",
+    "cs": "- Příslušnými orgány, pokud to vyžaduje zákon",
+    "pl": "- Właściwym organom, gdy wymaga tego prawo"
+  },
+  "7. DATA RETENTION": {
+    "sk": "7. UCHOVÁVANIE ÚDAJOV",
+    "cs": "7. UCHOVÁVÁNÍ ÚDAJŮ",
+    "pl": "7. PRZECHOWYWANIE DANYCH"
+  },
+  "We retain your personal data for as long as necessary to fulfill the purposes described in this policy, unless a longer retention period is required by law.": {
+    "sk": "Údaje uchovávame tak dlho, ako je potrebné na splnenie účelov uvedených v týchto zásadách, pokiaľ zákon nevyžaduje dlhšiu dobu.",
+    "cs": "Údaje uchováváme tak dlouho, jak je potřeba ke splnění účelů uvedených v těchto zásadách, pokud zákon nevyžaduje delší dobu.",
+    "pl": "Przechowujemy dane tak długo, jak jest to niezbędne do realizacji celów opisanych w polityce, chyba że prawo wymaga dłuższego okresu."
+  },
+  "8. YOUR RIGHTS": {
+    "sk": "8. VAŠE PRÁVA",
+    "cs": "8. VAŠE PRÁVA",
+    "pl": "8. TWOJE PRAWA"
+  },
+  "Under GDPR, you have the right to:": {
+    "sk": "Podľa GDPR máte právo na:",
+    "cs": "Podle GDPR máte právo na:",
+    "pl": "Zgodnie z RODO masz prawo do:"
+  },
+  "- Access your personal data": {
+    "sk": "- Prístup k osobným údajom",
+    "cs": "- Přístup k osobním údajům",
+    "pl": "- Dostępu do danych osobowych"
+  },
+  "- Rectify inaccurate data": {
+    "sk": "- Opravu nepresných údajov",
+    "cs": "- Opravu nepřesných údajů",
+    "pl": "- Sprostowania nieprawidłowych danych"
+  },
+  "- Request deletion of your data": {
+    "sk": "- Žiadosť o vymazanie údajov",
+    "cs": "- Žádost o vymazání údajů",
+    "pl": "- Żądania usunięcia danych"
+  },
+  "- Restrict processing of your data": {
+    "sk": "- Obmedzenie spracúvania údajov",
+    "cs": "- Omezení zpracování údajů",
+    "pl": "- Ograniczenia przetwarzania danych"
+  },
+  "- Data portability": {
+    "sk": "- Prenosnosť údajov",
+    "cs": "- Přenositelnost údajů",
+    "pl": "- Przenoszenia danych"
+  },
+  "- Object to processing": {
+    "sk": "- Namietanie proti spracúvaniu",
+    "cs": "- Námitku proti zpracování",
+    "pl": "- Wniesienia sprzeciwu wobec przetwarzania"
+  },
+  "To exercise these rights, please contact us at hello@tinypods.ro.": {
+    "sk": "Na uplatnenie práv nás kontaktujte na hello@tinypods.ro.",
+    "cs": "Pro uplatnění práv nás kontaktujte na hello@tinypods.ro.",
+    "pl": "Aby skorzystać z tych praw, skontaktuj się z nami pod adresem hello@tinypods.ro."
+  },
+  "9. COOKIES": {
+    "sk": "9. COOKIES",
+    "cs": "9. COOKIES",
+    "pl": "9. PLIKI COOKIES"
+  },
+  "Optional Meta and ChatGPT advertising measurement is enabled only with your permission. WhatsApp opens an external service subject to its own privacy terms. You can withdraw measurement consent through Cookie settings. No contact fields are passed to advertising pixels.": {
+    "sk": "Voliteľné meranie reklamy Meta a ChatGPT je povolené len s vaším súhlasom. WhatsApp otvára externú službu s vlastnými podmienkami ochrany súkromia. Súhlas s meraním môžete odvolať v nastaveniach cookies. Reklamným pixelom sa neposielajú žiadne kontaktné údaje.",
+    "cs": "Volitelné měření reklamy Meta a ChatGPT je povoleno pouze s vaším souhlasem. WhatsApp otevírá externí službu s vlastními podmínkami ochrany soukromí. Souhlas s měřením můžete odvolat v nastavení cookies. Reklamním pixelům se neposílají žádné kontaktní údaje.",
+    "pl": "Opcjonalny pomiar reklam Meta i ChatGPT jest włączany tylko za Twoją zgodą. WhatsApp otwiera zewnętrzną usługę podlegającą własnym warunkom prywatności. Zgodę na pomiar można wycofać w ustawieniach cookies. Piksele reklamowe nie otrzymują żadnych danych z pól kontaktowych."
+  },
+  "10. CHANGES TO THIS POLICY": {
+    "sk": "10. ZMENY TÝCHTO ZÁSAD",
+    "cs": "10. ZMĚNY TĚCHTO ZÁSAD",
+    "pl": "10. ZMIANY POLITYKI"
+  },
+  "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.": {
+    "sk": "Tieto zásady môžeme priebežne aktualizovať. Zmeny budú zverejnené na tejto stránke s upraveným dátumom revízie.",
+    "cs": "Tyto zásady můžeme průběžně aktualizovat. Změny budou zveřejněny na této stránce s upraveným datem revize.",
+    "pl": "Możemy okresowo aktualizować tę politykę. Zmiany zostaną opublikowane na tej stronie wraz z aktualną datą zmiany."
+  },
+  "11. CONTACT": {
+    "sk": "11. KONTAKT",
+    "cs": "11. KONTAKT",
+    "pl": "11. KONTAKT"
+  },
+  "For any questions about this Privacy Policy, please contact us at hello@tinypods.ro.": {
+    "sk": "Otázky týkajúce sa ochrany súkromia posielajte na hello@tinypods.ro.",
+    "cs": "Dotazy týkající se ochrany soukromí posílejte na hello@tinypods.ro.",
+    "pl": "Pytania dotyczące polityki prywatności kieruj na hello@tinypods.ro."
+  },
+  "We live in a world where the days pass by without us realizing. Morning, coffee, work, traffic, phones, notifications, plans. And, in the end, a long sigh: another day has passed.\n\nBut us, two couples united by friendship and a love for nature, said stop. We promised ourselves that we would not let ourselves be caught up in this endless race, that we would always find time for ourselves, for peace, for freedom.\n\nIn the beginning, it was just a weekend getaway. An escape from the city, a breath of fresh air. Then, slowly, it became a lifestyle.\n\nAnd so TINYPODS was born. Not from a business plan or a spur-of-the-moment idea, but from a real need. We wanted something simple, beautiful, integrated into nature.": {
+    "sk": "Žijeme vo svete, kde dni plynú, ani si to neuvedomujeme. Ráno, káva, práca, doprava, telefóny, upozornenia, plány. A na konci dlhý povzdych: ďalší deň uplynul.\n\nMy, dva páry spojené priateľstvom a láskou k prírode, sme povedali stop. Sľúbili sme si, že sa nenecháme strhnúť nekonečným zhonom a vždy si nájdeme čas na seba, pokoj a slobodu.\n\nSpočiatku to bol len víkendový únik z mesta, závan čerstvého vzduchu. Postupne sa z toho stal životný štýl.\n\nTak vznikol TINYPODS. Nie z podnikateľského plánu ani náhodného nápadu, ale zo skutočnej potreby. Chceli sme niečo jednoduché, krásne a spojené s prírodou.",
+    "cs": "Žijeme ve světě, kde dny plynou, ani si to neuvědomujeme. Ráno, káva, práce, doprava, telefony, upozornění, plány. A nakonec dlouhý povzdech: další den uplynul.\n\nMy, dva páry spojené přátelstvím a láskou k přírodě, jsme řekli stop. Slíbili jsme si, že se nenecháme strhnout nekonečným shonem a vždy si najdeme čas na sebe, klid a svobodu.\n\nZpočátku to byl jen víkendový únik z města, závan čerstvého vzduchu. Postupně se z toho stal životní styl.\n\nTak vznikl TINYPODS. Ne z podnikatelského plánu ani náhodného nápadu, ale ze skutečné potřeby. Chtěli jsme něco jednoduchého, krásného a propojeného s přírodou.",
+    "pl": "Żyjemy w świecie, w którym dni mijają niezauważenie. Poranek, kawa, praca, korki, telefony, powiadomienia, plany. A na koniec długie westchnienie: minął kolejny dzień.\n\nMy, dwie pary połączone przyjaźnią i miłością do natury, powiedzieliśmy stop. Obiecaliśmy sobie nie dać się wciągnąć w ten niekończący się wyścig i zawsze znajdować czas dla siebie, na spokój i wolność.\n\nPoczątkowo był to tylko weekendowy wypad z miasta, powiew świeżego powietrza. Powoli stał się stylem życia.\n\nTak powstał TINYPODS. Nie z biznesplanu czy chwilowego pomysłu, lecz z prawdziwej potrzeby. Chcieliśmy czegoś prostego, pięknego, zintegrowanego z naturą."
+  },
+  "{country} requires exactly {count} digits (currently {current})": {
+    "sk": "{country}: zadajte presne {count} číslic (teraz {current})",
+    "cs": "{country}: zadejte přesně {count} číslic (nyní {current})",
+    "pl": "{country}: wpisz dokładnie {count} cyfr (obecnie {current})"
+  },
+  "Select Your Model": {
+    "sk": "Vyberte svoj model",
+    "cs": "Vyberte svůj model",
+    "pl": "Wybierz swój model"
+  },
+  "Your Contact Information": {
+    "sk": "Vaše kontaktné údaje",
+    "cs": "Vaše kontaktní údaje",
+    "pl": "Twoje dane kontaktowe"
+  },
+  "Please enter your full name": {
+    "sk": "Zadajte celé meno",
+    "cs": "Zadejte celé jméno",
+    "pl": "Wpisz imię i nazwisko"
+  },
+  "Please enter a valid phone number": {
+    "sk": "Zadajte platné telefónne číslo",
+    "cs": "Zadejte platné telefonní číslo",
+    "pl": "Wpisz poprawny numer telefonu"
+  },
+  "Location of Project": {
+    "sk": "Miesto projektu",
+    "cs": "Místo projektu",
+    "pl": "Lokalizacja projektu"
+  },
+  "City, Country": {
+    "sk": "Mesto, krajina",
+    "cs": "Město, země",
+    "pl": "Miasto, kraj"
+  },
+  "Project Type": {
+    "sk": "Typ projektu",
+    "cs": "Typ projektu",
+    "pl": "Typ projektu"
+  },
+  "Select type": {
+    "sk": "Vyberte typ",
+    "cs": "Vyberte typ",
+    "pl": "Wybierz typ"
+  },
+  "Garden Office": {
+    "sk": "Záhradná kancelária",
+    "cs": "Zahradní kancelář",
+    "pl": "Biuro ogrodowe"
+  },
+  "Tiny Living": {
+    "sk": "Kompaktné bývanie",
+    "cs": "Kompaktní bydlení",
+    "pl": "Kompaktowe mieszkanie"
+  },
+  "Air BnB": {
+    "sk": "Airbnb",
+    "cs": "Airbnb",
+    "pl": "Airbnb"
+  },
+  "Other": {
+    "sk": "Iné",
+    "cs": "Jiné",
+    "pl": "Inne"
+  },
+  "Tell us more about your project...": {
+    "sk": "Povedzte nám viac o svojom projekte...",
+    "cs": "Řekněte nám více o svém projektu...",
+    "pl": "Opowiedz nam więcej o swoim projekcie..."
+  },
+  "email@example.com": {
+    "sk": "email@example.com",
+    "cs": "email@example.com",
+    "pl": "email@example.com"
+  },
+  "Failed to send your request. Please try again.": {
+    "sk": "Odoslanie žiadosti zlyhalo. Skúste to znova.",
+    "cs": "Odeslání žádosti se nezdařilo. Zkuste to znovu.",
+    "pl": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie."
+  },
+  "{count} digits required": {
+    "sk": "Požadovaný počet číslic: {count}",
+    "cs": "Požadovaný počet číslic: {count}",
+    "pl": "Wymagana liczba cyfr: {count}"
+  },
+  "About Tinypods | Romanian Modular Home Manufacturer": {
+    "sk": "O Tinypods | Rumunský výrobca modulových domov",
+    "cs": "O Tinypods | Rumunský výrobce modulárních domů",
+    "pl": "O Tinypods | Rumuński producent domów modułowych"
+  },
+  "Meet Tinypods, a Romanian company designing and manufacturing compact modular buildings for work, guest accommodation and modern living.": {
+    "sk": "Spoznajte Tinypods, rumunskú spoločnosť navrhujúcu a vyrábajúcu kompaktné modulové stavby na prácu, ubytovanie hostí a moderné bývanie.",
+    "cs": "Poznejte Tinypods, rumunskou společnost navrhující a vyrábějící kompaktní modulární stavby pro práci, ubytování hostů a moderní bydlení.",
+    "pl": "Poznaj Tinypods, rumuńską firmę projektującą i produkującą kompaktowe budynki modułowe do pracy, zakwaterowania gości i nowoczesnego mieszkania."
+  },
+  "Modular Tiny Home FAQs | Construction, Prices & Delivery | Tinypods": {
+    "sk": "Časté otázky o modulových domoch | Konštrukcia, ceny a dodanie | Tinypods",
+    "cs": "Časté otázky o modulárních domech | Konstrukce, ceny a dodání | Tinypods",
+    "pl": "FAQ o małych domach modułowych | Konstrukcja, ceny i dostawa | Tinypods"
+  },
+  "Find answers about Tinypods model dimensions, insulation, equipment, pricing, delivery, site preparation, warranties and modular home placement.": {
+    "sk": "Nájdite odpovede o rozmeroch modelov, izolácii, vybavení, cenách, dodaní, príprave pozemku, zárukách a osadení domov Tinypods.",
+    "cs": "Najděte odpovědi o rozměrech modelů, izolaci, vybavení, cenách, dodání, přípravě pozemku, zárukách a umístění domů Tinypods.",
+    "pl": "Znajdź odpowiedzi dotyczące wymiarów modeli, izolacji, wyposażenia, cen, dostawy, przygotowania terenu, gwarancji i ustawienia domów Tinypods."
+  },
+  "Contact Tinypods | Request a Modular Home Quote": {
+    "sk": "Kontakt Tinypods | Vyžiadajte si cenovú ponuku modulového domu",
+    "cs": "Kontakt Tinypods | Vyžádejte si cenovou nabídku modulárního domu",
+    "pl": "Kontakt Tinypods | Poproś o wycenę domu modułowego"
+  },
+  "Contact Tinypods in Movilita, Romania to discuss Black Star, Bunkie or Nova, request pricing and plan delivery to your location.": {
+    "sk": "Kontaktujte Tinypods v rumunskej Movilite, prediskutujte model Black Star, Bunkie alebo Nova, vyžiadajte si cenu a naplánujte dodanie.",
+    "cs": "Kontaktujte Tinypods v rumunské Movilitě, prodiskutujte model Black Star, Bunkie nebo Nova, vyžádejte si cenu a naplánujte dodání.",
+    "pl": "Skontaktuj się z Tinypods w rumuńskiej Movilita, omów Black Star, Bunkie lub Nova, poproś o wycenę i zaplanuj dostawę."
+  },
+  "Terms & Conditions | Tinypods": {
+    "sk": "Obchodné podmienky | Tinypods",
+    "cs": "Obchodní podmínky | Tinypods",
+    "pl": "Regulamin | Tinypods"
+  },
+  "Tinypods terms and conditions for modular building purchases, delivery and warranty.": {
+    "sk": "Podmienky Tinypods pre nákup, dodanie a záruky modulových stavieb.",
+    "cs": "Podmínky Tinypods pro nákup, dodání a záruky modulárních staveb.",
+    "pl": "Warunki Tinypods dotyczące zakupu, dostawy i gwarancji budynków modułowych."
+  },
+  "Privacy Policy | Tinypods": {
+    "sk": "Ochrana osobných údajov | Tinypods",
+    "cs": "Ochrana osobních údajů | Tinypods",
+    "pl": "Polityka prywatności | Tinypods"
+  },
+  "How Tinypods handles personal data and protects your information.": {
+    "sk": "Ako Tinypods spracúva osobné údaje a chráni vaše informácie.",
+    "cs": "Jak Tinypods zpracovává osobní údaje a chrání vaše informace.",
+    "pl": "Jak Tinypods przetwarza dane osobowe i chroni Twoje informacje."
+  },
+  "Page not found | Tinypods": {
+    "sk": "Stránka sa nenašla | Tinypods",
+    "cs": "Stránka nebyla nalezena | Tinypods",
+    "pl": "Nie znaleziono strony | Tinypods"
   }
 }

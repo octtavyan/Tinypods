@@ -9,7 +9,7 @@ import { sendConfigureRequest } from "../utils/send-email";
 import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
 import { OptimizedImage } from "./OptimizedImage";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
+import { countryName, COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
 
 interface ContactModalV2Props {
   isOpen: boolean;
@@ -64,14 +64,12 @@ export function ContactModalV2({
     const digits = formData.phone.replace(/\D/g, "");
     if (digits.length > 0 && digits.length !== country.mobileDigits) {
       setPhoneError(
-        language === "en"
-          ? `${country.name} requires exactly ${country.mobileDigits} digits (currently ${digits.length})`
-          : `${country.nameRo} necesită exact ${country.mobileDigits} cifre (acum ${digits.length})`
+        localize(locale,"{country} requires exactly {count} digits (currently {current})","{country} necesită exact {count} cifre (acum {current})").replace("{country}",countryName(country,locale)).replace("{count}",String(country.mobileDigits)).replace("{current}",String(digits.length))
       );
     } else {
       setPhoneError("");
     }
-  }, [formData.phone, selectedCountryCode, language]);
+  }, [formData.phone, selectedCountryCode, locale]);
 
   useEffect(() => {
     if (preselectedId) setSelectedModel(preselectedId);
@@ -329,7 +327,7 @@ export function ContactModalV2({
                               <span>{country.flag}</span>
                               <span>{country.dialCode}</span>
                               <span className="text-xs text-gray-500">
-                                {language === "en" ? country.name : country.nameRo}
+                                {countryName(country,locale)}
                               </span>
                             </span>
                           </SelectItem>
@@ -428,3 +426,4 @@ export function ContactModalV2({
     </div>
   );
 }
+

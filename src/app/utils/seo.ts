@@ -1,6 +1,6 @@
 import { showroom } from "../content/contactLinks";
 import buyerCopy from "../content/buyer-copy.json";
-import { getSiteLocale, parseLocale } from "./siteLocale";
+import { getSiteLocale, parseLocale, localize } from "./siteLocale";
 import { useEffect } from "react";
 
 export const SITE_URL = "https://www.tinypods.ro";
@@ -51,8 +51,8 @@ export function applySeo(o: SeoOptions) {
   const path=o.path === "/" ? "/" : o.path;
   const key=({"/":"home","/models":"models","/how-it-works":"delivery","/model/bunky":"bunky","/model/black-star":"blackstar","/model/nova":"nova"} as const)[path as "/"|"/models"|"/how-it-works"|"/model/bunky"|"/model/black-star"|"/model/nova"];
   const localized=key ? buyerCopy[locale].meta[key] : undefined;
-  const title=localized?.[0] || o.title;
-  const description=localized?.[1] || o.description;
+  const title=localized?.[0] || localize(locale,o.title);
+  const description=localized?.[1] || localize(locale,o.description);
   // Do not index preliminary SK/CS/PL variants before complete translation.
   const unfinished=explicit!==undefined && !["en","ro"].includes(explicit);
   const production=["tinypods.ro","www.tinypods.ro"].includes(location.hostname);
@@ -89,4 +89,5 @@ export function useSeo(o: SeoOptions | null) {
   const key = o ? JSON.stringify(o) : "";
   useEffect(() => { if (!o) return; const update=()=>applySeo(o); update(); window.addEventListener("tinypods:locale",update); return()=>window.removeEventListener("tinypods:locale",update); }, [key]);
 }
+
 

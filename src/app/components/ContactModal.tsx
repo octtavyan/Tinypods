@@ -1,3 +1,4 @@
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useRef } from "react";
 import { X, Check, Home, Building2, Search, AlertCircle, ChevronDown, ChevronRight } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -15,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
+import { countryName, COUNTRY_PHONE_CODES, DEFAULT_COUNTRY_CODE, getCountryByCode } from "../utils/countryPhoneCodes";
 import { useModelCatalog, findCatalogModel } from "../contexts/useModelCatalog";
 
 interface ContactModalProps {
@@ -39,7 +40,7 @@ export function ContactModal({
   imageOverrides,
   promoName,
 }: ContactModalProps) {
-  const { language } = useLanguage();
+  const { language , locale} = useLanguage();
   const catalog = useModelCatalog();
   const models = (allowedModelIds?.length ? catalog.filter((m) => allowedModelIds.includes(m.id)) : catalog).map((m) => ({
     ...m,
@@ -199,9 +200,7 @@ export function ContactModal({
         throw new Error("Failed to submit form");
       }
 
-      toast.success(language === 'en' 
-        ? "Your request has been received." 
-        : "Cererea dumneavoastră a fost primită."
+      toast.success(localize(locale, "Your request has been received.", "Cererea dumneavoastră a fost primită.")
       );
       
       // Reset form
@@ -224,9 +223,7 @@ export function ContactModal({
       
       onClose();
     } catch (err) {
-      toast.error(language === 'en' 
-        ? "Failed to send your request. Please try again." 
-        : "Eroare la trimiterea cererii. Încercați din nou."
+      toast.error(localize(locale, "Failed to send your request. Please try again.", "Eroare la trimiterea cererii. Încercați din nou.")
       );
     } finally {
       setIsSubmitting(false);
@@ -247,7 +244,7 @@ export function ContactModal({
         {/* Header - Sticky Top */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 flex-shrink-0">
           <h3 className="font-sans font-medium text-[22px] text-[#060606]">
-            {language === 'en' ? 'Configure' : 'Configurează'}
+            {localize(locale, 'Configure', 'Configurează')}
           </h3>
           <button
             onClick={onClose}
@@ -264,7 +261,7 @@ export function ContactModal({
             {/* Model Selection */}
             <div>
               <label className="block font-sans font-medium text-[16px] text-gray-900 mb-3">
-                {language === 'en' ? 'Select Your Model' : 'Selectează Modelul'}
+                {localize(locale, 'Select Your Model', 'Selectează Modelul')}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {models.map((model, i) => {
@@ -309,13 +306,13 @@ export function ContactModal({
             {/* Contact Information */}
             <div className="space-y-4" ref={contactSectionRef}>
               <h4 className="font-sans font-medium text-[16px] text-gray-900 mb-3">
-                {language === 'en' ? 'Your Contact Information' : 'Informațiile Tale de Contact'}
+                {localize(locale, 'Your Contact Information', 'Informațiile Tale de Contact')}
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'en' ? 'Name' : 'Nume'} *
+                    {localize(locale, 'Name', 'Nume')} *
                   </label>
                   <Input
                     type="text"
@@ -323,12 +320,12 @@ export function ContactModal({
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full"
-                    placeholder={language === 'en' ? 'Your full name' : 'Numele complet'}
+                    placeholder={localize(locale, 'Your full name', 'Numele complet')}
                     autoComplete="name"
                   />
                   {validationErrors.name && (
                     <p className="text-red-500 text-xs mt-1">
-                      {language === 'en' ? 'Please enter your full name' : 'Vă rugăm să introduceți numele complet'}
+                      {localize(locale, 'Please enter your full name', 'Vă rugăm să introduceți numele complet')}
                     </p>
                   )}
                 </div>
@@ -336,7 +333,7 @@ export function ContactModal({
                 {/* Email */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'en' ? 'Email' : 'Email'} *
+                    {localize(locale, 'Email', 'Email')} *
                   </label>
                   <Input
                     type="email"
@@ -344,12 +341,12 @@ export function ContactModal({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full"
-                    placeholder={language === 'en' ? 'email@example.com' : 'email@exemplu.ro'}
+                    placeholder={localize(locale, 'email@example.com', 'email@exemplu.ro')}
                     autoComplete="email"
                   />
                   {validationErrors.email && (
                     <p className="text-red-500 text-xs mt-1">
-                      {language === 'en' ? 'Please enter a valid email' : 'Vă rugăm să introduceți un email valid'}
+                      {localize(locale, 'Please enter a valid email', 'Vă rugăm să introduceți un email valid')}
                     </p>
                   )}
                 </div>
@@ -358,7 +355,7 @@ export function ContactModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'en' ? 'Phone' : 'Telefon'} *
+                    {localize(locale, 'Phone', 'Telefon')} *
                   </label>
                   <div className="flex gap-2">
                     <Select
@@ -377,12 +374,13 @@ export function ContactModal({
                       <SelectContent className="max-h-[300px]">
                         {countrySearchQuery && (
                           <div className="px-3 py-2 text-xs text-gray-500 border-b border-gray-200 bg-gray-50">
-                            {language === 'en' ? 'Searching for:' : 'Căutare:'} <span className="font-medium text-gray-700">{countrySearchQuery}</span>
+                            {localize(locale, 'Searching for:', 'Căutare:')} <span className="font-medium text-gray-700">{countrySearchQuery}</span>
                           </div>
                         )}
                         {COUNTRY_PHONE_CODES.filter(country => 
                           country.name.toLowerCase().includes(countrySearchQuery.toLowerCase()) ||
                           country.nameRo.toLowerCase().includes(countrySearchQuery.toLowerCase()) ||
+                          countryName(country,locale).toLowerCase().includes(countrySearchQuery.toLowerCase()) ||
                           country.dialCode.includes(countrySearchQuery)
                         ).map((country) => (
                           <SelectItem key={country.code} value={country.code}>
@@ -390,7 +388,7 @@ export function ContactModal({
                               <span>{country.flag}</span>
                               <span>{country.dialCode}</span>
                               <span className="text-xs text-gray-500">
-                                {language === 'en' ? country.name : country.nameRo}
+                                {countryName(country,locale)}
                               </span>
                             </span>
                           </SelectItem>
@@ -420,7 +418,7 @@ export function ContactModal({
                   </div>
                   {validationErrors.phone && (
                     <p className="text-xs text-red-500 mt-1">
-                      {language === 'en' ? 'Please enter a valid phone number' : 'Vă rugăm introduceți un număr de telefon valid'}
+                      {localize(locale, 'Please enter a valid phone number', 'Vă rugăm introduceți un număr de telefon valid')}
                     </p>
                   )}
                   {(() => {
@@ -428,9 +426,7 @@ export function ContactModal({
                     if (country) {
                       return (
                         <p className="text-xs text-gray-500 mt-1">
-                          {language === 'en' 
-                            ? `${country.mobileDigits} digits required` 
-                            : `${country.mobileDigits} cifre necesare`}
+                          {localize(locale, "{count} digits required", "{count} cifre necesare").replace("{count}", String(country.mobileDigits))}
                         </p>
                       );
                     }
@@ -440,48 +436,48 @@ export function ContactModal({
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {language === 'en' ? 'Location of Project' : 'Locația Proiectului'}
+                    {localize(locale, 'Location of Project', 'Locația Proiectului')}
                   </label>
                   <Input
                     type="text"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     className="w-full"
-                    placeholder={language === 'en' ? 'City, Country' : 'Oraș, Țară'}
+                    placeholder={localize(locale, 'City, Country', 'Oraș, Țară')}
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {language === 'en' ? 'Project Type' : 'Tipul proiectului'}
+                  {localize(locale, 'Project Type', 'Tipul proiectului')}
                 </label>
                 <Select
                   value={formData.type}
                   onValueChange={(value) => setFormData({ ...formData, type: value })}
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder={language === 'en' ? 'Select type' : 'Selectați tipul'} />
+                    <SelectValue placeholder={localize(locale, 'Select type', 'Selectați tipul')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="office">{language === 'en' ? 'Garden Office' : 'Birou de grădină'}</SelectItem>
-                    <SelectItem value="living">{language === 'en' ? 'Tiny Living' : 'Tiny Living'}</SelectItem>
-                    <SelectItem value="airbnb">{language === 'en' ? 'Air BnB' : 'Air BnB'}</SelectItem>
-                    <SelectItem value="other">{language === 'en' ? 'Other' : 'Altele'}</SelectItem>
+                    <SelectItem value="office">{localize(locale, 'Garden Office', 'Birou de grădină')}</SelectItem>
+                    <SelectItem value="living">{localize(locale, 'Tiny Living', 'Tiny Living')}</SelectItem>
+                    <SelectItem value="airbnb">{localize(locale, 'Air BnB', 'Air BnB')}</SelectItem>
+                    <SelectItem value="other">{localize(locale, 'Other', 'Altele')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {language === 'en' ? 'Additional Message' : 'Mesaj adițional'}
+                  {localize(locale, 'Additional Message', 'Mesaj adițional')}
                 </label>
                 <Textarea
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full"
-                  placeholder={language === 'en' ? 'Tell us more about your project...' : 'Spuneți-ne mai multe despre proiectul dumneavoastră...'}
+                  placeholder={localize(locale, 'Tell us more about your project...', 'Spuneți-ne mai multe despre proiectul dumneavoastră...')}
                 />
               </div>
             </div>
@@ -498,7 +494,7 @@ export function ContactModal({
               className="flex-1"
               disabled={isSubmitting}
             >
-              {language === 'en' ? 'Cancel' : 'Anulează'}
+              {localize(locale, 'Cancel', 'Anulează')}
             </Button>
             <Button
               onClick={handleFormSubmit}
@@ -506,8 +502,8 @@ export function ContactModal({
               className="flex-1 bg-[#FE4747] hover:bg-[#FE4747]/90 text-white"
             >
               {isSubmitting 
-                ? (language === 'en' ? 'Sending...' : 'Se trimite...') 
-                : (language === 'en' ? 'Send Request' : 'Trimite cererea')
+                ? (localize(locale, 'Sending...', 'Se trimite...')) 
+                : (localize(locale, 'Send Request', 'Trimite cererea'))
               }
             </Button>
           </div>
@@ -516,3 +512,4 @@ export function ContactModal({
     </div>
   );
 }
+

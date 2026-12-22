@@ -1,3 +1,5 @@
+import { useLanguage } from "../contexts/LanguageContext";
+import { localize } from "../utils/siteLocale";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 
@@ -16,6 +18,7 @@ interface FullscreenGalleryProps {
 }
 
 export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: FullscreenGalleryProps) {
+  const { locale } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -302,7 +305,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
             onClick={handleZoomOut}
             disabled={zoom <= 1}
             className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-            aria-label="Zoom out"
+            aria-label={localize(locale,"Zoom out","Micșorează")}
           >
             <ZoomOut className="w-5 h-5" />
           </button>
@@ -313,14 +316,14 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
             onClick={handleZoomIn}
             disabled={zoom >= 5}
             className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-            aria-label="Zoom in"
+            aria-label={localize(locale,"Zoom in","Mărește")}
           >
             <ZoomIn className="w-5 h-5" />
           </button>
           <button
             onClick={resetView}
             className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors ml-1"
-            aria-label="Reset zoom"
+            aria-label={localize(locale,"Reset zoom","Resetează mărirea")}
           >
             <RotateCcw className="w-5 h-5" />
           </button>
@@ -330,7 +333,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
         <button
           onClick={onClose}
           className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-          aria-label="Close gallery"
+          aria-label={localize(locale,"Close gallery","Închide galeria")}
         >
           <X className="w-6 h-6" />
         </button>
@@ -352,7 +355,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
       >
         <img
           src={currentImage.url}
-          alt={currentImage.filename || `Image ${currentIndex + 1}`}
+          alt={localize(locale,"Image","Imagine")+" "+(currentIndex+1)}
           className="max-w-full max-h-full object-contain"
           style={{
             transform: `translateX(${swipeOffset}px) scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px)`,
@@ -384,14 +387,14 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
             <button
               onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
               className="hidden sm:flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm items-center justify-center transition-all hover:scale-110"
-              aria-label="Previous image"
+              aria-label={localize(locale,"Previous image","Imaginea anterioară")}
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); goToNext(); }}
               className="hidden sm:flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm items-center justify-center transition-all hover:scale-110"
-              aria-label="Next image"
+              aria-label={localize(locale,"Next image","Imaginea următoare")}
             >
               <ChevronRight className="w-6 h-6 text-white" />
             </button>
@@ -415,7 +418,7 @@ export function FullscreenGallery({ images, initialIndex, isOpen, onClose }: Ful
               >
                 <img
                   src={image.url}
-                  alt={`Thumbnail ${index + 1}`}
+                  alt={localize(locale,"Thumbnail","Miniatură")+" "+(index+1)}
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
