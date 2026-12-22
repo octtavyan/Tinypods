@@ -21,3 +21,7 @@ simple = { limit = 5, period = 60 }
 
 # Set RESEND_API_KEY and TURNSTILE_SECRET as runtime secrets in Cloudflare.
 # Set ENQUIRY_FROM and ENQUIRY_TO only after confirming the verified sender and inbox.
+
+
+[[send_email]]
+name = "EMAIL"
