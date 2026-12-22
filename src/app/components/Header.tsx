@@ -271,7 +271,10 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
             </button>
             <LanguageSwitch />
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => {
+                setMobileModelsOpen(!mobileMenuOpen);
+                setMobileMenuOpen(!mobileMenuOpen);
+              }}
               className="p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
               ref={menuButtonRef}
               aria-label="Toggle menu" aria-expanded={mobileMenuOpen}
@@ -283,7 +286,7 @@ export function Header({ currentPage = "home", onNavigate }: HeaderProps) {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="lg:hidden border-t border-white/10 py-4">
+          <nav className="lg:hidden max-h-[75dvh] overflow-y-auto border-t border-white/10 py-4">
             <div className="flex flex-col gap-1">
               {/* Models accordion */}
               <button
