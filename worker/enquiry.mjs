@@ -35,7 +35,7 @@ export class EnquiryReceipt {
     const state=await this.ctx.storage.transaction(async txn=>{
       const prev=await txn.get('receipt');
       if(prev)return prev;
-      const row={hash,status:'pending',created:now,provider:data.email==='qa@example.invalid' && data.message==='TinyPods Cloudflare delivery check 2212' ? 'cloudflare' : (this.env.MAIL_PROVIDER||'resend')};await txn.put('receipt',row);return row;
+      const row={hash,status:'pending',created:now,provider:this.env.MAIL_PROVIDER||'resend'};await txn.put('receipt',row);return row;
     });
     if(state.hash!==hash)return json({accepted:false,id:data.id},409);
     if(state.status==='accepted')return json({accepted:true,id:data.id,duplicate:true});
