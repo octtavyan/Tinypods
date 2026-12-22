@@ -309,7 +309,7 @@ export function ContactPage() {
                   {/* Map */}
                   <div className="w-full h-[300px] rounded-lg overflow-hidden border border-black/10">
                     <iframe
-                      src={contactLinks.embed}
+                      src={contactLinks.embed + "&hl=" + locale}
                       width="100%"
                       height="100%"
                       style={{ border: 0, filter: 'grayscale(100%)', minHeight: '300px' }}
@@ -317,7 +317,7 @@ export function ContactPage() {
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       sandbox="allow-scripts allow-same-origin"
-                      title="Factory Location Map"
+                      title={localize(locale,"Factory Location Map","Harta locației fabricii")}
                     />
                   </div>
                 </>

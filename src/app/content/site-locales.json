@@ -3023,5 +3023,40 @@
     "sk": "Stránka sa nenašla | Tinypods",
     "cs": "Stránka nebyla nalezena | Tinypods",
     "pl": "Nie znaleziono strony | Tinypods"
+  },
+  "Before": {
+    "sk": "Predtým",
+    "cs": "Předtím",
+    "pl": "Przed"
+  },
+  "After": {
+    "sk": "Potom",
+    "cs": "Potom",
+    "pl": "Po"
+  },
+  "Gallery {count}": {
+    "sk": "Galéria {count}",
+    "cs": "Galerie {count}",
+    "pl": "Galeria {count}"
+  },
+  "Previous slide": {
+    "sk": "Predchádzajúca snímka",
+    "cs": "Předchozí snímek",
+    "pl": "Poprzedni slajd"
+  },
+  "Next slide": {
+    "sk": "Nasledujúca snímka",
+    "cs": "Následující snímek",
+    "pl": "Następny slajd"
+  },
+  "Go to slide {count}": {
+    "sk": "Prejsť na snímku {count}",
+    "cs": "Přejít na snímek {count}",
+    "pl": "Przejdź do slajdu {count}"
+  },
+  "Factory Location Map": {
+    "sk": "Mapa polohy výrobného závodu",
+    "cs": "Mapa polohy výrobního závodu",
+    "pl": "Mapa lokalizacji zakładu"
   }
 }

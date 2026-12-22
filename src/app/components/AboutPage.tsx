@@ -210,7 +210,7 @@ export function AboutPage() {
               <div className="relative aspect-[4/3] bg-[#e5e5e5] rounded-none overflow-hidden">
                 <OptimizedImage
                   src={content.heroImageLeft[0].url}
-                  alt="Before"
+                  alt={localize(locale,"Before","Înainte")}
                   className="w-full h-full object-cover"
                   priority
                 />
@@ -220,7 +220,7 @@ export function AboutPage() {
               <div className="relative aspect-[4/3] bg-[#e5e5e5] rounded-none overflow-hidden">
                 <OptimizedImage
                   src={content.heroImageRight[0].url}
-                  alt="After"
+                  alt={localize(locale,"After","După")}
                   className="w-full h-full object-cover"
                   priority
                 />
@@ -246,7 +246,7 @@ export function AboutPage() {
                 <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[0].url}
-                    alt="Gallery 1"
+                    alt={localize(locale,"Gallery {count}","Galerie {count}").replace("{count}","1")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -255,7 +255,7 @@ export function AboutPage() {
                 <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[1].url}
-                    alt="Gallery 2"
+                    alt={localize(locale,"Gallery {count}","Galerie {count}").replace("{count}","2")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -264,7 +264,7 @@ export function AboutPage() {
                 <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[2].url}
-                    alt="Gallery 3"
+                    alt={localize(locale,"Gallery {count}","Galerie {count}").replace("{count}","3")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -276,7 +276,7 @@ export function AboutPage() {
                 <div className="relative rounded-none overflow-hidden row-span-2 aspect-[9/16] md:aspect-auto bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[3].url}
-                    alt="Gallery 4"
+                    alt={localize(locale,"Gallery {count}","Galerie {count}").replace("{count}","4")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -285,7 +285,7 @@ export function AboutPage() {
                 <div className="relative rounded-none overflow-hidden aspect-[16/9] bg-[#e5e5e5]">
                   <OptimizedImage
                     src={content.galleryImages[4].url}
-                    alt="Gallery 5"
+                    alt={localize(locale,"Gallery {count}","Galerie {count}").replace("{count}","5")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -305,7 +305,7 @@ export function AboutPage() {
                     <div className="relative rounded-none overflow-hidden aspect-[4/5] bg-[#e5e5e5]">
                       <OptimizedImage
                         src={image.url}
-                        alt={`Gallery ${index + 1}`}
+                        alt={localize(locale,"Gallery {count}","Galerie {count}").replace("{count}",String(index+1))}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -317,14 +317,14 @@ export function AboutPage() {
             <button
               onClick={prevSlide}
               className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors"
-              aria-label="Previous slide"
+              aria-label={localize(locale,"Previous slide","Imaginea anterioară")}
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
             <button
               onClick={nextSlide}
               className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors"
-              aria-label="Next slide"
+              aria-label={localize(locale,"Next slide","Imaginea următoare")}
             >
               <ChevronRight className="w-6 h-6" />
             </button>
@@ -337,7 +337,7 @@ export function AboutPage() {
                   className={`w-2 h-2 rounded-full transition-colors ${
                     index === currentSlide ? 'bg-[#171717]' : 'bg-[#888888]'
                   }`}
-                  aria-label={`Go to slide ${index + 1}`}
+                  aria-label={localize(locale,"Go to slide {count}","Mergi la imaginea {count}").replace("{count}",String(index+1))}
                 />
               ))}
             </div>
@@ -555,7 +555,7 @@ export function AboutPage() {
                 
                 <div className="w-full h-96 rounded-none overflow-hidden">
                   <iframe
-                    src={contactLinks.embed}
+                    src={contactLinks.embed + "&hl=" + locale}
                     width="100%"
                     height="100%"
                     style={{ border: 0, filter: 'grayscale(100%)', minHeight: '384px' }}
@@ -563,7 +563,7 @@ export function AboutPage() {
                     loading="lazy"
                     referrerPolicy="no-referrer"
                       sandbox="allow-scripts allow-same-origin"
-                    title="Factory Location Map"
+                    title={localize(locale,"Factory Location Map","Harta locației fabricii")}
                   />
                 </div>
               </>
